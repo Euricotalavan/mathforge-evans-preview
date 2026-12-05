@@ -426,12 +426,12 @@ SOFTWARE.
           <div class="math-block" data-tex="\begin{gathered}
           |D^\alpha u(x_0)|\le C_k r^{-n-k}
                     \|u\|_{L^1(B(x_0,r))},\\[2pt]
-          C_0=\frac1{\alpha(n)},\qquad
+          C_0=\frac1{\alpha(n)},\\[2pt]
           C_k=\frac{(2^{n+1}nk)^k}{\alpha(n)}\quad(k\ge1).
           \end{gathered}">\begin{gathered}
           |D^\alpha u(x_0)|\le C_k r^{-n-k}
                     \|u\|_{L^1(B(x_0,r))},\\[2pt]
-          C_0=\frac1{\alpha(n)},\qquad
+          C_0=\frac1{\alpha(n)},\\[2pt]
           C_k=\frac{(2^{n+1}nk)^k}{\alpha(n)}\quad(k\ge1).
           \end{gathered}</div>
           <p><span class="math-inline" data-tex="\alpha(n)=|B(0,1)|">\alpha(n)=|B(0,1)|</span> 是單位球的體積，多重指標 <span class="math-inline" data-tex="\alpha">\alpha</span> 則記錄每個座標方向各微分幾次。以下簡記 <span class="math-inline" data-tex="L=\|u\|_{L^1(B(x_0,r))}">L=\|u\|_{L^1(B(x_0,r))}</span>。在 <span class="math-inline" data-tex="k=0">k=0</span>，球平均公式取絕對值就給 <span class="math-inline" data-tex="|u(x_0)|\le L/(\alpha(n)r^n)">|u(x_0)|\le L/(\alpha(n)r^n)</span>。</p>
@@ -599,11 +599,13 @@ SOFTWARE.
                     M\left(\frac Ar\right)^k k^k,\qquad k=|\alpha|\ge1 .">|D^\alpha u(x)|\le
                     M\left(\frac Ar\right)^k k^k,\qquad k=|\alpha|\ge1 .</div>
           <p>零階另用 <span class="math-inline" data-tex="C_0">C_0</span> 給 <span class="math-inline" data-tex="|u(x)|\le M">|u(x)|\le M</span>。當 <span class="math-inline" data-tex="k\ge1">k\ge1</span>，由 <span class="math-inline" data-tex="\sum_{j=1}^k\log j\ge\int_1^k\log s\,ds">\sum_{j=1}^k\log j\ge\int_1^k\log s\,ds</span> 得 <span class="math-inline" data-tex="k^k\le e^k k!">k^k\le e^k k!</span>。此外，<span class="math-inline" data-tex="\alpha!=\alpha_1!\cdots\alpha_n!">\alpha!=\alpha_1!\cdots\alpha_n!</span>，由多項式定理</p>
-          <div class="math-block" data-tex="n^k=\sum_{|\gamma|=k}\frac{k!}{\gamma!}
-          \quad\Longrightarrow\quad
-          k!\le n^k\alpha!\quad(|\alpha|=k).">n^k=\sum_{|\gamma|=k}\frac{k!}{\gamma!}
-          \quad\Longrightarrow\quad
-          k!\le n^k\alpha!\quad(|\alpha|=k).</div>
+          <div class="math-block" data-tex="\begin{gathered}
+          n^k=\sum_{|\gamma|=k}\frac{k!}{\gamma!},\\
+          k!\le n^k\alpha!\quad(|\alpha|=k).
+          \end{gathered}">\begin{gathered}
+          n^k=\sum_{|\gamma|=k}\frac{k!}{\gamma!},\\
+          k!\le n^k\alpha!\quad(|\alpha|=k).
+          \end{gathered}</div>
           <p>各項都是正的，所以只取其中一項就能得到右式。合起來變成階乘型的導數估計</p>
           <div class="math-block" data-tex="|D^\alpha u(x)|\le M B^{|\alpha|}\alpha!,
           \qquad B=\frac{2^{n+1}n^2e}{r}.">|D^\alpha u(x)|\le M B^{|\alpha|}\alpha!,
