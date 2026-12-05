@@ -12,6 +12,13 @@ function fixed(value, digits = 3) {
   return String.raw`${mantissa}\times10^{${Number(exponent)}}`;
 }
 const short = v => Math.abs(v) > 0 && (Math.abs(v) < .01 || Math.abs(v) >= 1e4) ? v.toExponential(1) : show(v);
+const superscript = value => String(value).replace(/[0-9-]/g, ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]);
+function axisNumber(value) {
+  if (Math.abs(value) < 1000 && (Math.abs(value) >= .01 || value === 0)) return show(value);
+  const [coefficient, exponent] = value.toExponential(1).split('e');
+  const label = '10' + superscript(Number(exponent));
+  return Number(coefficient) === 1 ? label : Number(coefficient) + '×' + label;
+}
 const mark = (x, y, color, r = 5) => dot(x, y, r, `fill="${color}" stroke="var(--chart)" stroke-width="1.6"`);
 const rect = (x, y, width, height, attrs) => `<rect x="${x}" y="${y}" width="${Math.max(width, 0)}" height="${height}" ${attrs}/>`;
 const ticks = values => values.map(x => [x, short(x)]);
@@ -22,7 +29,7 @@ const intervalTicks = [[0, '0'], [.25, '¼'], [.5, '½'], [.75, '¾'], [1, '1']]
 function logReading(value) {
   if (value === -Infinity) return String.raw`0`;
   const decimal = value / log10;
-  if (Math.abs(decimal) > 1e11) return String.raw`10^{\,\left(${fixed(decimal, 2)}\right)}`;
+  if (Math.abs(decimal) > 1e11) return String.raw`10^{\,\left(${fixed(decimal, 4)}\right)}`;
   let exponent = Math.floor(decimal);
   let mantissa = Number(power(decimal - exponent).toPrecision(5));
   if (mantissa === 10) { mantissa = 1; exponent++; }
@@ -158,7 +165,7 @@ function draggable(wrapper, selector, width, move) {
     const zone = color => (x, _y, top, bottom) => line(x(r), top, x(r), bottom, dashed(color));
     f.draw(
       graph({heading: '徑向高度 Φ(r,t)', xDomain: [0, reach], yDomain: [0, top], xticks: xt, yticks: [0, refPeak / 2, refPeak],
-        formatY: short, curves: [[earlier, gray, true], [density, warm]], marks: [[r, density(r), warm]], extras: zone(warm)}),
+        formatY: axisNumber, left: 62, curves: [[earlier, gray, true], [density, warm]], marks: [[r, density(r), warm]], extras: zone(warm)}),
       graph({heading: '球殼質量密度', xDomain: [0, reach], yDomain: [0, high], xticks: xt, yticks: [0, shellPeak / 2, shellPeak],
         formatY: short, curves: [[shell, teal]], marks: [[r, shell(r), teal]], extras: (x, y, top, bottom) =>
           shaded(x, y, shell, 0, r) + zone(teal)(x, y, top, bottom)}),
@@ -184,13 +191,14 @@ function draggable(wrapper, selector, width, move) {
     const rail = title(20, '拖動溫度計 · 離點熱源的距離') +
       line(track(-2), 48, track(10), 48, stroke(gray, 2)) +
       [-2, 0, 3, 6, 10].map(v => line(track(v), 44, track(v), 53, stroke(gray, 1.6)) +
-        text(track(v), 70, short(power(v)), 'text-anchor="middle"')).join('') +
+        text(track(v), 70, axisNumber(power(v)), 'text-anchor="middle"')).join('') +
       mark(track(radiusLog), 48, warm, 7);
     const strip = svg(520, 79, '遠方溫度計的對數距離軌道，可拖動', rail).replace('class="mv-single"', 'class="mv-single heat-rail"');
     const plot = graph({heading: linear ? '線性 · 相對於中心峰值' : '以 10 為底的對數 · 相對於中心',
       width: 520, height: 211, xDomain: [0, range], yDomain: [bottom, top],
-      xticks: ticks([0, range / 3, range * 2 / 3, range]), yticks: linear ? [0, .5, 1] : [bottom, bottom / 2, 0],
-      formatY: short, curves: [[value, teal]], marks: [[r, value(r), warm]],
+      xticks: [0, range / 3, range * 2 / 3, range].map(x => [x, axisNumber(x)]),
+      yticks: linear ? [0, .5, 1] : [bottom, bottom / 2, 0], left: 74, rightInset: 39,
+      formatY: axisNumber, curves: [[value, teal]], marks: [[r, value(r), warm]],
       extras: (x, y, topPx, bottomPx) => line(x(r), topPx, x(r), bottomPx, dashed(warm)) +
         (threshold > bottom && threshold < top ? line(x(0), y(threshold), x(range), y(threshold), dashed(blue)) : ''),
     });

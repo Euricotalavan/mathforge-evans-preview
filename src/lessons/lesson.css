@@ -60,6 +60,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
 .skip:focus { top: .5rem; }
 .masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
   display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
   padding: .85rem max(1rem, calc((100% - 67rem) / 2));
   border-bottom: 1px solid var(--line);
@@ -86,7 +87,8 @@ h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
 .math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
 .math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
 .prose sup, .prose sub { line-height: 0; }
-main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); scroll-margin-top: 1.2rem; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
 main #observers { margin-block-start: 1.15rem; }
 .experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
 .experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }

@@ -40,8 +40,8 @@ function plate(id, renderSegments) {
 
 // The graphs in paired plates share a compact geometry and stack on a phone.
 function graph({xDomain, yDomain, xticks, yticks, width = 360, height = 235, heading, curves, marks = [], extras,
-  formatY = show, samples = seq(...xDomain, 150)}) {
-  const left = 48, right = width - 21, top = 45, bottom = height - 30;
+  formatY = show, samples = seq(...xDomain, 150), left = 48, rightInset = 21}) {
+  const right = width - rightInset, top = 45, bottom = height - 30;
   const x = lin(...xDomain, left, right), y = lin(...yDomain, bottom, top);
   let art = title(left, heading) + line(left, top, left, bottom, 'class="axis"') +
     line(left, bottom, right, bottom, 'class="axis"');

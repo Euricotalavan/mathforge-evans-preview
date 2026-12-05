@@ -203,7 +203,10 @@
         \end{aligned}\]
         <p>因而 \(u(x,t)=q[A(a+t,x)-A(a,x)]\)，全空間累積熱量為 \(qt\)。其中 \(\operatorname{erfc}(z)=(2/\sqrt\pi)\int_z^\infty e^{-r^2}\,dr\)，讀數以徑向 Gaussian 積分計算它。時間脈衝與無緊支撐的 Gaussian 源項是額外例子；持續模型的積分與所需微分可由 Gaussian 衰減直接驗證。</p>
         <p>正式地，想解 \(u_t-\Delta u=f\) 且 \(u(\cdot,0)=0\)。對每個過去時刻 \(s\)，先把 \(f(\cdot,s)\) 當成一個從 \(s\) 開始的齊次初值，讓它擴散 \(t-s\) 的時間。Theorem 1 告訴我們那份溫度為 \(\int\Phi(x-y,t-s)f(y,s)\,dy\)。最後對所有 \(0\le s<t\) 加總，這就是 Duhamel 原理。</p>
-        \[u(x,t)=\int_0^t\int_{\mathbb R^n}\Phi(x-y,t-s)f(y,s)\,dy\,ds.\]
+        \[\begin{aligned}
+        u(x,t)={}&\int_0^t\int_{\mathbb R^n}\\
+        &\quad\Phi(x-y,t-s)f(y,s)\,dy\,ds .
+        \end{aligned}\]
         <h3>Theorem 2 · 非齊次初值問題</h3>
         <p>依原書，假設 \(f\in C^2_1(\mathbb R^n\times[0,\infty))\) 且對空間變數有緊支撐。\(C^2_1\) 指函數、至二階的空間導數和一階時間導數連續。上式定義的 \(u\) 屬 \(C^2_1(\mathbb R^n\times(0,\infty))\)，滿足 \(u_t-\Delta u=f\)，且當 \((x,t)\to(x_0,0)\)、\(t>0\) 時 \(u(x,t)\to0\)，對每個 \(x_0\) 成立。</p>
         <p>當 \(s\uparrow t\) 時，核的年齡趨近零，不能把核的時間導數直接塞進原式。先把積分變數換成年齡 \(h=t-s\) 與空間位移 \(z=x-y\)。令</p>
@@ -213,9 +216,8 @@
         \end{aligned}\]
         <p>在任一有限時間區間 \([0,T]\)，由空間緊支撐與連續性，\(f\) 和這裡用到的導數都有一致界。核的質量是 1，故 \(F\) 與移到 \(f\) 上的差商都有可對 \(h\) 積分的界。先對 \(h>0\) 用控制收斂通過空間積分，再通過時間積分。空間一、二階導數由 \(\int_0^t\int\Phi(z,h)D_x^j f(x-z,t-h)\,dz\,dh\) 給出。時間差商還多出上端 \(h=t>0\) 的一小段，由該處的連續性得</p>
         \[\begin{aligned}
-        u_t(x,t)&=\int_0^t\int_{\mathbb R^n}
-              \Phi(z,h)f_t(x-z,t-h)\,dz\,dh\\
-              &\quad+K,\\
+        u_t(x,t)&=K+\int_0^t\int_{\mathbb R^n}\\
+              &\qquad\Phi(z,h)f_t(x-z,t-h)\,dz\,dh,\\
         K&=\int_{\mathbb R^n}\Phi(z,t)f(x-z,0)\,dz .
         \end{aligned}\]
         <p>對 \(h>0\)，這些內積分在 \(x,t\) 上連續。靠近 \(h=0\) 的區段則由「長度乘一致界」控制，長度可任意縮小；同樣把上端的變動區段估掉，即得 \(u,D_xu,D_x^2u,u_t\) 的連續性。</p>
@@ -233,7 +235,8 @@
         <p>非零初值 \(g\) 和非零源項 \(f\) 同時出現時，在兩定理的假設下由線性疊加得到</p>
         \[\begin{aligned}
         u(x,t)={}&\int_{\mathbb R^n}\Phi(x-y,t)g(y)\,dy\\
-                 &+\int_0^t\int_{\mathbb R^n}\Phi(x-y,t-s)f(y,s)\,dy\,ds .
+                 &+\int_0^t\int_{\mathbb R^n}\\
+                 &\quad\Phi(x-y,t-s)f(y,s)\,dy\,ds .
         \end{aligned}\]
         <p>這建立了一個解。何種空間成長條件下能保證唯一性，會在後續正式處理。Duhamel 原理也適用於其他線性方程。<a href="@lesson:river@#source">Transport 的源項</a>沿著特徵線累積，熱方程則先讓每一份源項向空間擴散、再累積到現在。Evans 也在 §2.4.2 把同一原理用到波動方程。</p>
       </div>
