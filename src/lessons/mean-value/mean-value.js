@@ -111,8 +111,12 @@ function room() {
       circle: show(averages.circle) + ' °C', disk: show(averages.disk) + ' °C'});
     renderSegments(p.el('sampled'), '圖上 ', [String(count)], ' 支溫度計的有限平均為 ',
       ['\\overline{T}_N=' + tnum(sample)], ' °C。上方三欄採用解析公式。');
-    p.math([harmonic ? 'u(r,\\theta)=c+ar\\cos\\theta+br^2\\cos(2\\theta)' : 'u(x,y)=c+a(x^2+y^2)'],
-      answer.hidden ? '。' : harmonic ? '。此模型的兩種精確平均都等於中心值。' : '。半徑愈大，兩種平均與中心的偏差愈明顯。');
+    if (harmonic) {
+      p.math(['u(r,\\theta)=c+ar\\cos\\theta+br^2\\cos(2\\theta)'],
+        answer.hidden ? '。' : '。此模型的兩種精確平均都等於中心值。');
+    } else {
+      p.math(['u(x,y)=c+a(x^2+y^2)'], '。圓周平均是 ', ['c+aR^2'], '，圓盤平均是 ', ['c+aR^2/2'], '。');
+    }
   }
   reveal.addEventListener('click', () => {
     answer.hidden = !answer.hidden;
@@ -247,7 +251,7 @@ function fixed() {
         extras:(x,y,top,bottom)=>line(x(e),top,x(e),bottom,dashed(gray))}));
     p.values({eps:show(e),harmonic:show(result.harmonic),ordinary:show(result.quadratic,3)});
     p.math('探針固定在 ', ['(1/4,0)'], '。綠線用 ', ['20+3x+4(x^2-y^2)'],
-      '，橘線用 ', ['20+3x+4(x^2+y^2)'], '。對照場的第 ', ['r'], ' 圈平均比探針原值多 ', ['4r^2'], '。');
+      '，橘線用 ', ['20+3x+4(x^2+y^2)'], '。對照場在半徑 ', ['r'], ' 的圓周上，平均比探針原值多 ', ['4r^2'], '。');
   });
 }
 
