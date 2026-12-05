@@ -503,7 +503,13 @@ SOFTWARE.
         <p>這個一維教學例子的橘線是 <span class="math-inline" data-tex="qx(1-x)/2">qx(1-x)/2</span>，由 <span class="math-inline" data-tex="G">G</span> 把各點的熱源加起來。藍線是 <span class="math-inline" data-tex="L(1-x)+Rx">L(1-x)+Rx</span>，是兩端溫度的線性插值。到了高維，牆上每個位置的權重，會由 Green 函數碰到牆時的斜率決定。</p>
         <h3>Theorem 12 · Green 函數的表示公式</h3>
         <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="\partial U">\partial U</span> 為 <span class="math-inline" data-tex="C^1">C^1</span>。沿用上述 Dirichlet Green 函數。若 <span class="math-inline" data-tex="u\in C^2(\overline U)">u\in C^2(\overline U)</span> 滿足 <span class="math-inline" data-tex="-\Delta u=f">-\Delta u=f</span> 於 <span class="math-inline" data-tex="U">U</span>，且 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\partial U">\partial U</span>，則對 <span class="math-inline" data-tex="x\in U">x\in U</span>，</p>
-        <div class="math-block" data-tex="u(x)=\int_U f(y)G(x,y)\,dy-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).">u(x)=\int_U f(y)G(x,y)\,dy-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).</div>
+        <div class="math-block" data-tex="\begin{aligned}
+        u(x)={}&amp;\int_U f(y)G(x,y)\,dy\\
+              &amp;-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).
+        \end{aligned}">\begin{aligned}
+        u(x)={}&amp;\int_U f(y)G(x,y)\,dy\\
+              &amp;-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).
+        \end{aligned}</div>
         <p>這裡的 <span class="math-inline" data-tex="\nu_y">\nu_y</span> 是牆面的外法向量。以下沿用原書對 Green 函數的 Green 恆等式與邊界通量；法向導數取自區域內側。本篇兩個解析模型在牆面附近都可直接微分。</p>
         <p>固定 <span class="math-inline" data-tex="x">x</span>。對光滑函數 <span class="math-inline" data-tex="u,v">u,v</span>，把向量場 <span class="math-inline" data-tex="vDu-uDv">vDu-uDv</span> 套進散度定理，就得到 Green 第二恆等式。</p>
         <div class="math-block" data-tex="\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).">\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).</div>
@@ -606,11 +612,13 @@ SOFTWARE.
         <div class="math-block" data-tex="\begin{aligned}
         |x|^2|y-x^*|^2
         &amp;=|x|^2|y|^2-2x\cdot y+1\\
-        &amp;=|y|^2-2x\cdot y+|x|^2=|y-x|^2 .
+        &amp;=|y|^2-2x\cdot y+|x|^2\\
+        &amp;=|y-x|^2 .
         \end{aligned}">\begin{aligned}
         |x|^2|y-x^*|^2
         &amp;=|x|^2|y|^2-2x\cdot y+1\\
-        &amp;=|y|^2-2x\cdot y+|x|^2=|y-x|^2 .
+        &amp;=|y|^2-2x\cdot y+|x|^2\\
+        &amp;=|y-x|^2 .
         \end{aligned}</div>
         <p>取正平方根即可。因為 <span class="math-inline" data-tex="x^*">x^*</span> 在球外，<span class="math-inline" data-tex="\phi^x(y)=\Phi(|x|(y-x^*))">\phi^x(y)=\Phi(|x|(y-x^*))</span> 在球內調和；由距離恆等式，它在球面等於原本的 <span class="math-inline" data-tex="\Phi(y-x)">\Phi(y-x)</span>。所以</p>
         <div class="math-block" data-tex="G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).">G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).</div>
@@ -646,14 +654,14 @@ SOFTWARE.
         <div class="math-block" data-tex="u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).">u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).</div>
         <p>則 <span class="math-inline" data-tex="u\in C^\infty(B(0,r))">u\in C^\infty(B(0,r))</span>、<span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span> 於球內，且 <span class="math-inline" data-tex="x">x</span> 從球內趨近任一 <span class="math-inline" data-tex="x^0\in\partial B(0,r)">x^0\in\partial B(0,r)</span> 時，<span class="math-inline" data-tex="u(x)\to g(x^0)">u(x)\to g(x^0)</span>。原書將驗證留給讀者，以下補上推導。</p>
         <p>對常數解 <span class="math-inline" data-tex="u=1">u=1</span> 使用 Theorem 12，體積項為零，立刻得到 <span class="math-inline" data-tex="\int P_r(x,y)\,dS(y)=1">\int P_r(x,y)\,dS(y)=1</span>。核非負，故積分存在，且 <span class="math-inline" data-tex="|u|\le\|g\|_\infty">|u|\le\|g\|_\infty</span>。在球內緊集上，和球面的距離有正下界，所以任意階導數都可移入積分。</p>
-        <p>為了核對調和性，令 <span class="math-inline" data-tex="z=x-y">z=x-y</span>，使用 <span class="math-inline" data-tex="\Delta|z|^{-n}=2n|z|^{-n-2}">\Delta|z|^{-n}=2n|z|^{-n-2}</span>。由乘積法則，</p>
+        <p>為了核對調和性，令 <span class="math-inline" data-tex="z=x-y">z=x-y</span>、<span class="math-inline" data-tex="A(x)=r^2-|x|^2">A(x)=r^2-|x|^2</span>、<span class="math-inline" data-tex="F(x)=|z|^{-n}">F(x)=|z|^{-n}</span>。使用 <span class="math-inline" data-tex="\Delta F=2n|z|^{-n-2}">\Delta F=2n|z|^{-n-2}</span> 與乘積法則，得到</p>
         <div class="math-block" data-tex="\begin{aligned}
-        \Delta_x\big[(r^2-|x|^2)|z|^{-n}\big]
-        &amp;=2n|z|^{-n-2}\big(r^2-|x|^2-|z|^2+2x\cdot z\big)\\
+        \Delta_x(AF)&amp;=A\Delta F+2DA\cdot DF+F\Delta A\\
+        &amp;=2n|z|^{-n-2}\big(A-|z|^2+2x\cdot z\big)\\
         &amp;=2n|z|^{-n-2}(r^2-|y|^2)=0 .
         \end{aligned}">\begin{aligned}
-        \Delta_x\big[(r^2-|x|^2)|z|^{-n}\big]
-        &amp;=2n|z|^{-n-2}\big(r^2-|x|^2-|z|^2+2x\cdot z\big)\\
+        \Delta_x(AF)&amp;=A\Delta F+2DA\cdot DF+F\Delta A\\
+        &amp;=2n|z|^{-n-2}\big(A-|z|^2+2x\cdot z\big)\\
         &amp;=2n|z|^{-n-2}(r^2-|y|^2)=0 .
         \end{aligned}</div>
         <p>邊界極限和半空間一樣，把 <span class="math-inline" data-tex="u(x)-g(x^0)">u(x)-g(x^0)</span> 拆成近、遠兩項。給定 <span class="math-inline" data-tex="\eta&gt;0">\eta&gt;0</span>，由 <span class="math-inline" data-tex="g">g</span> 連續可選到 <span class="math-inline" data-tex="\delta">\delta</span>，使近區域的溫差小於 <span class="math-inline" data-tex="\eta">\eta</span>，該部分積分由 <span class="math-inline" data-tex="\eta">\eta</span> 控制。若 <span class="math-inline" data-tex="|x-x^0|&lt;\delta/2">|x-x^0|&lt;\delta/2</span>，遠區域分母 <span class="math-inline" data-tex="|x-y|^n\ge(\delta/2)^n">|x-y|^n\ge(\delta/2)^n</span>，面積有限，所以那部分由 <span class="math-inline" data-tex="C(r^2-|x|^2)">C(r^2-|x|^2)</span> 控制並趨近零。令 <span class="math-inline" data-tex="\eta\downarrow0">\eta\downarrow0</span>，便得到所需邊界值，並可用 <span class="math-inline" data-tex="g">g</span> 把 <span class="math-inline" data-tex="u">u</span> 連續延伸到閉球。</p>
@@ -664,7 +672,7 @@ SOFTWARE.
     <footer class="foot prose" id="contents"><h2>本篇路線</h2>
       <nav aria-label="本篇路線"><a href="#corrector">修正基本解</a><a href="#representation">表示公式</a><a href="#symmetry">互易性</a><a href="#mirror">平面反射</a><a href="#half-poisson">半空間 Poisson 核</a><a href="#inversion">球面反演</a><a href="#ball-poisson">球的 Poisson 核</a></nav>
       <p><a href="./rigidity.html">上一篇 · 調和函數的剛性</a><a href="./energy-methods.html">下一篇 · 能量法</a></p>
-      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.4，頁 32–40，Theorems 12–15。互動解析模型與省略處的驗證為教學補充。</p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.4，頁 32–39，Theorems 12–15。互動解析模型與省略處的驗證為教學補充。</p>
     </footer>
   </main>
 </body>

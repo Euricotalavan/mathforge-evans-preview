@@ -34,7 +34,8 @@
         <p>至多有一個 \(C^2(\overline U)\) 的解。若 \(u,\widetilde u\) 都是解，令 \(w=u-\widetilde u\)，則 \(\Delta w=0\) 且 \(w=0\) 於邊界。把 \(\operatorname{div}(wDw)=|Dw|^2+w\Delta w\) 積起來，便得到</p>
         \[\begin{aligned}
         \int_U |Dw|^2\,dx
-        &=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        & = \int_{\partial U} w\,\partial_\nu w\,dS\\
+        &\quad-\int_U w\Delta w\,dx\\
         &=0.
         \end{aligned}\]
         <p>因為 \(|Dw|^2\) 連續且非負，任一點若為正，附近小球就會貢獻正的積分。故 \(Dw=0\) 處處成立，\(w\) 在每個連通分支上都是常數。有界的開分支必有邊界，而且它的邊界包含在 \(\partial U\) 中：\(U\) 內任一點有一顆全在 \(U\) 裡的小球，小球若碰到某個分支就整顆屬於該分支。因此每個分支上的常數都由連續的零邊界值固定為零，\(u=\widetilde u\)。</p>
@@ -63,7 +64,8 @@
         <p>先假設 \(u\) 是解。任取 \(w\in\mathcal A\)，令 \(v=w-u\)，於是 \(v=0\) 在邊界上。逐項平方展開得</p>
         \[\begin{aligned}
         I[w]-I[u]
-        &=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        &=\int_U(Du\cdot Dv-fv)\,dx\\
+        &\quad+\frac12\int_U|Dv|^2\,dx .
         \end{aligned}\]
         <p>分部積分時，邊界項 \(v\partial_\nu u\) 為零，第一個積分成為 \(\int_U(-\Delta u-f)v\,dx=0\)。因此</p>
         \[I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.\]
@@ -110,7 +112,7 @@
       <p>我們已經知道房間達到熱平衡後，溫度遵守什麼規則。現在把一根冰冷的金屬棒的一端突然加熱。另一端要等多久才會受到影響？經典熱方程給的答案讓人意外：只要經過任意短的正時間，任意遙遠的地方就可能讀到擾動。模型裡的哪個假設，讓熱跑得這麼快？</p>
     </section>
     <footer class="foot prose"><p><a href="@lesson:green-function@">回到 Green 函數</a><a href="#connections">Laplace 方程的脈絡</a></p>
-      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–41，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–42，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
     </footer>
   </main>
 </body>

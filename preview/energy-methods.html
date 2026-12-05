@@ -239,11 +239,13 @@ SOFTWARE.
         <p>至多有一個 <span class="math-inline" data-tex="C^2(\overline U)">C^2(\overline U)</span> 的解。若 <span class="math-inline" data-tex="u,\widetilde u">u,\widetilde u</span> 都是解，令 <span class="math-inline" data-tex="w=u-\widetilde u">w=u-\widetilde u</span>，則 <span class="math-inline" data-tex="\Delta w=0">\Delta w=0</span> 且 <span class="math-inline" data-tex="w=0">w=0</span> 於邊界。把 <span class="math-inline" data-tex="\operatorname{div}(wDw)=|Dw|^2+w\Delta w">\operatorname{div}(wDw)=|Dw|^2+w\Delta w</span> 積起來，便得到</p>
         <div class="math-block" data-tex="\begin{aligned}
         \int_U |Dw|^2\,dx
-        &amp;=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        &amp; = \int_{\partial U} w\,\partial_\nu w\,dS\\
+        &amp;\quad-\int_U w\Delta w\,dx\\
         &amp;=0.
         \end{aligned}">\begin{aligned}
         \int_U |Dw|^2\,dx
-        &amp;=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        &amp; = \int_{\partial U} w\,\partial_\nu w\,dS\\
+        &amp;\quad-\int_U w\Delta w\,dx\\
         &amp;=0.
         \end{aligned}</div>
         <p>因為 <span class="math-inline" data-tex="|Dw|^2">|Dw|^2</span> 連續且非負，任一點若為正，附近小球就會貢獻正的積分。故 <span class="math-inline" data-tex="Dw=0">Dw=0</span> 處處成立，<span class="math-inline" data-tex="w">w</span> 在每個連通分支上都是常數。有界的開分支必有邊界，而且它的邊界包含在 <span class="math-inline" data-tex="\partial U">\partial U</span> 中：<span class="math-inline" data-tex="U">U</span> 內任一點有一顆全在 <span class="math-inline" data-tex="U">U</span> 裡的小球，小球若碰到某個分支就整顆屬於該分支。因此每個分支上的常數都由連續的零邊界值固定為零，<span class="math-inline" data-tex="u=\widetilde u">u=\widetilde u</span>。</p>
@@ -272,10 +274,12 @@ SOFTWARE.
         <p>先假設 <span class="math-inline" data-tex="u">u</span> 是解。任取 <span class="math-inline" data-tex="w\in\mathcal A">w\in\mathcal A</span>，令 <span class="math-inline" data-tex="v=w-u">v=w-u</span>，於是 <span class="math-inline" data-tex="v=0">v=0</span> 在邊界上。逐項平方展開得</p>
         <div class="math-block" data-tex="\begin{aligned}
         I[w]-I[u]
-        &amp;=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        &amp;=\int_U(Du\cdot Dv-fv)\,dx\\
+        &amp;\quad+\frac12\int_U|Dv|^2\,dx .
         \end{aligned}">\begin{aligned}
         I[w]-I[u]
-        &amp;=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        &amp;=\int_U(Du\cdot Dv-fv)\,dx\\
+        &amp;\quad+\frac12\int_U|Dv|^2\,dx .
         \end{aligned}</div>
         <p>分部積分時，邊界項 <span class="math-inline" data-tex="v\partial_\nu u">v\partial_\nu u</span> 為零，第一個積分成為 <span class="math-inline" data-tex="\int_U(-\Delta u-f)v\,dx=0">\int_U(-\Delta u-f)v\,dx=0</span>。因此</p>
         <div class="math-block" data-tex="I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.">I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.</div>
@@ -326,7 +330,7 @@ SOFTWARE.
       <p>我們已經知道房間達到熱平衡後，溫度遵守什麼規則。現在把一根冰冷的金屬棒的一端突然加熱。另一端要等多久才會受到影響？經典熱方程給的答案讓人意外：只要經過任意短的正時間，任意遙遠的地方就可能讀到擾動。模型裡的哪個假設，讓熱跑得這麼快？</p>
     </section>
     <footer class="foot prose"><p><a href="./green-function.html">回到 Green 函數</a><a href="#connections">Laplace 方程的脈絡</a></p>
-      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–41，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–42，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
     </footer>
   </main>
 </body>
