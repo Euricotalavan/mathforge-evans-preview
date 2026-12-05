@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>房間為什麼選擇最低能量？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本 · Laplace 方程</span><a class="contents-link" href="#connections">本節脈絡</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.2.5 · Energy Methods</p>
+      <h1>房間為什麼選擇最低能量？</h1>
+      <p>上一頁，我們利用<a href="@lesson:green-function@">點源和牆面權重</a>算出了幾種房間的溫度。現在想像你只看到兩份計算結果。它們的牆面溫度一樣，內部熱源也一樣。要檢查兩份答案是否一樣，有沒有辦法只算一個數？</p>
+      <p>把兩份答案相減，它們在哪裡不同，就看差值怎麼變。斜率可以正也可以負，加起來很容易彼此抵消。先把斜率平方，再加起來，事情就不同了。</p>
+    </header>
+    <section id="uniqueness">
+      <div class="prose"><h2>所有斜率的平方加起來，若等於零？</h2><p>用一維的 \(w(x)=a\sin(\pi x)\) 模擬兩份答案的差。兩端永遠是零。拖動振幅讓曲線反過來，看看斜率怎麼變、斜率平方又怎麼變。</p></div>
+      <figure class="experiment" id="uniqueness-lab">
+        <div class="energy-strip" data-drawing></div>
+        <div class="controls"><label><span>差函數的振幅 <output data-a></output></span><input id="uniqueness-a" type="range" min="-1" max="1" step=".01" value=".65"></label></div>
+        <figcaption>綠色面積是斜率平方的積分。<span data-formula></span>。這是一維差函數的教學例子。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>振幅翻成負值時，斜率翻號，綠色面積不變。只要有一小段斜率真的不為零，它就一定留下正的面積。對房間內的差函數，Poisson 方程恰好能讓這份總量等於零。</p>
+        <h3>Theorem 16 · 用能量證明唯一性</h3>
+        <p>設 \(U\) 為有界開集、\(\partial U\) 為 \(C^1\)，\(f,g\) 為給定的連續資料。Dirichlet 問題</p>
+        \[\begin{cases}
+        -\Delta u=f&\text{in }U,\\
+        u=g&\text{on }\partial U
+        \end{cases}\]
+        <p>至多有一個 \(C^2(\overline U)\) 的解。若 \(u,\widetilde u\) 都是解，令 \(w=u-\widetilde u\)，則 \(\Delta w=0\) 且 \(w=0\) 於邊界。把 \(\operatorname{div}(wDw)=|Dw|^2+w\Delta w\) 積起來，便得到</p>
+        \[\begin{aligned}
+        \int_U |Dw|^2\,dx
+        &=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        &=0.
+        \end{aligned}\]
+        <p>因為 \(|Dw|^2\) 連續且非負，任一點若為正，附近小球就會貢獻正的積分。故 \(Dw=0\) 處處成立，\(w\) 在每個連通分支上都是常數。有界的開分支必有邊界，而且它的邊界包含在 \(\partial U\) 中：\(U\) 內任一點有一顆全在 \(U\) 裡的小球，小球若碰到某個分支就整顆屬於該分支。因此每個分支上的常數都由連續的零邊界值固定為零，\(u=\widetilde u\)。</p>
+        <p><a href="@lesson:mean-value@#unique">上一次</a>我們由最大、最小值夾住整個差函數。這次真正出力的是一個整體積分與分部積分。接下來把這個量交還給溫度本身，看看它能不能直接挑出解。</p>
+      </div>
+    </section>
+    <section id="dirichlet">
+      <div class="prose"><h2>讓所有合格的曲線競爭</h2><p>在 \(0\le x\le1\) 的棒上，左端固定為零，右端固定為一。沒有熱源時，真正的溫度是 \(u(x)=x\)。我們往上或往下加一個正弦隆起，兩端都不動。拖動振幅，看看能源帳單上多出了多少。</p></div>
+      <figure class="experiment" id="energy-lab">
+        <div class="energy-strip energy-trial" data-drawing></div>
+        <div class="controls">
+          <label><span>偏離解的振幅 <output data-a></output></span><input id="energy-a" type="range" min="-1" max="1" step=".01" value=".6"></label>
+          <label><span>均勻熱源 <output data-q></output></span><input id="energy-q" type="range" min="-8" max="8" step=".25" value="0"></label>
+        </div>
+        <figcaption>綠線是真正的解，橘線是競爭函數，變分曲線上的橘點標出目前振幅。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>無源時，\(w_a=x+a\sin(\pi x)\) 的斜率是 \(1+a\pi\cos(\pi x)\)。積分斜率平方的一半，交叉項因為 \(\int_0^1\cos(\pi x)\,dx=0\) 而消失，剩下</p>
+        \[I[w_a]=\frac12+\frac{\pi^2a^2}{4}.\]
+        <p>把熱源調成常數 \(q\) 後，解改成 \(u_q=x+qx(1-x)/2\)。綠線會彎，能量密度也加上 \(-qw\) 一項。對 \(w_a=u_q+a\sin(\pi x)\)，仍可精確算出 \(I[w_a]-I[u_q]=\pi^2a^2/4\)，其中 \(I[u_q]=1/2-q/2-q^2/24\)。最低點始終是現在那條綠線。這一維模型可以算出全部曲線，下面來證明一般房間裡同樣的結論。</p>
+        <h3>Theorem 17 · Dirichlet 原理</h3>
+        <p>沿用 Theorem 16 的區域、資料與邊界條件。允許的競爭對手（admissible functions）與能量泛函是</p>
+        \[\mathcal A=\{w\in C^2(\overline U):w=g\text{ on }\partial U\},\]
+        \[I[w]=\int_U\left(\frac12|Dw|^2-fw\right)\,dx.\]
+        <p>對 \(u\in\mathcal A\)，\(u\) 解上面的 Poisson 問題，當且僅當 \(I[u]=\min_{w\in\mathcal A}I[w]\)。</p>
+        <p>先假設 \(u\) 是解。任取 \(w\in\mathcal A\)，令 \(v=w-u\)，於是 \(v=0\) 在邊界上。逐項平方展開得</p>
+        \[\begin{aligned}
+        I[w]-I[u]
+        &=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        \end{aligned}\]
+        <p>分部積分時，邊界項 \(v\partial_\nu u\) 為零，第一個積分成為 \(\int_U(-\Delta u-f)v\,dx=0\)。因此</p>
+        \[I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.\]
+        <p>這給出能量最小性，也量出每一個競爭對手多出的能量。若等號成立，沿用剛才的零能量論證便得到 \(v=0\)。</p>
+        <p>反過來假設 \(u\in\mathcal A\) 最小化能量。選任意光滑且緊支撐於 \(U\) 的測試函數 \(\varphi\)，對每個 \(t\in\mathbb R\)，\(u+t\varphi\) 的邊界值都保持 \(g\)。精確展開這條變分的能量。</p>
+        \[\begin{aligned}
+        I[u+t\varphi]
+        ={}&I[u]+t\int_U(Du\cdot D\varphi-f\varphi)\,dx\\
+           &+\frac{t^2}{2}\int_U|D\varphi|^2\,dx .
+        \end{aligned}\]
+        <p>這是 \(t\) 的二次式，最低點在 \(t=0\)。因此它在零點的一階導數是零，也就是 \(\int_U(Du\cdot D\varphi-f\varphi)=0\)。分部積分沒有邊界項，得到 \(\int_U(-\Delta u-f)\varphi=0\)。由 \(u\in C^2(\overline U)\) 以及 \(f\) 連續，\(-\Delta u-f\) 是連續函數。若它有某點為正，就可在同號的小球裡選非負且非零的 \(\varphi\) 使積分為正；負值同理。故 \(-\Delta u=f\) 逐點成立，而 \(u\in\mathcal A\) 已經給了邊界值。</p>
+        <p>最低點的一階變化等於零，就是 Euler–Lagrange 方程背後的想法。這個定理建立的是等價性；要知道最低點是否真的取到，還需要一個存在性論證。書中會在第八章回到變分法，也會在弱解理論中再次使用對測試函數的這個積分等式。</p>
+      </div>
+    </section>
+    <section class="prose" id="connections">
+      <h2>Laplace 方程的幾條路</h2>
+      <p>從點源出發，可以組裝房間的溫度。從平均值出發，可以讀出任何調和函數必須遵守的限制。分部積分則提供一條只用整體積分量的路。下列箭頭表示前一個想法實際用在哪裡。</p>
+      <nav class="dependency" aria-label="Laplace 方程的數學依賴關係">
+        <ul>
+          <li><a href="@lesson:laplace@#radial">基本解</a><ul>
+            <li><a href="@lesson:laplace@#theorem">Poisson 方程的全空間特解</a></li>
+            <li>加上 Green 恆等式與邊界修正，得到 <a href="@lesson:green-function@#representation">Green 函數表示</a><ul>
+              <li>取牆面外法向導數，得到 <a href="@lesson:green-function@#half-poisson">半空間 Poisson 核</a>與<a href="@lesson:green-function@#ball-poisson">球的 Poisson 核</a></li>
+            </ul></li>
+          </ul></li>
+          <li><a href="@lesson:mean-value@#why">平均值性質</a><ul>
+            <li><a href="@lesson:mean-value@#maximum">最大值原理</a> → <a href="@lesson:mean-value@#unique">Dirichlet 問題唯一性</a></li>
+            <li><a href="@lesson:mean-value@#smooth">平滑性</a> → <a href="@lesson:rigidity@#derivatives">導數估計</a><ul>
+              <li><a href="@lesson:rigidity@#liouville">Liouville 定理</a>（再給出<a href="@lesson:rigidity@#representation">全空間有界解的表示</a>）</li>
+              <li><a href="@lesson:rigidity@#analytic">解析性</a></li>
+            </ul></li>
+            <li>加上非負性與球鏈，得到 <a href="@lesson:rigidity@#harnack">Harnack 不等式</a></li>
+          </ul></li>
+          <li>分部積分與平方的非負性<ul>
+            <li><a href="#uniqueness">能量法的唯一性證明</a></li>
+            <li><a href="#dirichlet">Dirichlet 原理</a></li>
+          </ul></li>
+        </ul>
+      </nav>
+    </section>
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3 Heat Equation</p>
+      <h2>熱可以瞬間傳遍宇宙嗎？</h2>
+      <p>我們已經知道房間達到熱平衡後，溫度遵守什麼規則。現在把一根冰冷的金屬棒的一端突然加熱。另一端要等多久才會受到影響？經典熱方程給的答案讓人意外：只要經過任意短的正時間，任意遙遠的地方就可能讀到擾動。模型裡的哪個假設，讓熱跑得這麼快？</p>
+    </section>
+    <footer class="foot prose"><p><a href="@lesson:green-function@">回到 Green 函數</a><a href="#connections">Laplace 方程的脈絡</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–41，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -19,9 +19,9 @@ npm run build
 
 ### 互動教材
 
-執行 `node scripts/build-lessons.mjs`（Node.js 22.13 以上，無需安裝套件），即可離線開啟 `dist/river/index.html`、`dist/laplace/index.html`、`dist/mean-value/index.html` 或 `dist/rigidity/index.html`。公式使用 `vendor/katex/` 內從 [mathforge-scratch](https://github.com/Euricotalavan/mathforge-scratch/tree/740bf6f82756178d8495ac240a6696f3f1ffc4b1) 帶入的引擎、WOFF2 字型與授權。新篇章以 `\(…\)`、`\[…\]` 寫靜態公式，互動讀數使用 `src/lessons/math.js`。
+執行 `node scripts/build-lessons.mjs`（Node.js 22.13 以上，無需安裝套件），即可離線開啟 `dist/river/index.html`、`dist/laplace/index.html`、`dist/mean-value/index.html`、`dist/rigidity/index.html`、`dist/green-function/index.html` 及 `dist/energy-methods/index.html`。公式使用 `vendor/katex/` 內從 [mathforge-scratch](https://github.com/Euricotalavan/mathforge-scratch/tree/740bf6f82756178d8495ac240a6696f3f1ffc4b1) 帶入的引擎、WOFF2 字型與授權。新篇章以 `\(…\)`、`\[…\]` 寫靜態公式，互動讀數使用 `src/lessons/math.js`。
 
-目前從 Evans §2.1 進行到 §2.2.3 的 Harnack 不等式（第 17–32 頁，定理 1–11）。下一篇從 §2.2.4 Green’s Function 開始。章末習題另計。
+目前完成 Evans §2.1 與 §2.2 正文（定理 1–17）。下一篇〈熱可以瞬間傳遍宇宙嗎？〉從 §2.3 Heat Equation 開始。章末習題另計。
 
 ## 從哪裡開始讀程式
 

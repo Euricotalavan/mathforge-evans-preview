@@ -40,6 +40,8 @@ function River() {
     <p><a href="./laplace/index.html">閱讀 Laplace 方程〈一個被邊界操控的世界〉</a></p>
     <p><a href="./mean-value/index.html">閱讀平均值公式〈知道一圈，就知道中心。〉</a></p>
     <p><a href="./rigidity/index.html">閱讀調和函數估計〈一個函數，究竟能藏多少秘密？〉</a></p>
+    <p><a href="./green-function/index.html">閱讀 Green 函數〈如何為一個房間量身打造物理定律？〉</a></p>
+    <p><a href="./energy-methods/index.html">閱讀能量法〈房間為什麼選擇最低能量？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

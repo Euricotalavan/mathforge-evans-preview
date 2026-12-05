@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>房間為什麼選擇最低能量？｜MathForge Evans</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eGv2T1v5to8nJ++7ixCti+43mbAQ/+r17ME0wTUj/oc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); scroll-margin-top: 1.2rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: white; border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: #005143; }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .85rem; gap: .65rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.energy-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem .75rem; }
+.energy-strip.energy-trial { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.energy-strip > svg { min-width: 0; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.dependency { margin-top: 1.1rem; }
+.dependency ul { margin-block: .4rem .9rem; padding-inline-start: 1.55rem; }
+.dependency ul ul { border-inline-start: 1px solid var(--track); list-style: '↳  '; margin-inline-start: .35rem; }
+.dependency li { padding-block: .2rem; }
+@media (max-width: 680px) {
+  .energy-strip, .energy-strip.energy-trial { grid-template-columns: 1fr; }
+  .energy-strip svg { max-width: 24rem; margin-inline: auto; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, seq, show, path, plate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICcjMDA2OTU4Jywgd2FybSA9ICcjYTI0YzE5JywgYmx1ZSA9ICcjMjg1ZjliJywgZ3JheSA9ICcjN2U5Njg5JywgaW5rID0gJyMxNzJiMjgnOwpjb25zdCB0YXUgPSAyICogTWF0aC5QSTsKY29uc3QgbGluID0gKGxvLCBoaSwgYSwgYikgPT4geCA9PiBhICsgKGIgLSBhKSAqICh4IC0gbG8pIC8gKGhpIC0gbG8pOwpjb25zdCBzZXEgPSAobG8sIGhpLCBuKSA9PiBBcnJheS5mcm9tKHtsZW5ndGg6IG4gKyAxfSwgKF8sIGkpID0+IGxvICsgKGhpIC0gbG8pICogaSAvIG4pOwpjb25zdCBzaG93ID0gKHZhbHVlLCBkaWdpdHMgPSAyKSA9PiBTdHJpbmcoTnVtYmVyKHZhbHVlLnRvRml4ZWQoZGlnaXRzKSkpLnJlcGxhY2UoJy0nLCAn4oiSJyk7CmNvbnN0IHN0cm9rZSA9IChjb2xvciwgd2lkdGggPSAxKSA9PiBgc3Ryb2tlPSIke2NvbG9yfSIgc3Ryb2tlLXdpZHRoPSIke3dpZHRofSJgOwpjb25zdCBsaW5lID0gKHgsIHksIGEsIGIsIGF0dHJzID0gJycpID0+IGA8bGluZSB4MT0iJHt4fSIgeTE9IiR7eX0iIHgyPSIke2F9IiB5Mj0iJHtifSIgJHthdHRyc30vPmA7CmNvbnN0IGRvdCA9ICh4LCB5LCByLCBhdHRycyA9ICcnKSA9PiBgPGNpcmNsZSBjeD0iJHt4fSIgY3k9IiR7eX0iIHI9IiR7cn0iICR7YXR0cnN9Lz5gOwpjb25zdCB0ZXh0ID0gKHgsIHksIHN0ciwgYXR0cnMgPSAnJykgPT4gYDx0ZXh0IGNsYXNzPSJtdi1sYWJlbCIgeD0iJHt4fSIgeT0iJHt5fSIgJHthdHRyc30+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHRpdGxlID0gKHgsIHN0cikgPT4gYDx0ZXh0IGNsYXNzPSJtdi1rZXkiIHg9IiR7eH0iIHk9IjI0Ij4ke3N0cn08L3RleHQ+YDsKY29uc3QgcGF0aCA9IChwb2ludHMsIGF0dHJzID0gJycpID0+IGA8cGF0aCBjbGFzcz0icGxvdC1saW5lIiBkPSIke3BvaW50cy5tYXAoKFt4LHldLCBpKSA9PiAoaSA/ICdMJyA6ICdNJykgKyB4LnRvRml4ZWQoMikgKyAnLCcgKyB5LnRvRml4ZWQoMikpLmpvaW4oJyAnKX0iICR7YXR0cnN9Lz5gOwpjb25zdCBzdmcgPSAodywgaCwgbmFtZSwgYXJ0KSA9PiBgPHN2ZyBjbGFzcz0iJHt3ID4gNDAwID8gJ212LXNpbmdsZScgOiAnJ30iIHZpZXdCb3g9IjAgMCAke3d9ICR7aH0iIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iJHtuYW1lfSI+JHthcnR9PC9zdmc+YDsKY29uc3QgcG9sYXIgPSAoY3gsIGN5LCByLCBhKSA9PiBbY3ggKyByICogTWF0aC5jb3MoYSksIGN5IC0gciAqIE1hdGguc2luKGEpXTsKY29uc3QgZGFzaGVkID0gKGNvbG9yID0gZ3JheSkgPT4gc3Ryb2tlKGNvbG9yLCAxLjQpICsgJyBzdHJva2UtZGFzaGFycmF5PSI1IDQiJzsKCmZ1bmN0aW9uIGFycm93KHN0YXJ0LCBlbmQsIGNvbG9yKSB7CiAgY29uc3QgW3gsIHldID0gZW5kOwogIGNvbnN0IGEgPSBNYXRoLmF0YW4yKHkgLSBzdGFydFsxXSwgeCAtIHN0YXJ0WzBdKTsKICBjb25zdCBiYWNrID0gWy0uNSwgLjVdLm1hcChkID0+IFt4IC0gNiAqIE1hdGguY29zKGEgKyBkKSwgeSAtIDYgKiBNYXRoLnNpbihhICsgZCldKTsKICByZXR1cm4gbGluZSguLi5zdGFydCwgLi4uZW5kLCBzdHJva2UoY29sb3IsIDEuOCkpICsgcGF0aChbYmFja1swXSwgZW5kLCBiYWNrWzFdXSwgc3Ryb2tlKGNvbG9yLCAxLjgpKTsKfQoKZnVuY3Rpb24gcGxhdGUoaWQsIHJlbmRlclNlZ21lbnRzKSB7CiAgY29uc3Qgcm9vdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy1sYWInKTsKICBjb25zdCBlbCA9IGtleSA9PiByb290LnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLScgKyBrZXkgKyAnXScpOwogIGNvbnN0IGNvbnRyb2wgPSBrZXkgPT4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQgKyAnLScgKyBrZXkpOwogIHJldHVybiB7CiAgICBlbCwgY29udHJvbCwgbnVtYmVyOiBrZXkgPT4gY29udHJvbChrZXkpLnZhbHVlQXNOdW1iZXIsCiAgICBkcmF3KC4uLmRpYWdyYW1zKSB7IGVsKCdkcmF3aW5nJykuaW5uZXJIVE1MID0gZGlhZ3JhbXMuam9pbignJyk7IH0sCiAgICB2YWx1ZXModmFsdWVzKSB7CiAgICAgIGZvciAoY29uc3QgW2tleSwgdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIGVsKGtleSkudGV4dENvbnRlbnQgPSB2YWx1ZTsKICAgIH0sCiAgICBtYXRoKC4uLnNlZ21lbnRzKSB7IHJlbmRlclNlZ21lbnRzKGVsKCdmb3JtdWxhJyksIC4uLnNlZ21lbnRzKTsgfSwKICAgIHdhdGNoKGRyYXcpIHsKICAgICAgZm9yIChjb25zdCBpbnB1dCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ2lucHV0LCBzZWxlY3QnKSkgaW5wdXQuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCBkcmF3KTsKICAgICAgZHJhdygpOwogICAgfSwKICB9Owp9CgovLyBUaGUgZ3JhcGhzIGluIHBhaXJlZCBwbGF0ZXMgc2hhcmUgYSBjb21wYWN0IGdlb21ldHJ5IGFuZCBzdGFjayBvbiBhIHBob25lLgpmdW5jdGlvbiBncmFwaCh7eERvbWFpbiwgeURvbWFpbiwgeHRpY2tzLCB5dGlja3MsIHdpZHRoID0gMzYwLCBoZWlnaHQgPSAyMzUsIGhlYWRpbmcsIGN1cnZlcywgbWFya3MgPSBbXSwgZXh0cmFzfSkgewogIGNvbnN0IGxlZnQgPSA0OCwgcmlnaHQgPSB3aWR0aCAtIDIxLCB0b3AgPSA0NSwgYm90dG9tID0gaGVpZ2h0IC0gMzA7CiAgY29uc3QgeCA9IGxpbiguLi54RG9tYWluLCBsZWZ0LCByaWdodCksIHkgPSBsaW4oLi4ueURvbWFpbiwgYm90dG9tLCB0b3ApOwogIGxldCBhcnQgPSB0aXRsZShsZWZ0LCBoZWFkaW5nKSArIGxpbmUobGVmdCwgdG9wLCBsZWZ0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKSArCiAgICBsaW5lKGxlZnQsIGJvdHRvbSwgcmlnaHQsIGJvdHRvbSwgJ2NsYXNzPSJheGlzIicpOwogIGZvciAoY29uc3QgdiBvZiB5dGlja3MpIGFydCArPSBsaW5lKGxlZnQsIHkodiksIHJpZ2h0LCB5KHYpLCAnY2xhc3M9ImdyaWQiJykgKyB0ZXh0KGxlZnQgLSA2LCB5KHYpICsgNCwgc2hvdyh2KSwgJ3RleHQtYW5jaG9yPSJlbmQiJyk7CiAgZm9yIChjb25zdCBbdiwgbGFiZWxdIG9mIHh0aWNrcykgYXJ0ICs9IGxpbmUoeCh2KSwgYm90dG9tLCB4KHYpLCBib3R0b20gKyA1LCAnY2xhc3M9ImF4aXMiJykgKwogICAgdGV4dCh4KHYpLCBib3R0b20gKyAyMSwgbGFiZWwsICd0ZXh0LWFuY2hvcj0ibWlkZGxlIicpOwogIGlmIChleHRyYXMpIGFydCArPSBleHRyYXMoeCwgeSwgdG9wLCBib3R0b20pOwogIGZvciAoY29uc3QgW2ZuLCBjb2xvciwgZ2hvc3RdIG9mIGN1cnZlcykgewogICAgYXJ0ICs9IHBhdGgoc2VxKC4uLnhEb21haW4sIDE1MCkubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSIjZmFmOWYzIiBzdHJva2Utd2lkdGg9IjEuNCJgKTsKICByZXR1cm4gc3ZnKHdpZHRoLCBoZWlnaHQsIGhlYWRpbmcsIGFydCk7Cn0KCmV4cG9ydCB7IHRlYWwsIHdhcm0sIGJsdWUsIGdyYXksIGluaywgdGF1LCBsaW4sIHNlcSwgc2hvdywgc3Ryb2tlLCBsaW5lLCBkb3QsIHRleHQsIHRpdGxlLCBwYXRoLCBzdmcsIHBvbGFyLCBkYXNoZWQsIGFycm93LCBwbGF0ZSwgZ3JhcGggfTsK';
+import {solution, solutionSlope, perturbation, perturbationSlope, squaredSlopeIntegral, minimumEnergy, trialEnergy, variation} from 'data:text/javascript;base64,Y29uc3Qgc29sdXRpb24gPSAocSwgeCkgPT4geCArIHEgKiB4ICogKDEgLSB4KSAvIDI7CmNvbnN0IHNvbHV0aW9uU2xvcGUgPSAocSwgeCkgPT4gMSArIHEgKiAoMSAtIDIgKiB4KSAvIDI7CmNvbnN0IHBlcnR1cmJhdGlvbiA9IChhLCB4KSA9PiBhICogTWF0aC5zaW4oTWF0aC5QSSAqIHgpOwpjb25zdCBwZXJ0dXJiYXRpb25TbG9wZSA9IChhLCB4KSA9PiBhICogTWF0aC5QSSAqIE1hdGguY29zKE1hdGguUEkgKiB4KTsKY29uc3Qgc3F1YXJlZFNsb3BlSW50ZWdyYWwgPSBhID0+IChhICogTWF0aC5QSSkgKiogMiAvIDI7CmNvbnN0IG1pbmltdW1FbmVyZ3kgPSBxID0+IC41IC0gcSAvIDIgLSBxICogcSAvIDI0Owpjb25zdCB0cmlhbEVuZXJneSA9IChxLCBhKSA9PiBtaW5pbXVtRW5lcmd5KHEpICsgc3F1YXJlZFNsb3BlSW50ZWdyYWwoYSkgLyAyOwpjb25zdCB2YXJpYXRpb24gPSAocSwgYSwgeCkgPT4gewogIGNvbnN0IHZhbHVlID0gc29sdXRpb24ocSwgeCkgKyBwZXJ0dXJiYXRpb24oYSwgeCk7CiAgY29uc3Qgc2xvcGUgPSBzb2x1dGlvblNsb3BlKHEsIHgpICsgcGVydHVyYmF0aW9uU2xvcGUoYSwgeCk7CiAgcmV0dXJuIHt2YWx1ZSwgc2xvcGUsIGRlbnNpdHk6IC41ICogc2xvcGUgKiBzbG9wZSAtIHEgKiB2YWx1ZX07Cn07CgpleHBvcnQge3NvbHV0aW9uLCBzb2x1dGlvblNsb3BlLCBwZXJ0dXJiYXRpb24sIHBlcnR1cmJhdGlvblNsb3BlLCBzcXVhcmVkU2xvcGVJbnRlZ3JhbCwgbWluaW11bUVuZXJneSwgdHJpYWxFbmVyZ3ksIHZhcmlhdGlvbn07Cg==';
+
+renderDocumentMath();
+
+const ticks = [[0, '0'], [.25, '¼'], [.5, '½'], [.75, '¾'], [1, '1']];
+const height = 184;
+
+function rodPlot(heading, yDomain, yticks, curves, extras) {
+  return graph({heading, height, xDomain: [0, 1], yDomain, xticks: ticks, yticks, curves, extras});
+}
+
+{
+  const f = plate('uniqueness', renderSegments);
+  f.watch(() => {
+    const a = f.number('a');
+    const square = x => perturbationSlope(a, x) ** 2;
+    f.draw(
+      rodPlot('兩個答案的差 w', [-1.1, 1.1], [-1, 0, 1], [[x => perturbation(a, x), warm]]),
+      rodPlot('斜率 w′', [-3.25, 3.25], [-3, 0, 3], [[x => perturbationSlope(a, x), blue]]),
+      rodPlot('斜率平方 (w′)²', [0, 10.2], [0, 4, 8], [[square, teal]],
+        (x, y) => path([[x(0), y(0)], ...seq(0, 1, 100).map(t => [x(t), y(square(t))]), [x(1), y(0)]],
+          'style="fill:#b8dbce"')),
+    );
+    f.values({a: show(a)});
+    f.math([String.raw`\int_0^1 |w'|^2\,dx=\frac{\pi^2 a^2}{2}\approx ${texNumber(squaredSlopeIntegral(a), 5)}`]);
+  });
+}
+
+{
+  const f = plate('energy', renderSegments);
+  f.watch(() => {
+    const a = f.number('a'), q = f.number('q');
+    const low = minimumEnergy(q), energy = trialEnergy(q, a);
+    const u = x => variation(q, 0, x), w = x => variation(q, a, x);
+    const energyRange = [low - .28, low + 2.8];
+    f.draw(
+      rodPlot('解 u 與競爭函數 w', [-1.8, 2.8], [-1, 0, 1, 2], [[x => solution(q, x), teal], [x => w(x).value, warm]]),
+      rodPlot('斜率 u′ 與 w′', [-7, 8.5], [-6, -3, 0, 3, 6], [[x => solutionSlope(q, x), teal], [x => w(x).slope, warm]]),
+      rodPlot('能量密度 ½(w′)² − qw', [-25, 43], [-20, 0, 20, 40], [[x => u(x).density, teal], [x => w(x).density, warm]]),
+      graph({heading: '總能量 I[u + t sin(πx)]', height, xDomain: [-1, 1], yDomain: energyRange,
+        xticks: [[-1, '−1'], [-.5, '−½'], [0, '0'], [.5, '½'], [1, '1']], yticks: [low, low + 1, low + 2],
+        curves: [[t => trialEnergy(q, t), teal]], marks: [[0, low, teal], [a, energy, warm]]}),
+    );
+    f.values({a: show(a), q: show(q)});
+    f.math([`I[u]=${texNumber(low, 5)}`], '，', [`I[w]=${texNumber(energy, 5)}`], '，能量差 ',
+      [String.raw`\frac{\pi^2a^2}{4}\approx ${texNumber(squaredSlopeIntegral(a) / 2, 5)}`], '。');
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本 · Laplace 方程</span><a class="contents-link" href="#connections">本節脈絡</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.2.5 · Energy Methods</p>
+      <h1>房間為什麼選擇最低能量？</h1>
+      <p>上一頁，我們利用<a href="./green-function.html">點源和牆面權重</a>算出了幾種房間的溫度。現在想像你只看到兩份計算結果。它們的牆面溫度一樣，內部熱源也一樣。要檢查兩份答案是否一樣，有沒有辦法只算一個數？</p>
+      <p>把兩份答案相減，它們在哪裡不同，就看差值怎麼變。斜率可以正也可以負，加起來很容易彼此抵消。先把斜率平方，再加起來，事情就不同了。</p>
+    </header>
+    <section id="uniqueness">
+      <div class="prose"><h2>所有斜率的平方加起來，若等於零？</h2><p>用一維的 <span class="math-inline" data-tex="w(x)=a\sin(\pi x)">w(x)=a\sin(\pi x)</span> 模擬兩份答案的差。兩端永遠是零。拖動振幅讓曲線反過來，看看斜率怎麼變、斜率平方又怎麼變。</p></div>
+      <figure class="experiment" id="uniqueness-lab">
+        <div class="energy-strip" data-drawing></div>
+        <div class="controls"><label><span>差函數的振幅 <output data-a></output></span><input id="uniqueness-a" type="range" min="-1" max="1" step=".01" value=".65"></label></div>
+        <figcaption>綠色面積是斜率平方的積分。<span data-formula></span>。這是一維差函數的教學例子。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>振幅翻成負值時，斜率翻號，綠色面積不變。只要有一小段斜率真的不為零，它就一定留下正的面積。對房間內的差函數，Poisson 方程恰好能讓這份總量等於零。</p>
+        <h3>Theorem 16 · 用能量證明唯一性</h3>
+        <p>設 <span class="math-inline" data-tex="U">U</span> 為有界開集、<span class="math-inline" data-tex="\partial U">\partial U</span> 為 <span class="math-inline" data-tex="C^1">C^1</span>，<span class="math-inline" data-tex="f,g">f,g</span> 為給定的連續資料。Dirichlet 問題</p>
+        <div class="math-block" data-tex="\begin{cases}
+        -\Delta u=f&amp;\text{in }U,\\
+        u=g&amp;\text{on }\partial U
+        \end{cases}">\begin{cases}
+        -\Delta u=f&amp;\text{in }U,\\
+        u=g&amp;\text{on }\partial U
+        \end{cases}</div>
+        <p>至多有一個 <span class="math-inline" data-tex="C^2(\overline U)">C^2(\overline U)</span> 的解。若 <span class="math-inline" data-tex="u,\widetilde u">u,\widetilde u</span> 都是解，令 <span class="math-inline" data-tex="w=u-\widetilde u">w=u-\widetilde u</span>，則 <span class="math-inline" data-tex="\Delta w=0">\Delta w=0</span> 且 <span class="math-inline" data-tex="w=0">w=0</span> 於邊界。把 <span class="math-inline" data-tex="\operatorname{div}(wDw)=|Dw|^2+w\Delta w">\operatorname{div}(wDw)=|Dw|^2+w\Delta w</span> 積起來，便得到</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        \int_U |Dw|^2\,dx
+        &amp;=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        &amp;=0.
+        \end{aligned}">\begin{aligned}
+        \int_U |Dw|^2\,dx
+        &amp;=\int_{\partial U} w\,\partial_\nu w\,dS-\int_U w\Delta w\,dx\\
+        &amp;=0.
+        \end{aligned}</div>
+        <p>因為 <span class="math-inline" data-tex="|Dw|^2">|Dw|^2</span> 連續且非負，任一點若為正，附近小球就會貢獻正的積分。故 <span class="math-inline" data-tex="Dw=0">Dw=0</span> 處處成立，<span class="math-inline" data-tex="w">w</span> 在每個連通分支上都是常數。有界的開分支必有邊界，而且它的邊界包含在 <span class="math-inline" data-tex="\partial U">\partial U</span> 中：<span class="math-inline" data-tex="U">U</span> 內任一點有一顆全在 <span class="math-inline" data-tex="U">U</span> 裡的小球，小球若碰到某個分支就整顆屬於該分支。因此每個分支上的常數都由連續的零邊界值固定為零，<span class="math-inline" data-tex="u=\widetilde u">u=\widetilde u</span>。</p>
+        <p><a href="./mean-value.html#unique">上一次</a>我們由最大、最小值夾住整個差函數。這次真正出力的是一個整體積分與分部積分。接下來把這個量交還給溫度本身，看看它能不能直接挑出解。</p>
+      </div>
+    </section>
+    <section id="dirichlet">
+      <div class="prose"><h2>讓所有合格的曲線競爭</h2><p>在 <span class="math-inline" data-tex="0\le x\le1">0\le x\le1</span> 的棒上，左端固定為零，右端固定為一。沒有熱源時，真正的溫度是 <span class="math-inline" data-tex="u(x)=x">u(x)=x</span>。我們往上或往下加一個正弦隆起，兩端都不動。拖動振幅，看看能源帳單上多出了多少。</p></div>
+      <figure class="experiment" id="energy-lab">
+        <div class="energy-strip energy-trial" data-drawing></div>
+        <div class="controls">
+          <label><span>偏離解的振幅 <output data-a></output></span><input id="energy-a" type="range" min="-1" max="1" step=".01" value=".6"></label>
+          <label><span>均勻熱源 <output data-q></output></span><input id="energy-q" type="range" min="-8" max="8" step=".25" value="0"></label>
+        </div>
+        <figcaption>綠線是真正的解，橘線是競爭函數，變分曲線上的橘點標出目前振幅。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>無源時，<span class="math-inline" data-tex="w_a=x+a\sin(\pi x)">w_a=x+a\sin(\pi x)</span> 的斜率是 <span class="math-inline" data-tex="1+a\pi\cos(\pi x)">1+a\pi\cos(\pi x)</span>。積分斜率平方的一半，交叉項因為 <span class="math-inline" data-tex="\int_0^1\cos(\pi x)\,dx=0">\int_0^1\cos(\pi x)\,dx=0</span> 而消失，剩下</p>
+        <div class="math-block" data-tex="I[w_a]=\frac12+\frac{\pi^2a^2}{4}.">I[w_a]=\frac12+\frac{\pi^2a^2}{4}.</div>
+        <p>把熱源調成常數 <span class="math-inline" data-tex="q">q</span> 後，解改成 <span class="math-inline" data-tex="u_q=x+qx(1-x)/2">u_q=x+qx(1-x)/2</span>。綠線會彎，能量密度也加上 <span class="math-inline" data-tex="-qw">-qw</span> 一項。對 <span class="math-inline" data-tex="w_a=u_q+a\sin(\pi x)">w_a=u_q+a\sin(\pi x)</span>，仍可精確算出 <span class="math-inline" data-tex="I[w_a]-I[u_q]=\pi^2a^2/4">I[w_a]-I[u_q]=\pi^2a^2/4</span>，其中 <span class="math-inline" data-tex="I[u_q]=1/2-q/2-q^2/24">I[u_q]=1/2-q/2-q^2/24</span>。最低點始終是現在那條綠線。這一維模型可以算出全部曲線，下面來證明一般房間裡同樣的結論。</p>
+        <h3>Theorem 17 · Dirichlet 原理</h3>
+        <p>沿用 Theorem 16 的區域、資料與邊界條件。允許的競爭對手（admissible functions）與能量泛函是</p>
+        <div class="math-block" data-tex="\mathcal A=\{w\in C^2(\overline U):w=g\text{ on }\partial U\},">\mathcal A=\{w\in C^2(\overline U):w=g\text{ on }\partial U\},</div>
+        <div class="math-block" data-tex="I[w]=\int_U\left(\frac12|Dw|^2-fw\right)\,dx.">I[w]=\int_U\left(\frac12|Dw|^2-fw\right)\,dx.</div>
+        <p>對 <span class="math-inline" data-tex="u\in\mathcal A">u\in\mathcal A</span>，<span class="math-inline" data-tex="u">u</span> 解上面的 Poisson 問題，當且僅當 <span class="math-inline" data-tex="I[u]=\min_{w\in\mathcal A}I[w]">I[u]=\min_{w\in\mathcal A}I[w]</span>。</p>
+        <p>先假設 <span class="math-inline" data-tex="u">u</span> 是解。任取 <span class="math-inline" data-tex="w\in\mathcal A">w\in\mathcal A</span>，令 <span class="math-inline" data-tex="v=w-u">v=w-u</span>，於是 <span class="math-inline" data-tex="v=0">v=0</span> 在邊界上。逐項平方展開得</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        I[w]-I[u]
+        &amp;=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        \end{aligned}">\begin{aligned}
+        I[w]-I[u]
+        &amp;=\int_U(Du\cdot Dv-fv)\,dx+\frac12\int_U|Dv|^2\,dx .
+        \end{aligned}</div>
+        <p>分部積分時，邊界項 <span class="math-inline" data-tex="v\partial_\nu u">v\partial_\nu u</span> 為零，第一個積分成為 <span class="math-inline" data-tex="\int_U(-\Delta u-f)v\,dx=0">\int_U(-\Delta u-f)v\,dx=0</span>。因此</p>
+        <div class="math-block" data-tex="I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.">I[w]-I[u]=\frac12\int_U|Dv|^2\,dx\ge0.</div>
+        <p>這給出能量最小性，也量出每一個競爭對手多出的能量。若等號成立，沿用剛才的零能量論證便得到 <span class="math-inline" data-tex="v=0">v=0</span>。</p>
+        <p>反過來假設 <span class="math-inline" data-tex="u\in\mathcal A">u\in\mathcal A</span> 最小化能量。選任意光滑且緊支撐於 <span class="math-inline" data-tex="U">U</span> 的測試函數 <span class="math-inline" data-tex="\varphi">\varphi</span>，對每個 <span class="math-inline" data-tex="t\in\mathbb R">t\in\mathbb R</span>，<span class="math-inline" data-tex="u+t\varphi">u+t\varphi</span> 的邊界值都保持 <span class="math-inline" data-tex="g">g</span>。精確展開這條變分的能量。</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        I[u+t\varphi]
+        ={}&amp;I[u]+t\int_U(Du\cdot D\varphi-f\varphi)\,dx\\
+           &amp;+\frac{t^2}{2}\int_U|D\varphi|^2\,dx .
+        \end{aligned}">\begin{aligned}
+        I[u+t\varphi]
+        ={}&amp;I[u]+t\int_U(Du\cdot D\varphi-f\varphi)\,dx\\
+           &amp;+\frac{t^2}{2}\int_U|D\varphi|^2\,dx .
+        \end{aligned}</div>
+        <p>這是 <span class="math-inline" data-tex="t">t</span> 的二次式，最低點在 <span class="math-inline" data-tex="t=0">t=0</span>。因此它在零點的一階導數是零，也就是 <span class="math-inline" data-tex="\int_U(Du\cdot D\varphi-f\varphi)=0">\int_U(Du\cdot D\varphi-f\varphi)=0</span>。分部積分沒有邊界項，得到 <span class="math-inline" data-tex="\int_U(-\Delta u-f)\varphi=0">\int_U(-\Delta u-f)\varphi=0</span>。由 <span class="math-inline" data-tex="u\in C^2(\overline U)">u\in C^2(\overline U)</span> 以及 <span class="math-inline" data-tex="f">f</span> 連續，<span class="math-inline" data-tex="-\Delta u-f">-\Delta u-f</span> 是連續函數。若它有某點為正，就可在同號的小球裡選非負且非零的 <span class="math-inline" data-tex="\varphi">\varphi</span> 使積分為正；負值同理。故 <span class="math-inline" data-tex="-\Delta u=f">-\Delta u=f</span> 逐點成立，而 <span class="math-inline" data-tex="u\in\mathcal A">u\in\mathcal A</span> 已經給了邊界值。</p>
+        <p>最低點的一階變化等於零，就是 Euler–Lagrange 方程背後的想法。這個定理建立的是等價性；要知道最低點是否真的取到，還需要一個存在性論證。書中會在第八章回到變分法，也會在弱解理論中再次使用對測試函數的這個積分等式。</p>
+      </div>
+    </section>
+    <section class="prose" id="connections">
+      <h2>Laplace 方程的幾條路</h2>
+      <p>從點源出發，可以組裝房間的溫度。從平均值出發，可以讀出任何調和函數必須遵守的限制。分部積分則提供一條只用整體積分量的路。下列箭頭表示前一個想法實際用在哪裡。</p>
+      <nav class="dependency" aria-label="Laplace 方程的數學依賴關係">
+        <ul>
+          <li><a href="./laplace.html#radial">基本解</a><ul>
+            <li><a href="./laplace.html#theorem">Poisson 方程的全空間特解</a></li>
+            <li>加上 Green 恆等式與邊界修正，得到 <a href="./green-function.html#representation">Green 函數表示</a><ul>
+              <li>取牆面外法向導數，得到 <a href="./green-function.html#half-poisson">半空間 Poisson 核</a>與<a href="./green-function.html#ball-poisson">球的 Poisson 核</a></li>
+            </ul></li>
+          </ul></li>
+          <li><a href="./mean-value.html#why">平均值性質</a><ul>
+            <li><a href="./mean-value.html#maximum">最大值原理</a> → <a href="./mean-value.html#unique">Dirichlet 問題唯一性</a></li>
+            <li><a href="./mean-value.html#smooth">平滑性</a> → <a href="./rigidity.html#derivatives">導數估計</a><ul>
+              <li><a href="./rigidity.html#liouville">Liouville 定理</a>（再給出<a href="./rigidity.html#representation">全空間有界解的表示</a>）</li>
+              <li><a href="./rigidity.html#analytic">解析性</a></li>
+            </ul></li>
+            <li>加上非負性與球鏈，得到 <a href="./rigidity.html#harnack">Harnack 不等式</a></li>
+          </ul></li>
+          <li>分部積分與平方的非負性<ul>
+            <li><a href="#uniqueness">能量法的唯一性證明</a></li>
+            <li><a href="#dirichlet">Dirichlet 原理</a></li>
+          </ul></li>
+        </ul>
+      </nav>
+    </section>
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3 Heat Equation</p>
+      <h2>熱可以瞬間傳遍宇宙嗎？</h2>
+      <p>我們已經知道房間達到熱平衡後，溫度遵守什麼規則。現在把一根冰冷的金屬棒的一端突然加熱。另一端要等多久才會受到影響？經典熱方程給的答案讓人意外：只要經過任意短的正時間，任意遙遠的地方就可能讀到擾動。模型裡的哪個假設，讓熱跑得這麼快？</p>
+    </section>
+    <footer class="foot prose"><p><a href="./green-function.html">回到 Green 函數</a><a href="#connections">Laplace 方程的脈絡</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.5，頁 40–41，Theorems 16–17。金屬棒的解析模型為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>

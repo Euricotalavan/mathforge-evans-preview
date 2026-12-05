@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何為一個房間量身打造物理定律？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本 · Laplace 方程</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.2.4 · Green’s Function</p>
+      <h1>如何為一個房間量身打造物理定律？</h1>
+      <p>還記得無限空間裡的那個點熱源嗎？離它越近，基本解給出的位勢越高。現在把它放進一間圓形房間，並要求牆面始終維持零度。把熱源往右挪一點，看看右牆先發生什麼事。</p>
+      <p>既然原來的位勢已經知道了，我們何不另外算出一個位勢，剛好把整面牆的讀數扣回零？在房間外偷偷放一個數學上的熱源，或許就辦得到。</p>
+    </header>
+    <section id="corrector">
+      <div class="prose"><h2>先把牆上的數值扣回零</h2><p>圖中是二維單位圓盤。先看自由空間的場，再切到「扣掉修正項」。拖動圓盤裡的橘點，留意牆上兩條曲線為什麼總能貼在一起。</p></div>
+      <figure class="experiment" id="wall-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點離圓心 <output data-r></output></span><input id="wall-r" type="range" min="0" max=".94" step=".01" value=".65"></label>
+          <label><span>源點角度 <output data-angle></output></span><input id="wall-angle" type="range" min="0" max="360" step="1" value="28"></label>
+          <label>圖中位勢<select id="wall-mode"><option value="free">自由空間</option><option value="fix">調和修正項</option><option value="both">扣掉修正項</option></select></label>
+        </div>
+        <figcaption><span data-formula></span>。牆上橘色為自由空間、藍虛線為修正項、綠色為兩者之差。色階在點源附近飽和，點源處位勢發散。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>把點源放在 \(x\)，用 \(y\) 表示讀取溫度的位置。基本解 \(\Phi(y-x)\) 在 \(x\) 以外調和。只要再找到一個在整間房都調和的函數，就能在不改變內部源項的情況下調整牆上的讀數。Evans 把這個修正函數記作 \(\phi^x\)。</p>
+        \[\begin{cases}
+        \Delta_y\phi^x=0&\text{in }U,\\
+        \phi^x(y)=\Phi(y-x)&\text{on }\partial U.
+        \end{cases}\]
+        <p>於是 Dirichlet Green 函數（Green’s function）定義為</p>
+        \[G(x,y)=\Phi(y-x)-\phi^x(y),\qquad x\ne y.\]
+        <p>它在牆上等於零，在房內仍歸給同一個點源，也就是 \(-\Delta_yG(x,\cdot)=\delta_x\)（分布意義）。上圖用的是本篇稍後算出的圓盤解析修正。對一般形狀的房間，修正函數本身就是一個要解的邊界值問題。</p>
+      </div>
+    </section>
+    <section id="representation">
+      <div class="prose"><h2>一個房間，兩份溫度帳單</h2><p>現在把單點熱源換成遍布室內的 \(f\)，牆面也改成指定溫度 \(g\)。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 \(\min(x,y)(1-\max(x,y))\)，在 \(y=x\) 的斜率跳躍量為 \(-1\)。</p></div>
+      <figure class="experiment" id="assembly-lab">
+        <div data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>均勻熱源 <output data-q></output></span><input id="assembly-q" type="range" min="-16" max="16" step=".5" value="10"></label>
+          <label><span>左端溫度 <output data-left></output></span><input id="assembly-left" type="range" min="-3" max="3" step=".1" value="0"></label>
+          <label><span>右端溫度 <output data-right></output></span><input id="assembly-right" type="range" min="-3" max="3" step=".1" value="2"></label>
+          <label><span>讀取位置 <output data-x></output></span><input id="assembly-x" type="range" min="0" max="1" step=".01" value=".4"></label>
+        </div>
+        <figcaption>橘色是熱源貢獻，藍色是邊界貢獻，綠色是總和。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>這個一維教學例子的橘線是 \(qx(1-x)/2\)，由 \(G\) 把各點的熱源加起來。藍線是 \(L(1-x)+Rx\)，是兩端溫度的線性插值。到了高維，牆上每個位置的權重，會由 Green 函數碰到牆時的斜率決定。</p>
+        <h3>Theorem 12 · Green 函數的表示公式</h3>
+        <p>設 \(U\subset\mathbb R^n\) 為有界開集，\(\partial U\) 為 \(C^1\)。沿用上述 Dirichlet Green 函數。若 \(u\in C^2(\overline U)\) 滿足 \(-\Delta u=f\) 於 \(U\)，且 \(u=g\) 於 \(\partial U\)，則對 \(x\in U\)，</p>
+        \[u(x)=\int_U f(y)G(x,y)\,dy-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).\]
+        <p>這裡的 \(\nu_y\) 是牆面的外法向量。以下沿用原書對 Green 函數的 Green 恆等式與邊界通量；法向導數取自區域內側。本篇兩個解析模型在牆面附近都可直接微分。</p>
+        <p>固定 \(x\)。對光滑函數 \(u,v\)，把向量場 \(vDu-uDv\) 套進散度定理，就得到 Green 第二恆等式。</p>
+        \[\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).\]
+        <p>用<a href="@lesson:laplace@#theorem">前篇挖掉奇異點的辦法</a>，取 \(D=U\setminus\overline B(x,\varepsilon)\)、\(v=\Phi(y-x)\)。在 \(D\) 上 \(\Delta v=0\)。小球面是這塊剩餘區域的內壁，外法向量 \(\nu=-(y-x)/\varepsilon\) 指向球心。記 \(\sigma=n\alpha(n)\) 為單位球面面積，則 \(\partial_\nu\Phi=1/(\sigma\varepsilon^{n-1})\)，所以小球面上的第二項是 \(-u\) 的球面平均，趨近 \(-u(x)\)。第一項 \(\int_{\partial B}\Phi\partial_\nu u\) 的大小，在 \(n=2\) 為 \(O(\varepsilon|\log\varepsilon|)\)，在 \(n\ge3\) 為 \(O(\varepsilon)\)，都趨近零。基本解局部可積，所以體積積分也有極限。</p>
+        \[\begin{aligned}
+        u(x)={}&\int_{\partial U}\bigl(\Phi\partial_\nu u-u\partial_\nu\Phi\bigr)\\
+               &-\int_U\Phi\,\Delta u .
+        \end{aligned}\]
+        <p>牆上的 \(u=g\) 已知，但 \(\partial_\nu u\) 未知。把同一條恆等式用在整個 \(U\) 和 \(v=\phi^x\)；右式的同樣組合這次等於零，因為 \(\Delta\phi^x=0\)，內部也沒有奇異點。將兩式相減即把 \(\Phi\) 換成 \(G\)。由牆上 \(G=0\)，未知的 \(\partial_\nu u\) 項消失；再代入 \(\Delta u=-f\)，就得到表示公式和邊界積分前的負號。</p>
+      </div>
+    </section>
+    <section id="symmetry">
+      <div class="prose"><h2>交換誰發熱、誰讀數</h2><p>一個點發熱，另一個點讀數。把兩個點交換，即使原先一個靠牆、另一個靠近中心，讀到的 Green 函數仍然相同。拖動兩點，再試著交換位置。</p></div>
+      <figure class="experiment" id="swap-lab">
+        <div data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>橘點半徑 <output data-rx></output></span><input id="swap-rx" type="range" min="0" max=".92" step=".01" value=".52"></label>
+          <label><span>橘點角度 <output data-ax></output></span><input id="swap-ax" type="range" min="0" max="360" step="1" value="38"></label>
+          <label><span>藍點半徑 <output data-ry></output></span><input id="swap-ry" type="range" min="0" max=".92" step=".01" value=".59"></label>
+          <label><span>藍點角度 <output data-ay></output></span><input id="swap-ay" type="range" min="0" max="360" step="1" value="214"></label>
+          <button id="swap-flip" type="button">交換兩點</button>
+        </div>
+        <figcaption><span data-formula></span>。淡綠區是保留的積分區，小洞邊的箭頭從這塊區域指入洞內。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 13 · Green 函數的對稱性</h3>
+        <p>對相異的 \(x,y\in U\)，有 \(G(x,y)=G(y,x)\)。證明時用 \(z\) 當積分變數，令 \(v(z)=G(x,z)\)、\(w(z)=G(y,z)\)。取 \(\varepsilon\) 夠小，使兩個閉球都在 \(U\) 裡而且互不相交。挖掉它們，\(v,w\) 在剩下的區域都調和。Green 第二恆等式左邊等於零，外牆上 \(v,w\) 都等於零，於是</p>
+        \[\begin{aligned}
+        &\int_{\partial B(x,\varepsilon)}(w\partial_\nu v-v\partial_\nu w)\,dS\\
+        &\quad=\int_{\partial B(y,\varepsilon)}(v\partial_\nu w-w\partial_\nu v)\,dS .
+        \end{aligned}\]
+        <p>在 \(x\) 的小球旁，\(w\) 光滑，而 \(v=\Phi(\cdot-x)-\phi^x\)。法向量指向球心，所以 \(\partial_\nu\Phi\) 的總通量是 \(1\)。修正項的法向導數有界，積分趨近零。帶 \(v\partial_\nu w\) 的項也以剛才的 \(O(\varepsilon|\log\varepsilon|)\) 或 \(O(\varepsilon)\) 消失，左邊留下 \(w(x)\)。右邊同理留下 \(v(y)\)。因而 \(G(y,x)=G(x,y)\)。這段論證只用了牆上零值和兩處的通量，牆可以完全沒有鏡像對稱。</p>
+      </div>
+    </section>
+    <section id="mirror">
+      <div class="prose"><h2>牆壁另一側的幽靈熱源</h2><p>把房間換成一面無限大的平牆上方。將橘色點源拖向牆，跟著它移動的藍點就是反射點。沿著牆移動綠色讀數點，兩條距離線始終一樣長。</p></div>
+      <figure class="experiment" id="mirror-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點水平位置 <output data-s></output></span><input id="mirror-s" type="range" min="-1.6" max="1.6" step=".01" value=".55"></label>
+          <label><span>源點高度 <output data-h></output></span><input id="mirror-h" type="range" min=".2" max="1.5" step=".01" value=".65"></label>
+          <label><span>牆面讀數位置 <output data-y></output></span><input id="mirror-y" type="range" min="-2" max="2" step=".01" value="-.6"></label>
+          <label>圖中位勢<select id="mirror-mode"><option value="free">原始點源</option><option value="fix">負的鏡像修正項</option><option value="both" selected>兩者相加</option></select></label>
+        </div>
+        <figcaption>三維位勢的二維截面。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>令 \(x=(x',x_n)\in\mathbb R^n_+\)，反射點 \(x^*=(x',-x_n)\)。對牆上的 \(y=(y',0)\)，兩段距離的平方都是 \(|y'-x'|^2+x_n^2\)。因此 \(\Phi(y-x^*)=\Phi(y-x)\) 在牆上成立，而 \(x^*\) 在半空間之外，修正函數在整個半空間調和。由定義得到</p>
+        \[G(x,y)=\Phi(y-x)-\Phi(y-x^*).\]
+        <p>自由空間距離 \(|y-x|\) 交換兩點不變，反射距離的平方是 \(|y'-x'|^2+(y_n+x_n)^2\)，也對稱。這個半空間的公式可以直接看出互易性。</p>
+      </div>
+    </section>
+    <section id="half-poisson">
+      <div class="prose"><h2>離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="@lesson:mean-value@#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
+      <figure class="experiment" id="half-lab">
+        <div class="gf-strip" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>觀察點水平位置 <output data-x></output></span><input id="half-x" type="range" min="-3" max="3" step=".05" value="0"></label>
+          <label><span>高度 <output data-h></output></span><input id="half-h" type="range" min=".12" max="2" step=".01" value=".55"></label>
+          <label><span>暖區中心 <output data-center></output></span><input id="half-center" type="range" min="-3" max="3" step=".05" value="1"></label>
+          <label><span>溫差幅度 <output data-a></output></span><input id="half-a" type="range" min="0" max="14" step=".1" value="8"></label>
+          <label>邊界形狀<select id="half-shape"><option value="peak">局部暖峰</option><option value="wave">週期起伏</option></select></label>
+        </div>
+        <figcaption>三幅圖共用牆面座標 \(s\)，直軸各自標定。<span data-formula></span>。圖形只畫出牆面的一段，溫度用整條實線的解析積分計算。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在半空間，\(\nu_y=-e_n\)，所以 Poisson 核是 \(-\partial_{\nu_y}G=\partial_{y_n}G\)。由 \(D\Phi(z)=-z/(\sigma|z|^n)\) 得</p>
+        \[\partial_{y_n}G=-\frac1{\sigma}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-x^*|^n}\right).\]
+        <p>令 \(y_n=0\)，兩個分母相等，兩個分子相差 \(-2x_n\)。因此</p>
+        \[P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.\]
+        <p>觀察點 \((x_0,h)\) 在二維時，牆面位置 \(s\) 的權重是 \(P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]\)。上圖兩個解析溫度可用同一個 Fourier 算式核對。對 \(\xi\in\mathbb R\)，\(\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}\)（\(\xi>0\) 在上半平面取 \(ih\) 的留數，\(\xi<0\) 取共軛，零頻率直接積分）。它立即給出餘弦模態的衰減。對局部暖峰，另用 \(1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt\)，絕對可積性允許交換 \(t,s\)，暖峰的寬度就由 \(1\) 變成 \(1+h\)。這是互動模型的解析核對。</p>
+        <h3>Theorem 14 · 半空間的 Poisson 公式</h3>
+        <p>設 \(g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})\)，定義 \(u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)\)。則 \(u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)\)，內部 \(\Delta u=0\)，而 \(x\) 從半空間以任意方式趨近邊界點 \(x^0\) 時，\(u(x)\to g(x^0)\)。有界區域的表示公式不能直接代到無界半空間；在這裡核算出的積分需要逐項驗證。</p>
+        <p>先核對權重總和。代換 \(s=(y'-x')/x_n\)，得到 \(\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds\)。映射 \(s\mapsto(s,1)/\sqrt{1+|s|^2}\) 正好走遍上半單位球面。它的 Gram 矩陣在垂直於 \(s\) 的方向上有特徵值 \((1+|s|^2)^{-1}\)，沿 \(s\) 的方向上是 \((1+|s|^2)^{-2}\)，取行列式的平方根就是積分中的密度（在 \(s=0\) 由連續性也成立）。因此積分是半球面積 \(\sigma/2\)，權重總和為 \(1\)。由非負性，積分絕對存在且 \(|u|\le\|g\|_\infty\)。</p>
+        <p>固定牆面點 \(y\)，有 \(P(x,y)=-2\partial_{x_n}\Phi(x-y)\)，所以它對 \(x\) 光滑且調和。每個內部緊集上，\(x_n\) 有正下界，任意固定階的 \(x\) 導數在有界 \(y\) 上一致有界，在遠處則由 \(C(1+|y'|)^{-n}\) 控制。這個界在 \(\mathbb R^{n-1}\) 可積，故可在積分內微分任意次並得到 \(\Delta u=0\)。</p>
+        <p>最後令 \(x\to x^0\in\partial\mathbb R^n_+\)。利用 \(\int P=1\)，把 \(u(x)-g(x^0)\) 寫成 \(P(x,y)(g(y)-g(x^0))\) 的積分。固定任意 \(\eta>0\)，由連續性取 \(\delta>0\)，讓 \(|y-x^0|<\delta\) 時溫差小於 \(\eta\)。近區域的貢獻至多 \(\eta\)。若 \(|x-x^0|<\delta/2\)，遠區域有 \(|x-y|\ge |y-x^0|/2\)，故另一項由下式控制。</p>
+        \[C\|g\|_\infty x_n\int_\delta^\infty r^{-2}\,dr=C\|g\|_\infty x_n/\delta.\]
+        <p>先令 \(x\to x^0\)，再令 \(\eta\downarrow0\)。牆面極限成立。同樣是加權平均，這個核在整面牆上都為正；上一章的標準 mollifier 則只讀取有限半徑之內。</p>
+      </div>
+    </section>
+    <section id="inversion">
+      <div class="prose"><h2>一面彎曲的數學鏡子</h2><p>平面反射靠的是兩段距離相等。圓形的牆找不到這種反射，但可以讓兩段距離始終差同一個倍率。把 \(x\) 往圓心拖，看看圓外的點往哪裡跑。再移動圓周上的綠點，檢查倍率有沒有變。</p></div>
+      <figure class="experiment" id="invert-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點半徑 <output data-r></output></span><input id="invert-r" type="range" min="0" max=".94" step=".01" value=".76"></label>
+          <label><span>源點角度 <output data-angle></output></span><input id="invert-angle" type="range" min="0" max="360" step="1" value="26"></label>
+          <label><span>牆面角度 <output data-y></output></span><input id="invert-y" type="range" min="0" max="360" step="1" value="115"></label>
+        </div>
+        <figcaption><span data-formula></span>。右圖顯示同一源點下的整圈牆面位勢。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>對 \(0<|x|<1\)，取反演點 \(x^*=x/|x|^2\)。兩點在同一條射線上，到圓心的距離乘積是 \(1\)，且 \(|x^*|>1\)。把距離平方展開，對 \(|y|=1\) 有</p>
+        \[\begin{aligned}
+        |x|^2|y-x^*|^2
+        &=|x|^2|y|^2-2x\cdot y+1\\
+        &=|y|^2-2x\cdot y+|x|^2=|y-x|^2 .
+        \end{aligned}\]
+        <p>取正平方根即可。因為 \(x^*\) 在球外，\(\phi^x(y)=\Phi(|x|(y-x^*))\) 在球內調和；由距離恆等式，它在球面等於原本的 \(\Phi(y-x)\)。所以</p>
+        \[G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).\]
+        <p>在 \(n\ge3\) 時，修正項等於 \(|x|^{2-n}\Phi(y-x^*)\)。在 \(n=2\) 時，它等於 \(\Phi(y-x^*)-\log|x|/(2\pi)\)。對數把距離的倍率變成一個加法常數。若 \(x=0\)，牆上原本的位勢就是常數 \(\Phi(1)\)（此處以半徑作引數）；直接用這個常數作修正。因此球心源的公式是 \(G(0,y)=\Phi(y)-\Phi(1)\)，也等於 \(x\to0\) 的極限（\(y\ne0\)）。</p>
+        <h3>從「牆上為零」算出牆上的權重</h3>
+        <p>仍先用單位球，對 \(y\) 微分。鏈鎖律給出</p>
+        \[D_y\phi^x(y)=-\frac{|x|^2y-x}{\sigma\bigl(|x||y-x^*|\bigr)^n}.\]
+        <p>在球面上，以反演距離恆等式把分母換成 \(\sigma|y-x|^n\)。將 \(D_y\Phi(y-x)\) 的分子 \(y-x\) 扣掉修正的分子 \(|x|^2y-x\)，留下 \((1-|x|^2)y\)。球面外法向量是 \(y\)，所以</p>
+        \[-\partial_{\nu_y}G(x,y)=\frac{1-|x|^2}{\sigma|x-y|^n}\quad (|y|=1).\]
+        <p>公式在球心也成立，因為修正是常數。改用半徑 \(r\) 時，令 \(x=rX,\ y=rY\)。邊界積分的面元素乘以 \(r^{n-1}\)，權重密度因此乘 \(r^{1-n}\)。代入單位球核，得到 \(P_r(x,y)=(r^2-|x|^2)/(\sigma r|x-y|^n)\)。</p>
+      </div>
+    </section>
+    <section id="ball-poisson">
+      <div class="prose"><h2>球形房間怎麼讀取牆上的資訊？</h2><p>把觀察點拖到圓心，圓周每個位置的權重都一樣，就是我們讀過的<a href="@lesson:mean-value@#why">平均值公式</a>。再把它拖向某一段牆，看看哪一段的加權貢獻開始上升。</p></div>
+      <figure class="experiment" id="ball-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>觀察半徑 <output data-r></output></span><input id="ball-r" type="range" min="0" max=".96" step=".01" value=".55"></label>
+          <label><span>觀察角度 <output data-angle></output></span><input id="ball-angle" type="range" min="0" max="360" step="1" value="50"></label>
+          <label><span>基礎溫度 <output data-c></output></span><input id="ball-c" type="range" min="12" max="26" step=".5" value="18"></label>
+          <label><span>一階變化 <output data-a></output></span><input id="ball-a" type="range" min="-6" max="6" step=".25" value="5"></label>
+          <label><span>二階變化 <output data-b></output></span><input id="ball-b" type="range" min="-6" max="6" step=".25" value="3"></label>
+          <button id="ball-home" type="button">回到圓心</button>
+        </div>
+        <figcaption><span data-formula></span>。積分以 1024 個等角節點近似，圖中半徑不超過 \(0.96\)。三張曲線圖各有自己的直軸。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>上面的精確核對是 \(g(\theta)=c+a\cos\theta+b\cos2\theta\) 的調和延拓 \(c+a\rho\cos\beta+b\rho^2\cos2\beta\)，其中 \((\rho,\beta)\) 是觀察點。圓周色帶標出邊界溫度；靠內的短線越長，代表該段的 Poisson 權重越大。把核展開成圓周 Fourier 級數時，第 \(j\) 個係數的大小為 \(\rho^{|j|}/(2\pi)\)。所以等角求積只會誤收乘積中頻率為 \(1024\) 的非零倍數，那些係數離原來的 \(g\) 模態至少有 \(1022\) 階。以等比級數相加，離散誤差上界為</p>
+        \[\frac{2(|c|+|a|+|b|)\rho^{1022}}{1-\rho^{1024}}<10^{-15}.\]
+        <p>上述界限是精確算術下的求積誤差。實際讀數還有浮點計算與顯示時的捨入。</p>
+        <h3>Theorem 15 · 球的 Poisson 公式</h3>
+        <p>取 \(g\in C(\partial B(0,r))\)。對 \(x\in B(0,r)\)，定義</p>
+        \[u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).\]
+        <p>則 \(u\in C^\infty(B(0,r))\)、\(\Delta u=0\) 於球內，且 \(x\) 從球內趨近任一 \(x^0\in\partial B(0,r)\) 時，\(u(x)\to g(x^0)\)。原書將驗證留給讀者，以下補上推導。</p>
+        <p>對常數解 \(u=1\) 使用 Theorem 12，體積項為零，立刻得到 \(\int P_r(x,y)\,dS(y)=1\)。核非負，故積分存在，且 \(|u|\le\|g\|_\infty\)。在球內緊集上，和球面的距離有正下界，所以任意階導數都可移入積分。</p>
+        <p>為了核對調和性，令 \(z=x-y\)，使用 \(\Delta|z|^{-n}=2n|z|^{-n-2}\)。由乘積法則，</p>
+        \[\begin{aligned}
+        \Delta_x\big[(r^2-|x|^2)|z|^{-n}\big]
+        &=2n|z|^{-n-2}\big(r^2-|x|^2-|z|^2+2x\cdot z\big)\\
+        &=2n|z|^{-n-2}(r^2-|y|^2)=0 .
+        \end{aligned}\]
+        <p>邊界極限和半空間一樣，把 \(u(x)-g(x^0)\) 拆成近、遠兩項。給定 \(\eta>0\)，由 \(g\) 連續可選到 \(\delta\)，使近區域的溫差小於 \(\eta\)，該部分積分由 \(\eta\) 控制。若 \(|x-x^0|<\delta/2\)，遠區域分母 \(|x-y|^n\ge(\delta/2)^n\)，面積有限，所以那部分由 \(C(r^2-|x|^2)\) 控制並趨近零。令 \(\eta\downarrow0\)，便得到所需邊界值，並可用 \(g\) 把 \(u\) 連續延伸到閉球。</p>
+        <p>在球心，\(P_r(0,y)=1/(\sigma r^{n-1})\)，球面上的每一小片面積享有同樣的權重。靠近牆時，遠處仍有權重，但它們加起來的分量趨近零。這正是邊界極限裡那個遠區域估計。</p>
+      </div>
+    </section>
+    <section class="prose" id="next"><h2>如果我們連解的形狀都不知道呢？</h2><p>圓與平牆給了我們直接算出溫度的辦法。任意形狀的房間未必有這麼好算的核，卻還有一件事可以先問：滿足方程的溫度分布，會不會是整間房裡某個量最低的那一個？</p><a class="next-lesson" href="@lesson:energy-methods@">接著讀：房間為什麼選擇最低能量？</a></section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2>
+      <nav aria-label="本篇路線"><a href="#corrector">修正基本解</a><a href="#representation">表示公式</a><a href="#symmetry">互易性</a><a href="#mirror">平面反射</a><a href="#half-poisson">半空間 Poisson 核</a><a href="#inversion">球面反演</a><a href="#ball-poisson">球的 Poisson 核</a></nav>
+      <p><a href="@lesson:rigidity@">上一篇 · 調和函數的剛性</a><a href="@lesson:energy-methods@">下一篇 · 能量法</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.4，頁 32–40，Theorems 12–15。互動解析模型與省略處的驗證為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>

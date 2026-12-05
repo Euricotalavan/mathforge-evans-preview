@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何為一個房間量身打造物理定律？｜MathForge Evans</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Jh5ls5zbw6ElXmcbp/VCI/79VBImLwYBRlP8s1pdIiw=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); scroll-margin-top: 1.2rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: white; border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: #005143; }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .85rem; gap: .65rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.gf-pair, .gf-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .8rem; align-items: center; }
+.gf-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gf-pair > *, .gf-strip > *, .gf-stack { min-width: 0; }
+.gf-stack { display: grid; gap: .15rem; }
+[data-drawing] > .mv-single { max-width: 42rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.gf-controls { padding-top: .35rem; align-items: end; }
+.gf-controls label { flex-basis: 9rem; }
+.gf-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.gf-system { cursor: grab; touch-action: none; }
+.gf-system:active { cursor: grabbing; }
+.gf-note { display: block; margin-block-start: .25rem; }
+@media (max-width: 690px) {
+  .gf-strip { grid-template-columns: 1fr; }
+  .gf-strip svg { max-width: 23rem; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .gf-pair { grid-template-columns: 1fr; }
+  .gf-pair svg { max-width: 23rem; margin-inline: auto; }
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 19px; }
+  .gf-controls label { flex-basis: 7rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, ink, tau, lin, show, stroke, line, dot, text, title, svg, polar, dashed, arrow, plate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICcjMDA2OTU4Jywgd2FybSA9ICcjYTI0YzE5JywgYmx1ZSA9ICcjMjg1ZjliJywgZ3JheSA9ICcjN2U5Njg5JywgaW5rID0gJyMxNzJiMjgnOwpjb25zdCB0YXUgPSAyICogTWF0aC5QSTsKY29uc3QgbGluID0gKGxvLCBoaSwgYSwgYikgPT4geCA9PiBhICsgKGIgLSBhKSAqICh4IC0gbG8pIC8gKGhpIC0gbG8pOwpjb25zdCBzZXEgPSAobG8sIGhpLCBuKSA9PiBBcnJheS5mcm9tKHtsZW5ndGg6IG4gKyAxfSwgKF8sIGkpID0+IGxvICsgKGhpIC0gbG8pICogaSAvIG4pOwpjb25zdCBzaG93ID0gKHZhbHVlLCBkaWdpdHMgPSAyKSA9PiBTdHJpbmcoTnVtYmVyKHZhbHVlLnRvRml4ZWQoZGlnaXRzKSkpLnJlcGxhY2UoJy0nLCAn4oiSJyk7CmNvbnN0IHN0cm9rZSA9IChjb2xvciwgd2lkdGggPSAxKSA9PiBgc3Ryb2tlPSIke2NvbG9yfSIgc3Ryb2tlLXdpZHRoPSIke3dpZHRofSJgOwpjb25zdCBsaW5lID0gKHgsIHksIGEsIGIsIGF0dHJzID0gJycpID0+IGA8bGluZSB4MT0iJHt4fSIgeTE9IiR7eX0iIHgyPSIke2F9IiB5Mj0iJHtifSIgJHthdHRyc30vPmA7CmNvbnN0IGRvdCA9ICh4LCB5LCByLCBhdHRycyA9ICcnKSA9PiBgPGNpcmNsZSBjeD0iJHt4fSIgY3k9IiR7eX0iIHI9IiR7cn0iICR7YXR0cnN9Lz5gOwpjb25zdCB0ZXh0ID0gKHgsIHksIHN0ciwgYXR0cnMgPSAnJykgPT4gYDx0ZXh0IGNsYXNzPSJtdi1sYWJlbCIgeD0iJHt4fSIgeT0iJHt5fSIgJHthdHRyc30+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHRpdGxlID0gKHgsIHN0cikgPT4gYDx0ZXh0IGNsYXNzPSJtdi1rZXkiIHg9IiR7eH0iIHk9IjI0Ij4ke3N0cn08L3RleHQ+YDsKY29uc3QgcGF0aCA9IChwb2ludHMsIGF0dHJzID0gJycpID0+IGA8cGF0aCBjbGFzcz0icGxvdC1saW5lIiBkPSIke3BvaW50cy5tYXAoKFt4LHldLCBpKSA9PiAoaSA/ICdMJyA6ICdNJykgKyB4LnRvRml4ZWQoMikgKyAnLCcgKyB5LnRvRml4ZWQoMikpLmpvaW4oJyAnKX0iICR7YXR0cnN9Lz5gOwpjb25zdCBzdmcgPSAodywgaCwgbmFtZSwgYXJ0KSA9PiBgPHN2ZyBjbGFzcz0iJHt3ID4gNDAwID8gJ212LXNpbmdsZScgOiAnJ30iIHZpZXdCb3g9IjAgMCAke3d9ICR7aH0iIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iJHtuYW1lfSI+JHthcnR9PC9zdmc+YDsKY29uc3QgcG9sYXIgPSAoY3gsIGN5LCByLCBhKSA9PiBbY3ggKyByICogTWF0aC5jb3MoYSksIGN5IC0gciAqIE1hdGguc2luKGEpXTsKY29uc3QgZGFzaGVkID0gKGNvbG9yID0gZ3JheSkgPT4gc3Ryb2tlKGNvbG9yLCAxLjQpICsgJyBzdHJva2UtZGFzaGFycmF5PSI1IDQiJzsKCmZ1bmN0aW9uIGFycm93KHN0YXJ0LCBlbmQsIGNvbG9yKSB7CiAgY29uc3QgW3gsIHldID0gZW5kOwogIGNvbnN0IGEgPSBNYXRoLmF0YW4yKHkgLSBzdGFydFsxXSwgeCAtIHN0YXJ0WzBdKTsKICBjb25zdCBiYWNrID0gWy0uNSwgLjVdLm1hcChkID0+IFt4IC0gNiAqIE1hdGguY29zKGEgKyBkKSwgeSAtIDYgKiBNYXRoLnNpbihhICsgZCldKTsKICByZXR1cm4gbGluZSguLi5zdGFydCwgLi4uZW5kLCBzdHJva2UoY29sb3IsIDEuOCkpICsgcGF0aChbYmFja1swXSwgZW5kLCBiYWNrWzFdXSwgc3Ryb2tlKGNvbG9yLCAxLjgpKTsKfQoKZnVuY3Rpb24gcGxhdGUoaWQsIHJlbmRlclNlZ21lbnRzKSB7CiAgY29uc3Qgcm9vdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy1sYWInKTsKICBjb25zdCBlbCA9IGtleSA9PiByb290LnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLScgKyBrZXkgKyAnXScpOwogIGNvbnN0IGNvbnRyb2wgPSBrZXkgPT4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQgKyAnLScgKyBrZXkpOwogIHJldHVybiB7CiAgICBlbCwgY29udHJvbCwgbnVtYmVyOiBrZXkgPT4gY29udHJvbChrZXkpLnZhbHVlQXNOdW1iZXIsCiAgICBkcmF3KC4uLmRpYWdyYW1zKSB7IGVsKCdkcmF3aW5nJykuaW5uZXJIVE1MID0gZGlhZ3JhbXMuam9pbignJyk7IH0sCiAgICB2YWx1ZXModmFsdWVzKSB7CiAgICAgIGZvciAoY29uc3QgW2tleSwgdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIGVsKGtleSkudGV4dENvbnRlbnQgPSB2YWx1ZTsKICAgIH0sCiAgICBtYXRoKC4uLnNlZ21lbnRzKSB7IHJlbmRlclNlZ21lbnRzKGVsKCdmb3JtdWxhJyksIC4uLnNlZ21lbnRzKTsgfSwKICAgIHdhdGNoKGRyYXcpIHsKICAgICAgZm9yIChjb25zdCBpbnB1dCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ2lucHV0LCBzZWxlY3QnKSkgaW5wdXQuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCBkcmF3KTsKICAgICAgZHJhdygpOwogICAgfSwKICB9Owp9CgovLyBUaGUgZ3JhcGhzIGluIHBhaXJlZCBwbGF0ZXMgc2hhcmUgYSBjb21wYWN0IGdlb21ldHJ5IGFuZCBzdGFjayBvbiBhIHBob25lLgpmdW5jdGlvbiBncmFwaCh7eERvbWFpbiwgeURvbWFpbiwgeHRpY2tzLCB5dGlja3MsIHdpZHRoID0gMzYwLCBoZWlnaHQgPSAyMzUsIGhlYWRpbmcsIGN1cnZlcywgbWFya3MgPSBbXSwgZXh0cmFzfSkgewogIGNvbnN0IGxlZnQgPSA0OCwgcmlnaHQgPSB3aWR0aCAtIDIxLCB0b3AgPSA0NSwgYm90dG9tID0gaGVpZ2h0IC0gMzA7CiAgY29uc3QgeCA9IGxpbiguLi54RG9tYWluLCBsZWZ0LCByaWdodCksIHkgPSBsaW4oLi4ueURvbWFpbiwgYm90dG9tLCB0b3ApOwogIGxldCBhcnQgPSB0aXRsZShsZWZ0LCBoZWFkaW5nKSArIGxpbmUobGVmdCwgdG9wLCBsZWZ0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKSArCiAgICBsaW5lKGxlZnQsIGJvdHRvbSwgcmlnaHQsIGJvdHRvbSwgJ2NsYXNzPSJheGlzIicpOwogIGZvciAoY29uc3QgdiBvZiB5dGlja3MpIGFydCArPSBsaW5lKGxlZnQsIHkodiksIHJpZ2h0LCB5KHYpLCAnY2xhc3M9ImdyaWQiJykgKyB0ZXh0KGxlZnQgLSA2LCB5KHYpICsgNCwgc2hvdyh2KSwgJ3RleHQtYW5jaG9yPSJlbmQiJyk7CiAgZm9yIChjb25zdCBbdiwgbGFiZWxdIG9mIHh0aWNrcykgYXJ0ICs9IGxpbmUoeCh2KSwgYm90dG9tLCB4KHYpLCBib3R0b20gKyA1LCAnY2xhc3M9ImF4aXMiJykgKwogICAgdGV4dCh4KHYpLCBib3R0b20gKyAyMSwgbGFiZWwsICd0ZXh0LWFuY2hvcj0ibWlkZGxlIicpOwogIGlmIChleHRyYXMpIGFydCArPSBleHRyYXMoeCwgeSwgdG9wLCBib3R0b20pOwogIGZvciAoY29uc3QgW2ZuLCBjb2xvciwgZ2hvc3RdIG9mIGN1cnZlcykgewogICAgYXJ0ICs9IHBhdGgoc2VxKC4uLnhEb21haW4sIDE1MCkubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSIjZmFmOWYzIiBzdHJva2Utd2lkdGg9IjEuNCJgKTsKICByZXR1cm4gc3ZnKHdpZHRoLCBoZWlnaHQsIGhlYWRpbmcsIGFydCk7Cn0KCmV4cG9ydCB7IHRlYWwsIHdhcm0sIGJsdWUsIGdyYXksIGluaywgdGF1LCBsaW4sIHNlcSwgc2hvdywgc3Ryb2tlLCBsaW5lLCBkb3QsIHRleHQsIHRpdGxlLCBwYXRoLCBzdmcsIHBvbGFyLCBkYXNoZWQsIGFycm93LCBwbGF0ZSwgZ3JhcGggfTsK';
+import {distance, circlePoint, inverse, diskPotentials, diskWall, mirrorPotentials, intervalSolution, halfKernel, halfTemperature, diskKernel, diskTemperature, angularAverage} from 'data:text/javascript;base64,Y29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGRpc3RhbmNlID0gKFt4LCB5XSwgW2EsIGJdKSA9PiBNYXRoLmh5cG90KHggLSBhLCB5IC0gYik7CmNvbnN0IGNpcmNsZVBvaW50ID0gKHIsIGFuZ2xlKSA9PiBbciAqIE1hdGguY29zKGFuZ2xlKSwgciAqIE1hdGguc2luKGFuZ2xlKV07CmNvbnN0IHBoaTIgPSBkID0+IC1NYXRoLmxvZyhkKSAvIHRhdTsKY29uc3QgcGhpMyA9IGQgPT4gMSAvICg0ICogTWF0aC5QSSAqIGQpOwpjb25zdCBpbnZlcnNlID0gKFt4LCB5XSkgPT4gewogIGNvbnN0IHNxdWFyZSA9IHggKiB4ICsgeSAqIHk7CiAgcmV0dXJuIHNxdWFyZSA9PT0gMCA/IG51bGwgOiBbeCAvIHNxdWFyZSwgeSAvIHNxdWFyZV07Cn07CgpmdW5jdGlvbiBkaXNrUG90ZW50aWFscyh4LCB5KSB7CiAgY29uc3QgW2EsIGJdID0geDsKICBjb25zdCBbYywgZF0gPSB5OwogIGNvbnN0IGRpcmVjdCA9IGRpc3RhbmNlKHgsIHkpOwogIGNvbnN0IHNjYWxlZCA9IE1hdGguaHlwb3QoMSAtIGEgKiBjIC0gYiAqIGQsIGEgKiBkIC0gYiAqIGMpOwogIC8vIETCsiA9IHx4LXl8wrIgKyAoMS18eHzCsikoMS18eXzCsikuIFRoaXMgZm9ybSBwcmVzZXJ2ZXMgc21hbGwgZGlmZmVyZW5jZXMuCiAgY29uc3Qgc3VycGx1cyA9IE1hdGgubWF4KDAsIDEgLSBhICogYSAtIGIgKiBiKSAqIE1hdGgubWF4KDAsIDEgLSBjICogYyAtIGQgKiBkKTsKICBjb25zdCBncmVlbiA9IGRpcmVjdCA9PT0gMCA/IEluZmluaXR5IDogTWF0aC5sb2cxcChzdXJwbHVzIC8gKGRpcmVjdCAqIGRpcmVjdCkpIC8gKDIgKiB0YXUpOwogIHJldHVybiB7ZGlyZWN0LCBzY2FsZWQsIGZyZWU6IHBoaTIoZGlyZWN0KSwgZml4OiBwaGkyKHNjYWxlZCksIGdyZWVufTsKfQoKZnVuY3Rpb24gZGlza1dhbGwoc291cmNlLCBhbmdsZSkgewogIGNvbnN0IGJvdW5kYXJ5ID0gY2lyY2xlUG9pbnQoMSwgYW5nbGUpOwogIGNvbnN0IHtmcmVlLCBmaXgsIGRpcmVjdCwgc2NhbGVkfSA9IGRpc2tQb3RlbnRpYWxzKHNvdXJjZSwgYm91bmRhcnkpOwogIHJldHVybiB7ZnJlZSwgZml4LCBkaXJlY3QsIHNjYWxlZCwgZ3JlZW46IGZyZWUgLSBmaXh9Owp9CgpmdW5jdGlvbiBtaXJyb3JQb3RlbnRpYWxzKHMsIGgsIHgsIHkpIHsKICBjb25zdCBkaXJlY3QgPSBNYXRoLmh5cG90KHggLSBzLCB5IC0gaCk7CiAgY29uc3QgcmVmbGVjdGVkID0gTWF0aC5oeXBvdCh4IC0gcywgeSArIGgpOwogIGNvbnN0IGZyZWUgPSBwaGkzKGRpcmVjdCksIGZpeCA9IHBoaTMocmVmbGVjdGVkKTsKICByZXR1cm4ge2RpcmVjdCwgcmVmbGVjdGVkLCBmcmVlLCBmaXgsIGdyZWVuOiBmcmVlIC0gZml4fTsKfQoKZnVuY3Rpb24gaW50ZXJ2YWxTb2x1dGlvbihxLCBsZWZ0LCByaWdodCwgeCkgewogIGNvbnN0IHNvdXJjZSA9IHEgKiB4ICogKDEgLSB4KSAvIDI7CiAgY29uc3QgYm91bmRhcnkgPSBsZWZ0ICogKDEgLSB4KSArIHJpZ2h0ICogeDsKICByZXR1cm4ge3NvdXJjZSwgYm91bmRhcnksIHRvdGFsOiBzb3VyY2UgKyBib3VuZGFyeX07Cn0KCmNvbnN0IGhhbGZLZXJuZWwgPSAoaCwgb2Zmc2V0KSA9PiBoIC8gKE1hdGguUEkgKiAob2Zmc2V0ICogb2Zmc2V0ICsgaCAqIGgpKTsKZnVuY3Rpb24gaGFsZlRlbXBlcmF0dXJlKHNoYXBlLCBhbXBsaXR1ZGUsIG9mZnNldCwgaCA9IDApIHsKICBjb25zdCB3aWR0aCA9IDEgKyBoOwogIHJldHVybiAxOCArIGFtcGxpdHVkZSAqIChzaGFwZSA9PT0gJ3dhdmUnCiAgICA/IE1hdGguZXhwKC1oKSAqIE1hdGguY29zKG9mZnNldCkKICAgIDogd2lkdGggLyAod2lkdGggKiB3aWR0aCArIG9mZnNldCAqIG9mZnNldCkpOwp9Cgpjb25zdCBkaXNrS2VybmVsID0gKHIsIG9mZnNldCkgPT4gKDEgLSByICogcikgLwogICh0YXUgKiAoKDEgLSByKSAqKiAyICsgNCAqIHIgKiBNYXRoLnNpbihvZmZzZXQgLyAyKSAqKiAyKSk7CmNvbnN0IGRpc2tUZW1wZXJhdHVyZSA9IChjLCBhLCBiLCByLCBhbmdsZSkgPT4KICBjICsgYSAqIHIgKiBNYXRoLmNvcyhhbmdsZSkgKyBiICogciAqIHIgKiBNYXRoLmNvcygyICogYW5nbGUpOwoKZnVuY3Rpb24gYW5ndWxhckF2ZXJhZ2UoZm4sIGNvdW50ID0gMTAyNCkgewogIGxldCB0b3RhbCA9IDA7CiAgZm9yIChsZXQgaSA9IDA7IGkgPCBjb3VudDsgaSsrKSB0b3RhbCArPSBmbih0YXUgKiBpIC8gY291bnQpOwogIHJldHVybiB0b3RhbCAqIHRhdSAvIGNvdW50Owp9CgpleHBvcnQgewogIGRpc3RhbmNlLCBjaXJjbGVQb2ludCwgaW52ZXJzZSwgZGlza1BvdGVudGlhbHMsIGRpc2tXYWxsLCBtaXJyb3JQb3RlbnRpYWxzLAogIGludGVydmFsU29sdXRpb24sIGhhbGZLZXJuZWwsIGhhbGZUZW1wZXJhdHVyZSwgZGlza0tlcm5lbCwgZGlza1RlbXBlcmF0dXJlLCBhbmd1bGFyQXZlcmFnZSwKfTsK';
+
+renderDocumentMath();
+
+const lab = id => plate(id, renderSegments);
+const fill = color => 'fill="' + color + '"';
+const ring = (x, y, r, color) => dot(x, y, r, fill('none') + ' ' + stroke(color, 1.6));
+const pin = (p, color, label, dx = 9, dy = -10) =>
+  dot(...p, 6, fill(color) + ' stroke="#faf9f3" stroke-width="1.5"') + text(p[0] + dx, p[1] + dy, label, fill(ink));
+const deg = a => Math.round((a * 360 / tau + 360) % 360);
+const radians = d => d * tau / 360;
+const format = x => texNumber(Math.abs(x) < 1e-12 ? 0 : x, 5);
+const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+const angleTicks = [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π'], [3 * Math.PI / 2, '3π/2'], [tau, '2π']];
+const intervalTicks = [[0, '0'], [.25, '¼'], [.5, '½'], [.75, '¾'], [1, '1']];
+const angleLabel = a => show(a) + '°';
+const viewDisk = {cx: 180, cy: 148, radius: 101};
+const diskXY = ([x, y], {cx, cy, radius} = viewDisk) => [cx + x * radius, cy - y * radius];
+const diskCoords = ([x, y], {cx, cy, radius} = viewDisk) => [(x - cx) / radius, (cy - y) / radius];
+const fromSliders = (f, r, a) => circlePoint(f.number(r), radians(f.number(a)));
+const change = (f, key, value) => { f.control(key).value = value; };
+const dragPolar = (f, r, a, [x, y]) => {
+  change(f, r, Math.hypot(x, y));
+  change(f, a, deg(Math.atan2(y, x)));
+};
+const systemSvg = (w, h, name, art) =>
+  svg(w, h, name, art).replace('<svg class="', '<svg data-system class="gf-system ');
+
+// The wrapper keeps pointer capture while its SVG geometry is redrawn.
+function drag(figure, choose, move) {
+  const wrapper = figure.el('drawing');
+  let active;
+  function coordinates(event) {
+    const frame = wrapper.querySelector('svg[data-system]');
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(frame.getScreenCTM().inverse());
+    return [point.x, point.y];
+  }
+  wrapper.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.target.closest('svg[data-system]') || active) return;
+    const point = coordinates(event);
+    const target = choose(point);
+    if (!target) return;
+    active = {id: event.pointerId, target};
+    wrapper.setPointerCapture(event.pointerId);
+    move(target, point);
+  });
+  wrapper.addEventListener('pointermove', event => {
+    if (active?.id === event.pointerId) move(active.target, coordinates(event));
+  });
+  wrapper.addEventListener('lostpointercapture', () => { active = undefined; });
+}
+
+const canvas = document.createElement('canvas');
+const pixels = 112;
+canvas.width = canvas.height = pixels;
+const context = canvas.getContext('2d');
+const fieldImage = context.createImageData(pixels, pixels);
+function field(cx, cy, w, h, value) {
+  for (let i = 0; i < pixels; i++) {
+    for (let j = 0; j < pixels; j++) {
+      const offset = (i * pixels + j) * 4;
+      const z = value(2 * (j + .5) / pixels - 1, 1 - 2 * (i + .5) / pixels);
+      const t = Number.isNaN(z) ? 0 : clamp(Math.abs(z) * 2.65, 0, 1);
+      const shade = z >= 0 ? [185, 93, 46] : [52, 111, 151];
+      fieldImage.data[offset] = 240 + (shade[0] - 240) * t;
+      fieldImage.data[offset + 1] = 246 + (shade[1] - 246) * t;
+      fieldImage.data[offset + 2] = 232 + (shade[2] - 232) * t;
+      fieldImage.data[offset + 3] = Number.isNaN(z) ? 0 : 255;
+    }
+  }
+  context.putImageData(fieldImage, 0, 0);
+  return `<image x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" href="${canvas.toDataURL()}" preserveAspectRatio="none"/>`;
+}
+
+function wallTrace(source, mark) {
+  return graph({heading: '沿圓周讀位勢', xDomain: [0, tau], yDomain: [-.15, .49], xticks: angleTicks,
+    yticks: [-.1, 0, .2, .4], curves: [[a => diskWall(source, a).free, warm], [a => diskWall(source, a).fix, blue, true],
+      [a => diskWall(source, a).green, teal]],
+    marks: mark === undefined ? [] : [[mark, diskWall(source, mark).free, warm], [mark, 0, teal]]});
+}
+
+{
+  const f = lab('wall');
+  function draw() {
+    const r = f.number('r'), a = f.number('angle'), mode = f.control('mode').value;
+    const source = fromSliders(f, 'r', 'angle');
+    const {cx, cy, radius} = viewDisk;
+    const boundary = diskWall(source, radians(a));
+    const diagram = field(cx, cy, 2 * radius, 2 * radius, (x, y) => {
+      if (x * x + y * y > 1) return NaN;
+      const p = diskPotentials(source, [x, y]);
+      return mode === 'both' ? p.green : p[mode];
+    }) + ring(cx, cy, radius, ink) + pin(diskXY(source), warm, 'x');
+    f.draw(systemSvg(360, 270, '圓盤位勢，可拖動源點', title(22, '點源與零度牆') + diagram), wallTrace(source));
+    f.values({r: show(r), angle: angleLabel(a)});
+    f.math('牆上離源點最近的位置為 ', [String.raw`\Phi=${format(boundary.free)},\quad\phi^x=${format(boundary.fix)}`], '，', ['G=0']);
+  }
+  f.watch(draw);
+  drag(f, () => 'source', (_, p) => { dragPolar(f, 'r', 'angle', diskCoords(p)); draw(); });
+}
+
+{
+  const f = lab('assembly');
+  f.watch(() => {
+    const q = f.number('q'), left = f.number('left'), right = f.number('right'), x = f.number('x');
+    const sample = s => intervalSolution(q, left, right, s);
+    const {source, boundary, total} = sample(x);
+    f.draw(graph({heading: '固定兩端的棒', width: 550, height: 238, xDomain: [0, 1], yDomain: [-5.2, 5.2],
+      xticks: intervalTicks, yticks: [-4, -2, 0, 2, 4],
+      curves: [[t => sample(t).source, warm], [t => sample(t).boundary, blue], [t => sample(t).total, teal]],
+      marks: [[x, source, warm], [x, boundary, blue], [x, total, teal]],
+      extras: (sx, _sy, top, bottom) => line(sx(x), top, sx(x), bottom, dashed())}));
+    f.values({q: show(q), left: show(left), right: show(right), x: show(x)});
+    f.math('在 ', [`x=${format(x)}`], '，',
+      [String.raw`u_{\mathrm{src}}=${format(source)}`], '、', [String.raw`u_{\partial}=${format(boundary)}`], '，相加為 ', [`u=${format(total)}`], '。');
+  });
+}
+
+{
+  const f = lab('swap');
+  const box = {cx: 280, cy: 155, radius: 113};
+  function draw() {
+    const x = fromSliders(f, 'rx', 'ax'), y = fromSliders(f, 'ry', 'ay');
+    const [a, b] = [diskXY(x, box), diskXY(y, box)];
+    const sep = distance(x, y);
+    const radius = box.radius * Math.min(.22, sep / 3, (1 - Math.max(Math.hypot(...x), Math.hypot(...y))) / 2);
+    let art = title(22, '從同一塊區域挖出兩個小洞') +
+      dot(box.cx, box.cy, box.radius, fill('#d6e9df') + ' ' + stroke(ink, 1.5));
+    if (radius > 1) {
+      for (const [p, color] of [[a, warm], [b, blue]]) {
+        art += dot(...p, radius, fill('#faf9f3') + ' ' + stroke(color, 1.3));
+        for (const theta of [.65, 2.9, 4.6]) art += arrow(polar(...p, radius + 9, theta), polar(...p, Math.max(radius - 5, 1), theta), color);
+      }
+    }
+    art += pin(a, warm, 'x') + pin(b, blue, 'y', -17, 19);
+    f.draw(systemSvg(560, 282, '兩個奇異小球與指向各自球心的外法向量', art));
+    f.values({rx: show(f.number('rx')), ry: show(f.number('ry')), ax: angleLabel(f.number('ax')), ay: angleLabel(f.number('ay'))});
+    if (sep < 1e-10) f.math('兩點重合。請把兩點分開，對稱公式比較的是相異位置。');
+    else f.math([`G(x,y)=${format(diskPotentials(x, y).green)}`], '，', [`G(y,x)=${format(diskPotentials(y, x).green)}`]);
+  }
+  f.watch(draw);
+  f.control('flip').addEventListener('click', () => {
+    const [r, a] = [f.number('rx'), f.number('ax')];
+    change(f, 'rx', f.number('ry'));
+    change(f, 'ax', f.number('ay'));
+    change(f, 'ry', r);
+    change(f, 'ay', a);
+    draw();
+  });
+  drag(f, p => distance(p, diskXY(fromSliders(f, 'rx', 'ax'), box)) <= distance(p, diskXY(fromSliders(f, 'ry', 'ay'), box)) ? 'x' : 'y',
+    (key, p) => { dragPolar(f, 'r' + key, 'a' + key, diskCoords(p, box)); draw(); });
+}
+
+{
+  const f = lab('mirror');
+  const x = lin(-2, 2, 28, 332), y = lin(-1.7, 1.7, 260, 48);
+  function draw() {
+    const s = f.number('s'), h = f.number('h'), probe = f.number('y'), mode = f.control('mode').value;
+    const potential = (a, b) => {
+      const {free, fix, green} = mirrorPotentials(s, h, a, b);
+      return mode === 'free' ? free : mode === 'fix' ? -fix : green;
+    };
+    const a = [x(s), y(h)], b = [x(s), y(-h)], p = [x(probe), y(0)];
+    const scene = title(24, '鏡像點與牆面的讀數') +
+      field(180, (y(0) + y(1.7)) / 2, 304, y(0) - y(1.7), (u, v) => potential(2 * u, .85 * (v + 1))) +
+      line(x(-2), y(0), x(2), y(0), stroke(ink, 1.6)) + text(294, y(0) + 18, '牆面') +
+      line(...a, ...p, dashed(warm)) + line(...b, ...p, dashed(blue)) +
+      [-1.6, -.8, 0, .8, 1.6].map(t => dot(x(t), y(0), 2.4, fill(gray))).join('') +
+      pin(a, warm, 'x') + pin(b, blue, 'x*') + pin(p, teal, 'y', -12, -11);
+    const chart = graph({heading: '沿著平牆讀位勢', xDomain: [-2, 2], yDomain: [-.44, .44],
+      xticks: [[-2, '−2'], [-1, '−1'], [0, '0'], [1, '1'], [2, '2']], yticks: [-.4, -.2, 0, .2, .4],
+      curves: [[u => potential(u, 0), mode === 'free' ? warm : mode === 'fix' ? blue : teal]], marks: [[probe, potential(probe, 0), teal]]});
+    f.draw(systemSvg(360, 273, '平牆上的源點及它的鏡像，可拖動源點和牆面讀數', scene), chart);
+    f.values({s: show(s), h: show(h), y: show(probe)});
+    const result = mirrorPotentials(s, h, probe, 0);
+    f.math([`|y-x|=|y-x^*|=${format(result.direct)}`], '。兩個基本解各為 ',
+      [format(result.free)], '，相減得 ', ['G=0']);
+  }
+  f.watch(draw);
+  drag(f, p => Math.abs(p[1] - y(0)) < 13 ? 'probe' : p[1] < y(0) ? 'source' : null,
+    (key, [x0, y0]) => {
+      const s = lin(28, 332, -2, 2)(x0);
+      if (key === 'probe') change(f, 'y', s);
+      else {
+        change(f, 's', s);
+        change(f, 'h', lin(260, 48, -1.7, 1.7)(y0));
+      }
+      draw();
+    });
+}
+
+{
+  const f = lab('half');
+  f.watch(() => {
+    const x = f.number('x'), h = f.number('h'), a = f.number('a'), center = f.number('center');
+    const shape = f.control('shape').value;
+    const g = s => halfTemperature(shape, a, s - center);
+    const weight = s => halfKernel(h, s - x);
+    const maxWeight = weight(x);
+    const plot = (heading, yMax, fn, color, yticks) => graph({heading, xDomain: [-8, 8], yDomain: [0, yMax],
+      xticks: [[-8, '−8'], [-4, '−4'], [0, '0'], [4, '4'], [8, '8']], yticks,
+      height: 185, curves: [[fn, color]], extras: (sx, _sy, top, bottom) => line(sx(x), top, sx(x), bottom, dashed())});
+    f.draw(plot('牆面溫度 g', 34, g, warm, [0, 16, 32]), plot('Poisson 權重 P', maxWeight * 1.12, weight, teal, [0, maxWeight]),
+      plot('加權後 Pg', (18 + a) * maxWeight * 1.12, s => g(s) * weight(s), blue, [0, (18 + a) * maxWeight]));
+    f.values({x: show(x), h: show(h), a: show(a), center: show(center)});
+    const delta = center < 0 ? `s+${format(-center)}` : `s-${format(center)}`;
+    const mode = shape === 'wave' ? String.raw`\cos(${delta})` : String.raw`\frac{1}{1+(${delta})^2}`;
+    f.math([`g(s)=18+${format(a)}${mode}`], '；整條牆的加權溫度 ',
+      [`u(${format(x)},${format(h)})=${format(halfTemperature(shape, a, x - center, h))}`]);
+  });
+}
+
+{
+  const f = lab('invert');
+  const box = {cx: 176, cy: 148, radius: 82};
+  function draw() {
+    const r = f.number('r'), angle = f.number('angle'), wallAngle = radians(f.number('y'));
+    const source = fromSliders(f, 'r', 'angle'), image = inverse(source), wall = circlePoint(1, wallAngle);
+    const origin = [box.cx, box.cy], p = diskXY(source, box), w = diskXY(wall, box);
+    let art = title(18, '圓內點、圓外反演點與牆') + ring(...origin, box.radius, ink) + dot(...origin, 3, fill(gray));
+    if (image) {
+      const ray = Math.hypot(...image);
+      const endpoint = diskXY(circlePoint(Math.min(ray, 1.42), radians(angle)), box);
+      art += line(...origin, ...endpoint, dashed(gray)) + line(...p, ...w, dashed(warm));
+      art += ray <= 1.42
+        ? line(...endpoint, ...w, dashed(blue)) + pin(endpoint, blue, 'x*', -17, 19)
+        : arrow(p, endpoint, blue) + text(20, 282, '藍箭頭指向畫框外的反演點');
+    }
+    art += pin(p, warm, 'x', -16, -11) + pin(w, teal, 'y');
+    const v = diskWall(source, wallAngle);
+    f.draw(systemSvg(360, 298, '球面反演，可拖動源點或圓周讀數點', art), wallTrace(source, wallAngle));
+    f.values({r: show(r), angle: angleLabel(angle), y: angleLabel(f.number('y'))});
+    if (!image) f.math('源在圓心，沒有有限反演點。修正項是常數 ', [String.raw`\Phi(1)=0`], '，整圈仍有 ', ['G=0']);
+    else f.math([String.raw`|x|=${format(r)},\quad |x^*|=${format(1 / r)}`], '，乘積為 1。 ',
+      [`|y-x|=${format(v.direct)}`], '，', [`|x||y-x^*|=${format(v.scaled)}`], '。在綠點 ', [`G=${format(v.green)}`]);
+  }
+  f.watch(draw);
+  drag(f, p => distance(p, diskXY(circlePoint(1, radians(f.number('y'))), box)) < 17 ? 'wall' : 'source',
+    (key, p) => {
+      const [x, y] = diskCoords(p, box);
+      if (key === 'wall') change(f, 'y', deg(Math.atan2(y, x)));
+      else dragPolar(f, 'r', 'angle', [x, y]);
+      draw();
+    });
+}
+
+{
+  const f = lab('ball');
+  function draw() {
+    const r = f.number('r'), angle = f.number('angle'), c = f.number('c'), a = f.number('a'), b = f.number('b');
+    const beta = radians(angle), g = theta => diskTemperature(c, a, b, 1, theta);
+    const kernel = theta => diskKernel(r, theta - beta), weighted = theta => g(theta) * kernel(theta);
+    const exact = diskTemperature(c, a, b, r, beta), numeric = angularAverage(weighted), mass = angularAverage(kernel);
+    const {cx, cy, radius} = viewDisk;
+    const maxWeight = kernel(beta);
+    let art = title(22, '牆面溫度與觀察點') + ring(cx, cy, radius, gray);
+    for (let i = 0; i < 120; i++) {
+      const theta = tau * i / 120, theta1 = tau * (i + 1.04) / 120;
+      const p = polar(cx, cy, radius, theta), q = polar(cx, cy, radius, theta1);
+      const heat = clamp((g(theta) - 5) / 33, 0, 1);
+      art += line(...p, ...q, stroke(`hsl(${210 - 187 * heat} 56% 46%)`, 7));
+      if (i % 3 === 0) {
+        const magnitude = 3 + 22 * kernel(theta) / maxWeight;
+        art += line(...polar(cx, cy, radius - 7, theta), ...polar(cx, cy, radius - 7 - magnitude, theta), stroke(teal, 1.5));
+      }
+    }
+    art += pin(diskXY(fromSliders(f, 'r', 'angle')), teal, 'x', -17, 19);
+    const plots = [
+      ['圓周溫度 g', 42, g, warm], ['Poisson 權重 P', maxWeight * 1.14, kernel, teal],
+      ['加權後 Pg', (c + Math.abs(a) + Math.abs(b)) * maxWeight * 1.14, weighted, blue],
+    ].map(([heading, top, fn, color]) => graph({heading, xDomain: [0, tau], yDomain: [0, top],
+      xticks: angleTicks, yticks: [0, top / 2], height: 128, curves: [[fn, color]]}));
+    f.draw(systemSvg(360, 272, '帶有 Poisson 權重的圓形牆，可拖動觀察點', art), '<div class="gf-stack">' + plots.join('') + '</div>');
+    f.values({r: show(r), angle: angleLabel(angle), c: show(c), a: show(a), b: show(b)});
+    f.math('解析溫度 ', [`u(x)=${format(exact)}`], '；圓周積分約 ', [format(numeric)],
+      '；權重積分約 ', [format(mass)], '；距牆 ', [format(1 - r)]);
+  }
+  f.watch(draw);
+  f.control('home').addEventListener('click', () => { change(f, 'r', 0); draw(); });
+  drag(f, () => 'probe', (_, p) => { dragPolar(f, 'r', 'angle', diskCoords(p)); draw(); });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本 · Laplace 方程</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.2.4 · Green’s Function</p>
+      <h1>如何為一個房間量身打造物理定律？</h1>
+      <p>還記得無限空間裡的那個點熱源嗎？離它越近，基本解給出的位勢越高。現在把它放進一間圓形房間，並要求牆面始終維持零度。把熱源往右挪一點，看看右牆先發生什麼事。</p>
+      <p>既然原來的位勢已經知道了，我們何不另外算出一個位勢，剛好把整面牆的讀數扣回零？在房間外偷偷放一個數學上的熱源，或許就辦得到。</p>
+    </header>
+    <section id="corrector">
+      <div class="prose"><h2>先把牆上的數值扣回零</h2><p>圖中是二維單位圓盤。先看自由空間的場，再切到「扣掉修正項」。拖動圓盤裡的橘點，留意牆上兩條曲線為什麼總能貼在一起。</p></div>
+      <figure class="experiment" id="wall-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點離圓心 <output data-r></output></span><input id="wall-r" type="range" min="0" max=".94" step=".01" value=".65"></label>
+          <label><span>源點角度 <output data-angle></output></span><input id="wall-angle" type="range" min="0" max="360" step="1" value="28"></label>
+          <label>圖中位勢<select id="wall-mode"><option value="free">自由空間</option><option value="fix">調和修正項</option><option value="both">扣掉修正項</option></select></label>
+        </div>
+        <figcaption><span data-formula></span>。牆上橘色為自由空間、藍虛線為修正項、綠色為兩者之差。色階在點源附近飽和，點源處位勢發散。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>把點源放在 <span class="math-inline" data-tex="x">x</span>，用 <span class="math-inline" data-tex="y">y</span> 表示讀取溫度的位置。基本解 <span class="math-inline" data-tex="\Phi(y-x)">\Phi(y-x)</span> 在 <span class="math-inline" data-tex="x">x</span> 以外調和。只要再找到一個在整間房都調和的函數，就能在不改變內部源項的情況下調整牆上的讀數。Evans 把這個修正函數記作 <span class="math-inline" data-tex="\phi^x">\phi^x</span>。</p>
+        <div class="math-block" data-tex="\begin{cases}
+        \Delta_y\phi^x=0&amp;\text{in }U,\\
+        \phi^x(y)=\Phi(y-x)&amp;\text{on }\partial U.
+        \end{cases}">\begin{cases}
+        \Delta_y\phi^x=0&amp;\text{in }U,\\
+        \phi^x(y)=\Phi(y-x)&amp;\text{on }\partial U.
+        \end{cases}</div>
+        <p>於是 Dirichlet Green 函數（Green’s function）定義為</p>
+        <div class="math-block" data-tex="G(x,y)=\Phi(y-x)-\phi^x(y),\qquad x\ne y.">G(x,y)=\Phi(y-x)-\phi^x(y),\qquad x\ne y.</div>
+        <p>它在牆上等於零，在房內仍歸給同一個點源，也就是 <span class="math-inline" data-tex="-\Delta_yG(x,\cdot)=\delta_x">-\Delta_yG(x,\cdot)=\delta_x</span>（分布意義）。上圖用的是本篇稍後算出的圓盤解析修正。對一般形狀的房間，修正函數本身就是一個要解的邊界值問題。</p>
+      </div>
+    </section>
+    <section id="representation">
+      <div class="prose"><h2>一個房間，兩份溫度帳單</h2><p>現在把單點熱源換成遍布室內的 <span class="math-inline" data-tex="f">f</span>，牆面也改成指定溫度 <span class="math-inline" data-tex="g">g</span>。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 <span class="math-inline" data-tex="\min(x,y)(1-\max(x,y))">\min(x,y)(1-\max(x,y))</span>，在 <span class="math-inline" data-tex="y=x">y=x</span> 的斜率跳躍量為 <span class="math-inline" data-tex="-1">-1</span>。</p></div>
+      <figure class="experiment" id="assembly-lab">
+        <div data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>均勻熱源 <output data-q></output></span><input id="assembly-q" type="range" min="-16" max="16" step=".5" value="10"></label>
+          <label><span>左端溫度 <output data-left></output></span><input id="assembly-left" type="range" min="-3" max="3" step=".1" value="0"></label>
+          <label><span>右端溫度 <output data-right></output></span><input id="assembly-right" type="range" min="-3" max="3" step=".1" value="2"></label>
+          <label><span>讀取位置 <output data-x></output></span><input id="assembly-x" type="range" min="0" max="1" step=".01" value=".4"></label>
+        </div>
+        <figcaption>橘色是熱源貢獻，藍色是邊界貢獻，綠色是總和。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>這個一維教學例子的橘線是 <span class="math-inline" data-tex="qx(1-x)/2">qx(1-x)/2</span>，由 <span class="math-inline" data-tex="G">G</span> 把各點的熱源加起來。藍線是 <span class="math-inline" data-tex="L(1-x)+Rx">L(1-x)+Rx</span>，是兩端溫度的線性插值。到了高維，牆上每個位置的權重，會由 Green 函數碰到牆時的斜率決定。</p>
+        <h3>Theorem 12 · Green 函數的表示公式</h3>
+        <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="\partial U">\partial U</span> 為 <span class="math-inline" data-tex="C^1">C^1</span>。沿用上述 Dirichlet Green 函數。若 <span class="math-inline" data-tex="u\in C^2(\overline U)">u\in C^2(\overline U)</span> 滿足 <span class="math-inline" data-tex="-\Delta u=f">-\Delta u=f</span> 於 <span class="math-inline" data-tex="U">U</span>，且 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\partial U">\partial U</span>，則對 <span class="math-inline" data-tex="x\in U">x\in U</span>，</p>
+        <div class="math-block" data-tex="u(x)=\int_U f(y)G(x,y)\,dy-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).">u(x)=\int_U f(y)G(x,y)\,dy-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).</div>
+        <p>這裡的 <span class="math-inline" data-tex="\nu_y">\nu_y</span> 是牆面的外法向量。以下沿用原書對 Green 函數的 Green 恆等式與邊界通量；法向導數取自區域內側。本篇兩個解析模型在牆面附近都可直接微分。</p>
+        <p>固定 <span class="math-inline" data-tex="x">x</span>。對光滑函數 <span class="math-inline" data-tex="u,v">u,v</span>，把向量場 <span class="math-inline" data-tex="vDu-uDv">vDu-uDv</span> 套進散度定理，就得到 Green 第二恆等式。</p>
+        <div class="math-block" data-tex="\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).">\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).</div>
+        <p>用<a href="./laplace.html#theorem">前篇挖掉奇異點的辦法</a>，取 <span class="math-inline" data-tex="D=U\setminus\overline B(x,\varepsilon)">D=U\setminus\overline B(x,\varepsilon)</span>、<span class="math-inline" data-tex="v=\Phi(y-x)">v=\Phi(y-x)</span>。在 <span class="math-inline" data-tex="D">D</span> 上 <span class="math-inline" data-tex="\Delta v=0">\Delta v=0</span>。小球面是這塊剩餘區域的內壁，外法向量 <span class="math-inline" data-tex="\nu=-(y-x)/\varepsilon">\nu=-(y-x)/\varepsilon</span> 指向球心。記 <span class="math-inline" data-tex="\sigma=n\alpha(n)">\sigma=n\alpha(n)</span> 為單位球面面積，則 <span class="math-inline" data-tex="\partial_\nu\Phi=1/(\sigma\varepsilon^{n-1})">\partial_\nu\Phi=1/(\sigma\varepsilon^{n-1})</span>，所以小球面上的第二項是 <span class="math-inline" data-tex="-u">-u</span> 的球面平均，趨近 <span class="math-inline" data-tex="-u(x)">-u(x)</span>。第一項 <span class="math-inline" data-tex="\int_{\partial B}\Phi\partial_\nu u">\int_{\partial B}\Phi\partial_\nu u</span> 的大小，在 <span class="math-inline" data-tex="n=2">n=2</span> 為 <span class="math-inline" data-tex="O(\varepsilon|\log\varepsilon|)">O(\varepsilon|\log\varepsilon|)</span>，在 <span class="math-inline" data-tex="n\ge3">n\ge3</span> 為 <span class="math-inline" data-tex="O(\varepsilon)">O(\varepsilon)</span>，都趨近零。基本解局部可積，所以體積積分也有極限。</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        u(x)={}&amp;\int_{\partial U}\bigl(\Phi\partial_\nu u-u\partial_\nu\Phi\bigr)\\
+               &amp;-\int_U\Phi\,\Delta u .
+        \end{aligned}">\begin{aligned}
+        u(x)={}&amp;\int_{\partial U}\bigl(\Phi\partial_\nu u-u\partial_\nu\Phi\bigr)\\
+               &amp;-\int_U\Phi\,\Delta u .
+        \end{aligned}</div>
+        <p>牆上的 <span class="math-inline" data-tex="u=g">u=g</span> 已知，但 <span class="math-inline" data-tex="\partial_\nu u">\partial_\nu u</span> 未知。把同一條恆等式用在整個 <span class="math-inline" data-tex="U">U</span> 和 <span class="math-inline" data-tex="v=\phi^x">v=\phi^x</span>；右式的同樣組合這次等於零，因為 <span class="math-inline" data-tex="\Delta\phi^x=0">\Delta\phi^x=0</span>，內部也沒有奇異點。將兩式相減即把 <span class="math-inline" data-tex="\Phi">\Phi</span> 換成 <span class="math-inline" data-tex="G">G</span>。由牆上 <span class="math-inline" data-tex="G=0">G=0</span>，未知的 <span class="math-inline" data-tex="\partial_\nu u">\partial_\nu u</span> 項消失；再代入 <span class="math-inline" data-tex="\Delta u=-f">\Delta u=-f</span>，就得到表示公式和邊界積分前的負號。</p>
+      </div>
+    </section>
+    <section id="symmetry">
+      <div class="prose"><h2>交換誰發熱、誰讀數</h2><p>一個點發熱，另一個點讀數。把兩個點交換，即使原先一個靠牆、另一個靠近中心，讀到的 Green 函數仍然相同。拖動兩點，再試著交換位置。</p></div>
+      <figure class="experiment" id="swap-lab">
+        <div data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>橘點半徑 <output data-rx></output></span><input id="swap-rx" type="range" min="0" max=".92" step=".01" value=".52"></label>
+          <label><span>橘點角度 <output data-ax></output></span><input id="swap-ax" type="range" min="0" max="360" step="1" value="38"></label>
+          <label><span>藍點半徑 <output data-ry></output></span><input id="swap-ry" type="range" min="0" max=".92" step=".01" value=".59"></label>
+          <label><span>藍點角度 <output data-ay></output></span><input id="swap-ay" type="range" min="0" max="360" step="1" value="214"></label>
+          <button id="swap-flip" type="button">交換兩點</button>
+        </div>
+        <figcaption><span data-formula></span>。淡綠區是保留的積分區，小洞邊的箭頭從這塊區域指入洞內。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 13 · Green 函數的對稱性</h3>
+        <p>對相異的 <span class="math-inline" data-tex="x,y\in U">x,y\in U</span>，有 <span class="math-inline" data-tex="G(x,y)=G(y,x)">G(x,y)=G(y,x)</span>。證明時用 <span class="math-inline" data-tex="z">z</span> 當積分變數，令 <span class="math-inline" data-tex="v(z)=G(x,z)">v(z)=G(x,z)</span>、<span class="math-inline" data-tex="w(z)=G(y,z)">w(z)=G(y,z)</span>。取 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 夠小，使兩個閉球都在 <span class="math-inline" data-tex="U">U</span> 裡而且互不相交。挖掉它們，<span class="math-inline" data-tex="v,w">v,w</span> 在剩下的區域都調和。Green 第二恆等式左邊等於零，外牆上 <span class="math-inline" data-tex="v,w">v,w</span> 都等於零，於是</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        &amp;\int_{\partial B(x,\varepsilon)}(w\partial_\nu v-v\partial_\nu w)\,dS\\
+        &amp;\quad=\int_{\partial B(y,\varepsilon)}(v\partial_\nu w-w\partial_\nu v)\,dS .
+        \end{aligned}">\begin{aligned}
+        &amp;\int_{\partial B(x,\varepsilon)}(w\partial_\nu v-v\partial_\nu w)\,dS\\
+        &amp;\quad=\int_{\partial B(y,\varepsilon)}(v\partial_\nu w-w\partial_\nu v)\,dS .
+        \end{aligned}</div>
+        <p>在 <span class="math-inline" data-tex="x">x</span> 的小球旁，<span class="math-inline" data-tex="w">w</span> 光滑，而 <span class="math-inline" data-tex="v=\Phi(\cdot-x)-\phi^x">v=\Phi(\cdot-x)-\phi^x</span>。法向量指向球心，所以 <span class="math-inline" data-tex="\partial_\nu\Phi">\partial_\nu\Phi</span> 的總通量是 <span class="math-inline" data-tex="1">1</span>。修正項的法向導數有界，積分趨近零。帶 <span class="math-inline" data-tex="v\partial_\nu w">v\partial_\nu w</span> 的項也以剛才的 <span class="math-inline" data-tex="O(\varepsilon|\log\varepsilon|)">O(\varepsilon|\log\varepsilon|)</span> 或 <span class="math-inline" data-tex="O(\varepsilon)">O(\varepsilon)</span> 消失，左邊留下 <span class="math-inline" data-tex="w(x)">w(x)</span>。右邊同理留下 <span class="math-inline" data-tex="v(y)">v(y)</span>。因而 <span class="math-inline" data-tex="G(y,x)=G(x,y)">G(y,x)=G(x,y)</span>。這段論證只用了牆上零值和兩處的通量，牆可以完全沒有鏡像對稱。</p>
+      </div>
+    </section>
+    <section id="mirror">
+      <div class="prose"><h2>牆壁另一側的幽靈熱源</h2><p>把房間換成一面無限大的平牆上方。將橘色點源拖向牆，跟著它移動的藍點就是反射點。沿著牆移動綠色讀數點，兩條距離線始終一樣長。</p></div>
+      <figure class="experiment" id="mirror-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點水平位置 <output data-s></output></span><input id="mirror-s" type="range" min="-1.6" max="1.6" step=".01" value=".55"></label>
+          <label><span>源點高度 <output data-h></output></span><input id="mirror-h" type="range" min=".2" max="1.5" step=".01" value=".65"></label>
+          <label><span>牆面讀數位置 <output data-y></output></span><input id="mirror-y" type="range" min="-2" max="2" step=".01" value="-.6"></label>
+          <label>圖中位勢<select id="mirror-mode"><option value="free">原始點源</option><option value="fix">負的鏡像修正項</option><option value="both" selected>兩者相加</option></select></label>
+        </div>
+        <figcaption>三維位勢的二維截面。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>令 <span class="math-inline" data-tex="x=(x',x_n)\in\mathbb R^n_+">x=(x',x_n)\in\mathbb R^n_+</span>，反射點 <span class="math-inline" data-tex="x^*=(x',-x_n)">x^*=(x',-x_n)</span>。對牆上的 <span class="math-inline" data-tex="y=(y',0)">y=(y',0)</span>，兩段距離的平方都是 <span class="math-inline" data-tex="|y'-x'|^2+x_n^2">|y'-x'|^2+x_n^2</span>。因此 <span class="math-inline" data-tex="\Phi(y-x^*)=\Phi(y-x)">\Phi(y-x^*)=\Phi(y-x)</span> 在牆上成立，而 <span class="math-inline" data-tex="x^*">x^*</span> 在半空間之外，修正函數在整個半空間調和。由定義得到</p>
+        <div class="math-block" data-tex="G(x,y)=\Phi(y-x)-\Phi(y-x^*).">G(x,y)=\Phi(y-x)-\Phi(y-x^*).</div>
+        <p>自由空間距離 <span class="math-inline" data-tex="|y-x|">|y-x|</span> 交換兩點不變，反射距離的平方是 <span class="math-inline" data-tex="|y'-x'|^2+(y_n+x_n)^2">|y'-x'|^2+(y_n+x_n)^2</span>，也對稱。這個半空間的公式可以直接看出互易性。</p>
+      </div>
+    </section>
+    <section id="half-poisson">
+      <div class="prose"><h2>離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="./mean-value.html#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
+      <figure class="experiment" id="half-lab">
+        <div class="gf-strip" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>觀察點水平位置 <output data-x></output></span><input id="half-x" type="range" min="-3" max="3" step=".05" value="0"></label>
+          <label><span>高度 <output data-h></output></span><input id="half-h" type="range" min=".12" max="2" step=".01" value=".55"></label>
+          <label><span>暖區中心 <output data-center></output></span><input id="half-center" type="range" min="-3" max="3" step=".05" value="1"></label>
+          <label><span>溫差幅度 <output data-a></output></span><input id="half-a" type="range" min="0" max="14" step=".1" value="8"></label>
+          <label>邊界形狀<select id="half-shape"><option value="peak">局部暖峰</option><option value="wave">週期起伏</option></select></label>
+        </div>
+        <figcaption>三幅圖共用牆面座標 <span class="math-inline" data-tex="s">s</span>，直軸各自標定。<span data-formula></span>。圖形只畫出牆面的一段，溫度用整條實線的解析積分計算。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在半空間，<span class="math-inline" data-tex="\nu_y=-e_n">\nu_y=-e_n</span>，所以 Poisson 核是 <span class="math-inline" data-tex="-\partial_{\nu_y}G=\partial_{y_n}G">-\partial_{\nu_y}G=\partial_{y_n}G</span>。由 <span class="math-inline" data-tex="D\Phi(z)=-z/(\sigma|z|^n)">D\Phi(z)=-z/(\sigma|z|^n)</span> 得</p>
+        <div class="math-block" data-tex="\partial_{y_n}G=-\frac1{\sigma}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-x^*|^n}\right).">\partial_{y_n}G=-\frac1{\sigma}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-x^*|^n}\right).</div>
+        <p>令 <span class="math-inline" data-tex="y_n=0">y_n=0</span>，兩個分母相等，兩個分子相差 <span class="math-inline" data-tex="-2x_n">-2x_n</span>。因此</p>
+        <div class="math-block" data-tex="P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.">P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.</div>
+        <p>觀察點 <span class="math-inline" data-tex="(x_0,h)">(x_0,h)</span> 在二維時，牆面位置 <span class="math-inline" data-tex="s">s</span> 的權重是 <span class="math-inline" data-tex="P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]">P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]</span>。上圖兩個解析溫度可用同一個 Fourier 算式核對。對 <span class="math-inline" data-tex="\xi\in\mathbb R">\xi\in\mathbb R</span>，<span class="math-inline" data-tex="\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}">\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}</span>（<span class="math-inline" data-tex="\xi&gt;0">\xi&gt;0</span> 在上半平面取 <span class="math-inline" data-tex="ih">ih</span> 的留數，<span class="math-inline" data-tex="\xi&lt;0">\xi&lt;0</span> 取共軛，零頻率直接積分）。它立即給出餘弦模態的衰減。對局部暖峰，另用 <span class="math-inline" data-tex="1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt">1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt</span>，絕對可積性允許交換 <span class="math-inline" data-tex="t,s">t,s</span>，暖峰的寬度就由 <span class="math-inline" data-tex="1">1</span> 變成 <span class="math-inline" data-tex="1+h">1+h</span>。這是互動模型的解析核對。</p>
+        <h3>Theorem 14 · 半空間的 Poisson 公式</h3>
+        <p>設 <span class="math-inline" data-tex="g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})">g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})</span>，定義 <span class="math-inline" data-tex="u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)">u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)</span>。則 <span class="math-inline" data-tex="u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)">u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)</span>，內部 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>，而 <span class="math-inline" data-tex="x">x</span> 從半空間以任意方式趨近邊界點 <span class="math-inline" data-tex="x^0">x^0</span> 時，<span class="math-inline" data-tex="u(x)\to g(x^0)">u(x)\to g(x^0)</span>。有界區域的表示公式不能直接代到無界半空間；在這裡核算出的積分需要逐項驗證。</p>
+        <p>先核對權重總和。代換 <span class="math-inline" data-tex="s=(y'-x')/x_n">s=(y'-x')/x_n</span>，得到 <span class="math-inline" data-tex="\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds">\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds</span>。映射 <span class="math-inline" data-tex="s\mapsto(s,1)/\sqrt{1+|s|^2}">s\mapsto(s,1)/\sqrt{1+|s|^2}</span> 正好走遍上半單位球面。它的 Gram 矩陣在垂直於 <span class="math-inline" data-tex="s">s</span> 的方向上有特徵值 <span class="math-inline" data-tex="(1+|s|^2)^{-1}">(1+|s|^2)^{-1}</span>，沿 <span class="math-inline" data-tex="s">s</span> 的方向上是 <span class="math-inline" data-tex="(1+|s|^2)^{-2}">(1+|s|^2)^{-2}</span>，取行列式的平方根就是積分中的密度（在 <span class="math-inline" data-tex="s=0">s=0</span> 由連續性也成立）。因此積分是半球面積 <span class="math-inline" data-tex="\sigma/2">\sigma/2</span>，權重總和為 <span class="math-inline" data-tex="1">1</span>。由非負性，積分絕對存在且 <span class="math-inline" data-tex="|u|\le\|g\|_\infty">|u|\le\|g\|_\infty</span>。</p>
+        <p>固定牆面點 <span class="math-inline" data-tex="y">y</span>，有 <span class="math-inline" data-tex="P(x,y)=-2\partial_{x_n}\Phi(x-y)">P(x,y)=-2\partial_{x_n}\Phi(x-y)</span>，所以它對 <span class="math-inline" data-tex="x">x</span> 光滑且調和。每個內部緊集上，<span class="math-inline" data-tex="x_n">x_n</span> 有正下界，任意固定階的 <span class="math-inline" data-tex="x">x</span> 導數在有界 <span class="math-inline" data-tex="y">y</span> 上一致有界，在遠處則由 <span class="math-inline" data-tex="C(1+|y'|)^{-n}">C(1+|y'|)^{-n}</span> 控制。這個界在 <span class="math-inline" data-tex="\mathbb R^{n-1}">\mathbb R^{n-1}</span> 可積，故可在積分內微分任意次並得到 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>。</p>
+        <p>最後令 <span class="math-inline" data-tex="x\to x^0\in\partial\mathbb R^n_+">x\to x^0\in\partial\mathbb R^n_+</span>。利用 <span class="math-inline" data-tex="\int P=1">\int P=1</span>，把 <span class="math-inline" data-tex="u(x)-g(x^0)">u(x)-g(x^0)</span> 寫成 <span class="math-inline" data-tex="P(x,y)(g(y)-g(x^0))">P(x,y)(g(y)-g(x^0))</span> 的積分。固定任意 <span class="math-inline" data-tex="\eta&gt;0">\eta&gt;0</span>，由連續性取 <span class="math-inline" data-tex="\delta&gt;0">\delta&gt;0</span>，讓 <span class="math-inline" data-tex="|y-x^0|&lt;\delta">|y-x^0|&lt;\delta</span> 時溫差小於 <span class="math-inline" data-tex="\eta">\eta</span>。近區域的貢獻至多 <span class="math-inline" data-tex="\eta">\eta</span>。若 <span class="math-inline" data-tex="|x-x^0|&lt;\delta/2">|x-x^0|&lt;\delta/2</span>，遠區域有 <span class="math-inline" data-tex="|x-y|\ge |y-x^0|/2">|x-y|\ge |y-x^0|/2</span>，故另一項由下式控制。</p>
+        <div class="math-block" data-tex="C\|g\|_\infty x_n\int_\delta^\infty r^{-2}\,dr=C\|g\|_\infty x_n/\delta.">C\|g\|_\infty x_n\int_\delta^\infty r^{-2}\,dr=C\|g\|_\infty x_n/\delta.</div>
+        <p>先令 <span class="math-inline" data-tex="x\to x^0">x\to x^0</span>，再令 <span class="math-inline" data-tex="\eta\downarrow0">\eta\downarrow0</span>。牆面極限成立。同樣是加權平均，這個核在整面牆上都為正；上一章的標準 mollifier 則只讀取有限半徑之內。</p>
+      </div>
+    </section>
+    <section id="inversion">
+      <div class="prose"><h2>一面彎曲的數學鏡子</h2><p>平面反射靠的是兩段距離相等。圓形的牆找不到這種反射，但可以讓兩段距離始終差同一個倍率。把 <span class="math-inline" data-tex="x">x</span> 往圓心拖，看看圓外的點往哪裡跑。再移動圓周上的綠點，檢查倍率有沒有變。</p></div>
+      <figure class="experiment" id="invert-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>源點半徑 <output data-r></output></span><input id="invert-r" type="range" min="0" max=".94" step=".01" value=".76"></label>
+          <label><span>源點角度 <output data-angle></output></span><input id="invert-angle" type="range" min="0" max="360" step="1" value="26"></label>
+          <label><span>牆面角度 <output data-y></output></span><input id="invert-y" type="range" min="0" max="360" step="1" value="115"></label>
+        </div>
+        <figcaption><span data-formula></span>。右圖顯示同一源點下的整圈牆面位勢。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>對 <span class="math-inline" data-tex="0&lt;|x|&lt;1">0&lt;|x|&lt;1</span>，取反演點 <span class="math-inline" data-tex="x^*=x/|x|^2">x^*=x/|x|^2</span>。兩點在同一條射線上，到圓心的距離乘積是 <span class="math-inline" data-tex="1">1</span>，且 <span class="math-inline" data-tex="|x^*|&gt;1">|x^*|&gt;1</span>。把距離平方展開，對 <span class="math-inline" data-tex="|y|=1">|y|=1</span> 有</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        |x|^2|y-x^*|^2
+        &amp;=|x|^2|y|^2-2x\cdot y+1\\
+        &amp;=|y|^2-2x\cdot y+|x|^2=|y-x|^2 .
+        \end{aligned}">\begin{aligned}
+        |x|^2|y-x^*|^2
+        &amp;=|x|^2|y|^2-2x\cdot y+1\\
+        &amp;=|y|^2-2x\cdot y+|x|^2=|y-x|^2 .
+        \end{aligned}</div>
+        <p>取正平方根即可。因為 <span class="math-inline" data-tex="x^*">x^*</span> 在球外，<span class="math-inline" data-tex="\phi^x(y)=\Phi(|x|(y-x^*))">\phi^x(y)=\Phi(|x|(y-x^*))</span> 在球內調和；由距離恆等式，它在球面等於原本的 <span class="math-inline" data-tex="\Phi(y-x)">\Phi(y-x)</span>。所以</p>
+        <div class="math-block" data-tex="G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).">G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).</div>
+        <p>在 <span class="math-inline" data-tex="n\ge3">n\ge3</span> 時，修正項等於 <span class="math-inline" data-tex="|x|^{2-n}\Phi(y-x^*)">|x|^{2-n}\Phi(y-x^*)</span>。在 <span class="math-inline" data-tex="n=2">n=2</span> 時，它等於 <span class="math-inline" data-tex="\Phi(y-x^*)-\log|x|/(2\pi)">\Phi(y-x^*)-\log|x|/(2\pi)</span>。對數把距離的倍率變成一個加法常數。若 <span class="math-inline" data-tex="x=0">x=0</span>，牆上原本的位勢就是常數 <span class="math-inline" data-tex="\Phi(1)">\Phi(1)</span>（此處以半徑作引數）；直接用這個常數作修正。因此球心源的公式是 <span class="math-inline" data-tex="G(0,y)=\Phi(y)-\Phi(1)">G(0,y)=\Phi(y)-\Phi(1)</span>，也等於 <span class="math-inline" data-tex="x\to0">x\to0</span> 的極限（<span class="math-inline" data-tex="y\ne0">y\ne0</span>）。</p>
+        <h3>從「牆上為零」算出牆上的權重</h3>
+        <p>仍先用單位球，對 <span class="math-inline" data-tex="y">y</span> 微分。鏈鎖律給出</p>
+        <div class="math-block" data-tex="D_y\phi^x(y)=-\frac{|x|^2y-x}{\sigma\bigl(|x||y-x^*|\bigr)^n}.">D_y\phi^x(y)=-\frac{|x|^2y-x}{\sigma\bigl(|x||y-x^*|\bigr)^n}.</div>
+        <p>在球面上，以反演距離恆等式把分母換成 <span class="math-inline" data-tex="\sigma|y-x|^n">\sigma|y-x|^n</span>。將 <span class="math-inline" data-tex="D_y\Phi(y-x)">D_y\Phi(y-x)</span> 的分子 <span class="math-inline" data-tex="y-x">y-x</span> 扣掉修正的分子 <span class="math-inline" data-tex="|x|^2y-x">|x|^2y-x</span>，留下 <span class="math-inline" data-tex="(1-|x|^2)y">(1-|x|^2)y</span>。球面外法向量是 <span class="math-inline" data-tex="y">y</span>，所以</p>
+        <div class="math-block" data-tex="-\partial_{\nu_y}G(x,y)=\frac{1-|x|^2}{\sigma|x-y|^n}\quad (|y|=1).">-\partial_{\nu_y}G(x,y)=\frac{1-|x|^2}{\sigma|x-y|^n}\quad (|y|=1).</div>
+        <p>公式在球心也成立，因為修正是常數。改用半徑 <span class="math-inline" data-tex="r">r</span> 時，令 <span class="math-inline" data-tex="x=rX,\ y=rY">x=rX,\ y=rY</span>。邊界積分的面元素乘以 <span class="math-inline" data-tex="r^{n-1}">r^{n-1}</span>，權重密度因此乘 <span class="math-inline" data-tex="r^{1-n}">r^{1-n}</span>。代入單位球核，得到 <span class="math-inline" data-tex="P_r(x,y)=(r^2-|x|^2)/(\sigma r|x-y|^n)">P_r(x,y)=(r^2-|x|^2)/(\sigma r|x-y|^n)</span>。</p>
+      </div>
+    </section>
+    <section id="ball-poisson">
+      <div class="prose"><h2>球形房間怎麼讀取牆上的資訊？</h2><p>把觀察點拖到圓心，圓周每個位置的權重都一樣，就是我們讀過的<a href="./mean-value.html#why">平均值公式</a>。再把它拖向某一段牆，看看哪一段的加權貢獻開始上升。</p></div>
+      <figure class="experiment" id="ball-lab">
+        <div class="gf-pair" data-drawing></div>
+        <div class="controls gf-controls">
+          <label><span>觀察半徑 <output data-r></output></span><input id="ball-r" type="range" min="0" max=".96" step=".01" value=".55"></label>
+          <label><span>觀察角度 <output data-angle></output></span><input id="ball-angle" type="range" min="0" max="360" step="1" value="50"></label>
+          <label><span>基礎溫度 <output data-c></output></span><input id="ball-c" type="range" min="12" max="26" step=".5" value="18"></label>
+          <label><span>一階變化 <output data-a></output></span><input id="ball-a" type="range" min="-6" max="6" step=".25" value="5"></label>
+          <label><span>二階變化 <output data-b></output></span><input id="ball-b" type="range" min="-6" max="6" step=".25" value="3"></label>
+          <button id="ball-home" type="button">回到圓心</button>
+        </div>
+        <figcaption><span data-formula></span>。積分以 1024 個等角節點近似，圖中半徑不超過 <span class="math-inline" data-tex="0.96">0.96</span>。三張曲線圖各有自己的直軸。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>上面的精確核對是 <span class="math-inline" data-tex="g(\theta)=c+a\cos\theta+b\cos2\theta">g(\theta)=c+a\cos\theta+b\cos2\theta</span> 的調和延拓 <span class="math-inline" data-tex="c+a\rho\cos\beta+b\rho^2\cos2\beta">c+a\rho\cos\beta+b\rho^2\cos2\beta</span>，其中 <span class="math-inline" data-tex="(\rho,\beta)">(\rho,\beta)</span> 是觀察點。圓周色帶標出邊界溫度；靠內的短線越長，代表該段的 Poisson 權重越大。把核展開成圓周 Fourier 級數時，第 <span class="math-inline" data-tex="j">j</span> 個係數的大小為 <span class="math-inline" data-tex="\rho^{|j|}/(2\pi)">\rho^{|j|}/(2\pi)</span>。所以等角求積只會誤收乘積中頻率為 <span class="math-inline" data-tex="1024">1024</span> 的非零倍數，那些係數離原來的 <span class="math-inline" data-tex="g">g</span> 模態至少有 <span class="math-inline" data-tex="1022">1022</span> 階。以等比級數相加，離散誤差上界為</p>
+        <div class="math-block" data-tex="\frac{2(|c|+|a|+|b|)\rho^{1022}}{1-\rho^{1024}}&lt;10^{-15}.">\frac{2(|c|+|a|+|b|)\rho^{1022}}{1-\rho^{1024}}&lt;10^{-15}.</div>
+        <p>上述界限是精確算術下的求積誤差。實際讀數還有浮點計算與顯示時的捨入。</p>
+        <h3>Theorem 15 · 球的 Poisson 公式</h3>
+        <p>取 <span class="math-inline" data-tex="g\in C(\partial B(0,r))">g\in C(\partial B(0,r))</span>。對 <span class="math-inline" data-tex="x\in B(0,r)">x\in B(0,r)</span>，定義</p>
+        <div class="math-block" data-tex="u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).">u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).</div>
+        <p>則 <span class="math-inline" data-tex="u\in C^\infty(B(0,r))">u\in C^\infty(B(0,r))</span>、<span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span> 於球內，且 <span class="math-inline" data-tex="x">x</span> 從球內趨近任一 <span class="math-inline" data-tex="x^0\in\partial B(0,r)">x^0\in\partial B(0,r)</span> 時，<span class="math-inline" data-tex="u(x)\to g(x^0)">u(x)\to g(x^0)</span>。原書將驗證留給讀者，以下補上推導。</p>
+        <p>對常數解 <span class="math-inline" data-tex="u=1">u=1</span> 使用 Theorem 12，體積項為零，立刻得到 <span class="math-inline" data-tex="\int P_r(x,y)\,dS(y)=1">\int P_r(x,y)\,dS(y)=1</span>。核非負，故積分存在，且 <span class="math-inline" data-tex="|u|\le\|g\|_\infty">|u|\le\|g\|_\infty</span>。在球內緊集上，和球面的距離有正下界，所以任意階導數都可移入積分。</p>
+        <p>為了核對調和性，令 <span class="math-inline" data-tex="z=x-y">z=x-y</span>，使用 <span class="math-inline" data-tex="\Delta|z|^{-n}=2n|z|^{-n-2}">\Delta|z|^{-n}=2n|z|^{-n-2}</span>。由乘積法則，</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        \Delta_x\big[(r^2-|x|^2)|z|^{-n}\big]
+        &amp;=2n|z|^{-n-2}\big(r^2-|x|^2-|z|^2+2x\cdot z\big)\\
+        &amp;=2n|z|^{-n-2}(r^2-|y|^2)=0 .
+        \end{aligned}">\begin{aligned}
+        \Delta_x\big[(r^2-|x|^2)|z|^{-n}\big]
+        &amp;=2n|z|^{-n-2}\big(r^2-|x|^2-|z|^2+2x\cdot z\big)\\
+        &amp;=2n|z|^{-n-2}(r^2-|y|^2)=0 .
+        \end{aligned}</div>
+        <p>邊界極限和半空間一樣，把 <span class="math-inline" data-tex="u(x)-g(x^0)">u(x)-g(x^0)</span> 拆成近、遠兩項。給定 <span class="math-inline" data-tex="\eta&gt;0">\eta&gt;0</span>，由 <span class="math-inline" data-tex="g">g</span> 連續可選到 <span class="math-inline" data-tex="\delta">\delta</span>，使近區域的溫差小於 <span class="math-inline" data-tex="\eta">\eta</span>，該部分積分由 <span class="math-inline" data-tex="\eta">\eta</span> 控制。若 <span class="math-inline" data-tex="|x-x^0|&lt;\delta/2">|x-x^0|&lt;\delta/2</span>，遠區域分母 <span class="math-inline" data-tex="|x-y|^n\ge(\delta/2)^n">|x-y|^n\ge(\delta/2)^n</span>，面積有限，所以那部分由 <span class="math-inline" data-tex="C(r^2-|x|^2)">C(r^2-|x|^2)</span> 控制並趨近零。令 <span class="math-inline" data-tex="\eta\downarrow0">\eta\downarrow0</span>，便得到所需邊界值，並可用 <span class="math-inline" data-tex="g">g</span> 把 <span class="math-inline" data-tex="u">u</span> 連續延伸到閉球。</p>
+        <p>在球心，<span class="math-inline" data-tex="P_r(0,y)=1/(\sigma r^{n-1})">P_r(0,y)=1/(\sigma r^{n-1})</span>，球面上的每一小片面積享有同樣的權重。靠近牆時，遠處仍有權重，但它們加起來的分量趨近零。這正是邊界極限裡那個遠區域估計。</p>
+      </div>
+    </section>
+    <section class="prose" id="next"><h2>如果我們連解的形狀都不知道呢？</h2><p>圓與平牆給了我們直接算出溫度的辦法。任意形狀的房間未必有這麼好算的核，卻還有一件事可以先問：滿足方程的溫度分布，會不會是整間房裡某個量最低的那一個？</p><a class="next-lesson" href="./energy-methods.html">接著讀：房間為什麼選擇最低能量？</a></section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2>
+      <nav aria-label="本篇路線"><a href="#corrector">修正基本解</a><a href="#representation">表示公式</a><a href="#symmetry">互易性</a><a href="#mirror">平面反射</a><a href="#half-poisson">半空間 Poisson 核</a><a href="#inversion">球面反演</a><a href="#ball-poisson">球的 Poisson 核</a></nav>
+      <p><a href="./rigidity.html">上一篇 · 調和函數的剛性</a><a href="./energy-methods.html">下一篇 · 能量法</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2.4，頁 32–40，Theorems 12–15。互動解析模型與省略處的驗證為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>
