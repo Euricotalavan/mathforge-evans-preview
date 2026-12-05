@@ -5,7 +5,7 @@ import {section, maximumField, maximumValues, chain} from '../heat-ball/model.js
 renderDocumentMath();
 const lab = id => plate(id, renderSegments);
 const fmt = x => texNumber(x, 5);
-const rect = (x, y, width, height, fill) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}"/>`;
+const rect = (x, y, width, height, fill) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}" fill-opacity=".58"/>`;
 const marker = (x, y, color, r = 4.6) => dot(x, y, r, `fill="${color}" stroke="var(--paper)" stroke-width="1.2"`);
 const timePlot = {left: 69, right: 485, top: 45, bottom: 241};
 

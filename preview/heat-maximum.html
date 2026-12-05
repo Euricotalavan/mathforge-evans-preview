@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>最高溫為什麼只能往過去追？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-xaWB/NgJOLoYtFK1+rzoiH2DO/WymvAglwDX1bn81TE=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-jBOM/d7TiPzIAe2eRrs4uVVvKAQo7tkHjz09hta9aA4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -258,7 +258,7 @@ import {section, maximumField, maximumValues, chain} from 'data:text/javascript;
 renderDocumentMath();
 const lab = id => plate(id, renderSegments);
 const fmt = x => texNumber(x, 5);
-const rect = (x, y, width, height, fill) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}"/>`;
+const rect = (x, y, width, height, fill) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}" fill-opacity=".58"/>`;
 const marker = (x, y, color, r = 4.6) => dot(x, y, r, `fill="${color}" stroke="var(--paper)" stroke-width="1.2"`);
 const timePlot = {left: 69, right: 485, top: 45, bottom: 241};
 

@@ -72,8 +72,8 @@
         \end{aligned}\]
         <p>若右側不是正的，連 \(\rho=0\) 都無法嚴格入選。記 \(A=r^2/(4\pi)\)，所以 \(0<\tau<A\)。在這段年齡裡，截面是半徑 \(R(\tau)=\sqrt{2n\tau\log(A/\tau)}\) 的 \(n\) 維球，體積為 \(\omega_n R(\tau)^n\)，其中 \(\omega_n\) 是單位空間球體積。截面球面上的核值都是 \(r^{-n}\)。</p>
         <p>向觀察點靠攏時，\(\tau\log(A/\tau)\to0\)，所以截面縮至頂點。向最早端靠攏時，\(\log(A/\tau)\to0\)，截面也縮成一點，該點的核值正好等於門檻。作為幾何補充，微分 \(R^2\) 得 \(2n(\log(A/\tau)-1)\)，最寬的截面落在 \(\tau=A/e\)。</p>
-        <p>把 \(r\) 乘 \(\lambda\)，在相同的 \(\tau/A\) 上，截面半徑變 \(\lambda\) 倍，時間深度變 \(\lambda^2\) 倍。整體來說，熱核滿足 \(\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)\)，所以以觀察點為原點時，</p>
-        \[E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.\]
+        <p>把 \(r\) 乘 \(\lambda\)，在相同的 \(\tau/A\) 上，截面半徑變 \(\lambda\) 倍，時間深度變 \(\lambda^2\) 倍。整體來說，熱核滿足 \(\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)\)。以觀察點為原點時，簡記 \(E_r=E(0,0;r)\)，就有</p>
+        \[E_r=\{(rY,r^2S):(Y,S)\in E_1\}.\]
         <p>頂點之後的時間，核的時間引數為負，這個解釋自然只選到過去。<a href="@lesson:heat@#far">熱核的遠方溫度計</a>也提醒我們，任意正的時間差與有限距離都對應正的讀數。熱球之外仍有影響，只是低於目前選的門檻。</p>
       </div>
     </section>
@@ -101,9 +101,9 @@
       <div class="prose">
         <h2>為什麼改了尺度，答案仍然一樣？</h2>
         <h3>Theorem 3 · 熱方程的平均值公式</h3>
-        <p>設 \(U\subset\mathbb R^n\) 為有界開集，\(T>0\)，\(U_T=U\times(0,T]\)。若 \(u\in C^2_1(U_T)\) 滿足 \(u_t-\Delta u=0\)，則對每個 \(E(x,t;r)\subset U_T\)，</p>
+        <p>設 \(U\subset\mathbb R^n\) 為有界開集，\(T>0\)，\(U_T=U\times(0,T]\)。若 \(u\in C^2_1(U_T)\) 滿足 \(u_t-\Delta u=0\)，則對每個 \(E=E(x,t;r)\subset U_T\)，</p>
         \[\begin{aligned}
-        u(x,t)&=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        u(x,t)&=\frac1{4r^n}\iint_E u(y,s)W(y,s)\,dy\,ds,\\
         W(y,s)&=\frac{|y-x|^2}{(t-s)^2}.
         \end{aligned}\]
         <p>這裡 \(C^2_1\) 指空間到二階、時間到一階的導數連續，頂面使用由較早時間取得的導數。時空柱的完整邊界定義在<a href="@lesson:heat-maximum@#boundary">下篇</a>。以下跟著原書做尺度微分，再補足截斷與正規化。</p>
@@ -149,12 +149,10 @@
         \end{aligned}\]
         <p>其中 \(4F\psi_s\) 的最後一項是 \(-F|y|^2/s^2\)，剛好消去 \(A_r\)。再用 \(u_s=\Delta_yu\)，將 \(-4n\Delta_yu\,\psi\) 在空間分部積分一次，留下 \(4nD_yu\cdot D_y\psi=2nF/s\)，與另一項相消。這一步同樣可在 \(E_r^\epsilon\) 上作，空間邊界項為零。於是 \(\phi'(r)=0\)。</p>
         <p><strong>算出總權重，再縮回中心。</strong>原書省略了下列正規化的計算。令 \(a=n/2\)。極座標給出 \(\int_{|y|<R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)\)。使用 \(\tau=Ae^{-v}\) 以及 \(R^2=2n\tau v\)，可得</p>
-        \[\begin{aligned}
-        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
-        &=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
-        C_n&=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
-             =\frac{a^{a+2}}{\Gamma(a+2)} .
-        \end{aligned}\]
+        \[\frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+          =C_n\int_0^\infty v^{a+1}e^{-av}\,dv.\]
+        \[C_n=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+               =\frac{a^{a+2}}{\Gamma(a+2)}.\]
         <p>最後一個等號用 \(\omega_n=\pi^a/\Gamma(a+1)\)。再令 \(w=av\)，積分就是 \(\Gamma(a+2)/a^{a+2}\)，所以總權重確為 \(1\)，同時證明了尺度微分所用的可積性。普通平均的時間密度以 \(v^a e^{-(a+1)v}\) 歸一化；加權平均則以 \(v^{a+1}e^{-av}\) 歸一化。兩種密度的差別就藏在截面徑向權重裡。</p>
         <p>\(E_r\) 縮向頂點時，\(u\) 在其上的值一致趨近 \(u(0,0)\)。因為權重非負且總量固定，\(\phi(r)\to4u(0,0)\)。既然 \(\phi\) 恆定，這就給出公式。</p>
         <p>對原本的 \(C^2_1\) 解，依 Evans 提示先做光滑化。閉熱球在空間與初始底面留有正距離；若頂點位於 \(t=T\)，取只採用較早時間平移的光滑核。平移量足夠小時，所有被取樣的點都還在 \(U_T\)，卷積與 \(L=\partial_t-\Delta_y\) 交換，因此近似函數仍解熱方程。可選擇時間平移支撐在 \((\delta/2,\delta)\)，使近似函數在頂面也有平滑延伸。令 \(\delta\downarrow0\)，原解在閉熱球上一致恢復，利用有限的總權重就能把平均公式傳回原解。</p>

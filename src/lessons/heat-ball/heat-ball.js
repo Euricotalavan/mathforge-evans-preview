@@ -4,7 +4,7 @@ import {depth, section, logThresholdRatio, profile, snapshot, heatMeans} from '.
 
 renderDocumentMath();
 const lab = id => plate(id, renderSegments);
-const fmt = (value, digits = 5) => texNumber(value, digits);
+const fmt = (value, digits = 5) => texNumber(value, digits).replace(/e([+-]?\d+)$/, (_, n) => String.raw`\times10^{${Number(n)}}`);
 const small = value => Math.abs(value) < .01 && value !== 0 ? value.toExponential(1) : show(value);
 const ticks = values => values.map(value => [value, show(value)]);
 const dotAt = ([x, y], color) => dot(x, y, 4.6, `fill="${color}" stroke="var(--paper)" stroke-width="1.4"`);
@@ -172,6 +172,7 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
   const heading = {original: '原熱球 E(r)', fixed: '變數代換後 · 單位熱球', cut: '保留切平面以下的區域', psi: 'ψ 的等值線'};
   f.watch(() => {
     const r = f.number('r'), e = f.number('e'), mode = f.control('mode').value;
+    f.control('e').disabled = mode !== 'cut';
     const active = mode === 'fixed' ? 1 : r, A = depth(active), cut = mode === 'cut' ? e : 0;
     const x = lin(-.67, .67, 64, 467), s = lin(-.49, .035, 206, 40), map = (dx, age) => [x(dx), s(-age)];
     const bounds = [64, 467, 40, 206];

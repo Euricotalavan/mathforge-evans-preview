@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如果時間也有形狀呢？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-mLeDHACkffI6rSlNgDXlchOcOAh6iuV+hpxIhqBt+Ew=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iNgLgvx27j1Gjc6oUE1aSe9jnGxf4EVOSMiK0z5WFZY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -264,7 +264,7 @@ import {depth, section, logThresholdRatio, profile, snapshot, heatMeans} from 'd
 
 renderDocumentMath();
 const lab = id => plate(id, renderSegments);
-const fmt = (value, digits = 5) => texNumber(value, digits);
+const fmt = (value, digits = 5) => texNumber(value, digits).replace(/e([+-]?\d+)$/, (_, n) => String.raw`\times10^{${Number(n)}}`);
 const small = value => Math.abs(value) < .01 && value !== 0 ? value.toExponential(1) : show(value);
 const ticks = values => values.map(value => [value, show(value)]);
 const dotAt = ([x, y], color) => dot(x, y, 4.6, `fill="${color}" stroke="var(--paper)" stroke-width="1.4"`);
@@ -432,6 +432,7 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
   const heading = {original: '原熱球 E(r)', fixed: '變數代換後 · 單位熱球', cut: '保留切平面以下的區域', psi: 'ψ 的等值線'};
   f.watch(() => {
     const r = f.number('r'), e = f.number('e'), mode = f.control('mode').value;
+    f.control('e').disabled = mode !== 'cut';
     const active = mode === 'fixed' ? 1 : r, A = depth(active), cut = mode === 'cut' ? e : 0;
     const x = lin(-.67, .67, 64, 467), s = lin(-.49, .035, 206, 40), map = (dx, age) => [x(dx), s(-age)];
     const bounds = [64, 467, 40, 206];
@@ -553,8 +554,8 @@ SOFTWARE.
         \end{aligned}</div>
         <p>若右側不是正的，連 <span class="math-inline" data-tex="\rho=0">\rho=0</span> 都無法嚴格入選。記 <span class="math-inline" data-tex="A=r^2/(4\pi)">A=r^2/(4\pi)</span>，所以 <span class="math-inline" data-tex="0&lt;\tau&lt;A">0&lt;\tau&lt;A</span>。在這段年齡裡，截面是半徑 <span class="math-inline" data-tex="R(\tau)=\sqrt{2n\tau\log(A/\tau)}">R(\tau)=\sqrt{2n\tau\log(A/\tau)}</span> 的 <span class="math-inline" data-tex="n">n</span> 維球，體積為 <span class="math-inline" data-tex="\omega_n R(\tau)^n">\omega_n R(\tau)^n</span>，其中 <span class="math-inline" data-tex="\omega_n">\omega_n</span> 是單位空間球體積。截面球面上的核值都是 <span class="math-inline" data-tex="r^{-n}">r^{-n}</span>。</p>
         <p>向觀察點靠攏時，<span class="math-inline" data-tex="\tau\log(A/\tau)\to0">\tau\log(A/\tau)\to0</span>，所以截面縮至頂點。向最早端靠攏時，<span class="math-inline" data-tex="\log(A/\tau)\to0">\log(A/\tau)\to0</span>，截面也縮成一點，該點的核值正好等於門檻。作為幾何補充，微分 <span class="math-inline" data-tex="R^2">R^2</span> 得 <span class="math-inline" data-tex="2n(\log(A/\tau)-1)">2n(\log(A/\tau)-1)</span>，最寬的截面落在 <span class="math-inline" data-tex="\tau=A/e">\tau=A/e</span>。</p>
-        <p>把 <span class="math-inline" data-tex="r">r</span> 乘 <span class="math-inline" data-tex="\lambda">\lambda</span>，在相同的 <span class="math-inline" data-tex="\tau/A">\tau/A</span> 上，截面半徑變 <span class="math-inline" data-tex="\lambda">\lambda</span> 倍，時間深度變 <span class="math-inline" data-tex="\lambda^2">\lambda^2</span> 倍。整體來說，熱核滿足 <span class="math-inline" data-tex="\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)">\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)</span>，所以以觀察點為原點時，</p>
-        <div class="math-block" data-tex="E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.">E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.</div>
+        <p>把 <span class="math-inline" data-tex="r">r</span> 乘 <span class="math-inline" data-tex="\lambda">\lambda</span>，在相同的 <span class="math-inline" data-tex="\tau/A">\tau/A</span> 上，截面半徑變 <span class="math-inline" data-tex="\lambda">\lambda</span> 倍，時間深度變 <span class="math-inline" data-tex="\lambda^2">\lambda^2</span> 倍。整體來說，熱核滿足 <span class="math-inline" data-tex="\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)">\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)</span>。以觀察點為原點時，簡記 <span class="math-inline" data-tex="E_r=E(0,0;r)">E_r=E(0,0;r)</span>，就有</p>
+        <div class="math-block" data-tex="E_r=\{(rY,r^2S):(Y,S)\in E_1\}.">E_r=\{(rY,r^2S):(Y,S)\in E_1\}.</div>
         <p>頂點之後的時間，核的時間引數為負，這個解釋自然只選到過去。<a href="./heat.html#far">熱核的遠方溫度計</a>也提醒我們，任意正的時間差與有限距離都對應正的讀數。熱球之外仍有影響，只是低於目前選的門檻。</p>
       </div>
     </section>
@@ -582,12 +583,12 @@ SOFTWARE.
       <div class="prose">
         <h2>為什麼改了尺度，答案仍然一樣？</h2>
         <h3>Theorem 3 · 熱方程的平均值公式</h3>
-        <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，<span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>，則對每個 <span class="math-inline" data-tex="E(x,t;r)\subset U_T">E(x,t;r)\subset U_T</span>，</p>
+        <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，<span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>，則對每個 <span class="math-inline" data-tex="E=E(x,t;r)\subset U_T">E=E(x,t;r)\subset U_T</span>，</p>
         <div class="math-block" data-tex="\begin{aligned}
-        u(x,t)&amp;=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        u(x,t)&amp;=\frac1{4r^n}\iint_E u(y,s)W(y,s)\,dy\,ds,\\
         W(y,s)&amp;=\frac{|y-x|^2}{(t-s)^2}.
         \end{aligned}">\begin{aligned}
-        u(x,t)&amp;=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        u(x,t)&amp;=\frac1{4r^n}\iint_E u(y,s)W(y,s)\,dy\,ds,\\
         W(y,s)&amp;=\frac{|y-x|^2}{(t-s)^2}.
         \end{aligned}</div>
         <p>這裡 <span class="math-inline" data-tex="C^2_1">C^2_1</span> 指空間到二階、時間到一階的導數連續，頂面使用由較早時間取得的導數。時空柱的完整邊界定義在<a href="./heat-maximum.html#boundary">下篇</a>。以下跟著原書做尺度微分，再補足截斷與正規化。</p>
@@ -651,17 +652,12 @@ SOFTWARE.
         \end{aligned}</div>
         <p>其中 <span class="math-inline" data-tex="4F\psi_s">4F\psi_s</span> 的最後一項是 <span class="math-inline" data-tex="-F|y|^2/s^2">-F|y|^2/s^2</span>，剛好消去 <span class="math-inline" data-tex="A_r">A_r</span>。再用 <span class="math-inline" data-tex="u_s=\Delta_yu">u_s=\Delta_yu</span>，將 <span class="math-inline" data-tex="-4n\Delta_yu\,\psi">-4n\Delta_yu\,\psi</span> 在空間分部積分一次，留下 <span class="math-inline" data-tex="4nD_yu\cdot D_y\psi=2nF/s">4nD_yu\cdot D_y\psi=2nF/s</span>，與另一項相消。這一步同樣可在 <span class="math-inline" data-tex="E_r^\epsilon">E_r^\epsilon</span> 上作，空間邊界項為零。於是 <span class="math-inline" data-tex="\phi'(r)=0">\phi'(r)=0</span>。</p>
         <p><strong>算出總權重，再縮回中心。</strong>原書省略了下列正規化的計算。令 <span class="math-inline" data-tex="a=n/2">a=n/2</span>。極座標給出 <span class="math-inline" data-tex="\int_{|y|&lt;R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)">\int_{|y|&lt;R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)</span>。使用 <span class="math-inline" data-tex="\tau=Ae^{-v}">\tau=Ae^{-v}</span> 以及 <span class="math-inline" data-tex="R^2=2n\tau v">R^2=2n\tau v</span>，可得</p>
-        <div class="math-block" data-tex="\begin{aligned}
-        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
-        &amp;=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
-        C_n&amp;=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
-             =\frac{a^{a+2}}{\Gamma(a+2)} .
-        \end{aligned}">\begin{aligned}
-        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
-        &amp;=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
-        C_n&amp;=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
-             =\frac{a^{a+2}}{\Gamma(a+2)} .
-        \end{aligned}</div>
+        <div class="math-block" data-tex="\frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+          =C_n\int_0^\infty v^{a+1}e^{-av}\,dv.">\frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+          =C_n\int_0^\infty v^{a+1}e^{-av}\,dv.</div>
+        <div class="math-block" data-tex="C_n=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+               =\frac{a^{a+2}}{\Gamma(a+2)}.">C_n=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+               =\frac{a^{a+2}}{\Gamma(a+2)}.</div>
         <p>最後一個等號用 <span class="math-inline" data-tex="\omega_n=\pi^a/\Gamma(a+1)">\omega_n=\pi^a/\Gamma(a+1)</span>。再令 <span class="math-inline" data-tex="w=av">w=av</span>，積分就是 <span class="math-inline" data-tex="\Gamma(a+2)/a^{a+2}">\Gamma(a+2)/a^{a+2}</span>，所以總權重確為 <span class="math-inline" data-tex="1">1</span>，同時證明了尺度微分所用的可積性。普通平均的時間密度以 <span class="math-inline" data-tex="v^a e^{-(a+1)v}">v^a e^{-(a+1)v}</span> 歸一化；加權平均則以 <span class="math-inline" data-tex="v^{a+1}e^{-av}">v^{a+1}e^{-av}</span> 歸一化。兩種密度的差別就藏在截面徑向權重裡。</p>
         <p><span class="math-inline" data-tex="E_r">E_r</span> 縮向頂點時，<span class="math-inline" data-tex="u">u</span> 在其上的值一致趨近 <span class="math-inline" data-tex="u(0,0)">u(0,0)</span>。因為權重非負且總量固定，<span class="math-inline" data-tex="\phi(r)\to4u(0,0)">\phi(r)\to4u(0,0)</span>。既然 <span class="math-inline" data-tex="\phi">\phi</span> 恆定，這就給出公式。</p>
         <p>對原本的 <span class="math-inline" data-tex="C^2_1">C^2_1</span> 解，依 Evans 提示先做光滑化。閉熱球在空間與初始底面留有正距離；若頂點位於 <span class="math-inline" data-tex="t=T">t=T</span>，取只採用較早時間平移的光滑核。平移量足夠小時，所有被取樣的點都還在 <span class="math-inline" data-tex="U_T">U_T</span>，卷積與 <span class="math-inline" data-tex="L=\partial_t-\Delta_y">L=\partial_t-\Delta_y</span> 交換，因此近似函數仍解熱方程。可選擇時間平移支撐在 <span class="math-inline" data-tex="(\delta/2,\delta)">(\delta/2,\delta)</span>，使近似函數在頂面也有平滑延伸。令 <span class="math-inline" data-tex="\delta\downarrow0">\delta\downarrow0</span>，原解在閉熱球上一致恢復，利用有限的總權重就能把平均公式傳回原解。</p>
