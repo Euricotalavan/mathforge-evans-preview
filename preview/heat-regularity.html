@@ -492,7 +492,13 @@ SOFTWARE.
         <h3>Theorem 8 · 光滑性</h3>
         <p>若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 且 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span> 於 <span class="math-inline" data-tex="U_T">U_T</span>，則 <span class="math-inline" data-tex="u\in C^\infty(U_T)">u\in C^\infty(U_T)</span>。結論是局部的，包含頂面由較早時間取得的導數；即使初始底面或側邊界的資料粗糙，也仍然成立於 <span class="math-inline" data-tex="U_T">U_T</span>。</p>
         <p>依 Evans 的記號，<span class="math-inline" data-tex="C(x,t;r)=\overline B(x,r)\times[t-r^2,t]">C(x,t;r)=\overline B(x,r)\times[t-r^2,t]</span>。固定 <span class="math-inline" data-tex="(x_0,t_0)\in U_T">(x_0,t_0)\in U_T</span>，取 <span class="math-inline" data-tex="r&gt;0">r&gt;0</span> 夠小使閉柱 <span class="math-inline" data-tex="C=C(x_0,t_0;r)\subset U_T">C=C(x_0,t_0;r)\subset U_T</span>。再取同心同頂的兩個柱體</p>
-        <div class="math-block" data-tex="C'=C(x_0,t_0;3r/4),\qquad C''=C(x_0,t_0;r/2).">C'=C(x_0,t_0;3r/4),\qquad C''=C(x_0,t_0;r/2).</div>
+        <div class="math-block" data-tex="\begin{aligned}
+          C' &amp;= C(x_0,t_0;3r/4),\\
+          C''&amp;= C(x_0,t_0;r/2).
+        \end{aligned}">\begin{aligned}
+          C' &amp;= C(x_0,t_0;3r/4),\\
+          C''&amp;= C(x_0,t_0;r/2).
+        \end{aligned}</div>
         <p>選平滑的 <span class="math-inline" data-tex="0\le\zeta\le1">0\le\zeta\le1</span>，在 <span class="math-inline" data-tex="C'">C'</span> 上恆為 <span class="math-inline" data-tex="1">1</span>，在 <span class="math-inline" data-tex="C">C</span> 的拋物邊界附近恆為零。在 <span class="math-inline" data-tex="\mathbb R^n\times[0,t_0]">\mathbb R^n\times[0,t_0]</span> 的 <span class="math-inline" data-tex="C">C</span> 外補零，頂面毋須裁掉。可用一個空間平頂函數和一個時間平頂函數的乘積達成。把半徑 <span class="math-inline" data-tex="r">r</span> 的柱體畫成高 <span class="math-inline" data-tex="r^2">r^2</span> 的框，正是為了讓每次放縮都跟熱方程一致。</p>
         <p>先按原書暫假設 <span class="math-inline" data-tex="u">u</span> 光滑。補零後 <span class="math-inline" data-tex="v=\zeta u">v=\zeta u</span> 在全空間有界，初值為零，且</p>
         <div class="math-block" data-tex="\tilde f=v_t-\Delta v

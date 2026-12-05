@@ -538,11 +538,8 @@ SOFTWARE.
                     e^{-1/(8t^2)}.</div>
         <p>這也證明 <span class="math-inline" data-tex="h">h</span> 與它在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 的各階導數都以快過任意 <span class="math-inline" data-tex="t">t</span> 冪次的方式趨零；逐階用差商接到 <span class="math-inline" data-tex="t\le0">t\le0</span> 的零函數，得到 <span class="math-inline" data-tex="h">h</span> 光滑而在零點所有導數均為零。</p>
         <p>現在固定空間半徑 <span class="math-inline" data-tex="L\ge1">L\ge1</span>，以及任意空間與時間微分階數 <span class="math-inline" data-tex="j,\ell">j,\ell</span>。對 <span class="math-inline" data-tex="2k\ge j">2k\ge j</span>，逐項微分所得到的候選項在 <span class="math-inline" data-tex="|x|\le L">|x|\le L</span> 可由以下量控制。</p>
-        <div class="math-block" data-tex="e^{-1/(8t^2)}
-          \frac{C^{k+\ell+1}(k+\ell)!\,(k+\ell+1)^{(k+\ell)/2}L^{2k-j}}
-               {(2k-j)!}.">e^{-1/(8t^2)}
-          \frac{C^{k+\ell+1}(k+\ell)!\,(k+\ell+1)^{(k+\ell)/2}L^{2k-j}}
-               {(2k-j)!}.</div>
+        <p>記 <span class="math-inline" data-tex="\mathcal M_m=C^{m+1}m!(m+1)^{m/2}">\mathcal M_m=C^{m+1}m!(m+1)^{m/2}</span>，將估計寫成</p>
+        <div class="math-block" data-tex="e^{-1/(8t^2)}\frac{\mathcal M_{k+\ell}L^{2k-j}}{(2k-j)!}.">e^{-1/(8t^2)}\frac{\mathcal M_{k+\ell}L^{2k-j}}{(2k-j)!}.</div>
         <p>Stirling 公式顯示，分數的第 <span class="math-inline" data-tex="k">k</span> 次方根是 <span class="math-inline" data-tex="O(k^{-1/2})">O(k^{-1/2})</span>，常數可依賴固定的 <span class="math-inline" data-tex="L,j,\ell">L,j,\ell</span>。理由是分子兩個階乘型因子的對數主項合計 <span class="math-inline" data-tex="\tfrac32 k\log k">\tfrac32 k\log k</span>，分母是 <span class="math-inline" data-tex="2k\log k">2k\log k</span>。因此每個這類級數都在時空緊集一致收斂，並能在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 合法逐項微分。保留的共同指數因子使得所有導數和原函數都在 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 時於有界空間區域一致趨零。以同樣的差商論證延伸為 <span class="math-inline" data-tex="t\le0">t\le0</span> 的零，即得到跨越初始時刻的光滑函數。</p>
         <p>對級數作兩次空間微分，從 <span class="math-inline" data-tex="k=1">k=1</span> 開始，再把索引向前移一格，得到與一次時間微分一樣的項，故 <span class="math-inline" data-tex="u_t=u_{xx}">u_t=u_{xx}</span>。初值是零，但 <span class="math-inline" data-tex="u(0,t)=h(t)&gt;0">u(0,t)=h(t)&gt;0</span> 對所有 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 成立。高維時可只讓它依賴第一個空間座標。它和任意非零倍數都是非平凡解。由定理 7，這個解必定超出任何一組在整段時間成立的雙側 Gaussian 型成長估計。</p>
         <p>Evans 把零溫稱為物理上合宜的答案，指出還需要條件選出它。書中也預告在第 3、10、11 章，Hamilton–Jacobi 方程與守恆律也會遇到需要額外準則的情況。</p>
