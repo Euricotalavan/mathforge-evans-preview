@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="跟著一團染料漂流，親手找出傳輸方程的特徵線與解公式。">
+  <title>站在正確的地方，時間就停止了。｜MathForge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./river.css">
+  <script type="module" src="./river.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到教材</a>
+  <header class="masthead">
+    <a href="https://mathforge-evans-preview.eurico303.chatgpt.site/" class="brand">MathForge</a>
+    <span>偏微分方程 · 傳輸方程</span>
+    <a href="#contents" class="contents-link">本篇目錄</a>
+  </header>
+  <main id="lesson">
+    <article>
+      <header class="opening prose">
+        <p class="reference">Evans §2.1 · Transport Equation</p>
+        <h1>站在正確的地方，<br>時間就停止了。</h1>
+        <p>想像河裡住著一種會測量染料濃度的小生物。牠順著水漂，從出生到死亡，身邊的染料都一樣濃。你站在碼頭上，卻眼看著河水先變深，再慢慢褪色。</p>
+        <p>同一團染料，怎麼會有兩種說法？先拉一下時間尺，看看誰的讀數會變。</p>
+      </header>
+
+      <section id="observers" aria-labelledby="observers-title">
+        <h2 class="prose" id="observers-title">兩個觀察者的世界</h2>
+        <figure class="experiment" id="observers-lab" aria-labelledby="observers-title">
+          <div class="river-visual" data-drawing></div>
+          <dl class="readouts two" aria-label="兩位觀察者的讀數">
+            <div class="shore"><dt><span class="symbol square"></span>岸上 · 碼頭</dt><dd data-shore></dd><dd class="coordinate" data-shore-x></dd></div>
+            <div class="boat"><dt><span class="symbol circle"></span>順流 · 小船</dt><dd data-boat></dd><dd class="coordinate" data-boat-x></dd></div>
+          </dl>
+          <div class="controls">
+            <label for="river-time"><span>時間 <i>t</i> <output data-time for="river-time" aria-live="off"></output></span><input id="river-time" type="range" min="0" max="3" step="0.01" value="0.35"></label>
+            <label for="river-speed"><span>流速 <i>b</i> <output data-speed for="river-speed"></output></span><input id="river-speed" type="range" min="-2" max="2" step="0.1" value="1"></label>
+            <button type="button" data-play>播放</button>
+          </div>
+          <figcaption data-observer-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>把流速往左拉到負值，再看一次。染料會掉頭，小船還是和同一小塊水待在一起。碼頭則一直待在原地，讓不同的水從旁邊經過。圖上方的色帶和下方的曲線量的是同一個濃度。改流速時，整趟航行用新的固定速度重算。</p>
+          <p>用 <i>u</i>(<i>x</i>,<i>t</i>) 記下時間 <i>t</i>、位置 <i>x</i> 的濃度。站在岸上，你只改 <i>t</i>，量到的是 <i>u</i><sub>t</sub>。跟水走時，每過一點時間 <i>h</i>，位置也往前走 <i>bh</i>。如果 <i>u</i> 可微，這兩個改變要一起算。</p>
+          <math display="block" aria-label="沿著水流的變化率等於時間偏導加上速度與空間梯度的內積">
+            <mfrac><mi>d</mi><mrow><mi>d</mi><mi>h</mi></mrow></mfrac><mi>u</mi><mo>(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mi>b</mi><mo>,</mo><mi>t</mi><mo>+</mo><mi>h</mi><mo>)</mo><msub><mo>|</mo><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>t</mi></msub><mo>+</mo><mi>b</mi><mo>⋅</mo><msub><mi>∇</mi><mi>x</mi></msub><mi>u</mi><mo>.</mo>
+          </math>
+          <p>這就是沿時空向量 (<i>b</i>,1) 的方向導數，以時間作為步長。如果課本把方向向量規定成單位向量，就再除以 ‖(<i>b</i>,1)‖。在多維空間，<i>x</i> 和固定速度 <i>b</i> 都是 ℝ<sup><i>n</i></sup> 的向量，<span class="math-inline">∇<sub><i>x</i></sub><i>u</i></span> 只對空間微分。河流圖用的是一維，最後一項便寫成 <i>bu</i><sub><i>x</i></sub>。</p>
+          <p>小船量到的濃度沿路不變，所以這個方向上的導數等於零。這就是常係數傳輸方程 <span class="math-inline"><i>u</i><sub><i>t</i></sub> + <i>b</i> · ∇<sub><i>x</i></sub><i>u</i> = 0</span>。標題裡「停止」的，是跟水走時濃度計上的數字。</p>
+        </div>
+      </section>
+
+      <section id="trace" aria-labelledby="trace-title">
+        <div class="prose">
+          <h2 id="trace-title">沿著特徵線回到過去</h2>
+          <p>假如你只拍到了河流剛放入染料的那一刻，還能知道晚一點、下游某處有多濃嗎？在下圖點一個時空位置，順著亮起的線往下看。線的底端指出該去哪裡找最初那滴水。</p>
+        </div>
+        <figure class="experiment" id="trace-lab" aria-labelledby="trace-title">
+          <svg class="trace-plot" data-drawing viewBox="0 0 580 304" role="img" aria-label="橫軸位置、縱軸時間。平行特徵線上的初始濃度與當前濃度相同。"></svg>
+          <dl class="readouts two" aria-label="特徵線兩端的濃度">
+            <div class="shore"><dt><span class="symbol square"></span>回到起點</dt><dd data-initial></dd><dd class="coordinate" data-foot></dd></div>
+            <div class="boat"><dt><span class="symbol circle"></span>你選的點</dt><dd data-current></dd><dd class="coordinate" data-end></dd></div>
+          </dl>
+          <div class="controls">
+            <label for="trace-position"><span>選點位置 <i>x</i> <output data-position for="trace-position"></output></span><input id="trace-position" type="range" min="-4" max="4" step="0.05" value="1.5"></label>
+            <label for="trace-time"><span>選點時間 <i>t</i> <output data-time for="trace-time"></output></span><input id="trace-time" type="range" min="0" max="2.5" step="0.05" value="1"></label>
+          </div>
+          <figcaption data-trace-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>圖上的每條斜線都記錄一小塊水走過的時空位置。因為每一塊水的速度同樣是 <i>b</i>，這些線平行，恰好各在 <i>t</i> = 0 時碰到起跑線一次。我們稱它們為特徵線（characteristics）。</p>
+          <p>回到任意維度。給定固定向量 <i>b</i> 和初始濃度 <i>g</i>，我們要找一個古典解，使 <span class="math-inline"><i>u</i><sub><i>t</i></sub> + <i>b</i> · ∇<sub><i>x</i></sub><i>u</i> = 0</span> 在 ℝ<sup><i>n</i></sup> × (0,∞) 逐點成立，並且 <i>u</i>(<i>x</i>,0) = <i>g</i>(<i>x</i>)。先假設 <i>u</i> 在正時間是 <i>C</i><sup>1</sup>，並連續延伸到初始平面。</p>
+          <h3>為什麼答案只有一個？</h3>
+          <p>固定終點 (<i>x</i>,<i>t</i>)。在較早的時刻 <i>s</i>，那滴水的位置是 <i>X</i>(<i>s</i>) = <i>x</i> + (<i>s</i> − <i>t</i>)<i>b</i>。設 <i>z</i>(<i>s</i>) = <i>u</i>(<i>X</i>(<i>s</i>),<i>s</i>)。鏈鎖律給出 <span class="math-inline"><i>z</i>′(<i>s</i>) = (<i>u</i><sub><i>t</i></sub> + <i>b</i> · ∇<sub><i>x</i></sub><i>u</i>)(<i>X</i>(<i>s</i>),<i>s</i>) = 0</span>。因此 <i>z</i> 在正時間是常數，靠連續性可一路比到 <i>s</i> = 0。</p>
+          <math display="block" aria-label="u(x,t) 等於 u(x 減 tb,0)，等於 g(x 減 tb)">
+            <mi>u</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>)</mo><mo>.</mo>
+          </math>
+          <p>這個結論對每個終點都成立，任何古典解都得給出同一個答案。</p>
+          <h3>這個答案真的能代回去嗎？</h3>
+          <p>若 <i>g</i> ∈ <i>C</i><sup>1</sup>(ℝ<sup><i>n</i></sup>)，就把上式拿來定義 <i>u</i>。它是 <i>C</i><sup>1</sup>，而且 <span class="math-inline"><i>u</i><sub><i>t</i></sub> = −<i>b</i> · ∇<i>g</i>(<i>x</i> − <i>tb</i>)</span>、<span class="math-inline">∇<sub><i>x</i></sub><i>u</i> = ∇<i>g</i>(<i>x</i> − <i>tb</i>)</span>。代回方程剛好抵消，令 <i>t</i> = 0 也確實得到 <i>g</i>。這就證明了古典解的存在性。</p>
+        </div>
+      </section>
+
+      <section id="jump" aria-labelledby="jump-title">
+        <div class="prose">
+          <h2 id="jump-title">染料有一條切得很齊的邊</h2>
+          <p>現在換一種放染料的方法。只在 −1 ≤ <i>x</i> ≤ 1 這一段倒入染料，段內濃度是 1，段外是 0。把時間往前拉，看看那條邊有沒有被水抹平。</p>
+        </div>
+        <figure class="experiment" id="jump-lab" aria-labelledby="jump-title">
+          <div data-drawing></div>
+          <div class="controls">
+            <label for="jump-time"><span>階梯前進時間 <i>t</i> <output data-time for="jump-time"></output></span><input id="jump-time" type="range" min="0" max="3" step="0.05" value="1"></label>
+          </div>
+          <figcaption data-jump-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>兩條邊和染料一起走，銳利得跟剛放進河裡時一樣。用 <i>g</i>(<i>x</i> − <i>t</i>) 平移，就能準確說出哪裡有染料。可是在邊上，往左一點和往右一點會讀到不同濃度。函數在那裡連連續都做不到，<i>u</i><sub><i>x</i></sub> 當然也無法逐點定義。更一般地，沿特徵線的唯一性論證只需初始面的連續延伸。若 <i>g</i> 連續但非 <i>C</i><sup>1</sup>，任何古典解仍只能是它的平移，所以平移也無法變成 <i>C</i><sup>1</sup>。對圖中的跳躍初值，連這種連續延伸都做不到。</p>
+          <p>物理圖像仍然明確，於是我們需要一種允許跳躍的「解」。弱解（weak solution）把方程改寫成積分等式，讓可微性落在用來測量的光滑測試函數上。這個階梯的傳輸可以通過積分檢驗。沿跳躍邊界本身把值約定為 0 或 1，積分結果都一樣。等到第三章遇見會自己長出跳躍的方程，這個想法就派上用場了。</p>
+        </div>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-title">
+        <div class="prose">
+          <h2 id="sources-title">如果沿路有人倒染料呢？</h2>
+          <p>讓小船順水經過兩個染料源。把時間停在兩處源之間，看看新增的濃度還會不會上升。再把源項強度調到零，看看哪筆數字還留著。</p>
+        </div>
+        <figure class="experiment" id="source-lab" aria-labelledby="sources-title">
+          <div data-drawing></div>
+          <dl class="readouts three" aria-label="船邊的濃度與累積量">
+            <div><dt>出發時已有</dt><dd data-initial></dd></div>
+            <div class="shore"><dt>沿途新增</dt><dd data-added></dd></div>
+            <div class="boat"><dt>當前濃度</dt><dd data-total></dd></div>
+          </dl>
+          <div class="controls">
+            <label for="source-time"><span>航行時間 <i>t</i> <output data-time for="source-time"></output></span><input id="source-time" type="range" min="0" max="5" step="0.01" value="1.65"></label>
+            <label for="source-strength"><span>源項強度 <i>A</i> <output data-strength for="source-strength"></output></span><input id="source-strength" type="range" min="0" max="2" step="0.05" value="1"></label>
+          </div>
+          <figcaption data-source-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>圖的下半部以航行時間為橫軸，上半部以位置為橫軸。船在 <i>s</i> 時的位置是 −1 + <i>s</i>，所以它在 <i>s</i> = 1 進入第一段染料源，再於 <i>s</i> = 3 進入第二段。曲線高度是當時的新增速率，已染色的面積是已加進的濃度。</p>
+          <p>實驗取 <i>b</i> = 1，<i>g</i>(<i>x</i>) = exp(−<i>x</i><sup>2</sup>)。第一段源項形狀 <i>q</i>(<i>x</i>) 在 0 &lt; <i>x</i> &lt; 1 時等於 16<i>x</i><sup>2</sup>(1 − <i>x</i>)<sup>2</sup>，其餘位置為零。第二段往右移 2，強度是第一段的 0.6 倍，所以圖中 <i>f</i>(<i>x</i>,<i>s</i>) = <i>A</i>[<i>q</i>(<i>x</i>) + 0.6<i>q</i>(<i>x</i> − 2)]。</p>
+          <h3>讓方程替小船記帳</h3>
+          <p>把新增速率記作 <i>f</i>(<i>x</i>,<i>t</i>)，方程變成 <span class="math-inline"><i>u</i><sub><i>t</i></sub> + <i>b</i> · ∇<sub><i>x</i></sub><i>u</i> = <i>f</i></span>，初始值仍是 <i>g</i>。沿著通往終點 (<i>x</i>,<i>t</i>) 的同一條特徵線，鏈鎖律現在給出 <i>z</i>′(<i>s</i>) = <i>f</i>(<i>x</i> + (<i>s</i> − <i>t</i>)<i>b</i>,<i>s</i>)。用微積分基本定理把每一小段增加的濃度從 0 加到 <i>t</i>，便得到</p>
+          <math display="block" aria-label="當前濃度等於初始濃度加上從零到 t 沿特徵線的源項積分">
+            <mi>u</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>)</mo><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo>)</mo><mi>b</mi><mo>,</mo><mi>s</mi><mo>)</mo><mi>d</mi><mi>s</mi><mo>.</mo>
+          </math>
+          <p>積分裡的空間位置隨 <i>s</i> 改變，因為船一路採樣。若留在終點 <i>x</i> 量一整趟，就會漏掉前面經過的染料源。每個古典解都得滿足這筆帳，所以若有解，便只有這一個。</p>
+          <h3>用出發位置驗算</h3>
+          <p>假設 <i>g</i> 是 <i>C</i><sup>1</sup>，且 <i>f</i> 與 ∇<sub><i>x</i></sub><i>f</i> 連續到 <i>t</i> = 0。令 <i>a</i> = <i>x</i> − <i>tb</i> 為出發位置，定義 <i>U</i>(<i>a</i>,<i>t</i>) = <i>g</i>(<i>a</i>) + ∫<sub>0</sub><sup><i>t</i></sup> <i>f</i>(<i>a</i> + <i>sb</i>,<i>s</i>) d<i>s</i>。空間導數可移入積分，固定 <i>a</i> 的時間導數由微積分基本定理給出 <i>U</i><sub><i>t</i></sub>(<i>a</i>,<i>t</i>) = <i>f</i>(<i>a</i> + <i>tb</i>,<i>t</i>)。所以 <i>U</i> 是 <i>C</i><sup>1</sup>。</p>
+          <p>現在令 <i>u</i>(<i>x</i>,<i>t</i>) = <i>U</i>(<i>x</i> − <i>tb</i>,<i>t</i>)。鏈鎖律給 <i>u</i><sub><i>t</i></sub> = <i>U</i><sub><i>t</i></sub> − <i>b</i> · ∇<sub><i>a</i></sub><i>U</i>，且 ∇<sub><i>x</i></sub><i>u</i> = ∇<sub><i>a</i></sub><i>U</i>，因此左式相加就是 <i>U</i><sub><i>t</i></sub> = <i>f</i>(<i>x</i>,<i>t</i>)。在 <i>t</i> = 0 時積分長度為零，初值也對上了。把 PDE 拉到特徵線上，變成一條只對時間微分的 ODE，就是特徵線法（method of characteristics）。</p>
+        </div>
+      </section>
+
+      <section id="collision" aria-labelledby="collision-title">
+        <div class="prose">
+          <h2 id="collision-title">後面的染料追上來了</h2>
+          <p>河流一直讓每滴水走得一樣快。現在想像濃度愈高，走得就愈快。左側較濃、右側較淡時，後面那滴水就有機會追上前面那滴。把時間滑過 1，看看兩條著色的線最後走到哪裡。</p>
+        </div>
+        <figure class="experiment" id="collision-lab" aria-labelledby="collision-title">
+          <div data-drawing></div>
+          <dl class="readouts two" aria-label="兩條特徵線的初始濃度與位置">
+            <div class="boat"><dt><span class="symbol circle"></span>後方出發</dt><dd data-back></dd><dd class="coordinate" data-back-speed></dd></div>
+            <div class="shore"><dt><span class="symbol square"></span>前方出發</dt><dd data-front></dd><dd class="coordinate" data-front-speed></dd></div>
+          </dl>
+          <div class="controls">
+            <label for="collision-time"><span>追趕時間 <i>t</i> <output data-time for="collision-time"></output></span><input id="collision-time" type="range" min="0" max="1.7" step="0.01" value="0.65"></label>
+            <button type="button" data-critical>跳到臨界時間</button>
+          </div>
+          <figcaption data-collision-status></figcaption>
+        </figure>
+        <div class="prose">
+          <p>把流速 <i>b</i> 換成 <i>u</i>，就是無黏性的 Burgers 方程 <span class="math-inline"><i>u</i><sub><i>t</i></sub> + <i>u u</i><sub><i>x</i></sub> = 0</span>。只要解還光滑，沿著滿足 <i>X</i>′(<i>t</i>) = <i>u</i>(<i>X</i>(<i>t</i>),<i>t</i>) 的路徑，鏈鎖律給出濃度導數為零。從 <i>a</i> 出發的濃度一直是 <i>g</i>(<i>a</i>)，這條路徑便是直線 <i>X</i>(<i>a</i>,<i>t</i>) = <i>a</i> + <i>tg</i>(<i>a</i>)。每條線都是直的，斜率可以不同。</p>
+          <p>圖中取 <i>g</i>(<i>a</i>) = 2 − tanh <i>a</i>。當 0 ≤ <i>t</i> &lt; 1，<span class="math-inline">∂<sub><i>a</i></sub><i>X</i> = 1 − <i>t</i> sech<sup>2</sup><i>a</i> &gt; 0</span>，且 <i>X</i> − <i>a</i> 有界。於是每個 <i>x</i> 都能唯一、光滑地回查到 <i>a</i>，由 <i>u</i>(<i>X</i>(<i>a</i>,<i>t</i>),<i>t</i>) = <i>g</i>(<i>a</i>) 得到古典解。在 <i>a</i> = 0，斜率 <i>u</i><sub><i>x</i></sub> = <i>g</i>′(0)/∂<sub><i>a</i></sub><i>X</i>(0,<i>t</i>) = −1/(1 − <i>t</i>)，所以 <i>t</i> ↑ 1 時梯度發散。這比圖上兩條特別標出的線相遇還早。</p>
+          <p><i>t</i> &gt; 1 時，<span class="math-inline">∂<sub><i>a</i></sub><i>X</i></span> 在原點為負、遠處為正。虛線只是繼續畫出公式指定的路徑。在交點，兩個出發位置給同一個 (<i>x</i>,<i>t</i>) 不同的濃度，這些虛線無法一起給出單值解。</p>
+          <p class="closing">當後面的染料追上前面的染料時，數學上究竟會發生什麼事？</p>
+        </div>
+      </section>
+    </article>
+
+    <footer class="prose foot" id="contents">
+      <nav aria-label="本篇目錄">
+        <h2>本篇目錄</h2>
+        <a href="#observers">兩個觀察者</a><a href="#trace">回到過去</a><a href="#jump">階梯初值</a><a href="#sources">沿途累積</a><a href="#collision">特徵線相撞</a>
+      </nav>
+      <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.1（第 17–19 頁）撰寫。篇末 Burgers 例子接續 §3.2 與 §3.4。</p>
+    </footer>
+  </main>
+</body>
+</html>

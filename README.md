@@ -17,6 +17,8 @@ npm run build
 
 用瀏覽器開啟 `dist/index.html`。建置後這是一個單檔網頁，離線可用，不需要啟動伺服器。
 
+傳輸方程教材位於 `src/lessons/river/`。執行 `node scripts/build-river.mjs`（Node.js 22.13 以上，無需安裝相依套件），就能開啟 `dist/river/index.html`，或用靜態伺服器瀏覽 `/river/`。本篇涵蓋 Evans §2.1 正文，最後用 Burgers 方程的特徵線相撞銜接 §3.2 與 §3.4。章末習題另計。
+
 ## 從哪裡開始讀程式
 
 `src/main.tsx` 組裝七組實驗；`src/demos/` 存放原始的 React/SVG 實驗元件、模型、CSS 和模型測試。先看模型，再看元件如何將數值畫成圖。
