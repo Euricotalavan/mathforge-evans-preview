@@ -124,7 +124,10 @@
           <h3>讓方程替小船記帳</h3>
           <p>把新增速率記作 <i>f</i>(<i>x</i>,<i>t</i>)，方程變成 <span class="math-inline"><i>u</i><sub><i>t</i></sub> + <i>b</i> · ∇<sub><i>x</i></sub><i>u</i> = <i>f</i></span>，初始值仍是 <i>g</i>。沿著通往終點 (<i>x</i>,<i>t</i>) 的同一條特徵線，鏈鎖律現在給出 <i>z</i>′(<i>s</i>) = <i>f</i>(<i>x</i> + (<i>s</i> − <i>t</i>)<i>b</i>,<i>s</i>)。用微積分基本定理把每一小段增加的濃度從 0 加到 <i>t</i>，便得到</p>
           <math display="block" aria-label="當前濃度等於初始濃度加上從零到 t 沿特徵線的源項積分">
-            <mi>u</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>)</mo><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo>)</mo><mi>b</mi><mo>,</mo><mi>s</mi><mo>)</mo><mi>d</mi><mi>s</mi><mo>.</mo>
+            <mtable columnalign="left">
+              <mtr><mtd><mi>u</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>t</mi><mi>b</mi><mo>)</mo></mtd></mtr>
+              <mtr><mtd><mspace width="2em"/><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>+</mo><mo>(</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo>)</mo><mi>b</mi><mo>,</mo><mi>s</mi><mo>)</mo><mi>d</mi><mi>s</mi><mo>.</mo></mtd></mtr>
+            </mtable>
           </math>
           <p>積分裡的空間位置隨 <i>s</i> 改變，因為船一路採樣。若留在終點 <i>x</i> 量一整趟，就會漏掉前面經過的染料源。每個古典解都得滿足這筆帳，所以若有解，便只有這一個。</p>
           <h3>用出發位置驗算</h3>
