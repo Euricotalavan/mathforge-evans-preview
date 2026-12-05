@@ -38,7 +38,7 @@ function xAxis(x, values, y, name) {
 function yGrid(y, values, name) {
   return values.map(value =>
     line(34, y(value), 549, y(value), 'class="grid"') +
-    label(26, y(value) + 5, number(value), 'class="tick" text-anchor="end"')
+    label(31, y(value) + 5, number(value), 'class="tick" text-anchor="end"')
   ).join('') + line(34, y(values[0]), 34, y(values.at(-1)), 'class="axis"') + label(34, y(values.at(-1)) - 13, name);
 }
 
