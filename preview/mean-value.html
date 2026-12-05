@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從一圈溫度計讀出中心，接著用平均值證明最大值原理、唯一性與光滑性。">
+  <title>知道一圈，就知道中心。｜MathForge</title>
+  <link rel="icon" href="data:,">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GInzuSaLAN2cbl2AKy+puRpfMUP4i+++fH8b0MsYsQY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); scroll-margin-top: 1.2rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: white; border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: #005143; }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .85rem; gap: .65rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.mv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1rem; align-items: center; }
+.mv-pair > svg { min-width: 0; }
+.experiment > [data-drawing] > svg.mv-single { max-width: 43rem; margin-inline: auto; }
+.mv-controls { margin-block: .55rem .25rem; align-items: start; }
+.mv-controls label { flex-basis: 10rem; }
+.mv-controls .mv-inactive { opacity: .65; }
+.mv-select { display: grid; gap: .18rem; font-size: .92rem; }
+.mv-select select { width: 100%; min-height: 2rem; border-radius: .25rem; border: 1px solid var(--track); color: var(--ink); background: var(--paper); font: inherit; }
+.mv-reveal { display: flex; gap: .5rem .9rem; flex-wrap: wrap; align-items: center; margin-block: .55rem; }
+.mv-reveal button { min-height: 2.6rem; padding: .35rem .7rem; border-radius: .25rem; border: 1px solid var(--boat); background: var(--boat); color: white; cursor: pointer; }
+.mv-reveal button:hover { background: #005143; }
+.mv-note, .mv-reveal span { margin: .32rem 0; color: var(--muted); font-size: .86rem; }
+.mv-pair svg .mv-label, .mv-single .mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-pair svg .mv-key, .mv-single .mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.preset-row button { background: transparent; border-color: var(--track); color: var(--boat); }
+.preset-row button:hover, .preset-row button[aria-pressed='true'] { background: var(--boat); color: white; }
+.experiment figcaption:empty { display: none; }
+@media (max-width: 530px) {
+  .mv-pair { grid-template-columns: 1fr; }
+  .mv-pair > svg { width: 100%; max-width: 25rem; margin: auto; }
+  .mv-controls label { flex-basis: 8rem; }
+  .mv-pair svg .mv-label { font-size: 15px; }
+  .readouts.three dd { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {roomValue, roomAverages, meanBalance, poissonCandidate, bump, smoothAbsolute, radialSmoothing} from 'data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIHJvb21WYWx1ZShjLCBhLCBiLCB4LCB5LCBoYXJtb25pYykgewogIHJldHVybiBjICsgKGhhcm1vbmljID8gYSAqIHggKyBiICogKHggKiB4IC0geSAqIHkpIDogYSAqICh4ICogeCArIHkgKiB5KSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiByb29tQXZlcmFnZXMoYywgYSwgciwgaGFybW9uaWMpIHsKICBjb25zdCBzaGlmdCA9IGhhcm1vbmljID8gMCA6IGEgKiByICogcjsKICByZXR1cm4ge2NlbnRlcjogYywgY2lyY2xlOiBjICsgc2hpZnQsIGRpc2s6IGMgKyBzaGlmdCAvIDJ9Owp9CgovLyB1ID0gMjAgKyAzeCArIDQoeMKy4oiSecKyKSArIHEoeMKyK3nCsikKZXhwb3J0IGZ1bmN0aW9uIG1lYW5CYWxhbmNlKHEsIHIpIHsKICByZXR1cm4gewogICAgbWVhbjogMjAgKyBxICogciAqIHIsCiAgICBkZXJpdmF0aXZlOiAyICogcSAqIHIsCiAgICBpbnRlZ3JhbDogNCAqIE1hdGguUEkgKiBxICogciAqIHIsCiAgICBub3JtYWw6IHRoZXRhID0+IDMgKiBNYXRoLmNvcyh0aGV0YSkgKyA4ICogciAqIE1hdGguY29zKDIgKiB0aGV0YSkgKyAyICogcSAqIHIsCiAgfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHBvaXNzb25DYW5kaWRhdGUoYSwgeCwgeSkgewogIGNvbnN0IGJ1bXAgPSAxIC0geCAqIHggLSB5ICogeTsKICBjb25zdCB1ID0gMjAgKyAzICogeCArIDIgKiBidW1wOwogIHJldHVybiB7dSwgdjogdSArIGEgKiBidW1wLCBkaWZmZXJlbmNlOiAtYSAqIGJ1bXAsIHJlc2lkdWFsOiA0ICogYX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBidW1wKHQpIHsKICByZXR1cm4gTWF0aC5hYnModCkgPCAxID8gTWF0aC5leHAoLTEgLyAoMSAtIHQgKiB0KSkgOiAwOwp9CgpleHBvcnQgY29uc3QgbWlkcG9pbnRDb3VudCA9IDgxOTI7CmNvbnN0IG1pZHBvaW50cyA9IEFycmF5LmZyb20oe2xlbmd0aDogbWlkcG9pbnRDb3VudH0sIChfLCBpKSA9PiAoaSArIC41KSAvIG1pZHBvaW50Q291bnQpOwpjb25zdCB3ZWlnaHRzID0gbWlkcG9pbnRzLm1hcChidW1wKTsKY29uc3Qgc3VtID0gd2VpZ2h0cy5yZWR1Y2UoKGFjYywgbmV4dCkgPT4gYWNjICsgbmV4dCwgMCk7CmNvbnN0IG1vbWVudDJEID0gd2VpZ2h0cy5yZWR1Y2UoKGFjYywgdywgaSkgPT4gYWNjICsgdyAqIG1pZHBvaW50c1tpXSAqKiAzLCAwKSAvCiAgd2VpZ2h0cy5yZWR1Y2UoKGFjYywgdywgaSkgPT4gYWNjICsgdyAqIG1pZHBvaW50c1tpXSwgMCk7CgpleHBvcnQgZnVuY3Rpb24gc21vb3RoQWJzb2x1dGUoeCwgZXBzaWxvbikgewogIGNvbnN0IGEgPSBNYXRoLmFicyh4KTsKICBpZiAoYSA+PSBlcHNpbG9uKSByZXR1cm4gYTsKICAvLyBDb21iaW5pbmcgdGhlIHR3byBzeW1tZXRyaWMgc2FtcGxlcyBnaXZlcyBtYXgofHh8LCBlcHNpbG9uKnQpLgogIHJldHVybiB3ZWlnaHRzLnJlZHVjZSgoYWNjLCB3LCBpKSA9PiBhY2MgKyB3ICogTWF0aC5tYXgoYSwgZXBzaWxvbiAqIG1pZHBvaW50c1tpXSksIDApIC8gc3VtOwp9CgpleHBvcnQgZnVuY3Rpb24gcmFkaWFsU21vb3RoaW5nKGVwc2lsb24pIHsKICByZXR1cm4ge2hhcm1vbmljOiAwLCBxdWFkcmF0aWM6IDQgKiBlcHNpbG9uICogZXBzaWxvbiAqIG1vbWVudDJEfTsKfQo=';
+
+const teal = '#006958', warm = '#a24c19', blue = '#285f9b', gray = '#7e9689', ink = '#172b28';
+const tau = 2 * Math.PI;
+const lin = (lo, hi, a, b) => x => a + (b - a) * (x - lo) / (hi - lo);
+const seq = (lo, hi, n) => Array.from({length: n + 1}, (_, i) => lo + (hi - lo) * i / n);
+const show = (value, digits = 2) => String(Number(value.toFixed(digits))).replace('-', '−');
+const tnum = value => texNumber(value, 3);
+const stroke = (color, width = 1) => `stroke="${color}" stroke-width="${width}"`;
+const line = (x, y, a, b, attrs = '') => `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" ${attrs}/>`;
+const dot = (x, y, r, attrs = '') => `<circle cx="${x}" cy="${y}" r="${r}" ${attrs}/>`;
+const text = (x, y, str, attrs = '') => `<text class="mv-label" x="${x}" y="${y}" ${attrs}>${str}</text>`;
+const title = (x, str) => `<text class="mv-key" x="${x}" y="24">${str}</text>`;
+const path = (points, attrs = '') => `<path class="plot-line" d="${points.map(([x,y], i) => (i ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2)).join(' ')}" ${attrs}/>`;
+const svg = (w, h, name, art) => `<svg class="${w > 400 ? 'mv-single' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}">${art}</svg>`;
+const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+const dashed = (color = gray) => stroke(color, 1.4) + ' stroke-dasharray="5 4"';
+
+function arrow(start, end, color) {
+  const [x, y] = end;
+  const a = Math.atan2(y - start[1], x - start[0]);
+  const back = [-.5, .5].map(d => [x - 6 * Math.cos(a + d), y - 6 * Math.sin(a + d)]);
+  return line(...start, ...end, stroke(color, 1.8)) + path([back[0], end, back[1]], stroke(color, 1.8));
+}
+
+function plate(id) {
+  const root = document.getElementById(id + '-lab');
+  const el = key => root.querySelector('[data-' + key + ']');
+  const control = key => document.getElementById(id + '-' + key);
+  return {
+    el, control, number: key => control(key).valueAsNumber,
+    draw(...diagrams) { el('drawing').innerHTML = diagrams.join(''); },
+    values(values) {
+      for (const [key, value] of Object.entries(values)) el(key).textContent = value;
+    },
+    math(...segments) { renderSegments(el('formula'), ...segments); },
+    watch(draw) {
+      for (const input of root.querySelectorAll('input, select')) input.addEventListener('input', draw);
+      draw();
+    },
+  };
+}
+
+// The graphs in paired plates share a compact geometry and stack on a phone.
+function graph({xDomain, yDomain, xticks, yticks, width = 360, height = 235, heading, curves, marks = [], extras}) {
+  const left = 48, right = width - 21, top = 45, bottom = height - 30;
+  const x = lin(...xDomain, left, right), y = lin(...yDomain, bottom, top);
+  let art = title(left, heading) + line(left, top, left, bottom, 'class="axis"') +
+    line(left, bottom, right, bottom, 'class="axis"');
+  for (const v of yticks) art += line(left, y(v), right, y(v), 'class="grid"') + text(left - 6, y(v) + 4, show(v), 'text-anchor="end"');
+  for (const [v, label] of xticks) art += line(x(v), bottom, x(v), bottom + 5, 'class="axis"') +
+    text(x(v), bottom + 21, label, 'text-anchor="middle"');
+  if (extras) art += extras(x, y, top, bottom);
+  for (const [fn, color, ghost] of curves) {
+    art += path(seq(...xDomain, 150).map(t => [x(t), y(fn(t))]), ghost ? dashed(color) : stroke(color, 2.6));
+  }
+  for (const [a, b, color] of marks) art += dot(x(a), y(b), 4.4, `fill="${color}" stroke="#faf9f3" stroke-width="1.4"`);
+  return svg(width, height, heading, art);
+}
+
+const heat = document.createElement('canvas');
+heat.width = heat.height = 136;
+const heatContext = heat.getContext('2d');
+const pixels = heatContext.createImageData(heat.width, heat.height);
+function thermalRaster(value) {
+  const cold = [63, 113, 170], middle = [249, 236, 184], hot = [174, 68, 38];
+  for (let j = 0; j < heat.height; j++) {
+    for (let i = 0; i < heat.width; i++) {
+      const x = 2 * (i + .5) / heat.width - 1, y = 1 - 2 * (j + .5) / heat.height;
+      const p = (j * heat.width + i) * 4, t = Math.min(1, Math.max(0, value(x, y) / 50));
+      const color = t < .5 ? cold : hot, weight = Math.abs(2 * t - 1);
+      for (let k = 0; k < 3; k++) pixels.data[p + k] = middle[k] + (color[k] - middle[k]) * weight;
+      pixels.data[p + 3] = 255;
+    }
+  }
+  heatContext.putImageData(pixels, 0, 0);
+  return heat.toDataURL();
+}
+
+function room() {
+  const p = plate('room');
+  const reveal = p.el('reveal'), answer = document.getElementById('room-answer');
+  function draw() {
+    const c = p.number('c'), a = p.number('a'), b = p.number('b'), r = p.number('radius'), count = p.number('count');
+    const harmonic = p.control('mode').value === 'harmonic';
+    p.control('b').disabled = !harmonic;
+    p.control('b').parentElement.classList.toggle('mv-inactive', !harmonic);
+    const value = (x, y) => roomValue(c, a, b, x, y, harmonic);
+    const boundary = angle => value(r * Math.cos(angle), r * Math.sin(angle));
+    const angles = seq(0, tau, count).slice(0, -1);
+    const averages = roomAverages(c, a, r, harmonic);
+    const sample = angles.reduce((sum, theta) => sum + boundary(theta), 0) / count;
+    const raster = answer.hidden ? '' : `<image href="${thermalRaster(value)}" x="88" y="32" width="184" height="184" clip-path="url(#mv-disc)"/>`;
+    const revealCenter = answer.hidden ? '' : dot(180, 124, 4, `fill="${teal}"`);
+    const roomDiagram = svg(360, 235, answer.hidden ? '封閉圓房間和圓周溫度計' : '圓盤熱圖、中心、取樣圓周與溫度計', `
+      <defs><clipPath id="mv-disc"><circle cx="180" cy="124" r="92"/></clipPath></defs>
+      ${title(18, answer.hidden ? '先從牆上讀數' : '室內溫度分布')}
+      ${dot(180, 124, 92, 'fill="#e2eee5" stroke="#7e9689" stroke-width="2"')}
+      ${raster}
+      ${dot(180, 124, 92 * r, 'fill="none" ' + dashed(teal))}
+      ${angles.map(theta => dot(...polar(180, 124, 92 * r, theta), 5.3, `fill="${warm}" stroke="#fff8e5" stroke-width="1.5"`)).join('')}
+      ${revealCenter}
+    `);
+    const yMin = Math.min(0, c - Math.abs(a) - Math.abs(b));
+    const profile = graph({xDomain: [0, tau], yDomain: [yMin - 2, 59], xticks: [[0,'0'],[Math.PI,'π'],[tau,'2π']],
+      yticks: [0,20,40], heading: '圓周溫度與角度', curves: [[boundary, teal]],
+      marks: angles.map(theta => [theta, boundary(theta), warm])});
+    p.draw(roomDiagram, profile);
+    p.values({c, a, b, r: show(r), count, center: show(averages.center) + ' °C',
+      circle: show(averages.circle) + ' °C', disk: show(averages.disk) + ' °C'});
+    renderSegments(p.el('sampled'), '圖上 ', [String(count)], ' 支溫度計的有限平均為 ',
+      ['\\overline{T}_N=' + tnum(sample)], ' °C。上方三欄採用解析公式。');
+    p.math([harmonic ? 'u(r,\\theta)=c+ar\\cos\\theta+br^2\\cos(2\\theta)' : 'u(x,y)=c+a(x^2+y^2)'],
+      answer.hidden ? '。' : harmonic ? '。此模型的兩種精確平均都等於中心值。' : '。半徑愈大，兩種平均與中心的偏差愈明顯。');
+  }
+  reveal.addEventListener('click', () => {
+    answer.hidden = !answer.hidden;
+    reveal.setAttribute('aria-expanded', String(!answer.hidden));
+    reveal.textContent = answer.hidden ? '揭曉中心與平均' : '先藏起答案';
+    draw();
+  });
+  p.watch(draw);
+}
+
+function balance() {
+  const p = plate('balance');
+  p.watch(() => {
+    const r = p.number('radius'), q = p.number('q'), model = meanBalance(q, r);
+    const cx = 180, cy = 130, R = 72 * r;
+    const arrows = seq(0, tau, 12).slice(0,-1).map(a => {
+      const speed = model.normal(a), color = speed > 1e-10 ? warm : speed < -1e-10 ? blue : gray;
+      return arrow(polar(cx, cy, R, a), polar(cx, cy, R + 9 + Math.abs(speed) * .8, a), color);
+    }).join('');
+    p.draw(svg(360,235,'圓周上的外法向量。顏色表示法向導數正負，箭頭均朝外。', title(18,'外法向取樣') +
+      dot(cx,cy,R,`fill="${q > 0 ? '#f2d8bc' : q < 0 ? '#d9e5f4' : '#dcebe0'}" ${stroke(teal,2)}`) +
+      arrows + dot(cx,cy,3,`fill="${ink}"`)),
+      graph({xDomain:[0,1],yDomain:[13,27],xticks:[[0,'0'],[.5,'0.5'],[1,'1']],
+        yticks:[14,20,26],heading:'球面平均 M 隨半徑的變化',
+        curves:[[s=>meanBalance(q,s).mean,teal]],marks:[[r,model.mean,warm]]}));
+    p.values({r:show(r),q:show(q),mean:show(model.derivative,3),integral:show(model.integral,3),rate:show(model.derivative,3)});
+    p.math(['u=20+3x+4(x^2-y^2)+q(x^2+y^2)'], '。此刻 ',
+      ['M(r)=' + tnum(model.mean)], '，', ['\\Delta u=' + tnum(4*q)],
+      q === 0 ? '。平均值保持 20。' : q > 0 ? '。每個正半徑的斜率都為正。' : '。每個正半徑的斜率都為負。');
+  });
+}
+
+function shape() {
+  const p = plate('shape'), peak = p.el('peak'), saddle = p.el('saddle');
+  function draw() {
+    const a = p.number('a'), b = p.number('b');
+    const project = (x,y) => [290 + 107*(x-y), 139 + 21*(x+y) - 11*(a*x*x+b*y*y)];
+    const samples = seq(-1,1,32);
+    const trace = (fn,color,w) => path(samples.map(fn),stroke(color,w));
+    const mesh = seq(-1,1,10).map(v => trace(s=>project(s,v),gray,1)+trace(s=>project(v,s),gray,1)).join('');
+    const x = project(1,0), y = project(0,1);
+    p.draw(svg(580,277,'綠線為 x 向剖面，橘線為 y 向剖面',mesh +
+      trace(s=>project(s,0),teal,3.5)+trace(s=>project(0,s),warm,3.5) +
+      dot(290,139,4,`fill="${ink}"`)+text(x[0]+13,x[1]+4,'x 向')+text(y[0]-13,y[1]+4,'y 向','text-anchor="end"')));
+    peak.setAttribute('aria-pressed', String(a===-2 && b===-2));
+    saddle.setAttribute('aria-pressed', String(a===2 && b===-2));
+    p.values({a:show(a),b:show(b)});
+    p.math(['u(x,y)=\\tfrac{A}{2}x^2+\\tfrac{B}{2}y^2'], '，',
+      ['\\Delta u=A+B=' + tnum(a+b)], '。');
+  }
+  function preset(a,b) { p.control('a').value = a; p.control('b').value = b; draw(); }
+  peak.addEventListener('click',()=>preset(-2,-2));
+  saddle.addEventListener('click',()=>preset(2,-2));
+  p.watch(draw);
+}
+
+function spread() {
+  const p = plate('spread');
+  const body = 'M 216 89 C 195 47 171 36 135 36 C 84 36 52 79 52 128 C 52 177 84 215 135 215 C 170 215 201 199 216 165 L 364 165 C 379 199 410 215 445 215 C 496 215 528 177 528 128 C 528 79 496 36 445 36 C 409 36 385 47 364 89 Z';
+  const active = '#b6d7c2', idle = '#e4eee6';
+  const steps = ['起點','小球','開與閉','連通分支'];
+  p.watch(() => {
+    const step = p.number('step'), joined = p.control('domain').value === 'connected';
+    const centers = joined ? [135,177,219,261,303,345,387,429,445] : [103,135,167];
+    const domains = joined
+      ? `<path d="${body}" fill="${step === 3 ? active : idle}" ${stroke(gray,2)}/>`
+      : dot(135,126,90,`fill="${step === 3 ? active : idle}" ${stroke(gray,2)}`) +
+        dot(445,126,90,`fill="#dce7f3" ${stroke(gray,2)}`);
+    const proof = step === 1 ? dot(135,126,42,`fill="${active}" ${dashed(teal)}`) :
+      step === 2 ? centers.map(x=>dot(x,126,32,`fill="${active}" fill-opacity=".46" ${dashed(teal)}`)).join('') : '';
+    p.draw(svg(580,243,'最高值集合的邏輯示意。分開的區域不接收左邊的推論。', title(18,'依序成立的推論') +
+      domains + proof + dot(135,126,5,`fill="${teal}"`) +
+      text(135,157,'達到全域最大值','text-anchor="middle"') +
+      (!joined ? text(445,132,'可以維持另一常數','text-anchor="middle"') : '')));
+    const explanations = [
+      '先假設綠點已達全域最大值。這裡標的是推理步驟。',
+      '球內不能有更低的值，否則球平均就會低於最高值。整顆小球都取到最高值。',
+      '最高值集合內每一點都有這樣的小球，所以它相對開。由連續性，最高值點的極限仍取最高值，所以它也相對閉。',
+      joined ? '在連通域中，非空的相對開閉集合就是整個區域，於是處處取得同一個值。' :
+        '相對開閉集合至少含綠點所在的整個分支。另一間房可以是較小的常數。'];
+    p.values({step:steps[step],summary:explanations[step] + ' 圖中沒有時間或熱擴散。'});
+  });
+}
+
+function unique() {
+  const p = plate('unique');
+  p.watch(() => {
+    const a = p.number('a'), at = x=>poissonCandidate(a,x,0), residual = at(0).residual;
+    p.draw(graph({width:570,height:220,heading:'沿直徑 y = 0 · 綠色為解，橘色為候選',
+      xDomain:[-1,1],yDomain:[15,30],xticks:[[-1,'−1'],[0,'0'],[1,'1']],yticks:[15,20,25,30],
+      curves:[[x=>at(x).u,teal],[x=>at(x).v,warm,true]],marks:[[-1,at(-1).u,warm],[1,at(1).u,warm]]}),
+      graph({width:570,height:165,heading:'差函數沿同一直徑',
+        xDomain:[-1,1],yDomain:[-4.5,4.5],xticks:[[-1,'−1'],[0,'0'],[1,'1']],yticks:[-4,0,4],
+        curves:[[x=>at(x).difference,blue]],marks:[[-1,0,teal],[1,0,teal]]}));
+    p.values({a:show(a)});
+    p.math(['w=u-v=-a(1-x^2-y^2)'], '，', ['-\\Delta v-f=' + tnum(residual)],
+      residual ? '。候選在牆上吻合，在內部有非零殘差。' : '。候選同時符合兩個條件，差函數恆為零。');
+  });
+}
+
+const realTicks = [[-1,'−1'],[0,'0'],[1,'1']];
+function mollify() {
+  const p = plate('mollify');
+  p.watch(() => {
+    const e = p.number('eps');
+    const support = (x,y,top,bottom) => `<rect x="${x(-e)}" y="${top}" width="${x(e)-x(-e)}" height="${bottom-top}" fill="#dfebdf"/>` +
+      line(x(-e),top,x(-e),bottom,dashed(gray)) + line(x(e),top,x(e),bottom,dashed(gray));
+    p.draw(
+      graph({xDomain:[-1.25,1.25],yDomain:[0,1.3],xticks:realTicks,yticks:[0,.5,1],
+        heading:'虛線是原值，實線是平滑後',curves:[[Math.abs,gray,true],[x=>smoothAbsolute(x,e),teal]],
+        marks:[[0,smoothAbsolute(0,e),teal]],extras:support}),
+      graph({xDomain:[-1.25,1.25],yDomain:[0,1.07],xticks:realTicks,yticks:[0,.5,1],
+        heading:'核的相對權重與支撐',curves:[[x=>bump(x/e)/bump(0),warm]],extras:support}));
+    p.values({eps:show(e)});
+    p.math(['\\operatorname{supp}\\eta_\\varepsilon=[-' + e + ',' + e + ']'],
+      '。中心原來是 ', ['u(0)=0'], '，平滑後 ', ['u_\\varepsilon(0)\\approx' + tnum(smoothAbsolute(0,e))], '。');
+  });
+}
+
+function fixed() {
+  const p = plate('fixed');
+  p.watch(() => {
+    const e = p.number('eps'), R = 85 * e, cx = 198, cy = 119;
+    const rings = [.22,.44,.65,.83,1].map(f => dot(cx,cy,R*f,`fill="none" ${stroke(teal,1.1)} opacity="${.22 + .75*bump(f)/bump(0)}"`)).join('');
+    const result = radialSmoothing(e);
+    p.draw(svg(360,235,'單位圓盤內固定探針與同心取樣圓。各圈核權重取決於半徑。',title(18,'同心球面的權重') +
+      dot(177,119,85,'fill="#f8faf1" stroke="#7e9689" stroke-width="2"') +
+      dot(cx,cy,R,'fill="#e4eee4"') + rings + dot(cx,cy,R,'fill="none" ' + dashed(teal)) +
+      dot(cx,cy,4,`fill="${ink}"`) + text(177,224,'核整個留在單位圓盤內','text-anchor="middle"')),
+      graph({xDomain:[0,.7],yDomain:[-.15,2.15],xticks:[[0,'0'],[.35,'0.35'],[.7,'0.7']],yticks:[0,1,2],
+        heading:'各圈平均減去探針原值',curves:[[()=>0,teal],[r=>4*r*r,warm]],marks:[[e,0,teal],[e,4*e*e,warm]],
+        extras:(x,y,top,bottom)=>line(x(e),top,x(e),bottom,dashed(gray))}));
+    p.values({eps:show(e),harmonic:show(result.harmonic),ordinary:show(result.quadratic,3)});
+    p.math('探針固定在 ', ['(1/4,0)'], '。綠線用 ', ['20+3x+4(x^2-y^2)'],
+      '，橘線用 ', ['20+3x+4(x^2+y^2)'], '。對照場的第 ', ['r'], ' 圈平均比探針原值多 ', ['4r^2'], '。');
+  });
+}
+
+renderDocumentMath();
+room();
+balance();
+shape();
+spread();
+unique();
+mollify();
+fixed();
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到教材</a>
+  <header class="masthead">
+    <a class="brand" href="./laplace.html">MathForge</a>
+    <span>Laplace 方程 · 平均值</span>
+    <a class="contents-link" href="#contents">本篇目錄</a>
+  </header>
+  <main id="lesson">
+    <article>
+      <header class="opening prose">
+        <p class="reference">Evans §2.2.2–2.2.3 · 定理 2–6</p>
+        <h1>知道一圈，<br>就知道中心。</h1>
+        <p>有一間圓形房間，裡面沒有熱源，溫度已經穩定。你看不見室內，但可以在牆上放任意多支溫度計。有人出了道題。不准走進去，不准測量內部，也不准解 PDE。你能精確說出房間中心有幾度嗎？</p>
+        <p>先猜一個數字。下面這張圖會露出牆上的讀數，中心的答案先藏起來。</p>
+      </header>
+
+      <section id="room" aria-labelledby="room-title">
+        <h2 class="prose" id="room-title">牆上的溫度計藏了一個答案</h2>
+        <figure class="experiment" id="room-lab" aria-labelledby="room-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="room-c"><span>基礎溫度 <span class="math-inline" data-tex="c">c</span> <output data-c></output></span><input id="room-c" type="range" min="12" max="34" value="22"></label>
+            <label for="room-a"><span>係數 <span class="math-inline" data-tex="a">a</span> <output data-a></output></span><input id="room-a" type="range" min="-12" max="12" value="9"></label>
+            <label for="room-b"><span>二階振幅 <span class="math-inline" data-tex="b">b</span> <output data-b></output></span><input id="room-b" type="range" min="-10" max="10" value="6"></label>
+            <label for="room-radius"><span>取樣半徑 <span class="math-inline" data-tex="R">R</span> <output data-r></output></span><input id="room-radius" type="range" min=".15" max="1" step=".01" value="1"></label>
+            <label for="room-count"><span>等距溫度計 <output data-count></output></span><input id="room-count" type="range" min="2" max="16" value="6"></label>
+            <label class="mv-select">溫度模型<select id="room-mode"><option value="harmonic">無熱源的調和場</option><option value="quadratic">徑向二次場</option></select></label>
+          </div>
+          <div class="mv-reveal"><button type="button" data-reveal aria-expanded="false" aria-controls="room-answer">揭曉中心與平均</button><span>橘點代表溫度計，虛線代表取樣圓周。</span></div>
+          <div id="room-answer" hidden>
+            <dl class="readouts three">
+              <div><dt>中心</dt><dd data-center></dd></div>
+              <div class="shore"><dt>圓周平均</dt><dd data-circle></dd></div>
+              <div class="boat"><dt>圓盤平均</dt><dd data-disk></dd></div>
+            </dl>
+            <p class="mv-note" data-sampled></p>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>在無熱源的模型裡，轉動一圈時，兩個餘弦的高低剛好抵銷。任意半徑的圓周平均都是 <span class="math-inline" data-tex="c">c</span>，把每一圈依面積加權，整片圓盤的平均也一樣。試把溫度計減到兩支。這兩支剛好在圓的兩端，一階起伏互消，卻碰到二階起伏的同一個相位。這時有限讀數的平均可能偏掉。這個模型用三支以上的等距溫度計就已精確，但一般牆溫可能有更高頻的起伏。</p>
+          <p>換成徑向二次場，整圈都一樣熱，平均值卻隨半徑改變。這時中心是 <span class="math-inline" data-tex="c">c</span>，圓周是 <span class="math-inline" data-tex="c+aR^2">c+aR^2</span>，圓盤是 <span class="math-inline" data-tex="c+aR^2/2">c+aR^2/2</span>。圓盤平均中的一半來自面積權重 <span class="math-inline" data-tex="2r\,dr/R^2">2r\,dr/R^2</span>。第一個模型的特殊之處到底在哪裡？</p>
+        </div>
+      </section>
+
+      <section id="why" aria-labelledby="why-title">
+        <div class="prose">
+          <h2 id="why-title">把取樣的那一圈往外推</h2>
+          <p>假如每支溫度計都沿著自己的方向往外走，讀數的變化率就是沿外法向的導數。有人讀得更高，有人讀得更低。讓球面半徑變大，再看整圈的平均有沒有跟著變。</p>
+        </div>
+        <figure class="experiment" id="balance-lab" aria-labelledby="why-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="balance-radius"><span>半徑 <span class="math-inline" data-tex="r">r</span> <output data-r></output></span><input id="balance-radius" type="range" min=".05" max="1" step=".01" value=".65"></label>
+            <label for="balance-q"><span>二次項係數 <span class="math-inline" data-tex="q">q</span> <output data-q></output></span><input id="balance-q" type="range" min="-6" max="6" step=".5" value="0"></label>
+          </div>
+          <dl class="readouts three">
+            <div><dt>外法向變化率平均</dt><dd data-mean></dd></div>
+            <div class="shore"><dt>球內 Laplacian 積分</dt><dd data-integral></dd></div>
+            <div class="boat"><dt>球面平均的變化率</dt><dd data-rate></dd></div>
+          </dl>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>圖用二維。箭頭一律指向外法向，橘色表示往外會變暖，藍色表示會變冷，箭長經縮放後表示變化率大小。即使局部有升有降，只要球內每點的 Laplacian 都是零，整圈就不會有淨變化。</p>
+          <h3>定理 2 · 平均值公式</h3>
+          <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為開集，<span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span> 在 <span class="math-inline" data-tex="U">U</span> 中調和。對每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球 <span class="math-inline" data-tex="B(x,r)">B(x,r)</span>，中心值等於球面平均，也等於球內平均。</p>
+          <div class="math-block" data-tex="\begin{gathered}
+          u(x)=\frac{1}{|\partial B(x,r)|}\int_{\partial B(x,r)}u\,dS,\\[3pt]
+          u(x)=\frac{1}{|B(x,r)|}\int_{B(x,r)}u\,dy.
+          \end{gathered}">\begin{gathered}
+          u(x)=\frac{1}{|\partial B(x,r)|}\int_{\partial B(x,r)}u\,dS,\\[3pt]
+          u(x)=\frac{1}{|B(x,r)|}\int_{B(x,r)}u\,dy.
+          \end{gathered}</div>
+          <p>固定中心 <span class="math-inline" data-tex="x">x</span>。記 <span class="math-inline" data-tex="\sigma_{n-1}=|\partial B(0,1)|">\sigma_{n-1}=|\partial B(0,1)|</span>，<span class="math-inline" data-tex="\alpha_n=|B(0,1)|">\alpha_n=|B(0,1)|</span>，則 <span class="math-inline" data-tex="\sigma_{n-1}=n\alpha_n">\sigma_{n-1}=n\alpha_n</span>。將球面平均記作 <span class="math-inline" data-tex="M(r)">M(r)</span>。換變數 <span class="math-inline" data-tex="y=x+rz">y=x+rz</span>，球面面積元素和總面積都乘上 <span class="math-inline" data-tex="r^{n-1}">r^{n-1}</span>，這個因子約掉後，積分區域就固定了。</p>
+          <div class="math-block" data-tex="\begin{aligned}
+          M(r)&amp;=\frac{\int_{\partial B(x,r)}u(y)\,dS_y}
+                       {\sigma_{n-1}r^{n-1}}\\
+              &amp;=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                     u(x+rz)\,dS_z.
+          \end{aligned}">\begin{aligned}
+          M(r)&amp;=\frac{\int_{\partial B(x,r)}u(y)\,dS_y}
+                       {\sigma_{n-1}r^{n-1}}\\
+              &amp;=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                     u(x+rz)\,dS_z.
+          \end{aligned}</div>
+          <p>對任一可用的正半徑，在它附近略增減半徑，掃過的球面都落在 <span class="math-inline" data-tex="U">U</span> 內的一個緊集。梯度在那裡連續且有界，差商由梯度上界支配。故可逐點用鏈鎖律，再把極限移進固定球面的積分。</p>
+          <div class="math-block" data-tex="M'(r)=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                      Du(x+rz)\cdot z\,dS_z.">M'(r)=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                      Du(x+rz)\cdot z\,dS_z.</div>
+          <p>換回原來的球面，<span class="math-inline" data-tex="z=(y-x)/r=\nu(y)">z=(y-x)/r=\nu(y)</span> 正是外單位法向量。對向量場 <span class="math-inline" data-tex="Du">Du</span> 使用散度定理，把所有穿出球面的通量加起來，等於球內散度的積分。</p>
+          <div class="math-block" data-tex="\begin{aligned}
+          M'(r)
+            &amp;=\frac{\int_{\partial B(x,r)}\partial_\nu u\,dS}
+                    {|\partial B(x,r)|}\\
+            &amp;=\frac{\int_{B(x,r)}\Delta u\,dy}
+                    {|\partial B(x,r)|}\\
+            &amp;=\frac{r}{n}
+                \frac{\int_{B(x,r)}\Delta u\,dy}{|B(x,r)|}.
+          \end{aligned}">\begin{aligned}
+          M'(r)
+            &amp;=\frac{\int_{\partial B(x,r)}\partial_\nu u\,dS}
+                    {|\partial B(x,r)|}\\
+            &amp;=\frac{\int_{B(x,r)}\Delta u\,dy}
+                    {|\partial B(x,r)|}\\
+            &amp;=\frac{r}{n}
+                \frac{\int_{B(x,r)}\Delta u\,dy}{|B(x,r)|}.
+          \end{aligned}</div>
+          <p>最後一步用了體積與球面面積之比 <span class="math-inline" data-tex="r/n">r/n</span>。因為 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>，<span class="math-inline" data-tex="M'(r)=0">M'(r)=0</span>，所以 <span class="math-inline" data-tex="M">M</span> 恆定。當 <span class="math-inline" data-tex="r\downarrow0">r\downarrow0</span>，連續性給出 <span class="math-inline" data-tex="\sup_{|z|=1}|u(x+rz)-u(x)|\to0">\sup_{|z|=1}|u(x+rz)-u(x)|\to0</span>，常數便是 <span class="math-inline" data-tex="u(x)">u(x)</span>。</p>
+          <p>接著把球想成一層一層疊起來的球面。以 <span class="math-inline" data-tex="x">x</span> 為中心用極座標，對半徑 <span class="math-inline" data-tex="s">s</span> 的球面先積分，再從 <span class="math-inline" data-tex="0">0</span> 加到 <span class="math-inline" data-tex="r">r</span>。球面面積中的 <span class="math-inline" data-tex="s^{n-1}">s^{n-1}</span> 正是極座標的權重。</p>
+          <div class="math-block" data-tex="\begin{aligned}
+          \int_{B(x,r)}u\,dy
+            &amp;=\int_0^r\left(\int_{\partial B(x,s)}u\,dS\right)ds\\
+            &amp;=u(x)\int_0^r \sigma_{n-1}s^{n-1}\,ds\\
+            &amp;=u(x)|B(x,r)|.
+          \end{aligned}">\begin{aligned}
+          \int_{B(x,r)}u\,dy
+            &amp;=\int_0^r\left(\int_{\partial B(x,s)}u\,dS\right)ds\\
+            &amp;=u(x)\int_0^r \sigma_{n-1}s^{n-1}\,ds\\
+            &amp;=u(x)|B(x,r)|.
+          \end{aligned}</div>
+        </div>
+      </section>
+
+      <section id="converse" aria-labelledby="converse-title" class="prose">
+        <h2 id="converse-title">要是只知道平均，能把方程倒推回去嗎？</h2>
+        <p>在<a href="#balance-lab">剛才的圖</a>把 <span class="math-inline" data-tex="q">q</span> 調成正的，再把半徑縮得很小。曲線斜率變得很小，卻仍然是正的。從半徑零往外走一點，平均就已經比中心值高。負的 <span class="math-inline" data-tex="q">q</span> 則把整個現象反過來。這給了我們一個反證法。</p>
+        <h3>定理 3 · 平均值性質的逆命題</h3>
+        <p>若 <span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span>，且每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球都滿足球面平均值性質，那麼 <span class="math-inline" data-tex="u">u</span> 調和。假如 <span class="math-inline" data-tex="\Delta u(x)&gt;0">\Delta u(x)&gt;0</span>，由 <span class="math-inline" data-tex="\Delta u">\Delta u</span> 連續，可取 <span class="math-inline" data-tex="\rho&gt;0">\rho&gt;0</span>，使 <span class="math-inline" data-tex="\Delta u&gt;0">\Delta u&gt;0</span> 在整顆 <span class="math-inline" data-tex="B(x,\rho)">B(x,\rho)</span> 成立。任何 <span class="math-inline" data-tex="0&lt;r&lt;\rho">0&lt;r&lt;\rho</span>，上面的通量公式都給 <span class="math-inline" data-tex="M'(r)&gt;0">M'(r)&gt;0</span>。球面平均值性質卻說 <span class="math-inline" data-tex="M(r)=u(x)">M(r)=u(x)</span> 恆定，矛盾。若 <span class="math-inline" data-tex="\Delta u(x)&lt;0">\Delta u(x)&lt;0</span>，用 <span class="math-inline" data-tex="-u">-u</span> 得到同樣矛盾。因此 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>。</p>
+        <p>這裡從 <span class="math-inline" data-tex="C^2">C^2</span> 開始，因為反證要先能談 Laplacian 的符號。要是手上只有連續性，等會兒還有另一個辦法。先看看平均值能把一座山峰逼到哪裡。</p>
+      </section>
+
+      <section id="maximum" aria-labelledby="maximum-title">
+        <div class="prose">
+          <h2 id="maximum-title">最高溫一旦出現在裡面，會發生什麼？</h2>
+          <p>一座普通山峰往兩個方向都向下彎。切到馬鞍之後，沿一條線下坡，沿另一條線上坡。試調兩個曲率，讓它們的總和變成零。</p>
+        </div>
+        <figure class="experiment" id="shape-lab" aria-label="山峰與馬鞍的曲率">
+          <div data-drawing></div>
+          <div class="controls preset-row"><button type="button" data-peak>孤立山峰</button><button type="button" data-saddle>調和馬鞍</button></div>
+          <div class="controls mv-controls">
+            <label for="shape-a"><span><span class="math-inline" data-tex="x">x</span> 向曲率 <output data-a></output></span><input id="shape-a" type="range" min="-4" max="4" step=".5" value="-2"></label>
+            <label for="shape-b"><span><span class="math-inline" data-tex="y">y</span> 向曲率 <output data-b></output></span><input id="shape-b" type="range" min="-4" max="4" step=".5" value="-2"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>光看二階導數，還排除不了 Hessian 恰好是零的平坦峰頂。換一種想法。假如某個室內點已經是整間房間最熱的地方，把它附近每個位置的溫度取平均。只要有一個地方更冷，連續性就保證它周圍有一小塊也更冷。這一塊足以拉低平均。平均卻必須等於中心的最高溫，所以附近只能全都一樣熱。</p>
+        </div>
+        <figure class="experiment" id="spread-lab" aria-label="最高值集合的邏輯傳播示意">
+          <div data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="spread-step"><span>推理步驟 <output data-step></output></span><input id="spread-step" type="range" min="0" max="3" step="1" value="0"></label>
+            <label class="mv-select">區域形狀<select id="spread-domain"><option value="connected">連通房間</option><option value="disconnected">兩間分開的房間</option></select></label>
+          </div>
+          <figcaption data-summary></figcaption>
+        </figure>
+        <div class="prose">
+          <h3>定理 4 · 強最大值原理</h3>
+          <p>設 <span class="math-inline" data-tex="U">U</span> 是非空有界開集，<span class="math-inline" data-tex="u\in C^2(U)\cap C(\overline U)">u\in C^2(U)\cap C(\overline U)</span> 且在 <span class="math-inline" data-tex="U">U</span> 中調和。則 <span class="math-inline" data-tex="\max_{\overline U}u=\max_{\partial U}u">\max_{\overline U}u=\max_{\partial U}u</span>。若 <span class="math-inline" data-tex="U">U</span> 連通，且有 <span class="math-inline" data-tex="x_0\in U">x_0\in U</span> 達到 <span class="math-inline" data-tex="\max_{\overline U}u">\max_{\overline U}u</span>，則 <span class="math-inline" data-tex="u">u</span> 在 <span class="math-inline" data-tex="U">U</span> 上恆定。</p>
+          <p>令 <span class="math-inline" data-tex="H=\max_{\overline U}u">H=\max_{\overline U}u</span>，由緊緻性與連續性，這個最大值存在。若有內點達到 <span class="math-inline" data-tex="H">H</span>，取集合 <span class="math-inline" data-tex="E=\{x\in U:u(x)=H\}">E=\{x\in U:u(x)=H\}</span>。任何 <span class="math-inline" data-tex="x\in E">x\in E</span> 都可取一顆小球 <span class="math-inline" data-tex="B">B</span> 使 <span class="math-inline" data-tex="\overline B\subset U">\overline B\subset U</span>。定理 2 給</p>
+          <div class="math-block" data-tex="\int_B(H-u(y))\,dy=0 .">\int_B(H-u(y))\,dy=0 .</div>
+          <p>被積函數非負且連續。如果它在球內有一點為正，就在一小片正體積的區域有正下界，積分會大於零。因此 <span class="math-inline" data-tex="u=H">u=H</span> 在整顆小球成立，<span class="math-inline" data-tex="E">E</span> 是 <span class="math-inline" data-tex="U">U</span> 中的相對開集。又 <span class="math-inline" data-tex="E=u^{-1}(\{H\})">E=u^{-1}(\{H\})</span>，由連續性它也是 <span class="math-inline" data-tex="U">U</span> 中的相對閉集。若 <span class="math-inline" data-tex="U">U</span> 連通，非空的 <span class="math-inline" data-tex="E">E</span> 只可能等於 <span class="math-inline" data-tex="U">U</span>，這就證明了強最大值原理。</p>
+          <p>一般有界開集也成立弱結論。若最大值出現在 <span class="math-inline" data-tex="U">U</span> 內，取包含該點的連通分支 <span class="math-inline" data-tex="V">V</span>。同樣的開閉論證給 <span class="math-inline" data-tex="u=H">u=H</span> 在 <span class="math-inline" data-tex="V">V</span> 成立。開集的分支是開的，且 <span class="math-inline" data-tex="\partial V\subset\partial U">\partial V\subset\partial U</span>。因為若邊界點落在 <span class="math-inline" data-tex="U">U</span> 內，圍著它的小球會跟 <span class="math-inline" data-tex="V">V</span> 相交，且小球連通，於是小球必屬於 <span class="math-inline" data-tex="V">V</span>，與它在 <span class="math-inline" data-tex="V">V</span> 的邊界矛盾。有界且非空的 <span class="math-inline" data-tex="V">V</span> 有邊界點，將 <span class="math-inline" data-tex="u">u</span> 連續延伸到該點，就在 <span class="math-inline" data-tex="\partial U">\partial U</span> 達到 <span class="math-inline" data-tex="H">H</span>。若最大值原先就在邊界，結論已成立。</p>
+          <p>對 <span class="math-inline" data-tex="-u">-u</span> 應用定理，得到對應的最小值原理。比方說，在連通房間中，牆溫都非負，且至少一個牆面點為正。最小值原理給 <span class="math-inline" data-tex="u\ge0">u\ge0</span>，內部若出現零則由強最小值原理迫使 <span class="math-inline" data-tex="u\equiv0">u\equiv0</span>，與牆上正值矛盾。於是內部處處為正。</p>
+          <p>定理談的是達到<strong>全域</strong>極值的內點。若只知道是局部極值，可先在足夠小的球上用同樣論證，得到局部恆定。圖裡兩間分開的房間可以各自保持不同常數，正好說明連通性用在了哪裡。</p>
+        </div>
+      </section>
+
+      <section id="unique" aria-labelledby="unique-title">
+        <div class="prose">
+          <h2 id="unique-title">牆一樣，裡面還能換個形狀嗎？</h2>
+          <p>在單位圓盤令 <span class="math-inline" data-tex="f=8">f=8</span>，指定牆溫 <span class="math-inline" data-tex="g(x,y)=20+3x">g(x,y)=20+3x</span>。圖上有一個真的解，以及一個在它上面加了鼓包的候選。拉動係數，會看到兩個候選在圓周仍然吻合，差值卻在內部隆起或凹下去。看看這個鼓包對 Poisson 方程留下了什麼痕跡。</p>
+        </div>
+        <figure class="experiment" id="unique-lab" aria-labelledby="unique-title">
+          <div data-drawing></div>
+          <div class="controls mv-controls"><label for="unique-a"><span>鼓包係數 <span class="math-inline" data-tex="a">a</span> <output data-a></output></span><input id="unique-a" type="range" min="-4" max="4" step=".1" value="2"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>實驗中 <span class="math-inline" data-tex="u=20+3x+2(1-x^2-y^2)">u=20+3x+2(1-x^2-y^2)</span>，而候選 <span class="math-inline" data-tex="v=u+a(1-x^2-y^2)">v=u+a(1-x^2-y^2)</span>。當 <span class="math-inline" data-tex="a\ne0">a\ne0</span>，它仍符合牆溫，卻有 <span class="math-inline" data-tex="-\Delta v-f=4a">-\Delta v-f=4a</span>。只有鼓包消失時，兩個候選才同時符合牆溫與方程。</p>
+          <h3>定理 5 · Dirichlet 問題的唯一性</h3>
+          <p>設 <span class="math-inline" data-tex="U">U</span> 為有界開集，<span class="math-inline" data-tex="f\in C(U)">f\in C(U)</span>、<span class="math-inline" data-tex="g\in C(\partial U)">g\in C(\partial U)</span>。在 <span class="math-inline" data-tex="C^2(U)\cap C(\overline U)">C^2(U)\cap C(\overline U)</span> 中，下列邊界值問題至多有一個解。</p>
+          <div class="math-block" data-tex="\begin{cases}
+          -\Delta u=f &amp; \text{in }U,\\
+          u=g &amp; \text{on }\partial U.
+          \end{cases}">\begin{cases}
+          -\Delta u=f &amp; \text{in }U,\\
+          u=g &amp; \text{on }\partial U.
+          \end{cases}</div>
+          <p>假設 <span class="math-inline" data-tex="u,v">u,v</span> 都是解。令 <span class="math-inline" data-tex="w=u-v">w=u-v</span>，減去兩個方程得到 <span class="math-inline" data-tex="\Delta w=0">\Delta w=0</span>，減去邊界條件得到 <span class="math-inline" data-tex="w=0">w=0</span> 在 <span class="math-inline" data-tex="\partial U">\partial U</span> 上。最大值原理給 <span class="math-inline" data-tex="w\le0">w\le0</span>，對 <span class="math-inline" data-tex="-w">-w</span> 再用一次給 <span class="math-inline" data-tex="w\ge0">w\ge0</span>。所以 <span class="math-inline" data-tex="w=0">w=0</span>，也就是 <span class="math-inline" data-tex="u=v">u=v</span>。</p>
+          <p>到這一步，我們知道給定熱源與牆溫後，最多只有一種平衡。存在性仍要另證。接下來想問的是，只看解的平均值性質，還能知道解有多光滑嗎？</p>
+        </div>
+      </section>
+
+      <section id="mollify" aria-labelledby="mollify-title">
+        <div class="prose">
+          <h2 id="mollify-title">用一小片平均，把尖角磨掉</h2>
+          <p>把一把有重量的尺放在 <span class="math-inline" data-tex="u(x)=|x|">u(x)=|x|</span> 的尖角上。尺的中間最重、兩端漸漸變輕。每移到一個位置，就用尺下的值做一次加權平均。把尺拉寬，看尖角附近的曲線如何抬起來。</p>
+        </div>
+        <figure class="experiment" id="mollify-lab" aria-labelledby="mollify-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls"><label for="mollify-eps"><span>核的半寬 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> <output data-eps></output></span><input id="mollify-eps" type="range" min=".05" max=".7" step=".01" value=".3"></label></div>
+          <figcaption data-formula></figcaption>
+          <p class="mv-note">卷積曲線用 8192 點中點法算加權積分，圖中近似值含四捨五入的絕對誤差小於 0.002。</p>
+        </figure>
+        <div class="prose">
+          <p>Evans 用的標準 mollifier（平滑核）在中心對稱，整個核的重量是 1。設 <span class="math-inline" data-tex="C_n&gt;0">C_n&gt;0</span> 為正規化常數，定義</p>
+          <div class="math-block" data-tex="\begin{gathered}
+          \eta(z)=C_n
+           \begin{cases}
+           \exp\!\left(-\dfrac{1}{1-|z|^2}\right), &amp; |z|&lt;1,\\
+           0, &amp; |z|\ge1,
+           \end{cases}\\[3pt]
+          \int_{\mathbb R^n}\eta\,dz=1,\qquad
+          \eta_\varepsilon(z)=\varepsilon^{-n}\eta(z/\varepsilon).
+          \end{gathered}">\begin{gathered}
+          \eta(z)=C_n
+           \begin{cases}
+           \exp\!\left(-\dfrac{1}{1-|z|^2}\right), &amp; |z|&lt;1,\\
+           0, &amp; |z|\ge1,
+           \end{cases}\\[3pt]
+          \int_{\mathbb R^n}\eta\,dz=1,\qquad
+          \eta_\varepsilon(z)=\varepsilon^{-n}\eta(z/\varepsilon).
+          \end{gathered}</div>
+          <p>它非負、徑向對稱，支撐是閉單位球。令 <span class="math-inline" data-tex="s=1-|z|^2">s=1-|z|^2</span>，從球內靠近邊緣時，<span class="math-inline" data-tex="e^{-1/s}">e^{-1/s}</span> 比任何 <span class="math-inline" data-tex="s">s</span> 的冪次更快趨零。每次微分只會多出有限個多項式與 <span class="math-inline" data-tex="s^{-1}">s^{-1}</span> 的冪次，所以所有階導數也都接到球外的零值。這使 <span class="math-inline" data-tex="\eta\in C_c^\infty(\mathbb R^n)">\eta\in C_c^\infty(\mathbb R^n)</span>。縮放後支撐是 <span class="math-inline" data-tex="\overline{B(0,\varepsilon)}">\overline{B(0,\varepsilon)}</span>，而代換 <span class="math-inline" data-tex="z=\varepsilon w">z=\varepsilon w</span> 說明總重量仍是 1。</p>
+          <p>一維的例子裡，<span class="math-inline" data-tex="u_\varepsilon(0)">u_\varepsilon(0)</span> 是 <span class="math-inline" data-tex="|y|">|y|</span> 的帶權平均，為正數，原來的 <span class="math-inline" data-tex="u(0)">u(0)</span> 卻是零。離尖角超過 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 時，取樣範圍只看見同一條直線，對稱核保留它的值。</p>
+        </div>
+      </section>
+
+      <section id="smooth" aria-labelledby="smooth-title">
+        <div class="prose">
+          <h2 id="smooth-title">有一種函數，怎麼磨都還是原樣</h2>
+          <p>把同一個核的徑向形狀搬到平面，按二維的面積重新正規化。把它想成一疊同心圓，每圈先各自平均，再按圈的權重混在一起。試著把核拉寬。調和場的每圈平均都等於探針的原值，混在一起也一樣。對照的二次場則會變。</p>
+        </div>
+        <figure class="experiment" id="fixed-lab" aria-labelledby="smooth-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls"><label for="fixed-eps"><span>平滑半徑 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> <output data-eps></output></span><input id="fixed-eps" type="range" min=".05" max=".7" step=".01" value=".45"></label></div>
+          <dl class="readouts"><div class="boat"><dt>調和場的改變（解析）</dt><dd data-harmonic></dd></div><div class="shore"><dt>二次場的改變（近似）</dt><dd data-ordinary></dd></div></dl>
+          <figcaption data-formula></figcaption>
+          <p class="mv-note">調和場的改變精確為零。二次場的核矩用 8192 點中點法計算，顯示值含四捨五入的絕對誤差小於 0.01。</p>
+        </figure>
+        <div class="prose">
+          <h3>定理 6 · 光滑性</h3>
+          <p>依 Evans，若 <span class="math-inline" data-tex="u\in C(U)">u\in C(U)</span>，且對每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球滿足定理 2 的平均值性質，則 <span class="math-inline" data-tex="u\in C^\infty(U)">u\in C^\infty(U)</span>。下面的證明只用它的球面版本。假設中沒有 <span class="math-inline" data-tex="C^1">C^1</span> 或 <span class="math-inline" data-tex="C^2">C^2</span>。</p>
+          <p>對 <span class="math-inline" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> 設 <span class="math-inline" data-tex="U_\varepsilon=\{x\in U:\operatorname{dist}(x,\partial U)&gt;\varepsilon\}">U_\varepsilon=\{x\in U:\operatorname{dist}(x,\partial U)&gt;\varepsilon\}</span>。在這個區域裡，核可以整個放入 <span class="math-inline" data-tex="U">U</span>，所以定義</p>
+          <div class="math-block" data-tex="u_\varepsilon(x)=(\eta_\varepsilon*u)(x)
+               =\int_U \eta_\varepsilon(x-y)u(y)\,dy .">u_\varepsilon(x)=(\eta_\varepsilon*u)(x)
+               =\int_U \eta_\varepsilon(x-y)u(y)\,dy .</div>
+          <p>固定 <span class="math-inline" data-tex="x_0\in U_\varepsilon">x_0\in U_\varepsilon</span>，選夠小的 <span class="math-inline" data-tex="\delta&gt;0">\delta&gt;0</span>，使 <span class="math-inline" data-tex="\overline B(x_0,\varepsilon+\delta)\subset U">\overline B(x_0,\varepsilon+\delta)\subset U</span>。當 <span class="math-inline" data-tex="x">x</span> 靠近 <span class="math-inline" data-tex="x_0">x_0</span> 時，核及其各階導數在 <span class="math-inline" data-tex="y">y</span> 變數的支撐都包含在這顆固定的球裡。<span class="math-inline" data-tex="u">u</span> 在這顆緊集上有界，核的每一階導數也有界。由差商的支配收斂可逐階對 <span class="math-inline" data-tex="x">x</span> 微分，讓每一階導數都落在核上。再用同一緊集上的支配收斂，得到每一階導數連續。因此 <span class="math-inline" data-tex="u_\varepsilon\in C^\infty(U_\varepsilon)">u_\varepsilon\in C^\infty(U_\varepsilon)</span>。</p>
+          <div class="math-block" data-tex="D^\beta u_\varepsilon(x)
+          =\int_U (D^\beta\eta_\varepsilon)(x-y)u(y)\,dy .">D^\beta u_\varepsilon(x)
+          =\int_U (D^\beta\eta_\varepsilon)(x-y)u(y)\,dy .</div>
+          <p>接著寫 <span class="math-inline" data-tex="\eta_\varepsilon(z)=k_\varepsilon(|z|)">\eta_\varepsilon(z)=k_\varepsilon(|z|)</span>，以 <span class="math-inline" data-tex="x">x</span> 為中心用極座標拆成同心球面。每個 <span class="math-inline" data-tex="0&lt;r&lt;\varepsilon">0&lt;r&lt;\varepsilon</span> 的球面平均都是 <span class="math-inline" data-tex="u(x)">u(x)</span>，而核在那一圈上是常數。於是</p>
+          <div class="math-block" data-tex="\begin{aligned}
+          u_\varepsilon(x)
+           &amp;=\int_0^\varepsilon k_\varepsilon(r)
+                    \left(\int_{\partial B(x,r)}u\,dS\right)dr\\
+           &amp;=u(x)\int_0^\varepsilon k_\varepsilon(r)
+                         \sigma_{n-1}r^{n-1}\,dr\\
+           &amp;=u(x)\int_{\mathbb R^n}\eta_\varepsilon(z)\,dz\\
+           &amp;=u(x).
+          \end{aligned}">\begin{aligned}
+          u_\varepsilon(x)
+           &amp;=\int_0^\varepsilon k_\varepsilon(r)
+                    \left(\int_{\partial B(x,r)}u\,dS\right)dr\\
+           &amp;=u(x)\int_0^\varepsilon k_\varepsilon(r)
+                         \sigma_{n-1}r^{n-1}\,dr\\
+           &amp;=u(x)\int_{\mathbb R^n}\eta_\varepsilon(z)\,dz\\
+           &amp;=u(x).
+          \end{aligned}</div>
+          <p>最後一個積分是 1。這是函數在整個 <span class="math-inline" data-tex="U_\varepsilon">U_\varepsilon</span> 上的相等，因此光滑性也傳給了 <span class="math-inline" data-tex="u">u</span>。每個 <span class="math-inline" data-tex="x\in U">x\in U</span> 都有某個夠小的 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 使 <span class="math-inline" data-tex="x\in U_\varepsilon">x\in U_\varepsilon</span>，這些開集覆蓋 <span class="math-inline" data-tex="U">U</span>，所以 <span class="math-inline" data-tex="u\in C^\infty(U)">u\in C^\infty(U)</span>。這個論證只給內部光滑性。</p>
+          <p>把定理 6 接回定理 3，連續函數若有平均值性質，就先獲得 <span class="math-inline" data-tex="C^\infty">C^\infty</span>，再得到 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>。調和函數則可以從定理 2 開始，走同一條路得到光滑性。</p>
+        </div>
+      </section>
+
+      <section id="next" class="prose">
+        <h2>第一百階導數，能有多大？</h2>
+        <p>從方程出發，我們只看一圈就知道中心。每個小球都遵守這個規則，於是最高點能限制整間房間，相同的牆溫與熱源也只容得下一個解。最後，把無數圈加權起來，連原先只假定連續的函數也有了每一階導數。</p>
+        <p>每一階導數都存在，它們會不會大到讓 Taylor 級數失去作用？下一篇從定理 7 開始，看看只知道球內的函數大小，能把第一階、第二階，乃至第一百階導數控制到什麼程度。這些估計將帶往 Liouville 定理和解析性。Harnack 不等式則會繼續探問，正的調和函數在球內不同位置能相差多少。</p>
+      </section>
+    </article>
+    <footer id="contents" class="prose foot">
+      <nav aria-label="本篇目錄">
+        <h2>本篇目錄</h2>
+        <a href="#room">圓形房間</a><a href="#why">平均值公式</a><a href="#converse">逆命題</a><a href="#maximum">最大值</a><a href="#unique">唯一性</a><a href="#mollify">平滑核</a><a href="#smooth">光滑性</a>
+      </nav>
+      <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., 第 25–28 頁的定理 2–6 與附錄 §C.5 撰寫。互動模型是本篇的教學示例。</p>
+      <a class="next-lesson" href="./laplace.html">回到〈一個被邊界操控的世界〉</a>
+    </footer>
+  </main>
+</body>
+</html>

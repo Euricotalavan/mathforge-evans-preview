@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從一圈溫度計讀出中心，接著用平均值證明最大值原理、唯一性與光滑性。">
+  <title>知道一圈，就知道中心。｜MathForge</title>
+  <link rel="icon" href="data:,">
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到教材</a>
+  <header class="masthead">
+    <a class="brand" href="@lesson:laplace@">MathForge</a>
+    <span>Laplace 方程 · 平均值</span>
+    <a class="contents-link" href="#contents">本篇目錄</a>
+  </header>
+  <main id="lesson">
+    <article>
+      <header class="opening prose">
+        <p class="reference">Evans §2.2.2–2.2.3 · 定理 2–6</p>
+        <h1>知道一圈，<br>就知道中心。</h1>
+        <p>有一間圓形房間，裡面沒有熱源，溫度已經穩定。你看不見室內，但可以在牆上放任意多支溫度計。有人出了道題。不准走進去，不准測量內部，也不准解 PDE。你能精確說出房間中心有幾度嗎？</p>
+        <p>先猜一個數字。下面這張圖會露出牆上的讀數，中心的答案先藏起來。</p>
+      </header>
+
+      <section id="room" aria-labelledby="room-title">
+        <h2 class="prose" id="room-title">牆上的溫度計藏了一個答案</h2>
+        <figure class="experiment" id="room-lab" aria-labelledby="room-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="room-c"><span>基礎溫度 \(c\) <output data-c></output></span><input id="room-c" type="range" min="12" max="34" value="22"></label>
+            <label for="room-a"><span>係數 \(a\) <output data-a></output></span><input id="room-a" type="range" min="-12" max="12" value="9"></label>
+            <label for="room-b"><span>二階振幅 \(b\) <output data-b></output></span><input id="room-b" type="range" min="-10" max="10" value="6"></label>
+            <label for="room-radius"><span>取樣半徑 \(R\) <output data-r></output></span><input id="room-radius" type="range" min=".15" max="1" step=".01" value="1"></label>
+            <label for="room-count"><span>等距溫度計 <output data-count></output></span><input id="room-count" type="range" min="2" max="16" value="6"></label>
+            <label class="mv-select">溫度模型<select id="room-mode"><option value="harmonic">無熱源的調和場</option><option value="quadratic">徑向二次場</option></select></label>
+          </div>
+          <div class="mv-reveal"><button type="button" data-reveal aria-expanded="false" aria-controls="room-answer">揭曉中心與平均</button><span>橘點代表溫度計，虛線代表取樣圓周。</span></div>
+          <div id="room-answer" hidden>
+            <dl class="readouts three">
+              <div><dt>中心</dt><dd data-center></dd></div>
+              <div class="shore"><dt>圓周平均</dt><dd data-circle></dd></div>
+              <div class="boat"><dt>圓盤平均</dt><dd data-disk></dd></div>
+            </dl>
+            <p class="mv-note" data-sampled></p>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>在無熱源的模型裡，轉動一圈時，兩個餘弦的高低剛好抵銷。任意半徑的圓周平均都是 \(c\)，把每一圈依面積加權，整片圓盤的平均也一樣。試把溫度計減到兩支。這兩支剛好在圓的兩端，一階起伏互消，卻碰到二階起伏的同一個相位。這時有限讀數的平均可能偏掉。這個模型用三支以上的等距溫度計就已精確，但一般牆溫可能有更高頻的起伏。</p>
+          <p>換成徑向二次場，整圈都一樣熱，平均值卻隨半徑改變。這時中心是 \(c\)，圓周是 \(c+aR^2\)，圓盤是 \(c+aR^2/2\)。圓盤平均中的一半來自面積權重 \(2r\,dr/R^2\)。第一個模型的特殊之處到底在哪裡？</p>
+        </div>
+      </section>
+
+      <section id="why" aria-labelledby="why-title">
+        <div class="prose">
+          <h2 id="why-title">把取樣的那一圈往外推</h2>
+          <p>假如每支溫度計都沿著自己的方向往外走，讀數的變化率就是沿外法向的導數。有人讀得更高，有人讀得更低。讓球面半徑變大，再看整圈的平均有沒有跟著變。</p>
+        </div>
+        <figure class="experiment" id="balance-lab" aria-labelledby="why-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="balance-radius"><span>半徑 \(r\) <output data-r></output></span><input id="balance-radius" type="range" min=".05" max="1" step=".01" value=".65"></label>
+            <label for="balance-q"><span>二次項係數 \(q\) <output data-q></output></span><input id="balance-q" type="range" min="-6" max="6" step=".5" value="0"></label>
+          </div>
+          <dl class="readouts three">
+            <div><dt>外法向變化率平均</dt><dd data-mean></dd></div>
+            <div class="shore"><dt>球內 Laplacian 積分</dt><dd data-integral></dd></div>
+            <div class="boat"><dt>球面平均的變化率</dt><dd data-rate></dd></div>
+          </dl>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>圖用二維。箭頭一律指向外法向，橘色表示往外會變暖，藍色表示會變冷，箭長經縮放後表示變化率大小。即使局部有升有降，只要球內每點的 Laplacian 都是零，整圈就不會有淨變化。</p>
+          <h3>定理 2 · 平均值公式</h3>
+          <p>設 \(U\subset\mathbb R^n\) 為開集，\(u\in C^2(U)\) 在 \(U\) 中調和。對每顆閉包包含在 \(U\) 內的球 \(B(x,r)\)，中心值等於球面平均，也等於球內平均。</p>
+          \[
+          \begin{gathered}
+          u(x)=\frac{1}{|\partial B(x,r)|}\int_{\partial B(x,r)}u\,dS,\\[3pt]
+          u(x)=\frac{1}{|B(x,r)|}\int_{B(x,r)}u\,dy.
+          \end{gathered}
+          \]
+          <p>固定中心 \(x\)。記 \(\sigma_{n-1}=|\partial B(0,1)|\)，\(\alpha_n=|B(0,1)|\)，則 \(\sigma_{n-1}=n\alpha_n\)。將球面平均記作 \(M(r)\)。換變數 \(y=x+rz\)，球面面積元素和總面積都乘上 \(r^{n-1}\)，這個因子約掉後，積分區域就固定了。</p>
+          \[
+          \begin{aligned}
+          M(r)&=\frac{\int_{\partial B(x,r)}u(y)\,dS_y}
+                       {\sigma_{n-1}r^{n-1}}\\
+              &=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                     u(x+rz)\,dS_z.
+          \end{aligned}
+          \]
+          <p>對任一可用的正半徑，在它附近略增減半徑，掃過的球面都落在 \(U\) 內的一個緊集。梯度在那裡連續且有界，差商由梯度上界支配。故可逐點用鏈鎖律，再把極限移進固定球面的積分。</p>
+          \[
+          M'(r)=\frac{1}{\sigma_{n-1}}\int_{\partial B(0,1)}
+                      Du(x+rz)\cdot z\,dS_z.
+          \]
+          <p>換回原來的球面，\(z=(y-x)/r=\nu(y)\) 正是外單位法向量。對向量場 \(Du\) 使用散度定理，把所有穿出球面的通量加起來，等於球內散度的積分。</p>
+          \[
+          \begin{aligned}
+          M'(r)
+            &=\frac{\int_{\partial B(x,r)}\partial_\nu u\,dS}
+                    {|\partial B(x,r)|}\\
+            &=\frac{\int_{B(x,r)}\Delta u\,dy}
+                    {|\partial B(x,r)|}\\
+            &=\frac{r}{n}
+                \frac{\int_{B(x,r)}\Delta u\,dy}{|B(x,r)|}.
+          \end{aligned}
+          \]
+          <p>最後一步用了體積與球面面積之比 \(r/n\)。因為 \(\Delta u=0\)，\(M'(r)=0\)，所以 \(M\) 恆定。當 \(r\downarrow0\)，連續性給出 \(\sup_{|z|=1}|u(x+rz)-u(x)|\to0\)，常數便是 \(u(x)\)。</p>
+          <p>接著把球想成一層一層疊起來的球面。以 \(x\) 為中心用極座標，對半徑 \(s\) 的球面先積分，再從 \(0\) 加到 \(r\)。球面面積中的 \(s^{n-1}\) 正是極座標的權重。</p>
+          \[
+          \begin{aligned}
+          \int_{B(x,r)}u\,dy
+            &=\int_0^r\left(\int_{\partial B(x,s)}u\,dS\right)ds\\
+            &=u(x)\int_0^r \sigma_{n-1}s^{n-1}\,ds\\
+            &=u(x)|B(x,r)|.
+          \end{aligned}
+          \]
+        </div>
+      </section>
+
+      <section id="converse" aria-labelledby="converse-title" class="prose">
+        <h2 id="converse-title">要是只知道平均，能把方程倒推回去嗎？</h2>
+        <p>在<a href="#balance-lab">剛才的圖</a>把 \(q\) 調成正的，再把半徑縮得很小。曲線斜率變得很小，卻仍然是正的。從半徑零往外走一點，平均就已經比中心值高。負的 \(q\) 則把整個現象反過來。這給了我們一個反證法。</p>
+        <h3>定理 3 · 平均值性質的逆命題</h3>
+        <p>若 \(u\in C^2(U)\)，且每顆閉包包含在 \(U\) 內的球都滿足球面平均值性質，那麼 \(u\) 調和。假如 \(\Delta u(x)>0\)，由 \(\Delta u\) 連續，可取 \(\rho>0\)，使 \(\Delta u>0\) 在整顆 \(B(x,\rho)\) 成立。任何 \(0<r<\rho\)，上面的通量公式都給 \(M'(r)>0\)。球面平均值性質卻說 \(M(r)=u(x)\) 恆定，矛盾。若 \(\Delta u(x)<0\)，用 \(-u\) 得到同樣矛盾。因此 \(\Delta u=0\)。</p>
+        <p>這裡從 \(C^2\) 開始，因為反證要先能談 Laplacian 的符號。要是手上只有連續性，等會兒還有另一個辦法。先看看平均值能把一座山峰逼到哪裡。</p>
+      </section>
+
+      <section id="maximum" aria-labelledby="maximum-title">
+        <div class="prose">
+          <h2 id="maximum-title">最高溫一旦出現在裡面，會發生什麼？</h2>
+          <p>一座普通山峰往兩個方向都向下彎。切到馬鞍之後，沿一條線下坡，沿另一條線上坡。試調兩個曲率，讓它們的總和變成零。</p>
+        </div>
+        <figure class="experiment" id="shape-lab" aria-label="山峰與馬鞍的曲率">
+          <div data-drawing></div>
+          <div class="controls preset-row"><button type="button" data-peak>孤立山峰</button><button type="button" data-saddle>調和馬鞍</button></div>
+          <div class="controls mv-controls">
+            <label for="shape-a"><span>\(x\) 向曲率 <output data-a></output></span><input id="shape-a" type="range" min="-4" max="4" step=".5" value="-2"></label>
+            <label for="shape-b"><span>\(y\) 向曲率 <output data-b></output></span><input id="shape-b" type="range" min="-4" max="4" step=".5" value="-2"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>光看二階導數，還排除不了 Hessian 恰好是零的平坦峰頂。換一種想法。假如某個室內點已經是整間房間最熱的地方，把它附近每個位置的溫度取平均。只要有一個地方更冷，連續性就保證它周圍有一小塊也更冷。這一塊足以拉低平均。平均卻必須等於中心的最高溫，所以附近只能全都一樣熱。</p>
+        </div>
+        <figure class="experiment" id="spread-lab" aria-label="最高值集合的邏輯傳播示意">
+          <div data-drawing></div>
+          <div class="controls mv-controls">
+            <label for="spread-step"><span>推理步驟 <output data-step></output></span><input id="spread-step" type="range" min="0" max="3" step="1" value="0"></label>
+            <label class="mv-select">區域形狀<select id="spread-domain"><option value="connected">連通房間</option><option value="disconnected">兩間分開的房間</option></select></label>
+          </div>
+          <figcaption data-summary></figcaption>
+        </figure>
+        <div class="prose">
+          <h3>定理 4 · 強最大值原理</h3>
+          <p>設 \(U\) 是非空有界開集，\(u\in C^2(U)\cap C(\overline U)\) 且在 \(U\) 中調和。則 \(\max_{\overline U}u=\max_{\partial U}u\)。若 \(U\) 連通，且有 \(x_0\in U\) 達到 \(\max_{\overline U}u\)，則 \(u\) 在 \(U\) 上恆定。</p>
+          <p>令 \(H=\max_{\overline U}u\)，由緊緻性與連續性，這個最大值存在。若有內點達到 \(H\)，取集合 \(E=\{x\in U:u(x)=H\}\)。任何 \(x\in E\) 都可取一顆小球 \(B\) 使 \(\overline B\subset U\)。定理 2 給</p>
+          \[
+          \int_B(H-u(y))\,dy=0 .
+          \]
+          <p>被積函數非負且連續。如果它在球內有一點為正，就在一小片正體積的區域有正下界，積分會大於零。因此 \(u=H\) 在整顆小球成立，\(E\) 是 \(U\) 中的相對開集。又 \(E=u^{-1}(\{H\})\)，由連續性它也是 \(U\) 中的相對閉集。若 \(U\) 連通，非空的 \(E\) 只可能等於 \(U\)，這就證明了強最大值原理。</p>
+          <p>一般有界開集也成立弱結論。若最大值出現在 \(U\) 內，取包含該點的連通分支 \(V\)。同樣的開閉論證給 \(u=H\) 在 \(V\) 成立。開集的分支是開的，且 \(\partial V\subset\partial U\)。因為若邊界點落在 \(U\) 內，圍著它的小球會跟 \(V\) 相交，且小球連通，於是小球必屬於 \(V\)，與它在 \(V\) 的邊界矛盾。有界且非空的 \(V\) 有邊界點，將 \(u\) 連續延伸到該點，就在 \(\partial U\) 達到 \(H\)。若最大值原先就在邊界，結論已成立。</p>
+          <p>對 \(-u\) 應用定理，得到對應的最小值原理。比方說，在連通房間中，牆溫都非負，且至少一個牆面點為正。最小值原理給 \(u\ge0\)，內部若出現零則由強最小值原理迫使 \(u\equiv0\)，與牆上正值矛盾。於是內部處處為正。</p>
+          <p>定理談的是達到<strong>全域</strong>極值的內點。若只知道是局部極值，可先在足夠小的球上用同樣論證，得到局部恆定。圖裡兩間分開的房間可以各自保持不同常數，正好說明連通性用在了哪裡。</p>
+        </div>
+      </section>
+
+      <section id="unique" aria-labelledby="unique-title">
+        <div class="prose">
+          <h2 id="unique-title">牆一樣，裡面還能換個形狀嗎？</h2>
+          <p>在單位圓盤令 \(f=8\)，指定牆溫 \(g(x,y)=20+3x\)。圖上有一個真的解，以及一個在它上面加了鼓包的候選。拉動係數，會看到兩個候選在圓周仍然吻合，差值卻在內部隆起或凹下去。看看這個鼓包對 Poisson 方程留下了什麼痕跡。</p>
+        </div>
+        <figure class="experiment" id="unique-lab" aria-labelledby="unique-title">
+          <div data-drawing></div>
+          <div class="controls mv-controls"><label for="unique-a"><span>鼓包係數 \(a\) <output data-a></output></span><input id="unique-a" type="range" min="-4" max="4" step=".1" value="2"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>實驗中 \(u=20+3x+2(1-x^2-y^2)\)，而候選 \(v=u+a(1-x^2-y^2)\)。當 \(a\ne0\)，它仍符合牆溫，卻有 \(-\Delta v-f=4a\)。只有鼓包消失時，兩個候選才同時符合牆溫與方程。</p>
+          <h3>定理 5 · Dirichlet 問題的唯一性</h3>
+          <p>設 \(U\) 為有界開集，\(f\in C(U)\)、\(g\in C(\partial U)\)。在 \(C^2(U)\cap C(\overline U)\) 中，下列邊界值問題至多有一個解。</p>
+          \[
+          \begin{cases}
+          -\Delta u=f & \text{in }U,\\
+          u=g & \text{on }\partial U.
+          \end{cases}
+          \]
+          <p>假設 \(u,v\) 都是解。令 \(w=u-v\)，減去兩個方程得到 \(\Delta w=0\)，減去邊界條件得到 \(w=0\) 在 \(\partial U\) 上。最大值原理給 \(w\le0\)，對 \(-w\) 再用一次給 \(w\ge0\)。所以 \(w=0\)，也就是 \(u=v\)。</p>
+          <p>到這一步，我們知道給定熱源與牆溫後，最多只有一種平衡。存在性仍要另證。接下來想問的是，只看解的平均值性質，還能知道解有多光滑嗎？</p>
+        </div>
+      </section>
+
+      <section id="mollify" aria-labelledby="mollify-title">
+        <div class="prose">
+          <h2 id="mollify-title">用一小片平均，把尖角磨掉</h2>
+          <p>把一把有重量的尺放在 \(u(x)=|x|\) 的尖角上。尺的中間最重、兩端漸漸變輕。每移到一個位置，就用尺下的值做一次加權平均。把尺拉寬，看尖角附近的曲線如何抬起來。</p>
+        </div>
+        <figure class="experiment" id="mollify-lab" aria-labelledby="mollify-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls"><label for="mollify-eps"><span>核的半寬 \(\varepsilon\) <output data-eps></output></span><input id="mollify-eps" type="range" min=".05" max=".7" step=".01" value=".3"></label></div>
+          <figcaption data-formula></figcaption>
+          <p class="mv-note">卷積曲線用 8192 點中點法算加權積分，圖中近似值含四捨五入的絕對誤差小於 0.002。</p>
+        </figure>
+        <div class="prose">
+          <p>Evans 用的標準 mollifier（平滑核）在中心對稱，整個核的重量是 1。設 \(C_n>0\) 為正規化常數，定義</p>
+          \[
+          \begin{gathered}
+          \eta(z)=C_n
+           \begin{cases}
+           \exp\!\left(-\dfrac{1}{1-|z|^2}\right), & |z|<1,\\
+           0, & |z|\ge1,
+           \end{cases}\\[3pt]
+          \int_{\mathbb R^n}\eta\,dz=1,\qquad
+          \eta_\varepsilon(z)=\varepsilon^{-n}\eta(z/\varepsilon).
+          \end{gathered}
+          \]
+          <p>它非負、徑向對稱，支撐是閉單位球。令 \(s=1-|z|^2\)，從球內靠近邊緣時，\(e^{-1/s}\) 比任何 \(s\) 的冪次更快趨零。每次微分只會多出有限個多項式與 \(s^{-1}\) 的冪次，所以所有階導數也都接到球外的零值。這使 \(\eta\in C_c^\infty(\mathbb R^n)\)。縮放後支撐是 \(\overline{B(0,\varepsilon)}\)，而代換 \(z=\varepsilon w\) 說明總重量仍是 1。</p>
+          <p>一維的例子裡，\(u_\varepsilon(0)\) 是 \(|y|\) 的帶權平均，為正數，原來的 \(u(0)\) 卻是零。離尖角超過 \(\varepsilon\) 時，取樣範圍只看見同一條直線，對稱核保留它的值。</p>
+        </div>
+      </section>
+
+      <section id="smooth" aria-labelledby="smooth-title">
+        <div class="prose">
+          <h2 id="smooth-title">有一種函數，怎麼磨都還是原樣</h2>
+          <p>把同一個核的徑向形狀搬到平面，按二維的面積重新正規化。把它想成一疊同心圓，每圈先各自平均，再按圈的權重混在一起。試著把核拉寬。調和場的每圈平均都等於探針的原值，混在一起也一樣。對照的二次場則會變。</p>
+        </div>
+        <figure class="experiment" id="fixed-lab" aria-labelledby="smooth-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls mv-controls"><label for="fixed-eps"><span>平滑半徑 \(\varepsilon\) <output data-eps></output></span><input id="fixed-eps" type="range" min=".05" max=".7" step=".01" value=".45"></label></div>
+          <dl class="readouts"><div class="boat"><dt>調和場的改變（解析）</dt><dd data-harmonic></dd></div><div class="shore"><dt>二次場的改變（近似）</dt><dd data-ordinary></dd></div></dl>
+          <figcaption data-formula></figcaption>
+          <p class="mv-note">調和場的改變精確為零。二次場的核矩用 8192 點中點法計算，顯示值含四捨五入的絕對誤差小於 0.01。</p>
+        </figure>
+        <div class="prose">
+          <h3>定理 6 · 光滑性</h3>
+          <p>依 Evans，若 \(u\in C(U)\)，且對每顆閉包包含在 \(U\) 內的球滿足定理 2 的平均值性質，則 \(u\in C^\infty(U)\)。下面的證明只用它的球面版本。假設中沒有 \(C^1\) 或 \(C^2\)。</p>
+          <p>對 \(\varepsilon>0\) 設 \(U_\varepsilon=\{x\in U:\operatorname{dist}(x,\partial U)>\varepsilon\}\)。在這個區域裡，核可以整個放入 \(U\)，所以定義</p>
+          \[
+          u_\varepsilon(x)=(\eta_\varepsilon*u)(x)
+               =\int_U \eta_\varepsilon(x-y)u(y)\,dy .
+          \]
+          <p>固定 \(x_0\in U_\varepsilon\)，選夠小的 \(\delta>0\)，使 \(\overline B(x_0,\varepsilon+\delta)\subset U\)。當 \(x\) 靠近 \(x_0\) 時，核及其各階導數在 \(y\) 變數的支撐都包含在這顆固定的球裡。\(u\) 在這顆緊集上有界，核的每一階導數也有界。由差商的支配收斂可逐階對 \(x\) 微分，讓每一階導數都落在核上。再用同一緊集上的支配收斂，得到每一階導數連續。因此 \(u_\varepsilon\in C^\infty(U_\varepsilon)\)。</p>
+          \[
+          D^\beta u_\varepsilon(x)
+          =\int_U (D^\beta\eta_\varepsilon)(x-y)u(y)\,dy .
+          \]
+          <p>接著寫 \(\eta_\varepsilon(z)=k_\varepsilon(|z|)\)，以 \(x\) 為中心用極座標拆成同心球面。每個 \(0<r<\varepsilon\) 的球面平均都是 \(u(x)\)，而核在那一圈上是常數。於是</p>
+          \[
+          \begin{aligned}
+          u_\varepsilon(x)
+           &=\int_0^\varepsilon k_\varepsilon(r)
+                    \left(\int_{\partial B(x,r)}u\,dS\right)dr\\
+           &=u(x)\int_0^\varepsilon k_\varepsilon(r)
+                         \sigma_{n-1}r^{n-1}\,dr\\
+           &=u(x)\int_{\mathbb R^n}\eta_\varepsilon(z)\,dz\\
+           &=u(x).
+          \end{aligned}
+          \]
+          <p>最後一個積分是 1。這是函數在整個 \(U_\varepsilon\) 上的相等，因此光滑性也傳給了 \(u\)。每個 \(x\in U\) 都有某個夠小的 \(\varepsilon\) 使 \(x\in U_\varepsilon\)，這些開集覆蓋 \(U\)，所以 \(u\in C^\infty(U)\)。這個論證只給內部光滑性。</p>
+          <p>把定理 6 接回定理 3，連續函數若有平均值性質，就先獲得 \(C^\infty\)，再得到 \(\Delta u=0\)。調和函數則可以從定理 2 開始，走同一條路得到光滑性。</p>
+        </div>
+      </section>
+
+      <section id="next" class="prose">
+        <h2>第一百階導數，能有多大？</h2>
+        <p>從方程出發，我們只看一圈就知道中心。每個小球都遵守這個規則，於是最高點能限制整間房間，相同的牆溫與熱源也只容得下一個解。最後，把無數圈加權起來，連原先只假定連續的函數也有了每一階導數。</p>
+        <p>每一階導數都存在，它們會不會大到讓 Taylor 級數失去作用？下一篇從定理 7 開始，看看只知道球內的函數大小，能把第一階、第二階，乃至第一百階導數控制到什麼程度。這些估計將帶往 Liouville 定理和解析性。Harnack 不等式則會繼續探問，正的調和函數在球內不同位置能相差多少。</p>
+      </section>
+    </article>
+    <footer id="contents" class="prose foot">
+      <nav aria-label="本篇目錄">
+        <h2>本篇目錄</h2>
+        <a href="#room">圓形房間</a><a href="#why">平均值公式</a><a href="#converse">逆命題</a><a href="#maximum">最大值</a><a href="#unique">唯一性</a><a href="#mollify">平滑核</a><a href="#smooth">光滑性</a>
+      </nav>
+      <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., 第 25–28 頁的定理 2–6 與附錄 §C.5 撰寫。互動模型是本篇的教學示例。</p>
+      <a class="next-lesson" href="@lesson:laplace@">回到〈一個被邊界操控的世界〉</a>
+    </footer>
+  </main>
+</body>
+</html>

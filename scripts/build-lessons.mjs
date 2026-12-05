@@ -10,6 +10,7 @@ const vendor = 'vendor/katex/';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
+  'mean-value': {'./model.js': 'src/lessons/mean-value/model.js'},
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
@@ -48,7 +49,7 @@ async function buildChapter(chapter, context) {
   const {katex, css, license, engine, preview} = context;
   const [source, entry, extraCss] = await Promise.all([
     read(dir + 'index.html'), read(dir + chapter + '.js'),
-    chapter === 'laplace' ? read(dir + 'laplace.css') : '',
+    chapter === 'river' ? '' : read(dir + chapter + '.css'),
   ]);
   const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
   const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {
@@ -67,7 +68,7 @@ async function buildChapter(chapter, context) {
     preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
     `<script type="module">${script}</script>`,
     `<!-- ${license.replace(/--/g, '–')} -->`,
-  ].join('\n')).replace(/@lesson:(river|laplace)@/g, (_, dest) => preview ? `./${dest}.html` : `../${dest}/index.html`);
+  ].join('\n')).replace(/@lesson:(river|laplace|mean-value)@/g, (_, dest) => preview ? `./${dest}.html` : `../${dest}/index.html`);
   const target = new URL(preview ? `preview/${chapter}.html` : `dist/${chapter}/index.html`, root);
   await mkdir(new URL('./', target), {recursive: true});
   await writeFile(target, page);
