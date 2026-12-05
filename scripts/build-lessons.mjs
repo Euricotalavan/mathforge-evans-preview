@@ -15,6 +15,8 @@ const chapters = {
   'green-function': {'./model.js': 'src/lessons/green-function/model.js', '../figures.js': 'src/lessons/figures.js'},
   'energy-methods': {'./model.js': 'src/lessons/energy-methods/model.js', '../figures.js': 'src/lessons/figures.js'},
   heat: {'./model.js': 'src/lessons/heat/model.js', '../figures.js': 'src/lessons/figures.js'},
+  'heat-ball': {'./model.js': 'src/lessons/heat-ball/model.js', '../figures.js': 'src/lessons/figures.js'},
+  'heat-maximum': {'../heat-ball/model.js': 'src/lessons/heat-ball/model.js', '../figures.js': 'src/lessons/figures.js'},
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');

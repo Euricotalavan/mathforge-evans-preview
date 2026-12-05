@@ -43,6 +43,8 @@ function River() {
     <p><a href="./green-function/index.html">閱讀 Green 函數〈如何為一個房間量身打造物理定律？〉</a></p>
     <p><a href="./energy-methods/index.html">閱讀能量法〈房間為什麼選擇最低能量？〉</a></p>
     <p><a href="./heat/index.html">閱讀熱方程〈熱可以瞬間傳遍宇宙嗎？〉</a></p>
+    <p><a href="./heat-ball/index.html">閱讀熱球〈如果時間也有形狀呢？〉</a></p>
+    <p><a href="./heat-maximum/index.html">閱讀拋物最大值原理〈最高溫為什麼只能往過去追？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

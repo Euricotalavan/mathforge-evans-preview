@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最高溫為什麼只能往過去追？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.3(a) · Strong Maximum Principle</p>
+      <h1>最高溫為什麼只能往過去追？</h1>
+      <p>上一頁，<a href="@lesson:heat-ball@#weights">熱球只用過去的讀數就算出了此刻的溫度</a>。假如我們已經找到觀測期間的最高溫，能不能沿著它的熱球查出這個最高溫從哪裡來？先看清楚時空裡的牆有哪些。</p>
+    </header>
+
+    <section id="boundary" class="hm-first">
+      <div class="prose"><h2>房間的牆，還有一個起點</h2><p>把一間房從 \(t=0\) 拍到 \(t=T\)，把所有畫面向上疊起來。底面是剛開始拍的時刻，兩側是一直存在的牆。頂面是最後一張畫面。試著在兩種邊界之間切換。</p></div>
+      <figure class="experiment" id="boundary-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>顯示哪一種邊界<select id="boundary-mode"><option value="parabolic">拋物邊界</option><option value="topological">普通拓撲邊界</option></select></label>
+          <label><span>終止時間 <output data-t></output></span><input id="boundary-t" type="range" min=".4" max="1.6" step=".05" value="1.25"></label>
+        </div>
+        <figcaption><span data-formula></span>。粗實線表示選入的邊界。頂面內部用虛線與空心點表示未選入，兩側頂角始終是側邊界。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>依 Evans 的慣例，取 \(U\subset\mathbb R^n\) 為有界開集、\(T>0\)，定義拋物柱體與拋物邊界。</p>
+        \[\begin{aligned}
+        U_T&=U\times(0,T],\\
+        \overline{U_T}&=\overline U\times[0,T],\\
+        \Gamma_T&=\overline{U_T}\setminus U_T\\
+        &=(\overline U\times\{0\})\cup(\partial U\times[0,T]).
+        \end{aligned}\]
+        <p>在 \(\mathbb R^{n+1}\) 取普通拓撲邊界時，還要加 \(U\times\{T\}\)。在拋物的慣例裡，這片頂面已經在 \(U_T\) 裡。沿用<a href="@lesson:heat@#initial">初值問題的直覺</a>，演化需要知道起點和一路上的牆溫，最後那張畫面會由前面的資料決定。這個圖像幫我們找對邊界，最大值界限仍要由方程證明。</p>
+      </div>
+    </section>
+
+    <section id="maximum">
+      <div class="prose"><h2>追蹤整場最高溫的來源</h2><p>第一根棒一開始中間比較熱，兩端維持在 20。第二根棒的牆會越來越熱。調整觀察時間，看看最高溫究竟來自初始那張畫面，還是之後的牆。</p></div>
+      <figure class="experiment" id="maximum-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>邊界模型<select id="maximum-mode"><option value="initial">中央初始較熱，兩端固定</option><option value="side">側邊持續升溫</option></select></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="maximum-t" type="range" min="0" max="1" step=".01" value=".3"></label>
+          <label><span>溫差振幅 <output data-a></output></span><input id="maximum-a" type="range" min="0" max="8" step=".1" value="4"></label>
+        </div>
+        <figcaption><span data-formula></span>。藍虛線是初值，綠線是當前溫度，橘色水平線是 \(T=1\) 的拋物邊界最高值。曲線兩端自身就是當時的側邊界溫度。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>圖用兩個精確解 \(20+ae^{-\pi^2t}\sin(\pi x)\) 與 \(20+a(e^{x+t}-1)\)，其中 \(a\ge0\)、\(0\le x,t\le1\)。對兩式微分都得到 \(u_t=u_{xx}\)。前者的最高值 \(20+a\) 在起點中央取得。後者隨 \(t\) 和 \(x\) 上升，最高值 \(20+a(e^2-1)\) 出現在最後時刻的右端，仍屬側邊界。只看某個較早時刻時，該時刻右端的溫度就是當前最大值。</p>
+        <h3>Theorem 4 · 熱方程的強最大值原理</h3>
+        <p>令 \(U\) 為有界開集，假設 \(u\in C^2_1(U_T)\cap C(\overline{U_T})\) 且在 \(U_T\) 滿足 \(u_t-\Delta u=0\)。</p>
+        <ol class="hm-claims">
+          <li>最大值原理。 \(\max_{\overline{U_T}}u=\max_{\Gamma_T}u\)。</li>
+          <li>強最大值原理。再假設 \(U\) 連通。若 \(u(x_0,t_0)=\max_{\overline{U_T}}u\) 且 \((x_0,t_0)\in U_T\)，則 \(u\) 在整個 \(\overline{U_{t_0}}=\overline U\times[0,t_0]\) 都等於這個最大值。</li>
+        </ol>
+        <p>先證明一個局部事實。記 \(M=\max_{\overline{U_T}}u\)。如果 \((x_0,t_0)\) 取得 \(M\)，只要選 \(r\) 夠小，熱球 \(E=E(x_0,t_0;r)\) 就留在 \(U_T\) 裡。對 \(M-u\) 用<a href="@lesson:heat-ball@#proof">定理 3</a>，得到</p>
+        \[\iint_E (M-u(y,s))\,
+           \frac{|y-x_0|^2}{4r^n(t_0-s)^2}\,dy\,ds=0.\]
+        <p>兩個因子都非負。權重在內部除中心軸 \(y=x_0\) 外嚴格為正。若某內點低於 \(M\)，連續性會使一小塊開區域都低於 \(M\)，其中一定有離開中心軸的點，於是積分為正，矛盾。故整個熱球內部都等於 \(M\)，邊界與中心軸的結論也由連續性取得。</p>
+      </div>
+    </section>
+
+    <section id="past">
+      <div class="prose"><h2>沿著過去的路，逐段把結論交出去</h2><p>橘點假設已達到全場最高溫。選一個更早的藍點，再拉動步驟，看每顆熱球如何把結論交給下一個頂點。把空間區域切成兩個分支，路中間會出現一道過不去的空隙。</p></div>
+      <figure class="experiment" id="past-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>區域幾何<select id="past-mode"><option value="narrow">連通區域</option><option value="wide">較寬的連通區域</option><option value="split">兩個分離區域</option></select></label>
+          <label><span>觀察點位置 <output data-x></output></span><input id="past-x" type="range" min=".18" max=".82" step=".02" value=".34"></label>
+          <label><span>觀察點時間 <output data-t></output></span><input id="past-t" type="range" min=".6" max="1.65" step=".05" value="1.3"></label>
+          <label><span>過去目標位置 <output data-y></output></span><input id="past-y" type="range" min=".18" max=".82" step=".02" value=".72"></label>
+          <label><span>沿路檢視 <output data-step></output></span><input id="past-step" type="range" min="0" max="100" step="1" value="45"></label>
+        </div>
+        <figcaption><span data-formula></span> 虛線是證明用的時空路徑。畫面凸顯目前附近的熱球，完整的步數由同一條路上的取樣計算。這是在推論哪些點必須等於最高值，熱量仍由過去往未來演化。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>先走完一條向過去的線段。</strong>照原書取一條留在 \(U_T\) 內的線段 \(L\)，從 \((x_0,t_0)\) 接到 \((y_0,s_0)\)，其中 \(0<s_0<t_0\)。用時間參數寫成 \((x(s),s)\)。在任一點 \((z,b)\) 的小熱球中，時間後退 \(\tau\) 時，線段沿空間移動 \(c\tau\)，\(c\) 是有限的斜率大小。截面半徑和 \(\tau\) 的比值則是</p>
+        \[\frac{R(\tau)}{\tau}=\sqrt{\frac{2n}{\tau}\log\frac{A}{\tau}}
+        \ \longrightarrow\ \infty.\]
+        <p>所以一顆固定的小熱球能容納從頂點往後的那一小段。取 \(b_*\) 為「線段上所有時間在 \([b_*,t_0]\) 的點都等於 \(M\)」所允許的最早時間。集合非空，且由連續性確實取得最早時間。若 \(b_*>s_0\)，該點本身取得 \(M\)，它的熱球還能多含一小段更早的線段。局部事實又迫使那一小段等於 \(M\)，與最早性矛盾。因此 \(b_*=s_0\)。</p>
+        <p><strong>再走到連通區域裡的任意點。</strong>可由有限折線接到 \(x_0\) 的點集在 \(U\) 中非空、相對開且相對閉。理由是每個空間內點都能找到一個留在 \(U\) 裡的小球，球內任兩點可用線段直接相連。由連通性，所有 \(x\in U\) 都能由一條有限折線 \(x_0,x_1,\ldots,x_m=x\) 到達。</p>
+        <p>任取 \(0<t<t_0\)，分配嚴格遞減的時間 \(t_0>t_1>\cdots>t_m=t\)。每條空間線段就變成留在 \(U_T\) 的向過去時空線段，逐段套用上面的結論，得到 \(u(x,t)=M\)。若目標正好是 \(x_0\)，使用一條垂直的時空線段即可。最後用連續性令 \(t\uparrow t_0\)、\(t\downarrow0\)，再讓 \(x\) 趨近 \(\partial U\)，便得到整個 \(\overline U\times[0,t_0]\) 的結論。</p>
+        <p><strong>最大值原理跟著成立。</strong>閉時空區域是緊的，所以 \(M\) 一定取得。若已在 \(\Gamma_T\) 取得，結論立即成立。否則取一個位於 \(U_T\) 的最大值點；沿著 \(x=x_0\) 的垂直線往過去，每個 \(0<t<t_0\) 的點都等於 \(M\)，再令 \(t\downarrow0\)，於是底面上也取得 \(M\)。這個論證不需要 \(U\) 連通。對 \(-u\) 套用定理，就得到兩個版本的最小值原理。</p>
+        <p>Evans 特別指出，結論延伸至 \(t_0\) 與更早；若 \(t_0\) 之後牆溫改變，未來仍可能跟著變。另一個推論是零側邊界、非負初值 \(g\) 的情形。若 \(U\) 連通且 \(g\) 某處為正，最小值原理先給 \(u\ge0\)。一旦某正時間有內點等於零，強最小值原理便迫使初值全為零，矛盾。所以正時間的空間內點全部嚴格為正。這與<a href="@lesson:heat@#far">前篇全空間熱核的正值</a>呼應。</p>
+        <p>接下來原書定理 5 把有界柱體的最大值原理用於唯一性。兩個相同源項、相同拋物邊界資料的古典解相減，差滿足齊次方程且邊界為零。對差及其相反數套用最大值原理，便得到差恆為零。</p>
+      </div>
+    </section>
+
+    <section id="compare" class="prose">
+      <h2>從空間的球，換成時空的熱球</h2>
+      <p>回到<a href="@lesson:heat-ball@#scaling">可切換的幾何圖</a>，先把倍率設為 1，看普通圓和往過去延伸的熱球，再拉大倍率看時間軸。Laplace 方程用同一空間尺度的球面和球內平均，強最大值原理遍及連通區域。熱方程的權重平均選取的是過去時空，拋物邊界的底面和側面共同控制演化，強最大值結論一路延伸到起點。</p>
+    </section>
+
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3.3(a), Theorem 6</p>
+      <h2>熱能從無限遠處偷偷進來嗎？</h2>
+      <p>有限房間可以盯著底面和牆。假如房間沒有牆，整個空間一開始又都是零，我們還能保證以後永遠是零嗎？下一篇從第 55 頁的 Cauchy 問題最大值原理開始。空間無界時，先問我們允許溫度在無限遠長得多快，再談唯一性。</p>
+    </section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#boundary">兩種邊界</a><a href="#maximum">最大值原理</a><a href="#past">向過去的證明</a><a href="#compare">兩種幾何</a></nav>
+      <p><a href="@lesson:heat-ball@">上一篇 · 熱球平均</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 49–50、52–55，拋物邊界定義、定理 4、其後正值推論與定理 5 的銜接。</p>
+    </footer>
+  </main>
+</body>
+</html>

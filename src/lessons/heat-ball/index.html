@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如果時間也有形狀呢？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.2 · Mean-value Formula</p>
+      <h1>如果時間也有形狀呢？</h1>
+      <p>還記得那個圓形房間嗎？<a href="@lesson:mean-value@#why">只要把牆上的溫度取平均</a>，就知道熱平衡時的中心溫度。現在房間還在變熱。你站在同一個地方，想用身邊的讀數猜正中央此刻的溫度。手上的溫度計都只量得到同一秒，這樣夠嗎？</p>
+    </header>
+
+    <section id="snapshot" class="hb-first">
+      <div class="prose"><h2>只看一秒，漏掉了什麼？</h2><p>先量一段已經平衡的棒，再切到正在變化的棒。把平均區間拉寬，看看平均讀數會不會跟中心分開。</p></div>
+      <figure class="experiment" id="snapshot-lab">
+        <div data-drawing></div>
+        <div class="controls hb-controls">
+          <label>溫度模型<select id="snapshot-kind"><option value="steady">平衡的直線</option><option value="warm">正在演化的熱方程解</option></select></label>
+          <label><span>觀察位置 <output data-x></output></span><input id="snapshot-x" type="range" min="-1" max="1" step=".05" value=".25"></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="snapshot-t" type="range" min="0" max="1.5" step=".05" value=".4"></label>
+          <label><span>平均區間半徑 <output data-r></output></span><input id="snapshot-r" type="range" min=".15" max="1.1" step=".05" value=".85"></label>
+        </div>
+        <figcaption>橘色短線標出空間平均，綠點是中心讀數。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>平衡的例子取 \(u(x)=1+x\)，左右剛好抵消，區間平均和端點平均都等於中心值。換成 \(u(x,t)=x^2+2t\)，它完全遵守熱方程，\(u_t=u_{xx}=2\)。但在固定的 \(t\) 看，曲線往上彎。令 \(y=x-x_0\)，平均時 \(2x_0y\) 抵消，\(y^2\) 留下來。</p>
+        \[\frac{1}{2r}\int_{-r}^{r}y^2\,dy=\frac{r^2}{3}.\]
+        <p>原來溫度在空間彎起來的程度，正好被溫度在時間上的增加補償。若只拍一張空間快照，就漏了這一半資訊。下一步得想辦法把時間也放進平均裡。</p>
+      </div>
+    </section>
+
+    <section id="scaling">
+      <div class="prose"><h2>把時間當成普通座標試試看</h2><p>兩格圖的刻度相同。把倍率拉到 2，左圖將兩軸都放大兩倍；右圖遵守熱方程的尺度，時間軸會拉長到四倍。也可以切換原本用來測量的形狀。</p></div>
+      <figure class="experiment" id="scale-lab">
+        <div class="hb-pair" data-drawing></div>
+        <div class="controls hb-controls">
+          <label><span>放大倍率 <output data-l></output></span><input id="scale-l" type="range" min=".5" max="2.8" step=".05" value="2"></label>
+          <label>比較形狀<select id="scale-shape"><option value="ball">普通圓形</option><option value="heat">熱球截面</option></select></label>
+        </div>
+        <figcaption><span data-formula></span>。兩圖都畫在同一個 \(y,s\) 網格，向上是較晚時間。虛線是放大前的形狀。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><a href="@lesson:heat@#scaling">前篇的熱擴散實驗</a>才剛看到，空間放大兩倍，對應的擴散時間要放大四倍。若把 \(x\) 乘 \(\lambda\)，把 \(t\) 乘 \(\lambda^2\)，一次時間微分和兩次空間微分才會一起乘上 \(\lambda^2\)。兩軸都只乘 \(\lambda\) 時，兩項變成不同倍數。把時間塞進普通球的額外一維，會把熱方程的一階時間導數當成另一個二階空間導數。</p>
+      </div>
+    </section>
+
+    <section id="geometry">
+      <div class="prose"><h2>讓熱核決定哪些點入選</h2><p>固定此刻的觀察點。往回問每一個位置：「假如你在那個時刻給一點熱，到現在還剩多少影響？」熱核給了每個過去時空點一個讀數。我們選個門檻，只留下達到門檻的位置。</p></div>
+      <figure class="experiment" id="geometry-lab">
+        <div class="hb-pair" data-drawing></div>
+        <div class="controls hb-controls">
+          <label><span>門檻的尺度 <output data-r></output></span><input id="geometry-r" type="range" min=".65" max="2.8" step=".025" value="1.8"></label>
+          <label>空間維度<select id="geometry-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="geometry-t" type="range" min="1" max="2" step=".05" value="1.4"></label>
+          <label><span>截面在深度中的比例 <output data-f></output></span><input id="geometry-f" type="range" min="0" max="1" step=".001" value=".368"></label>
+        </div>
+        <figcaption><span data-formula></span>。可在左圖上下拖曳截面。橫軸是穿過中心的空間座標，縱軸是原時間座標。高維時，左圖只畫單一徑向截面，體積讀數則包含整個 \(n\) 維空間球。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Evans 用門檻 \(r^{-n}\) 定義熱球 \(E(x_0,t_0;r)\)，保留 \(s\le t_0\) 且 \(\Phi(x_0-y,t_0-s)\ge r^{-n}\) 的點。對 \(s<t_0\) 這是通常的核值不等式。對 \(s=t_0\)，只有觀察點能由區域內趨近，我們把它當成閉熱球的頂點。對 \(y\ne x_0\)，核在時間差為零時延拓為零，因而同一時刻的其他位置都在外面。以下積分在嚴格不等式的內部進行；這和原書的閉區域慣例只差零測度的邊界。</p>
+        <p>令 \(\tau=t_0-s>0\)、\(\rho=|y-x_0|\)。把入選條件寫成 \((4\pi\tau)^{-n/2}e^{-\rho^2/(4\tau)}>r^{-n}\)，取自然對數再移項，得到</p>
+        \[\begin{aligned}
+        -\frac{n}{2}\log(4\pi\tau)-\frac{\rho^2}{4\tau}
+        &>-n\log r,\\
+        \rho^2&< 2n\tau\log\frac{r^2}{4\pi\tau}.
+        \end{aligned}\]
+        <p>若右側不是正的，連 \(\rho=0\) 都無法嚴格入選。記 \(A=r^2/(4\pi)\)，所以 \(0<\tau<A\)。在這段年齡裡，截面是半徑 \(R(\tau)=\sqrt{2n\tau\log(A/\tau)}\) 的 \(n\) 維球，體積為 \(\omega_n R(\tau)^n\)，其中 \(\omega_n\) 是單位空間球體積。截面球面上的核值都是 \(r^{-n}\)。</p>
+        <p>向觀察點靠攏時，\(\tau\log(A/\tau)\to0\)，所以截面縮至頂點。向最早端靠攏時，\(\log(A/\tau)\to0\)，截面也縮成一點，該點的核值正好等於門檻。作為幾何補充，微分 \(R^2\) 得 \(2n(\log(A/\tau)-1)\)，最寬的截面落在 \(\tau=A/e\)。</p>
+        <p>把 \(r\) 乘 \(\lambda\)，在相同的 \(\tau/A\) 上，截面半徑變 \(\lambda\) 倍，時間深度變 \(\lambda^2\) 倍。整體來說，熱核滿足 \(\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)\)，所以以觀察點為原點時，</p>
+        \[E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.\]
+        <p>頂點之後的時間，核的時間引數為負，這個解釋自然只選到過去。<a href="@lesson:heat@#far">熱核的遠方溫度計</a>也提醒我們，任意正的時間差與有限距離都對應正的讀數。熱球之外仍有影響，只是低於目前選的門檻。</p>
+      </div>
+    </section>
+
+    <section id="weights">
+      <div class="prose"><h2>球裡的點，該各投一票嗎？</h2><p>選 \(y^2+2s\) 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
+      <figure class="experiment" id="weight-lab">
+        <div class="hb-triptych" data-drawing></div>
+        <div class="controls hb-controls">
+          <label>熱方程解<select id="weight-kind"><option value="quadratic">二次溫度與線性時間</option><option value="constant">常數</option><option value="linear">空間一次函數</option><option value="wave">衰減中的餘弦波</option></select></label>
+          <label><span>頂點位置 <output data-x></output></span><input id="weight-x" type="range" min="-.65" max=".65" step=".05" value=".25"></label>
+          <label><span>熱球尺度（對數） <output data-r></output></span><input id="weight-r" type="range" min="-3" max=".36" step=".01" value=".29"></label>
+          <label><span>餘弦頻率 <output data-k></output></span><input id="weight-k" type="range" min="1" max="4" step="1" value="2"></label>
+        </div>
+        <figcaption><span data-formula></span>頂點時間固定為 1，橫軸是相對頂點的空間偏移，縱軸朝下是回到過去的時間差。一維時空圖依序呈現函數值、權重密度與乘積。權重色階由實際權重作對數映射，零保持最淡。陰影採逐格取樣，只用於視覺化。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>普通平均讓每小片時空體積投一票。熱球平均讓每片的票數乘上 \(|x_0-y|^2/[4r^n(t_0-s)^2]\)。因此，同一時刻的截面裡，較偏離中心軸的位置權重較大。數字由截面解析積分與時間數值積分計算，網格取樣只負責著色。餘弦的 \(u=e^{-k^2s}\cos(ky)\) 可直接代入驗證 \(u_s=u_{yy}\)。</p>
+        <p>數值計算先把正負兩側用對稱性合併。對一維截面 \((-R,R)\)，二次項的普通截面平均是 \(R^2/3\)，按 \(z^2\) 加權的截面平均是 \(3R^2/5\)。餘弦分別使用 \(\int_0^1\cos(kRz)\,dz\) 與 \(3\int_0^1z^2\cos(kRz)\,dz\) 的解析式，微小 \(kR\) 時用級數避免相消。</p>
+        <p>時間變數換成 \(\tau=Ae^{-v}\)、\(v=q^2\)，奇異端點就變成快速衰減的尾巴。數字用到 \(v=96\) 的複合 Simpson 求積，並顯示 256、512 等分的差異作為數值收斂檢查。介面範圍內 \(|u|<5\)；兩種歸一化的時間密度都是下文的 Gamma 型。以各自衰減率乘上 \(v\) 的指數矩界限制尾巴，例如較慢的一種可取 \(0.47\)，截尾對平均值的貢獻小於 \(10^{-14}\)。等分差是誤差指標，精確值由定理獨立給出。</p>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="prose">
+        <h2>為什麼改了尺度，答案仍然一樣？</h2>
+        <h3>Theorem 3 · 熱方程的平均值公式</h3>
+        <p>設 \(U\subset\mathbb R^n\) 為有界開集，\(T>0\)，\(U_T=U\times(0,T]\)。若 \(u\in C^2_1(U_T)\) 滿足 \(u_t-\Delta u=0\)，則對每個 \(E(x,t;r)\subset U_T\)，</p>
+        \[\begin{aligned}
+        u(x,t)&=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        W(y,s)&=\frac{|y-x|^2}{(t-s)^2}.
+        \end{aligned}\]
+        <p>這裡 \(C^2_1\) 指空間到二階、時間到一階的導數連續，頂面使用由較早時間取得的導數。時空柱的完整邊界定義在<a href="@lesson:heat-maximum@#boundary">下篇</a>。以下跟著原書做尺度微分，再補足截斷與正規化。</p>
+      </div>
+      <figure class="experiment" id="proof-lab">
+        <div data-drawing></div>
+        <div class="controls hb-controls">
+          <label>切換證明步驟<select id="proof-mode"><option value="original">原區域</option><option value="fixed">固定到單位熱球</option><option value="cut">截去奇異端點</option><option value="psi">輔助函數等值線</option></select></label>
+          <label><span>尺度 <output data-r></output></span><input id="proof-r" type="range" min=".65" max="2.4" step=".05" value="1.8"></label>
+          <label><span>截斷占時間深度之比 <output data-e></output></span><input id="proof-e" type="range" min=".005" max=".28" step=".005" value=".08"></label>
+        </div>
+        <figcaption><span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>先平移，再固定區域。</strong>將 \((x,t)\) 平移成 \((0,0)\)，簡記 \(E_r=E(0,0;r)\)。暫設 \(u\) 光滑。原書先把前面的 \(1/4\) 留到最後，定義</p>
+        \[\begin{aligned}
+        \phi(r)&=\frac1{r^n}\iint_{E_r}u(y,s)\frac{|y|^2}{s^2}\,dy\,ds\\
+        &=\iint_{E_1}u(rY,r^2S)\frac{|Y|^2}{S^2}\,dY\,dS .
+        \end{aligned}\]
+        <p>\((y,s)=(rY,r^2 S)\) 的 Jacobian 是 \(r^{n+2}\)，而權重縮為 \(r^{-2}|Y|^2/S^2\)，與 \(r^{-n}\) 抵消。對 \(r\) 微分時，由固定區域內的可積權重控制。把積分換回 \(E_r\)，鏈鎖律給出 \(\phi'(r)=A_r+B_r\)，其中</p>
+        \[\begin{aligned}
+        r^{n+1}A_r&=\iint_{E_r}(D_yu\cdot y)\,\frac{|y|^2}{s^2},\\
+        r^{n+1}B_r&=\iint_{E_r}2u_s\,\frac{|y|^2}{s}.
+        \end{aligned}\]
+        <p>此處與以下雙重積分的省略測度均為 \(dy\,ds\)。時間項的 \(2\) 來自 \(d(r^2S)/dr=2rS\)。</p>
+        <p><strong>把邊界寫進一個函數。</strong>引入原書的輔助函數 \(\psi=\log(r^n\Phi(y,-s))\)。在熱球的曲邊上 \(\psi=0\)，在球內 \(\psi>0\)，頂點則是奇異點。</p>
+        \[\begin{aligned}
+        \psi&=-\frac n2\log(-4\pi s)+\frac{|y|^2}{4s}+n\log r,\\
+        D_y\psi&=\frac{y}{2s},\qquad
+        \psi_s=-\frac n{2s}-\frac{|y|^2}{4s^2}.
+        \end{aligned}\]
+        <p>令 \(F=D_yu\cdot y\)。在 \(E_r^\epsilon=E_r\cap\{s<-\epsilon\}\) 上，先將 \(r^{n+1}B_r\) 的截斷積分寫成 \(4\iint u_s\,y\cdot D_y\psi\)。空間分部積分給 \(-4\iint(nu_s+\partial_sF)\psi\)。曲邊上 \(\psi=0\)，而切平面是純時間法向，兩者都沒有留下空間邊界項。再對第二項作時間分部積分，得到</p>
+        \[\begin{aligned}
+        &-4\iint_{E_r^\epsilon} nu_s\psi
+          +4\iint_{E_r^\epsilon}F\psi_s\\
+        &\qquad-4\int_{|y|\le R(\epsilon)}
+               F(y,-\epsilon)\psi(y,-\epsilon)\,dy .
+        \end{aligned}\]
+        <p>曲邊仍因 \(\psi=0\) 消失，最早端截面縮成一點。惟一留下的邊界項是截斷面。令 \(\tau=-s\)、\(L=\log(A/\tau)\)，我們有 \(R^2=2n\tau L\) 且 \(0\le\psi\le nL/2\)。截斷面積分的絕對值至多 \(C\epsilon^{(n+1)/2}\log(A/\epsilon)^{(n+3)/2}\)，趨近零。體積項也可取極限，例如 \(F|y|^2/s^2\) 的截面積分由 \(C\tau^{(n-1)/2}L^{(n+3)/2}\) 控制，其他項僅需較弱的同類估計。由此，代入 \(\psi_s\) 可得</p>
+        \[\begin{aligned}
+        r^{n+1}(A_r+B_r)
+        &=\iint_{E_r}\left(-4nu_s\psi-\frac{2n}{s}F\right).
+        \end{aligned}\]
+        <p>其中 \(4F\psi_s\) 的最後一項是 \(-F|y|^2/s^2\)，剛好消去 \(A_r\)。再用 \(u_s=\Delta_yu\)，將 \(-4n\Delta_yu\,\psi\) 在空間分部積分一次，留下 \(4nD_yu\cdot D_y\psi=2nF/s\)，與另一項相消。這一步同樣可在 \(E_r^\epsilon\) 上作，空間邊界項為零。於是 \(\phi'(r)=0\)。</p>
+        <p><strong>算出總權重，再縮回中心。</strong>原書省略了下列正規化的計算。令 \(a=n/2\)。極座標給出 \(\int_{|y|<R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)\)。使用 \(\tau=Ae^{-v}\) 以及 \(R^2=2n\tau v\)，可得</p>
+        \[\begin{aligned}
+        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+        &=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
+        C_n&=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+             =\frac{a^{a+2}}{\Gamma(a+2)} .
+        \end{aligned}\]
+        <p>最後一個等號用 \(\omega_n=\pi^a/\Gamma(a+1)\)。再令 \(w=av\)，積分就是 \(\Gamma(a+2)/a^{a+2}\)，所以總權重確為 \(1\)，同時證明了尺度微分所用的可積性。普通平均的時間密度以 \(v^a e^{-(a+1)v}\) 歸一化；加權平均則以 \(v^{a+1}e^{-av}\) 歸一化。兩種密度的差別就藏在截面徑向權重裡。</p>
+        <p>\(E_r\) 縮向頂點時，\(u\) 在其上的值一致趨近 \(u(0,0)\)。因為權重非負且總量固定，\(\phi(r)\to4u(0,0)\)。既然 \(\phi\) 恆定，這就給出公式。</p>
+        <p>對原本的 \(C^2_1\) 解，依 Evans 提示先做光滑化。閉熱球在空間與初始底面留有正距離；若頂點位於 \(t=T\)，取只採用較早時間平移的光滑核。平移量足夠小時，所有被取樣的點都還在 \(U_T\)，卷積與 \(L=\partial_t-\Delta_y\) 交換，因此近似函數仍解熱方程。可選擇時間平移支撐在 \((\delta/2,\delta)\)，使近似函數在頂面也有平滑延伸。令 \(\delta\downarrow0\)，原解在閉熱球上一致恢復，利用有限的總權重就能把平均公式傳回原解。</p>
+        <p><a href="@lesson:mean-value@#why">Laplace 方程</a>也曾把平均值對尺度微分。這裡仍是把導數證成零，熱核的等值邊界與時間分部積分一起決定了新的平均方式。</p>
+      </div>
+    </section>
+    <section id="next" class="prose"><h2>那麼，最高溫可以從哪裡來？</h2><p>如果一個時空點已經達到全場最高溫，它的過去熱球裡還能有比較冷的點嗎？平均式將讓我們一路往過去追。</p><a class="next-lesson" href="@lesson:heat-maximum@">接著讀：最高溫為什麼只能往過去追？</a></section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#snapshot">同時刻平均</a><a href="#scaling">兩種縮放</a><a href="#geometry">熱球的形狀</a><a href="#weights">兩種平均</a><a href="#proof">定理與證明</a></nav>
+      <p><a href="@lesson:heat@">上一篇 · 熱核</a> · <a href="@lesson:heat-maximum@">下一篇 · 拋物最大值原理</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 49–52，§2.3.2。截面極值、正規化與截斷細節為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最高溫為什麼只能往過去追？｜MathForge Evans</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-xaWB/NgJOLoYtFK1+rzoiH2DO/WymvAglwDX1bn81TE=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.hm-first { margin-block-start: 1.45rem; }
+.hm-controls { padding-top: .4rem; }
+.hm-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.experiment > [data-drawing] > svg { max-width: 39rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hm-claims { padding-inline-start: 1.6rem; }
+.hm-claims li { margin-block: .65rem; }
+@media (max-width: 560px) {
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 20px; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, ink, lin, seq, show, stroke, line, dot, text, path, title, svg, dashed, graph, plate} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {section, maximumField, maximumValues, chain} from 'data:text/javascript;base64,Y29uc3QgaW52NFBpID0gMSAvICg0ICogTWF0aC5QSSk7CmNvbnN0IGRlcHRoID0gciA9PiByICogciAqIGludjRQaTsKY29uc3QgdW5pdFZvbHVtZSA9IFsxLCAyLCBNYXRoLlBJLCA0ICogTWF0aC5QSSAvIDMsIE1hdGguUEkgKiogMiAvIDIsIDggKiBNYXRoLlBJICoqIDIgLyAxNV07CgpmdW5jdGlvbiBzZWN0aW9uKG4sIHIsIGZyYWN0aW9uKSB7CiAgY29uc3QgYWdlID0gZGVwdGgocikgKiBmcmFjdGlvbjsKICBjb25zdCByYWRpdXMgPSBmcmFjdGlvbiA8PSAwIHx8IGZyYWN0aW9uID49IDEKICAgID8gMAogICAgOiByICogTWF0aC5zcXJ0KC0yICogbiAqIGludjRQaSAqIGZyYWN0aW9uICogTWF0aC5sb2coZnJhY3Rpb24pKTsKICByZXR1cm4ge2FnZSwgcmFkaXVzLCB2b2x1bWU6IHVuaXRWb2x1bWVbbl0gKiByYWRpdXMgKiogbn07Cn0KCmZ1bmN0aW9uIGxvZ1RocmVzaG9sZFJhdGlvKG4sIHIsIGRpc3RhbmNlLCBhZ2UpIHsKICByZXR1cm4gbiAvIDIgKiBNYXRoLmxvZyhkZXB0aChyKSAvIGFnZSkgLSBkaXN0YW5jZSAqKiAyIC8gKDQgKiBhZ2UpOwp9CgpmdW5jdGlvbiBwcm9maWxlKGtpbmQsIHgsIHQsIGsgPSAyKSB7CiAgc3dpdGNoIChraW5kKSB7CiAgICBjYXNlICdjb25zdGFudCc6IHJldHVybiAxOwogICAgY2FzZSAnbGluZWFyJzogcmV0dXJuIHg7CiAgICBjYXNlICd3YXZlJzogcmV0dXJuIE1hdGguZXhwKC1rICogayAqIHQpICogTWF0aC5jb3MoayAqIHgpOwogICAgZGVmYXVsdDogcmV0dXJuIHggKiB4ICsgMiAqIHQ7CiAgfQp9CgpmdW5jdGlvbiBzbmFwc2hvdChraW5kLCB4LCB0LCByKSB7CiAgY29uc3QgZXZvbHZpbmcgPSBraW5kID09PSAnd2FybSc7CiAgY29uc3QgdmFsdWUgPSBldm9sdmluZyA/IHByb2ZpbGUoJ3F1YWRyYXRpYycsIHgsIHQpIDogMSArIHg7CiAgY29uc3QgZ2FwID0gZXZvbHZpbmcgPyByICogciAvIDMgOiAwOwogIGNvbnN0IHV0ID0gZXZvbHZpbmcgPyAyIDogMDsKICBjb25zdCB1eHggPSBldm9sdmluZyA/IDIgOiAwOwogIHJldHVybiB7dmFsdWUsIG1lYW46IHZhbHVlICsgZ2FwLCBnYXAsIHV0LCB1eHgsIHJlc2lkdWFsOiB1dCAtIHV4eH07Cn0KCi8vIFNsaWNlIG1lYW5zIGluIGRpbWVuc2lvbiBvbmUuIFRoZSBwb3dlciBzZXJpZXMgYXZvaWRzIGNhbmNlbGxhdGlvbiBpbgovLyB0aGUgcmFkaXVzLXNxdWFyZWQgd2VpZ2h0ZWQgY29zaW5lIGludGVncmFsIHdoZW4gdGhlIGJhbGwgaXMgc21hbGwuCmZ1bmN0aW9uIGNvc2luZVNsaWNlKHosIHdlaWdodGVkKSB7CiAgaWYgKE1hdGguYWJzKHopID49IC40KSB7CiAgICBpZiAoIXdlaWdodGVkKSByZXR1cm4gTWF0aC5zaW4oeikgLyB6OwogICAgcmV0dXJuIDMgKiAoKHogKiB6IC0gMikgKiBNYXRoLnNpbih6KSArIDIgKiB6ICogTWF0aC5jb3MoeikpIC8geiAqKiAzOwogIH0KICBsZXQgdGVybSA9IDEsIHN1bSA9IDE7CiAgZm9yIChsZXQgaiA9IDE7IGogPD0gMTA7IGorKykgewogICAgdGVybSAqPSAteiAqIHogLyAoMiAqIGogKiAoMiAqIGogLSAxKSk7CiAgICBzdW0gKz0gd2VpZ2h0ZWQgPyAzICogdGVybSAvICgyICogaiArIDMpIDogdGVybSAvICgyICogaiArIDEpOwogIH0KICByZXR1cm4gc3VtOwp9CgpmdW5jdGlvbiBzbGljZU1lYW4oa2luZCwgeCwgdCwgcmFkaXVzLCBrLCB3ZWlnaHRlZCkgewogIGlmIChraW5kID09PSAnd2F2ZScpIHJldHVybiBwcm9maWxlKGtpbmQsIHgsIHQsIGspICogY29zaW5lU2xpY2UoayAqIHJhZGl1cywgd2VpZ2h0ZWQpOwogIGNvbnN0IGNlbnRlciA9IHByb2ZpbGUoa2luZCwgeCwgdCwgayk7CiAgcmV0dXJuIGtpbmQgPT09ICdxdWFkcmF0aWMnID8gY2VudGVyICsgcmFkaXVzICogcmFkaXVzICogKHdlaWdodGVkID8gMyAvIDUgOiAxIC8gMykgOiBjZW50ZXI7Cn0KCmZ1bmN0aW9uIHNpbXBzb24oZm4sIG4pIHsKICBjb25zdCByaWdodCA9IE1hdGguc3FydCg5NiksIGggPSByaWdodCAvIG47CiAgbGV0IHN1bSA9IGZuKDApICsgZm4ocmlnaHQpOwogIGZvciAobGV0IGkgPSAxOyBpIDwgbjsgaSsrKSBzdW0gKz0gKGkgJSAyID8gNCA6IDIpICogZm4oaCAqIGkpOwogIHJldHVybiBzdW0gKiBoIC8gMzsKfQoKZnVuY3Rpb24gaGVhdE1lYW5zKGtpbmQsIHgsIHQsIHIsIGssIGNvdW50ID0gNTEyKSB7CiAgY29uc3QgQSA9IGRlcHRoKHIpOwogIC8vIHYgPSBsb2coQS9hZ2UpID0gccKyOyB0aGUgdHdvIG5vcm1hbGl6ZWQgbGF3cyBhcmUgZ2FtbWEgZGVuc2l0aWVzLgogIGZ1bmN0aW9uIGludGVncmF0ZSh3ZWlnaHRlZCwgaW5jbHVkZUZpZWxkLCBzdGVwcykgewogICAgY29uc3QgcmF0ZSA9IHdlaWdodGVkID8gLjUgOiAxLjU7CiAgICBjb25zdCBzaGFwZSA9IHdlaWdodGVkID8gMi41IDogMS41OwogICAgY29uc3QgZ2FtbWEgPSB3ZWlnaHRlZCA/IDMgKiBNYXRoLnNxcnQoTWF0aC5QSSkgLyA0IDogTWF0aC5zcXJ0KE1hdGguUEkpIC8gMjsKICAgIGNvbnN0IGNvbnN0YW50ID0gMiAqIHJhdGUgKiogc2hhcGUgLyBnYW1tYTsKICAgIHJldHVybiBzaW1wc29uKHEgPT4gewogICAgICBjb25zdCB2ID0gcSAqIHEsIGFnZSA9IEEgKiBNYXRoLmV4cCgtdik7CiAgICAgIGNvbnN0IGRlbnNpdHkgPSBjb25zdGFudCAqIHEgKiogKDIgKiBzaGFwZSAtIDEpICogTWF0aC5leHAoLXJhdGUgKiB2KTsKICAgICAgY29uc3QgdmFsdWUgPSBpbmNsdWRlRmllbGQgPyBzbGljZU1lYW4oa2luZCwgeCwgdCAtIGFnZSwgTWF0aC5zcXJ0KDIgKiBhZ2UgKiB2KSwgaywgd2VpZ2h0ZWQpIDogMTsKICAgICAgcmV0dXJuIGRlbnNpdHkgKiB2YWx1ZTsKICAgIH0sIHN0ZXBzKTsKICB9CiAgY29uc3Qgb3JkaW5hcnkgPSBpbnRlZ3JhdGUoZmFsc2UsIHRydWUsIGNvdW50KSwgd2VpZ2h0ZWQgPSBpbnRlZ3JhdGUodHJ1ZSwgdHJ1ZSwgY291bnQpOwogIHJldHVybiB7CiAgICBvcmRpbmFyeSwgd2VpZ2h0ZWQsIGV4YWN0OiBwcm9maWxlKGtpbmQsIHgsIHQsIGspLCBtYXNzOiBpbnRlZ3JhdGUodHJ1ZSwgZmFsc2UsIGNvdW50KSwKICAgIGRpZmZlcmVuY2U6IE1hdGgubWF4KE1hdGguYWJzKG9yZGluYXJ5IC0gaW50ZWdyYXRlKGZhbHNlLCB0cnVlLCBjb3VudCAvIDIpKSwKICAgICAgTWF0aC5hYnMod2VpZ2h0ZWQgLSBpbnRlZ3JhdGUodHJ1ZSwgdHJ1ZSwgY291bnQgLyAyKSkpLAogIH07Cn0KCmZ1bmN0aW9uIG1heGltdW1GaWVsZChraW5kLCB4LCB0LCBhKSB7CiAgaWYgKGtpbmQgPT09ICdzaWRlJykgewogICAgY29uc3QgZGVyaXZhdGl2ZSA9IGEgKiBNYXRoLmV4cCh4ICsgdCk7CiAgICByZXR1cm4ge3ZhbHVlOiAyMCArIGEgKiBNYXRoLmV4cG0xKHggKyB0KSwgdXQ6IGRlcml2YXRpdmUsIHV4eDogZGVyaXZhdGl2ZX07CiAgfQogIGNvbnN0IHdhdmUgPSBhICogTWF0aC5leHAoLShNYXRoLlBJICoqIDIpICogdCkgKiBNYXRoLnNpbihNYXRoLlBJICogeCk7CiAgY29uc3QgZGVyaXZhdGl2ZSA9IC0oTWF0aC5QSSAqKiAyKSAqIHdhdmU7CiAgcmV0dXJuIHt2YWx1ZTogMjAgKyB3YXZlLCB1dDogZGVyaXZhdGl2ZSwgdXh4OiBkZXJpdmF0aXZlfTsKfQoKZnVuY3Rpb24gbWF4aW11bVZhbHVlcyhraW5kLCB0LCBhLCBUID0gMSkgewogIGNvbnN0IGxvY2F0aW9uID0ga2luZCA9PT0gJ3NpZGUnID8gMSA6IC41OwogIGNvbnN0IGluaXRpYWwgPSBtYXhpbXVtRmllbGQoa2luZCwgbG9jYXRpb24sIDAsIGEpLnZhbHVlOwogIGNvbnN0IHNpZGVzID0gbWF4aW11bUZpZWxkKGtpbmQsIDEsIFQsIGEpLnZhbHVlOwogIHJldHVybiB7bG9jYXRpb24sIGJvdW5kYXJ5OiBNYXRoLm1heChpbml0aWFsLCBzaWRlcyksIGluaXRpYWwsIHNpZGVzLCBjdXJyZW50OiBtYXhpbXVtRmllbGQoa2luZCwgbG9jYXRpb24sIHQsIGEpLnZhbHVlfTsKfQoKZnVuY3Rpb24gY2hhaW4oeCwgdGFyZ2V0LCB0LCBlYXJsaWVyLCBsZWZ0LCByaWdodCkgewogIGNvbnN0IGR1cmF0aW9uID0gdCAtIGVhcmxpZXIsIHNwZWVkID0gTWF0aC5hYnModGFyZ2V0IC0geCkgLyBkdXJhdGlvbjsKICBjb25zdCBtYXJnaW4gPSBNYXRoLm1pbih4IC0gbGVmdCwgdGFyZ2V0IC0gbGVmdCwgcmlnaHQgLSB4LCByaWdodCAtIHRhcmdldCk7CiAgY29uc3QgcmFkaXVzID0gTWF0aC5taW4oNCAqIG1hcmdpbiwgTWF0aC5zcXJ0KDQgKiBNYXRoLlBJICogZWFybGllciAqIC44KSk7CiAgY29uc3QgbWF4U3RlcCA9IE1hdGgubWluKGRlcHRoKHJhZGl1cykgLyAoMiAqIE1hdGguRSksIDEgLyAoMSArIHNwZWVkICoqIDIpKTsKICBjb25zdCBzdGVwcyA9IE1hdGguY2VpbChkdXJhdGlvbiAvIG1heFN0ZXApOwogIGNvbnN0IGF0ID0gc3RlcCA9PiBbeCArICh0YXJnZXQgLSB4KSAqIHN0ZXAgLyBzdGVwcywgdCAtIGR1cmF0aW9uICogc3RlcCAvIHN0ZXBzXTsKICByZXR1cm4ge3JhZGl1cywgc3RlcHMsIGF0fTsKfQoKZXhwb3J0IHsKICBkZXB0aCwgc2VjdGlvbiwgbG9nVGhyZXNob2xkUmF0aW8sIHByb2ZpbGUsIHNuYXBzaG90LCBoZWF0TWVhbnMsCiAgbWF4aW11bUZpZWxkLCBtYXhpbXVtVmFsdWVzLCBjaGFpbiwKfTsK';
+
+renderDocumentMath();
+const lab = id => plate(id, renderSegments);
+const fmt = x => texNumber(x, 5);
+const rect = (x, y, width, height, fill) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}"/>`;
+const marker = (x, y, color, r = 4.6) => dot(x, y, r, `fill="${color}" stroke="var(--paper)" stroke-width="1.2"`);
+const timePlot = {left: 69, right: 485, top: 45, bottom: 241};
+
+function axes(x, t, xs, ts, heading) {
+  const {left, right, top, bottom} = timePlot;
+  return title(left, heading) +
+    xs.map(v => line(x(v), top, x(v), bottom, 'class="grid"') +
+      text(x(v), bottom + 21, show(v), 'text-anchor="middle"')).join('') +
+    ts.map(v => line(left, t(v), right, t(v), 'class="grid"') +
+      text(left - 8, t(v) + 4, show(v), 'text-anchor="end"')).join('') +
+    line(left, top, left, bottom, 'class="axis"') +
+    line(left, bottom, right, bottom, 'class="axis"') + text(right + 6, bottom + 17, 'x') + text(left - 15, top - 8, 't');
+}
+
+{
+  const f = lab('boundary');
+  f.watch(() => {
+    const T = f.number('t'), basic = f.control('mode').value === 'parabolic';
+    const x = lin(-.23, 1.3, timePlot.left, timePlot.right), t = lin(0, 1.8, timePlot.bottom, timePlot.top);
+    const base = t(0), roof = t(T), left = x(0), right = x(1);
+    const outer = axes(x, t, [0, .5, 1], [0, .5, 1, 1.5], '同一柱體的兩種邊界') +
+      rect(left, roof, right - left, base - roof, 'var(--fill-green)') +
+      path([[left, roof], [left, base], [right, base], [right, roof]], stroke(teal, 3.2)) +
+      line(left, roof, right, roof, basic ? dashed(warm) : stroke(teal, 3.2)) +
+      marker(left, roof, teal) + marker(right, roof, teal) +
+      (basic ? dot(x(.5), roof, 5, 'fill="var(--paper)" ' + stroke(warm, 2))
+        : marker(x(.5), roof, teal, 5)) +
+      text(x(.5), roof + 22, basic ? '頂面內部在 Uₜ 裡' : '頂面內部也選入', 'text-anchor="middle"') +
+      text(x(.5), base - 11, '初始底面', 'text-anchor="middle"') + text(right + 9, (roof + base) / 2, '側邊') +
+      text(left + 8, roof - 7, 'T');
+    f.draw(svg(525, 274, '初始底面、兩側及終止頂面的拋物柱體', outer));
+    f.values({t: show(T)});
+    f.math(basic ? '拋物邊界選入底面和兩側。' : '普通拓撲邊界另外選入頂面的內部。');
+  });
+}
+
+{
+  const f = lab('maximum');
+  f.watch(() => {
+    const kind = f.control('mode').value, t = f.number('t'), a = f.number('a');
+    const max = maximumValues(kind, t, a);
+    const u = x => maximumField(kind, x, t, a).value;
+    const atTop = maximumField(kind, max.location, t, a);
+    const height = Math.max(2, max.boundary - 20);
+    f.draw(graph({width: 510, height: 238, heading: '初始曲線、當前曲線與邊界最高值',
+      xDomain: [0, 1], yDomain: [19.2, 20 + 1.16 * height],
+      xticks: [[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'1']], yticks: [20, 20 + height / 2, 20 + height],
+      curves: [[x => maximumField(kind, x, 0, a).value, blue, true], [u, teal]],
+      marks: [[0, u(0), warm], [1, u(1), warm], [max.location, max.current, teal]],
+      extras: (x, y) => line(x(0), y(max.boundary), x(1), y(max.boundary), stroke(warm, 1.55))}));
+    f.values({t: show(t), a: show(a)});
+    f.math('初始最高 ', [fmt(max.initial)], '，側邊最高 ', [fmt(max.sides)], '，當前最高 ', [fmt(max.current)],
+      '；邊界上界 ', [fmt(max.boundary)], '。在綠點 ', [String.raw`u_t=u_{xx}\approx ${fmt(atTop.ut)}`],
+      '，殘差 ', [`u_t-u_{xx}=${atTop.ut-atTop.uxx}`], '。');
+  });
+}
+
+{
+  const f = lab('past');
+  const x = lin(-.13, 2.26, timePlot.left, timePlot.right), t = lin(0, 1.8, timePlot.bottom, timePlot.top);
+  const drawBall = (cx, ct, r, focus) => {
+    const slices = seq(0, 1, 70).map(frac => section(1, r, frac));
+    const upper = slices.map(s => [x(cx + s.radius), t(ct - s.age)]);
+    const lower = [...slices].reverse().map(s => [x(cx - s.radius), t(ct - s.age)]);
+    return path(upper.concat(lower), `style="fill:var(--fill-green-deep);fill-opacity:${focus ? .88 : .56}" ${stroke(teal, focus ? 2.1 : 1)}`) +
+      marker(x(cx), t(ct), teal, focus ? 4.5 : 2.7);
+  };
+  f.watch(() => {
+    const mode = f.control('mode').value, ratio = f.number('x'), goal = f.number('y'), time = f.number('t');
+    const split = mode === 'split', size = mode === 'wide' ? 2.1 : 1;
+    const X = ratio * size, Y = split ? 1.22 + goal * .85 : goal * size, earlier = .27 * time;
+    const pct = f.number('step') / 100;
+    let art = axes(x, t, [0, .5, 1, 1.5, 2], [0, .5, 1, 1.5], '最高值傳遞用的時空路徑') +
+      rect(x(0), t(1.75), x(size)-x(0), t(0)-t(1.75), 'var(--fill-open)') +
+      line(x(0), t(0), x(0), t(1.75), stroke(gray, 1.2)) + line(x(size), t(0), x(size), t(1.75), stroke(gray, 1.2));
+    if (split) art += rect(x(1.22), t(1.75), x(2.07)-x(1.22), t(0)-t(1.75), 'var(--fill-open)') +
+      line(x(1.22), t(0), x(1.22), t(1.75), stroke(gray, 1.2)) + line(x(2.07), t(0), x(2.07), t(1.75), stroke(gray, 1.2));
+    const plan = chain(X, split ? X : Y, time, earlier, 0, size);
+    const step = Math.min(plan.steps - 1, Math.floor(pct * plan.steps));
+    const [cx, ct] = plan.at(step);
+    const trail = split ? [X, earlier] : [Y, earlier];
+    art += line(x(X), t(time), x(trail[0]), t(trail[1]), dashed(ink));
+    if (split) art += line(x(X), t(earlier), x(Y), t(earlier), dashed(gray)) +
+      text(x(1.1), t(earlier)+23, '兩個分支之間有空隙', 'text-anchor="middle"');
+    for (const i of [step - 1, step + 1].filter(i => i >= 0 && i < plan.steps)) art += drawBall(...plan.at(i), plan.radius, false);
+    art += drawBall(cx, ct, plan.radius, true);
+    const [nextX, nextT] = plan.at(step + 1);
+    art += marker(x(nextX), t(nextT), blue, 2.8) +
+      marker(x(X), t(time), warm, 5.2) + text(x(X)+10, t(time)-9, '取得最高值') +
+      marker(x(Y), t(earlier), blue, 5) + text(x(Y)+9, t(earlier)-9, '過去目標');
+    f.draw(svg(525, 277, '取得最高值的點、較早目標與向過去相接的熱球', art));
+    f.values({x:show(X), y:show(Y), t:show(time), step: show(pct*100, 0)+'%'});
+    f.math('目前畫出第 ', [String(step + 1)], ' 顆熱球，共 ', [String(plan.steps)], ' 步；',
+      [String.raw`r\approx ${fmt(plan.radius)}`], '。', split
+        ? '步驟只在橘點的分支內。藍點位於另一個分支。'
+        : '下一個頂點在目前熱球內，可接著往較早時刻推論。');
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.3(a) · Strong Maximum Principle</p>
+      <h1>最高溫為什麼只能往過去追？</h1>
+      <p>上一頁，<a href="./heat-ball.html#weights">熱球只用過去的讀數就算出了此刻的溫度</a>。假如我們已經找到觀測期間的最高溫，能不能沿著它的熱球查出這個最高溫從哪裡來？先看清楚時空裡的牆有哪些。</p>
+    </header>
+
+    <section id="boundary" class="hm-first">
+      <div class="prose"><h2>房間的牆，還有一個起點</h2><p>把一間房從 <span class="math-inline" data-tex="t=0">t=0</span> 拍到 <span class="math-inline" data-tex="t=T">t=T</span>，把所有畫面向上疊起來。底面是剛開始拍的時刻，兩側是一直存在的牆。頂面是最後一張畫面。試著在兩種邊界之間切換。</p></div>
+      <figure class="experiment" id="boundary-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>顯示哪一種邊界<select id="boundary-mode"><option value="parabolic">拋物邊界</option><option value="topological">普通拓撲邊界</option></select></label>
+          <label><span>終止時間 <output data-t></output></span><input id="boundary-t" type="range" min=".4" max="1.6" step=".05" value="1.25"></label>
+        </div>
+        <figcaption><span data-formula></span>。粗實線表示選入的邊界。頂面內部用虛線與空心點表示未選入，兩側頂角始終是側邊界。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>依 Evans 的慣例，取 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集、<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，定義拋物柱體與拋物邊界。</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        U_T&amp;=U\times(0,T],\\
+        \overline{U_T}&amp;=\overline U\times[0,T],\\
+        \Gamma_T&amp;=\overline{U_T}\setminus U_T\\
+        &amp;=(\overline U\times\{0\})\cup(\partial U\times[0,T]).
+        \end{aligned}">\begin{aligned}
+        U_T&amp;=U\times(0,T],\\
+        \overline{U_T}&amp;=\overline U\times[0,T],\\
+        \Gamma_T&amp;=\overline{U_T}\setminus U_T\\
+        &amp;=(\overline U\times\{0\})\cup(\partial U\times[0,T]).
+        \end{aligned}</div>
+        <p>在 <span class="math-inline" data-tex="\mathbb R^{n+1}">\mathbb R^{n+1}</span> 取普通拓撲邊界時，還要加 <span class="math-inline" data-tex="U\times\{T\}">U\times\{T\}</span>。在拋物的慣例裡，這片頂面已經在 <span class="math-inline" data-tex="U_T">U_T</span> 裡。沿用<a href="./heat.html#initial">初值問題的直覺</a>，演化需要知道起點和一路上的牆溫，最後那張畫面會由前面的資料決定。這個圖像幫我們找對邊界，最大值界限仍要由方程證明。</p>
+      </div>
+    </section>
+
+    <section id="maximum">
+      <div class="prose"><h2>追蹤整場最高溫的來源</h2><p>第一根棒一開始中間比較熱，兩端維持在 20。第二根棒的牆會越來越熱。調整觀察時間，看看最高溫究竟來自初始那張畫面，還是之後的牆。</p></div>
+      <figure class="experiment" id="maximum-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>邊界模型<select id="maximum-mode"><option value="initial">中央初始較熱，兩端固定</option><option value="side">側邊持續升溫</option></select></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="maximum-t" type="range" min="0" max="1" step=".01" value=".3"></label>
+          <label><span>溫差振幅 <output data-a></output></span><input id="maximum-a" type="range" min="0" max="8" step=".1" value="4"></label>
+        </div>
+        <figcaption><span data-formula></span>。藍虛線是初值，綠線是當前溫度，橘色水平線是 <span class="math-inline" data-tex="T=1">T=1</span> 的拋物邊界最高值。曲線兩端自身就是當時的側邊界溫度。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>圖用兩個精確解 <span class="math-inline" data-tex="20+ae^{-\pi^2t}\sin(\pi x)">20+ae^{-\pi^2t}\sin(\pi x)</span> 與 <span class="math-inline" data-tex="20+a(e^{x+t}-1)">20+a(e^{x+t}-1)</span>，其中 <span class="math-inline" data-tex="a\ge0">a\ge0</span>、<span class="math-inline" data-tex="0\le x,t\le1">0\le x,t\le1</span>。對兩式微分都得到 <span class="math-inline" data-tex="u_t=u_{xx}">u_t=u_{xx}</span>。前者的最高值 <span class="math-inline" data-tex="20+a">20+a</span> 在起點中央取得。後者隨 <span class="math-inline" data-tex="t">t</span> 和 <span class="math-inline" data-tex="x">x</span> 上升，最高值 <span class="math-inline" data-tex="20+a(e^2-1)">20+a(e^2-1)</span> 出現在最後時刻的右端，仍屬側邊界。只看某個較早時刻時，該時刻右端的溫度就是當前最大值。</p>
+        <h3>Theorem 4 · 熱方程的強最大值原理</h3>
+        <p>令 <span class="math-inline" data-tex="U">U</span> 為有界開集，假設 <span class="math-inline" data-tex="u\in C^2_1(U_T)\cap C(\overline{U_T})">u\in C^2_1(U_T)\cap C(\overline{U_T})</span> 且在 <span class="math-inline" data-tex="U_T">U_T</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>。</p>
+        <ol class="hm-claims">
+          <li>最大值原理。 <span class="math-inline" data-tex="\max_{\overline{U_T}}u=\max_{\Gamma_T}u">\max_{\overline{U_T}}u=\max_{\Gamma_T}u</span>。</li>
+          <li>強最大值原理。再假設 <span class="math-inline" data-tex="U">U</span> 連通。若 <span class="math-inline" data-tex="u(x_0,t_0)=\max_{\overline{U_T}}u">u(x_0,t_0)=\max_{\overline{U_T}}u</span> 且 <span class="math-inline" data-tex="(x_0,t_0)\in U_T">(x_0,t_0)\in U_T</span>，則 <span class="math-inline" data-tex="u">u</span> 在整個 <span class="math-inline" data-tex="\overline{U_{t_0}}=\overline U\times[0,t_0]">\overline{U_{t_0}}=\overline U\times[0,t_0]</span> 都等於這個最大值。</li>
+        </ol>
+        <p>先證明一個局部事實。記 <span class="math-inline" data-tex="M=\max_{\overline{U_T}}u">M=\max_{\overline{U_T}}u</span>。如果 <span class="math-inline" data-tex="(x_0,t_0)">(x_0,t_0)</span> 取得 <span class="math-inline" data-tex="M">M</span>，只要選 <span class="math-inline" data-tex="r">r</span> 夠小，熱球 <span class="math-inline" data-tex="E=E(x_0,t_0;r)">E=E(x_0,t_0;r)</span> 就留在 <span class="math-inline" data-tex="U_T">U_T</span> 裡。對 <span class="math-inline" data-tex="M-u">M-u</span> 用<a href="./heat-ball.html#proof">定理 3</a>，得到</p>
+        <div class="math-block" data-tex="\iint_E (M-u(y,s))\,
+           \frac{|y-x_0|^2}{4r^n(t_0-s)^2}\,dy\,ds=0.">\iint_E (M-u(y,s))\,
+           \frac{|y-x_0|^2}{4r^n(t_0-s)^2}\,dy\,ds=0.</div>
+        <p>兩個因子都非負。權重在內部除中心軸 <span class="math-inline" data-tex="y=x_0">y=x_0</span> 外嚴格為正。若某內點低於 <span class="math-inline" data-tex="M">M</span>，連續性會使一小塊開區域都低於 <span class="math-inline" data-tex="M">M</span>，其中一定有離開中心軸的點，於是積分為正，矛盾。故整個熱球內部都等於 <span class="math-inline" data-tex="M">M</span>，邊界與中心軸的結論也由連續性取得。</p>
+      </div>
+    </section>
+
+    <section id="past">
+      <div class="prose"><h2>沿著過去的路，逐段把結論交出去</h2><p>橘點假設已達到全場最高溫。選一個更早的藍點，再拉動步驟，看每顆熱球如何把結論交給下一個頂點。把空間區域切成兩個分支，路中間會出現一道過不去的空隙。</p></div>
+      <figure class="experiment" id="past-lab">
+        <div data-drawing></div>
+        <div class="controls hm-controls">
+          <label>區域幾何<select id="past-mode"><option value="narrow">連通區域</option><option value="wide">較寬的連通區域</option><option value="split">兩個分離區域</option></select></label>
+          <label><span>觀察點位置 <output data-x></output></span><input id="past-x" type="range" min=".18" max=".82" step=".02" value=".34"></label>
+          <label><span>觀察點時間 <output data-t></output></span><input id="past-t" type="range" min=".6" max="1.65" step=".05" value="1.3"></label>
+          <label><span>過去目標位置 <output data-y></output></span><input id="past-y" type="range" min=".18" max=".82" step=".02" value=".72"></label>
+          <label><span>沿路檢視 <output data-step></output></span><input id="past-step" type="range" min="0" max="100" step="1" value="45"></label>
+        </div>
+        <figcaption><span data-formula></span> 虛線是證明用的時空路徑。畫面凸顯目前附近的熱球，完整的步數由同一條路上的取樣計算。這是在推論哪些點必須等於最高值，熱量仍由過去往未來演化。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>先走完一條向過去的線段。</strong>照原書取一條留在 <span class="math-inline" data-tex="U_T">U_T</span> 內的線段 <span class="math-inline" data-tex="L">L</span>，從 <span class="math-inline" data-tex="(x_0,t_0)">(x_0,t_0)</span> 接到 <span class="math-inline" data-tex="(y_0,s_0)">(y_0,s_0)</span>，其中 <span class="math-inline" data-tex="0&lt;s_0&lt;t_0">0&lt;s_0&lt;t_0</span>。用時間參數寫成 <span class="math-inline" data-tex="(x(s),s)">(x(s),s)</span>。在任一點 <span class="math-inline" data-tex="(z,b)">(z,b)</span> 的小熱球中，時間後退 <span class="math-inline" data-tex="\tau">\tau</span> 時，線段沿空間移動 <span class="math-inline" data-tex="c\tau">c\tau</span>，<span class="math-inline" data-tex="c">c</span> 是有限的斜率大小。截面半徑和 <span class="math-inline" data-tex="\tau">\tau</span> 的比值則是</p>
+        <div class="math-block" data-tex="\frac{R(\tau)}{\tau}=\sqrt{\frac{2n}{\tau}\log\frac{A}{\tau}}
+        \ \longrightarrow\ \infty.">\frac{R(\tau)}{\tau}=\sqrt{\frac{2n}{\tau}\log\frac{A}{\tau}}
+        \ \longrightarrow\ \infty.</div>
+        <p>所以一顆固定的小熱球能容納從頂點往後的那一小段。取 <span class="math-inline" data-tex="b_*">b_*</span> 為「線段上所有時間在 <span class="math-inline" data-tex="[b_*,t_0]">[b_*,t_0]</span> 的點都等於 <span class="math-inline" data-tex="M">M</span>」所允許的最早時間。集合非空，且由連續性確實取得最早時間。若 <span class="math-inline" data-tex="b_*&gt;s_0">b_*&gt;s_0</span>，該點本身取得 <span class="math-inline" data-tex="M">M</span>，它的熱球還能多含一小段更早的線段。局部事實又迫使那一小段等於 <span class="math-inline" data-tex="M">M</span>，與最早性矛盾。因此 <span class="math-inline" data-tex="b_*=s_0">b_*=s_0</span>。</p>
+        <p><strong>再走到連通區域裡的任意點。</strong>可由有限折線接到 <span class="math-inline" data-tex="x_0">x_0</span> 的點集在 <span class="math-inline" data-tex="U">U</span> 中非空、相對開且相對閉。理由是每個空間內點都能找到一個留在 <span class="math-inline" data-tex="U">U</span> 裡的小球，球內任兩點可用線段直接相連。由連通性，所有 <span class="math-inline" data-tex="x\in U">x\in U</span> 都能由一條有限折線 <span class="math-inline" data-tex="x_0,x_1,\ldots,x_m=x">x_0,x_1,\ldots,x_m=x</span> 到達。</p>
+        <p>任取 <span class="math-inline" data-tex="0&lt;t&lt;t_0">0&lt;t&lt;t_0</span>，分配嚴格遞減的時間 <span class="math-inline" data-tex="t_0&gt;t_1&gt;\cdots&gt;t_m=t">t_0&gt;t_1&gt;\cdots&gt;t_m=t</span>。每條空間線段就變成留在 <span class="math-inline" data-tex="U_T">U_T</span> 的向過去時空線段，逐段套用上面的結論，得到 <span class="math-inline" data-tex="u(x,t)=M">u(x,t)=M</span>。若目標正好是 <span class="math-inline" data-tex="x_0">x_0</span>，使用一條垂直的時空線段即可。最後用連續性令 <span class="math-inline" data-tex="t\uparrow t_0">t\uparrow t_0</span>、<span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span>，再讓 <span class="math-inline" data-tex="x">x</span> 趨近 <span class="math-inline" data-tex="\partial U">\partial U</span>，便得到整個 <span class="math-inline" data-tex="\overline U\times[0,t_0]">\overline U\times[0,t_0]</span> 的結論。</p>
+        <p><strong>最大值原理跟著成立。</strong>閉時空區域是緊的，所以 <span class="math-inline" data-tex="M">M</span> 一定取得。若已在 <span class="math-inline" data-tex="\Gamma_T">\Gamma_T</span> 取得，結論立即成立。否則取一個位於 <span class="math-inline" data-tex="U_T">U_T</span> 的最大值點；沿著 <span class="math-inline" data-tex="x=x_0">x=x_0</span> 的垂直線往過去，每個 <span class="math-inline" data-tex="0&lt;t&lt;t_0">0&lt;t&lt;t_0</span> 的點都等於 <span class="math-inline" data-tex="M">M</span>，再令 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span>，於是底面上也取得 <span class="math-inline" data-tex="M">M</span>。這個論證不需要 <span class="math-inline" data-tex="U">U</span> 連通。對 <span class="math-inline" data-tex="-u">-u</span> 套用定理，就得到兩個版本的最小值原理。</p>
+        <p>Evans 特別指出，結論延伸至 <span class="math-inline" data-tex="t_0">t_0</span> 與更早；若 <span class="math-inline" data-tex="t_0">t_0</span> 之後牆溫改變，未來仍可能跟著變。另一個推論是零側邊界、非負初值 <span class="math-inline" data-tex="g">g</span> 的情形。若 <span class="math-inline" data-tex="U">U</span> 連通且 <span class="math-inline" data-tex="g">g</span> 某處為正，最小值原理先給 <span class="math-inline" data-tex="u\ge0">u\ge0</span>。一旦某正時間有內點等於零，強最小值原理便迫使初值全為零，矛盾。所以正時間的空間內點全部嚴格為正。這與<a href="./heat.html#far">前篇全空間熱核的正值</a>呼應。</p>
+        <p>接下來原書定理 5 把有界柱體的最大值原理用於唯一性。兩個相同源項、相同拋物邊界資料的古典解相減，差滿足齊次方程且邊界為零。對差及其相反數套用最大值原理，便得到差恆為零。</p>
+      </div>
+    </section>
+
+    <section id="compare" class="prose">
+      <h2>從空間的球，換成時空的熱球</h2>
+      <p>回到<a href="./heat-ball.html#scaling">可切換的幾何圖</a>，先把倍率設為 1，看普通圓和往過去延伸的熱球，再拉大倍率看時間軸。Laplace 方程用同一空間尺度的球面和球內平均，強最大值原理遍及連通區域。熱方程的權重平均選取的是過去時空，拋物邊界的底面和側面共同控制演化，強最大值結論一路延伸到起點。</p>
+    </section>
+
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3.3(a), Theorem 6</p>
+      <h2>熱能從無限遠處偷偷進來嗎？</h2>
+      <p>有限房間可以盯著底面和牆。假如房間沒有牆，整個空間一開始又都是零，我們還能保證以後永遠是零嗎？下一篇從第 55 頁的 Cauchy 問題最大值原理開始。空間無界時，先問我們允許溫度在無限遠長得多快，再談唯一性。</p>
+    </section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#boundary">兩種邊界</a><a href="#maximum">最大值原理</a><a href="#past">向過去的證明</a><a href="#compare">兩種幾何</a></nav>
+      <p><a href="./heat-ball.html">上一篇 · 熱球平均</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 49–50、52–55，拋物邊界定義、定理 4、其後正值推論與定理 5 的銜接。</p>
+    </footer>
+  </main>
+</body>
+</html>

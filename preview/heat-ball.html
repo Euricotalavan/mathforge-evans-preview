@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如果時間也有形狀呢？｜MathForge Evans</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-mLeDHACkffI6rSlNgDXlchOcOAh6iuV+hpxIhqBt+Ew=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.hb-first { margin-block-start: 1.45rem; }
+.hb-pair, .hb-triptych { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .95rem; align-items: center; }
+.hb-triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hb-controls { padding-top: .45rem; }
+.hb-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.experiment > [data-drawing] > svg { max-width: 40rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hb-drag { cursor: ns-resize; touch-action: none; }
+@media (max-width: 690px) {
+  .hb-triptych { grid-template-columns: 1fr; }
+  .hb-triptych svg { max-width: 23rem; margin: auto; }
+}
+@media (max-width: 560px) {
+  .hb-pair { grid-template-columns: 1fr; }
+  .hb-pair svg { max-width: 23rem; margin: auto; }
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 20px; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, ink, lin, seq, show, stroke, line, dot, text, path, title, svg, dashed, graph, plate} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {depth, section, logThresholdRatio, profile, snapshot, heatMeans} from 'data:text/javascript;base64,Y29uc3QgaW52NFBpID0gMSAvICg0ICogTWF0aC5QSSk7CmNvbnN0IGRlcHRoID0gciA9PiByICogciAqIGludjRQaTsKY29uc3QgdW5pdFZvbHVtZSA9IFsxLCAyLCBNYXRoLlBJLCA0ICogTWF0aC5QSSAvIDMsIE1hdGguUEkgKiogMiAvIDIsIDggKiBNYXRoLlBJICoqIDIgLyAxNV07CgpmdW5jdGlvbiBzZWN0aW9uKG4sIHIsIGZyYWN0aW9uKSB7CiAgY29uc3QgYWdlID0gZGVwdGgocikgKiBmcmFjdGlvbjsKICBjb25zdCByYWRpdXMgPSBmcmFjdGlvbiA8PSAwIHx8IGZyYWN0aW9uID49IDEKICAgID8gMAogICAgOiByICogTWF0aC5zcXJ0KC0yICogbiAqIGludjRQaSAqIGZyYWN0aW9uICogTWF0aC5sb2coZnJhY3Rpb24pKTsKICByZXR1cm4ge2FnZSwgcmFkaXVzLCB2b2x1bWU6IHVuaXRWb2x1bWVbbl0gKiByYWRpdXMgKiogbn07Cn0KCmZ1bmN0aW9uIGxvZ1RocmVzaG9sZFJhdGlvKG4sIHIsIGRpc3RhbmNlLCBhZ2UpIHsKICByZXR1cm4gbiAvIDIgKiBNYXRoLmxvZyhkZXB0aChyKSAvIGFnZSkgLSBkaXN0YW5jZSAqKiAyIC8gKDQgKiBhZ2UpOwp9CgpmdW5jdGlvbiBwcm9maWxlKGtpbmQsIHgsIHQsIGsgPSAyKSB7CiAgc3dpdGNoIChraW5kKSB7CiAgICBjYXNlICdjb25zdGFudCc6IHJldHVybiAxOwogICAgY2FzZSAnbGluZWFyJzogcmV0dXJuIHg7CiAgICBjYXNlICd3YXZlJzogcmV0dXJuIE1hdGguZXhwKC1rICogayAqIHQpICogTWF0aC5jb3MoayAqIHgpOwogICAgZGVmYXVsdDogcmV0dXJuIHggKiB4ICsgMiAqIHQ7CiAgfQp9CgpmdW5jdGlvbiBzbmFwc2hvdChraW5kLCB4LCB0LCByKSB7CiAgY29uc3QgZXZvbHZpbmcgPSBraW5kID09PSAnd2FybSc7CiAgY29uc3QgdmFsdWUgPSBldm9sdmluZyA/IHByb2ZpbGUoJ3F1YWRyYXRpYycsIHgsIHQpIDogMSArIHg7CiAgY29uc3QgZ2FwID0gZXZvbHZpbmcgPyByICogciAvIDMgOiAwOwogIGNvbnN0IHV0ID0gZXZvbHZpbmcgPyAyIDogMDsKICBjb25zdCB1eHggPSBldm9sdmluZyA/IDIgOiAwOwogIHJldHVybiB7dmFsdWUsIG1lYW46IHZhbHVlICsgZ2FwLCBnYXAsIHV0LCB1eHgsIHJlc2lkdWFsOiB1dCAtIHV4eH07Cn0KCi8vIFNsaWNlIG1lYW5zIGluIGRpbWVuc2lvbiBvbmUuIFRoZSBwb3dlciBzZXJpZXMgYXZvaWRzIGNhbmNlbGxhdGlvbiBpbgovLyB0aGUgcmFkaXVzLXNxdWFyZWQgd2VpZ2h0ZWQgY29zaW5lIGludGVncmFsIHdoZW4gdGhlIGJhbGwgaXMgc21hbGwuCmZ1bmN0aW9uIGNvc2luZVNsaWNlKHosIHdlaWdodGVkKSB7CiAgaWYgKE1hdGguYWJzKHopID49IC40KSB7CiAgICBpZiAoIXdlaWdodGVkKSByZXR1cm4gTWF0aC5zaW4oeikgLyB6OwogICAgcmV0dXJuIDMgKiAoKHogKiB6IC0gMikgKiBNYXRoLnNpbih6KSArIDIgKiB6ICogTWF0aC5jb3MoeikpIC8geiAqKiAzOwogIH0KICBsZXQgdGVybSA9IDEsIHN1bSA9IDE7CiAgZm9yIChsZXQgaiA9IDE7IGogPD0gMTA7IGorKykgewogICAgdGVybSAqPSAteiAqIHogLyAoMiAqIGogKiAoMiAqIGogLSAxKSk7CiAgICBzdW0gKz0gd2VpZ2h0ZWQgPyAzICogdGVybSAvICgyICogaiArIDMpIDogdGVybSAvICgyICogaiArIDEpOwogIH0KICByZXR1cm4gc3VtOwp9CgpmdW5jdGlvbiBzbGljZU1lYW4oa2luZCwgeCwgdCwgcmFkaXVzLCBrLCB3ZWlnaHRlZCkgewogIGlmIChraW5kID09PSAnd2F2ZScpIHJldHVybiBwcm9maWxlKGtpbmQsIHgsIHQsIGspICogY29zaW5lU2xpY2UoayAqIHJhZGl1cywgd2VpZ2h0ZWQpOwogIGNvbnN0IGNlbnRlciA9IHByb2ZpbGUoa2luZCwgeCwgdCwgayk7CiAgcmV0dXJuIGtpbmQgPT09ICdxdWFkcmF0aWMnID8gY2VudGVyICsgcmFkaXVzICogcmFkaXVzICogKHdlaWdodGVkID8gMyAvIDUgOiAxIC8gMykgOiBjZW50ZXI7Cn0KCmZ1bmN0aW9uIHNpbXBzb24oZm4sIG4pIHsKICBjb25zdCByaWdodCA9IE1hdGguc3FydCg5NiksIGggPSByaWdodCAvIG47CiAgbGV0IHN1bSA9IGZuKDApICsgZm4ocmlnaHQpOwogIGZvciAobGV0IGkgPSAxOyBpIDwgbjsgaSsrKSBzdW0gKz0gKGkgJSAyID8gNCA6IDIpICogZm4oaCAqIGkpOwogIHJldHVybiBzdW0gKiBoIC8gMzsKfQoKZnVuY3Rpb24gaGVhdE1lYW5zKGtpbmQsIHgsIHQsIHIsIGssIGNvdW50ID0gNTEyKSB7CiAgY29uc3QgQSA9IGRlcHRoKHIpOwogIC8vIHYgPSBsb2coQS9hZ2UpID0gccKyOyB0aGUgdHdvIG5vcm1hbGl6ZWQgbGF3cyBhcmUgZ2FtbWEgZGVuc2l0aWVzLgogIGZ1bmN0aW9uIGludGVncmF0ZSh3ZWlnaHRlZCwgaW5jbHVkZUZpZWxkLCBzdGVwcykgewogICAgY29uc3QgcmF0ZSA9IHdlaWdodGVkID8gLjUgOiAxLjU7CiAgICBjb25zdCBzaGFwZSA9IHdlaWdodGVkID8gMi41IDogMS41OwogICAgY29uc3QgZ2FtbWEgPSB3ZWlnaHRlZCA/IDMgKiBNYXRoLnNxcnQoTWF0aC5QSSkgLyA0IDogTWF0aC5zcXJ0KE1hdGguUEkpIC8gMjsKICAgIGNvbnN0IGNvbnN0YW50ID0gMiAqIHJhdGUgKiogc2hhcGUgLyBnYW1tYTsKICAgIHJldHVybiBzaW1wc29uKHEgPT4gewogICAgICBjb25zdCB2ID0gcSAqIHEsIGFnZSA9IEEgKiBNYXRoLmV4cCgtdik7CiAgICAgIGNvbnN0IGRlbnNpdHkgPSBjb25zdGFudCAqIHEgKiogKDIgKiBzaGFwZSAtIDEpICogTWF0aC5leHAoLXJhdGUgKiB2KTsKICAgICAgY29uc3QgdmFsdWUgPSBpbmNsdWRlRmllbGQgPyBzbGljZU1lYW4oa2luZCwgeCwgdCAtIGFnZSwgTWF0aC5zcXJ0KDIgKiBhZ2UgKiB2KSwgaywgd2VpZ2h0ZWQpIDogMTsKICAgICAgcmV0dXJuIGRlbnNpdHkgKiB2YWx1ZTsKICAgIH0sIHN0ZXBzKTsKICB9CiAgY29uc3Qgb3JkaW5hcnkgPSBpbnRlZ3JhdGUoZmFsc2UsIHRydWUsIGNvdW50KSwgd2VpZ2h0ZWQgPSBpbnRlZ3JhdGUodHJ1ZSwgdHJ1ZSwgY291bnQpOwogIHJldHVybiB7CiAgICBvcmRpbmFyeSwgd2VpZ2h0ZWQsIGV4YWN0OiBwcm9maWxlKGtpbmQsIHgsIHQsIGspLCBtYXNzOiBpbnRlZ3JhdGUodHJ1ZSwgZmFsc2UsIGNvdW50KSwKICAgIGRpZmZlcmVuY2U6IE1hdGgubWF4KE1hdGguYWJzKG9yZGluYXJ5IC0gaW50ZWdyYXRlKGZhbHNlLCB0cnVlLCBjb3VudCAvIDIpKSwKICAgICAgTWF0aC5hYnMod2VpZ2h0ZWQgLSBpbnRlZ3JhdGUodHJ1ZSwgdHJ1ZSwgY291bnQgLyAyKSkpLAogIH07Cn0KCmZ1bmN0aW9uIG1heGltdW1GaWVsZChraW5kLCB4LCB0LCBhKSB7CiAgaWYgKGtpbmQgPT09ICdzaWRlJykgewogICAgY29uc3QgZGVyaXZhdGl2ZSA9IGEgKiBNYXRoLmV4cCh4ICsgdCk7CiAgICByZXR1cm4ge3ZhbHVlOiAyMCArIGEgKiBNYXRoLmV4cG0xKHggKyB0KSwgdXQ6IGRlcml2YXRpdmUsIHV4eDogZGVyaXZhdGl2ZX07CiAgfQogIGNvbnN0IHdhdmUgPSBhICogTWF0aC5leHAoLShNYXRoLlBJICoqIDIpICogdCkgKiBNYXRoLnNpbihNYXRoLlBJICogeCk7CiAgY29uc3QgZGVyaXZhdGl2ZSA9IC0oTWF0aC5QSSAqKiAyKSAqIHdhdmU7CiAgcmV0dXJuIHt2YWx1ZTogMjAgKyB3YXZlLCB1dDogZGVyaXZhdGl2ZSwgdXh4OiBkZXJpdmF0aXZlfTsKfQoKZnVuY3Rpb24gbWF4aW11bVZhbHVlcyhraW5kLCB0LCBhLCBUID0gMSkgewogIGNvbnN0IGxvY2F0aW9uID0ga2luZCA9PT0gJ3NpZGUnID8gMSA6IC41OwogIGNvbnN0IGluaXRpYWwgPSBtYXhpbXVtRmllbGQoa2luZCwgbG9jYXRpb24sIDAsIGEpLnZhbHVlOwogIGNvbnN0IHNpZGVzID0gbWF4aW11bUZpZWxkKGtpbmQsIDEsIFQsIGEpLnZhbHVlOwogIHJldHVybiB7bG9jYXRpb24sIGJvdW5kYXJ5OiBNYXRoLm1heChpbml0aWFsLCBzaWRlcyksIGluaXRpYWwsIHNpZGVzLCBjdXJyZW50OiBtYXhpbXVtRmllbGQoa2luZCwgbG9jYXRpb24sIHQsIGEpLnZhbHVlfTsKfQoKZnVuY3Rpb24gY2hhaW4oeCwgdGFyZ2V0LCB0LCBlYXJsaWVyLCBsZWZ0LCByaWdodCkgewogIGNvbnN0IGR1cmF0aW9uID0gdCAtIGVhcmxpZXIsIHNwZWVkID0gTWF0aC5hYnModGFyZ2V0IC0geCkgLyBkdXJhdGlvbjsKICBjb25zdCBtYXJnaW4gPSBNYXRoLm1pbih4IC0gbGVmdCwgdGFyZ2V0IC0gbGVmdCwgcmlnaHQgLSB4LCByaWdodCAtIHRhcmdldCk7CiAgY29uc3QgcmFkaXVzID0gTWF0aC5taW4oNCAqIG1hcmdpbiwgTWF0aC5zcXJ0KDQgKiBNYXRoLlBJICogZWFybGllciAqIC44KSk7CiAgY29uc3QgbWF4U3RlcCA9IE1hdGgubWluKGRlcHRoKHJhZGl1cykgLyAoMiAqIE1hdGguRSksIDEgLyAoMSArIHNwZWVkICoqIDIpKTsKICBjb25zdCBzdGVwcyA9IE1hdGguY2VpbChkdXJhdGlvbiAvIG1heFN0ZXApOwogIGNvbnN0IGF0ID0gc3RlcCA9PiBbeCArICh0YXJnZXQgLSB4KSAqIHN0ZXAgLyBzdGVwcywgdCAtIGR1cmF0aW9uICogc3RlcCAvIHN0ZXBzXTsKICByZXR1cm4ge3JhZGl1cywgc3RlcHMsIGF0fTsKfQoKZXhwb3J0IHsKICBkZXB0aCwgc2VjdGlvbiwgbG9nVGhyZXNob2xkUmF0aW8sIHByb2ZpbGUsIHNuYXBzaG90LCBoZWF0TWVhbnMsCiAgbWF4aW11bUZpZWxkLCBtYXhpbXVtVmFsdWVzLCBjaGFpbiwKfTsK';
+
+renderDocumentMath();
+const lab = id => plate(id, renderSegments);
+const fmt = (value, digits = 5) => texNumber(value, digits);
+const small = value => Math.abs(value) < .01 && value !== 0 ? value.toExponential(1) : show(value);
+const ticks = values => values.map(value => [value, show(value)]);
+const dotAt = ([x, y], color) => dot(x, y, 4.6, `fill="${color}" stroke="var(--paper)" stroke-width="1.4"`);
+const rect = (x, y, w, h, style) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${style}/>`;
+const filled = (points, color, outline, opacity = 1) => path([...points, points[0]],
+  `style="fill:${color}; fill-opacity:${opacity}" ${outline || ''}`);
+
+function edge(n, r, fraction, map, start = 0) {
+  const rows = seq(start, fraction, 120).map(f => section(n, r, f));
+  return rows.map(({radius, age}) => map(radius, age))
+    .concat(rows.reverse().map(({radius, age}) => map(-radius, age)));
+}
+
+function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName = 'y') {
+  const [left, right, top, bottom] = bounds;
+  return title(left, heading)
+    + xTicks.map(v => line(x(v), top, x(v), bottom, 'class="grid"') +
+      text(x(v), bottom + 18, small(v), 'text-anchor="middle"')).join('')
+    + yTicks.map(v => line(left, y(v), right, y(v), 'class="grid"') +
+      text(left - 7, y(v) + 4, small(v), 'text-anchor="end"')).join('')
+    + line(left, bottom, right, bottom, 'class="axis"') + line(left, top, left, bottom, 'class="axis"')
+    + text(right + 9, bottom + 13, spaceName) + text(left - 9, top - 8, timeName);
+}
+
+{
+  const f = lab('snapshot');
+  f.watch(() => {
+    const kind = f.control('kind').value, x0 = f.number('x'), t = f.number('t'), r = f.number('r');
+    const reading = snapshot(kind, x0, t, r);
+    const field = x => kind === 'warm' ? profile('quadratic', x, t) : 1 + x;
+    const yDomain = kind === 'warm' ? [0, 8.1] : [-1.3, 3.3];
+    f.draw(graph({width: 500, height: 235, heading: '固定時間的空間快照', xDomain: [-2.2, 2.2], yDomain,
+      xticks: ticks([-2, -1, 0, 1, 2]), yticks: kind === 'warm' ? [0, 2, 4, 6, 8] : [-1, 0, 1, 2, 3],
+      curves: [[field, teal]], marks: [[x0, reading.value, teal]],
+      extras: (x, y, top, bottom) => rect(x(x0-r), top, x(x0+r)-x(x0-r), bottom-top, 'fill="var(--fill-warm)"') +
+        line(x(x0-r), y(reading.mean), x(x0+r), y(reading.mean), dashed(warm)) +
+        line(x(x0), top, x(x0), bottom, dashed(gray))}));
+    f.values({x: show(x0), t: show(t), r: show(r)});
+    f.math('中心 ', [fmt(reading.value)], '，空間平均 ', [fmt(reading.mean)], '；差 ',
+      [fmt(reading.gap)], '；', [`u_t=${reading.ut},\\ u_{xx}=${reading.uxx}`],
+      '，PDE 殘差 ', [`u_t-u_{xx}=${reading.residual}`], '。');
+  });
+}
+
+{
+  const f = lab('scale');
+  f.watch(() => {
+    const lambda = f.number('l'), heat = f.control('shape').value === 'heat';
+    const xLimit = .38 * Math.max(1, lambda), yLimit = .35 * Math.max(1, lambda, lambda ** 2);
+    const x = lin(-xLimit, xLimit, 54, 324), y = lin(-yLimit, yLimit, 206, 44);
+    const base = heat ? edge(1, 1.3, 1, (dx, age) => [dx, -age])
+      : seq(0, 2 * Math.PI, 120).map(angle => [.27 * Math.cos(angle), .27 * Math.sin(angle)]);
+    const make = (timeScale, color, heading) => svg(360, 235, heading,
+      grid(x, y, [-xLimit, 0, xLimit], [-yLimit, 0, yLimit], [54, 324, 44, 206], heading) +
+      filled(base.map(([a, b]) => [x(lambda * a), y(timeScale * b)]), 'var(--fill-green)', stroke(color, 2)) +
+      path(base.map(([a, b]) => [x(a), y(b)]), dashed(gray)) + dotAt([x(0), y(0)], warm));
+    f.draw(make(lambda, blue, '普通縮放'), make(lambda ** 2, teal, '拋物縮放'));
+    f.values({l: show(lambda)});
+    f.math('空間都乘 ', [fmt(lambda)], '；普通圖時間乘 ', [fmt(lambda)], '，拋物圖時間乘 ',
+      [String.raw`\lambda^2=${fmt(lambda ** 2)}`]);
+  });
+}
+
+{
+  const f = lab('geometry');
+  const bounds = [55, 328, 42, 205];
+  const x = lin(-1.6, 1.6, bounds[0], bounds[1]), y = lin(.3, 2.14, bounds[3], bounds[2]);
+  function draw() {
+    const r = f.number('r'), n = Number(f.control('n').value), time = f.number('t'), fraction = f.number('f');
+    const {age, radius, volume} = section(n, r, fraction), level = r ** -n;
+    const map = (dx, ago) => [x(dx), y(time - ago)];
+    const mapArt = grid(x, y, [-1.5, -.75, 0, .75, 1.5], [.5, 1, 1.5, 2], bounds, '達門檻的時空位置') +
+      filled(edge(n, r, 1, map), 'var(--fill-green-deep)', stroke(teal, 2), .68) +
+      path(edge(n, r * 2 ** (-1 / n), 1, map), dashed(teal)) +
+      line(bounds[0], y(time - age), bounds[1], y(time - age), dashed(warm)) +
+      line(...map(-radius, age), ...map(radius, age), stroke(warm, 3.5)) +
+      dotAt(map(-radius, age), warm) + dotAt(map(radius, age), warm) + dotAt(map(0, 0), ink);
+    const mapSvg = svg(360, 237, '熱球及可拖動的水平截面', mapArt).replace('class=""', 'class="hb-drag"');
+    let sample;
+    if (fraction === 0) {
+      sample = svg(360, 235, '奇異頂點沒有通常的截面核值', title(52, '回到觀察點') +
+        text(52, 91, '時間差為零，核在頂點奇異。') + text(52, 125, '往下拖動，查看正時間差的截面。'));
+    } else {
+      const reach = Math.max(.07, 1.3 * radius, 2 * Math.sqrt(age));
+      const ratio = z => logThresholdRatio(n, r, z, age) / Math.LN10;
+      const max = Math.max(.3, ratio(0) * 1.14), min = Math.min(-.35, ratio(reach) * 1.1);
+      sample = graph({heading: '此刻的對數核值比', xDomain: [-reach, reach], yDomain: [min, max],
+        xticks: [[-reach, small(-reach)], [0, '0'], [reach, small(reach)]],
+        yticks: [min, 0, max], formatY: small,
+        curves: [[ratio, blue]], marks: [[-radius, 0, warm], [radius, 0, warm]],
+        extras: (sx, sy) => line(sx(-reach), sy(0), sx(reach), sy(0), dashed(warm))});
+    }
+    f.draw(mapSvg, sample);
+    f.values({r: show(r, 3), t: show(time), f: show(fraction, 3)});
+    f.math([String.raw`\tau=${fmt(age)},\quad s=${fmt(time-age)}`], '；截面半徑 ', [fmt(radius)],
+      '，體積 ', [fmt(volume)], '。', fraction === 0 ? '頂點核值奇異。' : '橘線為門檻，邊界核值 ',
+      ...(fraction === 0 ? [] : [[String.raw`r^{-n}\approx ${fmt(level)}`], '。內層虛線使用兩倍門檻。']));
+  }
+  f.watch(draw);
+  let pointer;
+  const drawing = f.el('drawing');
+  function move(event) {
+    const box = drawing.querySelector('.hb-drag').getBoundingClientRect();
+    const plotY = (event.clientY - box.top) * 237 / box.height;
+    const time = lin(bounds[3], bounds[2], .3, 2.14)(plotY);
+    f.control('f').value = (f.number('t') - time) / depth(f.number('r'));
+    draw();
+  }
+  drawing.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.target.closest('.hb-drag') || pointer !== undefined) return;
+    pointer = event.pointerId;
+    drawing.setPointerCapture(pointer);
+    move(event);
+  });
+  drawing.addEventListener('pointermove', event => { if (event.pointerId === pointer) move(event); });
+  drawing.addEventListener('lostpointercapture', () => { pointer = undefined; });
+}
+
+{
+  const f = lab('weight');
+  const modes = {quadratic: 'y^2+2s', constant: '1', linear: 'y', wave: 'e^{-k^2s}\\cos(ky)'};
+  f.watch(() => {
+    const kind = f.control('kind').value, x0 = f.number('x'), r = 10 ** f.number('r'), k = f.number('k');
+    const result = heatMeans(kind, x0, 1, r, k);
+    const A = depth(r), xmax = section(1, r, 1 / Math.E).radius;
+    const x = lin(-1.09 * xmax, 1.09 * xmax, 49, 322), yy = lin(0, A, 45, 194);
+    const map = (dx, age) => [x(dx), yy(age)];
+    const drawDensity = (name, id, fn, logarithmic) => {
+      const axis = grid(x, yy, [-xmax, 0, xmax], [0, A/2, A],
+        [49, 322, 45, 194], name, 'τ ↓', '偏移');
+      const contour = edge(1, r, 1, map);
+      const clipped = `<clipPath id="${id}"><polygon points="${contour.map(p=>p.join(',')).join(' ')}"/></clipPath>`;
+      let fill = '';
+      const columns = 31, rows = 26, dx = 2 * xmax / columns, ds = A / rows;
+      for (let row = 0; row < rows; row++) {
+        const age = (row + .5) * ds;
+        for (let j = 0; j < columns; j++) {
+          const offset = -xmax + (j + .5) * dx;
+          const value = fn(offset, 1 - age, age);
+          const scale = logarithmic ? Math.log1p(Math.abs(value)) / (7 * Math.LN10) : Math.abs(value) / 5;
+          const color = value < 0 ? blue : warm;
+          fill += rect(x(offset-dx/2), yy(age-ds/2), x(dx)-x(0)+.2, yy(ds)-yy(0)+.2,
+            `fill="${color}" opacity="${Math.min(.95, scale).toFixed(3)}"`);
+        }
+      }
+      return svg(360, 235, name, axis + clipped + filled(contour, 'var(--fill-open)', stroke(teal, 1.8)) +
+        `<g clip-path="url(#${id})">${fill}</g>` + path(contour, stroke(teal, 1.45)) +
+        text(49, 228, '冷色負值 · 暖色正值 · 由淡到深', 'text-anchor="start"'));
+    };
+    const wt = (z, _s, age) => z * z / (4 * r * age * age);
+    const u = (z, s) => profile(kind, x0 + z, s, k);
+    f.draw(drawDensity('時空讀數 u', 'value-disc', u, false),
+      drawDensity('權重密度 w', 'weight-disc', wt, true),
+      drawDensity('積分貢獻 u × w', 'product-disc', (z, s, age) => u(z, s) * wt(z, s, age), true));
+    f.values({x: show(x0), r: small(r), k});
+    f.control('k').disabled = kind !== 'wave';
+    f.math([`u(y,s)=${modes[kind]}`], '；普通平均約 ', [fmt(result.ordinary, 8)], '，加權約 ',
+      [fmt(result.weighted, 8)], '。頂點精確值約 ', [fmt(result.exact, 8)], '，權重積分約 ',
+      [fmt(result.mass, 8)], '。兩級求積差 ', [fmt(result.difference, 9)], '。');
+  });
+}
+
+{
+  const f = lab('proof');
+  const heading = {original: '原熱球 E(r)', fixed: '變數代換後 · 單位熱球', cut: '保留切平面以下的區域', psi: 'ψ 的等值線'};
+  f.watch(() => {
+    const r = f.number('r'), e = f.number('e'), mode = f.control('mode').value;
+    const active = mode === 'fixed' ? 1 : r, A = depth(active), cut = mode === 'cut' ? e : 0;
+    const x = lin(-.67, .67, 64, 467), s = lin(-.49, .035, 206, 40), map = (dx, age) => [x(dx), s(-age)];
+    const bounds = [64, 467, 40, 206];
+    let art = grid(x, s, [-.6, -.3, 0, .3, .6], [-.45, -.3, -.15, 0], bounds, heading[mode]);
+    art += filled(edge(1, active, 1, map, cut), 'var(--fill-green-deep)', stroke(teal, 2), .7);
+    if (mode === 'cut') {
+      const remove = edge(1, active, e, map);
+      art += filled(remove, 'var(--fill-warm)', dashed(warm), .65) +
+        line(bounds[0], s(-A*e), bounds[1], s(-A*e), dashed(warm)) + text(457, s(-A*e)-6, 's = −ε', 'text-anchor="end"');
+    }
+    if (mode === 'psi') {
+      for (const level of [.5, 1, 1.5]) art += path(edge(1, r * Math.exp(-level), 1, map), dashed(warm));
+      art += text(470, 195, '虛線 ψ = 0.5、1、1.5', 'text-anchor="end"');
+    }
+    if (mode === 'fixed') art += path(edge(1, r, 1, map), dashed(blue)) + text(471, 195, '虛線是代換前', 'text-anchor="end"');
+    art += dotAt(map(0, 0), ink);
+    f.draw(svg(500, 235, heading[mode], art));
+    f.values({r: show(r), e: show(e, 3)});
+    const note = {
+      original: ['原區域的曲邊滿足 ', ['\\psi=0'], '，頂點是奇異點。'],
+      fixed: ['固定積分域後，函數變成 ', ['u(rY,r^2S)'], '，尺度導數作用在函數上。'],
+      cut: ['切在 ', [String.raw`\varepsilon\approx ${fmt(A*e)}`], '；橘色尖端從積分域移除。'],
+      psi: ['等值線由 ', [String.raw`\psi=\log(r^n\Phi)`], ' 決定；將門檻提高等於使用更小的熱球。'],
+    };
+    f.math(...note[mode]);
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.2 · Mean-value Formula</p>
+      <h1>如果時間也有形狀呢？</h1>
+      <p>還記得那個圓形房間嗎？<a href="./mean-value.html#why">只要把牆上的溫度取平均</a>，就知道熱平衡時的中心溫度。現在房間還在變熱。你站在同一個地方，想用身邊的讀數猜正中央此刻的溫度。手上的溫度計都只量得到同一秒，這樣夠嗎？</p>
+    </header>
+
+    <section id="snapshot" class="hb-first">
+      <div class="prose"><h2>只看一秒，漏掉了什麼？</h2><p>先量一段已經平衡的棒，再切到正在變化的棒。把平均區間拉寬，看看平均讀數會不會跟中心分開。</p></div>
+      <figure class="experiment" id="snapshot-lab">
+        <div data-drawing></div>
+        <div class="controls hb-controls">
+          <label>溫度模型<select id="snapshot-kind"><option value="steady">平衡的直線</option><option value="warm">正在演化的熱方程解</option></select></label>
+          <label><span>觀察位置 <output data-x></output></span><input id="snapshot-x" type="range" min="-1" max="1" step=".05" value=".25"></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="snapshot-t" type="range" min="0" max="1.5" step=".05" value=".4"></label>
+          <label><span>平均區間半徑 <output data-r></output></span><input id="snapshot-r" type="range" min=".15" max="1.1" step=".05" value=".85"></label>
+        </div>
+        <figcaption>橘色短線標出空間平均，綠點是中心讀數。<span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>平衡的例子取 <span class="math-inline" data-tex="u(x)=1+x">u(x)=1+x</span>，左右剛好抵消，區間平均和端點平均都等於中心值。換成 <span class="math-inline" data-tex="u(x,t)=x^2+2t">u(x,t)=x^2+2t</span>，它完全遵守熱方程，<span class="math-inline" data-tex="u_t=u_{xx}=2">u_t=u_{xx}=2</span>。但在固定的 <span class="math-inline" data-tex="t">t</span> 看，曲線往上彎。令 <span class="math-inline" data-tex="y=x-x_0">y=x-x_0</span>，平均時 <span class="math-inline" data-tex="2x_0y">2x_0y</span> 抵消，<span class="math-inline" data-tex="y^2">y^2</span> 留下來。</p>
+        <div class="math-block" data-tex="\frac{1}{2r}\int_{-r}^{r}y^2\,dy=\frac{r^2}{3}.">\frac{1}{2r}\int_{-r}^{r}y^2\,dy=\frac{r^2}{3}.</div>
+        <p>原來溫度在空間彎起來的程度，正好被溫度在時間上的增加補償。若只拍一張空間快照，就漏了這一半資訊。下一步得想辦法把時間也放進平均裡。</p>
+      </div>
+    </section>
+
+    <section id="scaling">
+      <div class="prose"><h2>把時間當成普通座標試試看</h2><p>兩格圖的刻度相同。把倍率拉到 2，左圖將兩軸都放大兩倍；右圖遵守熱方程的尺度，時間軸會拉長到四倍。也可以切換原本用來測量的形狀。</p></div>
+      <figure class="experiment" id="scale-lab">
+        <div class="hb-pair" data-drawing></div>
+        <div class="controls hb-controls">
+          <label><span>放大倍率 <output data-l></output></span><input id="scale-l" type="range" min=".5" max="2.8" step=".05" value="2"></label>
+          <label>比較形狀<select id="scale-shape"><option value="ball">普通圓形</option><option value="heat">熱球截面</option></select></label>
+        </div>
+        <figcaption><span data-formula></span>。兩圖都畫在同一個 <span class="math-inline" data-tex="y,s">y,s</span> 網格，向上是較晚時間。虛線是放大前的形狀。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><a href="./heat.html#scaling">前篇的熱擴散實驗</a>才剛看到，空間放大兩倍，對應的擴散時間要放大四倍。若把 <span class="math-inline" data-tex="x">x</span> 乘 <span class="math-inline" data-tex="\lambda">\lambda</span>，把 <span class="math-inline" data-tex="t">t</span> 乘 <span class="math-inline" data-tex="\lambda^2">\lambda^2</span>，一次時間微分和兩次空間微分才會一起乘上 <span class="math-inline" data-tex="\lambda^2">\lambda^2</span>。兩軸都只乘 <span class="math-inline" data-tex="\lambda">\lambda</span> 時，兩項變成不同倍數。把時間塞進普通球的額外一維，會把熱方程的一階時間導數當成另一個二階空間導數。</p>
+      </div>
+    </section>
+
+    <section id="geometry">
+      <div class="prose"><h2>讓熱核決定哪些點入選</h2><p>固定此刻的觀察點。往回問每一個位置：「假如你在那個時刻給一點熱，到現在還剩多少影響？」熱核給了每個過去時空點一個讀數。我們選個門檻，只留下達到門檻的位置。</p></div>
+      <figure class="experiment" id="geometry-lab">
+        <div class="hb-pair" data-drawing></div>
+        <div class="controls hb-controls">
+          <label><span>門檻的尺度 <output data-r></output></span><input id="geometry-r" type="range" min=".65" max="2.8" step=".025" value="1.8"></label>
+          <label>空間維度<select id="geometry-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="geometry-t" type="range" min="1" max="2" step=".05" value="1.4"></label>
+          <label><span>截面在深度中的比例 <output data-f></output></span><input id="geometry-f" type="range" min="0" max="1" step=".001" value=".368"></label>
+        </div>
+        <figcaption><span data-formula></span>。可在左圖上下拖曳截面。橫軸是穿過中心的空間座標，縱軸是原時間座標。高維時，左圖只畫單一徑向截面，體積讀數則包含整個 <span class="math-inline" data-tex="n">n</span> 維空間球。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Evans 用門檻 <span class="math-inline" data-tex="r^{-n}">r^{-n}</span> 定義熱球 <span class="math-inline" data-tex="E(x_0,t_0;r)">E(x_0,t_0;r)</span>，保留 <span class="math-inline" data-tex="s\le t_0">s\le t_0</span> 且 <span class="math-inline" data-tex="\Phi(x_0-y,t_0-s)\ge r^{-n}">\Phi(x_0-y,t_0-s)\ge r^{-n}</span> 的點。對 <span class="math-inline" data-tex="s&lt;t_0">s&lt;t_0</span> 這是通常的核值不等式。對 <span class="math-inline" data-tex="s=t_0">s=t_0</span>，只有觀察點能由區域內趨近，我們把它當成閉熱球的頂點。對 <span class="math-inline" data-tex="y\ne x_0">y\ne x_0</span>，核在時間差為零時延拓為零，因而同一時刻的其他位置都在外面。以下積分在嚴格不等式的內部進行；這和原書的閉區域慣例只差零測度的邊界。</p>
+        <p>令 <span class="math-inline" data-tex="\tau=t_0-s&gt;0">\tau=t_0-s&gt;0</span>、<span class="math-inline" data-tex="\rho=|y-x_0|">\rho=|y-x_0|</span>。把入選條件寫成 <span class="math-inline" data-tex="(4\pi\tau)^{-n/2}e^{-\rho^2/(4\tau)}&gt;r^{-n}">(4\pi\tau)^{-n/2}e^{-\rho^2/(4\tau)}&gt;r^{-n}</span>，取自然對數再移項，得到</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        -\frac{n}{2}\log(4\pi\tau)-\frac{\rho^2}{4\tau}
+        &amp;&gt;-n\log r,\\
+        \rho^2&amp;&lt; 2n\tau\log\frac{r^2}{4\pi\tau}.
+        \end{aligned}">\begin{aligned}
+        -\frac{n}{2}\log(4\pi\tau)-\frac{\rho^2}{4\tau}
+        &amp;&gt;-n\log r,\\
+        \rho^2&amp;&lt; 2n\tau\log\frac{r^2}{4\pi\tau}.
+        \end{aligned}</div>
+        <p>若右側不是正的，連 <span class="math-inline" data-tex="\rho=0">\rho=0</span> 都無法嚴格入選。記 <span class="math-inline" data-tex="A=r^2/(4\pi)">A=r^2/(4\pi)</span>，所以 <span class="math-inline" data-tex="0&lt;\tau&lt;A">0&lt;\tau&lt;A</span>。在這段年齡裡，截面是半徑 <span class="math-inline" data-tex="R(\tau)=\sqrt{2n\tau\log(A/\tau)}">R(\tau)=\sqrt{2n\tau\log(A/\tau)}</span> 的 <span class="math-inline" data-tex="n">n</span> 維球，體積為 <span class="math-inline" data-tex="\omega_n R(\tau)^n">\omega_n R(\tau)^n</span>，其中 <span class="math-inline" data-tex="\omega_n">\omega_n</span> 是單位空間球體積。截面球面上的核值都是 <span class="math-inline" data-tex="r^{-n}">r^{-n}</span>。</p>
+        <p>向觀察點靠攏時，<span class="math-inline" data-tex="\tau\log(A/\tau)\to0">\tau\log(A/\tau)\to0</span>，所以截面縮至頂點。向最早端靠攏時，<span class="math-inline" data-tex="\log(A/\tau)\to0">\log(A/\tau)\to0</span>，截面也縮成一點，該點的核值正好等於門檻。作為幾何補充，微分 <span class="math-inline" data-tex="R^2">R^2</span> 得 <span class="math-inline" data-tex="2n(\log(A/\tau)-1)">2n(\log(A/\tau)-1)</span>，最寬的截面落在 <span class="math-inline" data-tex="\tau=A/e">\tau=A/e</span>。</p>
+        <p>把 <span class="math-inline" data-tex="r">r</span> 乘 <span class="math-inline" data-tex="\lambda">\lambda</span>，在相同的 <span class="math-inline" data-tex="\tau/A">\tau/A</span> 上，截面半徑變 <span class="math-inline" data-tex="\lambda">\lambda</span> 倍，時間深度變 <span class="math-inline" data-tex="\lambda^2">\lambda^2</span> 倍。整體來說，熱核滿足 <span class="math-inline" data-tex="\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)">\Phi(\lambda z,\lambda^2\tau)=\lambda^{-n}\Phi(z,\tau)</span>，所以以觀察點為原點時，</p>
+        <div class="math-block" data-tex="E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.">E(0,0;r)=\{(rY,r^2S):(Y,S)\in E(0,0;1)\}.</div>
+        <p>頂點之後的時間，核的時間引數為負，這個解釋自然只選到過去。<a href="./heat.html#far">熱核的遠方溫度計</a>也提醒我們，任意正的時間差與有限距離都對應正的讀數。熱球之外仍有影響，只是低於目前選的門檻。</p>
+      </div>
+    </section>
+
+    <section id="weights">
+      <div class="prose"><h2>球裡的點，該各投一票嗎？</h2><p>選 <span class="math-inline" data-tex="y^2+2s">y^2+2s</span> 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
+      <figure class="experiment" id="weight-lab">
+        <div class="hb-triptych" data-drawing></div>
+        <div class="controls hb-controls">
+          <label>熱方程解<select id="weight-kind"><option value="quadratic">二次溫度與線性時間</option><option value="constant">常數</option><option value="linear">空間一次函數</option><option value="wave">衰減中的餘弦波</option></select></label>
+          <label><span>頂點位置 <output data-x></output></span><input id="weight-x" type="range" min="-.65" max=".65" step=".05" value=".25"></label>
+          <label><span>熱球尺度（對數） <output data-r></output></span><input id="weight-r" type="range" min="-3" max=".36" step=".01" value=".29"></label>
+          <label><span>餘弦頻率 <output data-k></output></span><input id="weight-k" type="range" min="1" max="4" step="1" value="2"></label>
+        </div>
+        <figcaption><span data-formula></span>頂點時間固定為 1，橫軸是相對頂點的空間偏移，縱軸朝下是回到過去的時間差。一維時空圖依序呈現函數值、權重密度與乘積。權重色階由實際權重作對數映射，零保持最淡。陰影採逐格取樣，只用於視覺化。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>普通平均讓每小片時空體積投一票。熱球平均讓每片的票數乘上 <span class="math-inline" data-tex="|x_0-y|^2/[4r^n(t_0-s)^2]">|x_0-y|^2/[4r^n(t_0-s)^2]</span>。因此，同一時刻的截面裡，較偏離中心軸的位置權重較大。數字由截面解析積分與時間數值積分計算，網格取樣只負責著色。餘弦的 <span class="math-inline" data-tex="u=e^{-k^2s}\cos(ky)">u=e^{-k^2s}\cos(ky)</span> 可直接代入驗證 <span class="math-inline" data-tex="u_s=u_{yy}">u_s=u_{yy}</span>。</p>
+        <p>數值計算先把正負兩側用對稱性合併。對一維截面 <span class="math-inline" data-tex="(-R,R)">(-R,R)</span>，二次項的普通截面平均是 <span class="math-inline" data-tex="R^2/3">R^2/3</span>，按 <span class="math-inline" data-tex="z^2">z^2</span> 加權的截面平均是 <span class="math-inline" data-tex="3R^2/5">3R^2/5</span>。餘弦分別使用 <span class="math-inline" data-tex="\int_0^1\cos(kRz)\,dz">\int_0^1\cos(kRz)\,dz</span> 與 <span class="math-inline" data-tex="3\int_0^1z^2\cos(kRz)\,dz">3\int_0^1z^2\cos(kRz)\,dz</span> 的解析式，微小 <span class="math-inline" data-tex="kR">kR</span> 時用級數避免相消。</p>
+        <p>時間變數換成 <span class="math-inline" data-tex="\tau=Ae^{-v}">\tau=Ae^{-v}</span>、<span class="math-inline" data-tex="v=q^2">v=q^2</span>，奇異端點就變成快速衰減的尾巴。數字用到 <span class="math-inline" data-tex="v=96">v=96</span> 的複合 Simpson 求積，並顯示 256、512 等分的差異作為數值收斂檢查。介面範圍內 <span class="math-inline" data-tex="|u|&lt;5">|u|&lt;5</span>；兩種歸一化的時間密度都是下文的 Gamma 型。以各自衰減率乘上 <span class="math-inline" data-tex="v">v</span> 的指數矩界限制尾巴，例如較慢的一種可取 <span class="math-inline" data-tex="0.47">0.47</span>，截尾對平均值的貢獻小於 <span class="math-inline" data-tex="10^{-14}">10^{-14}</span>。等分差是誤差指標，精確值由定理獨立給出。</p>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="prose">
+        <h2>為什麼改了尺度，答案仍然一樣？</h2>
+        <h3>Theorem 3 · 熱方程的平均值公式</h3>
+        <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，<span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>，則對每個 <span class="math-inline" data-tex="E(x,t;r)\subset U_T">E(x,t;r)\subset U_T</span>，</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        u(x,t)&amp;=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        W(y,s)&amp;=\frac{|y-x|^2}{(t-s)^2}.
+        \end{aligned}">\begin{aligned}
+        u(x,t)&amp;=\frac1{4r^n}\iint_{E(x,t;r)}u(y,s)\,W(y,s)\,dy\,ds,\\
+        W(y,s)&amp;=\frac{|y-x|^2}{(t-s)^2}.
+        \end{aligned}</div>
+        <p>這裡 <span class="math-inline" data-tex="C^2_1">C^2_1</span> 指空間到二階、時間到一階的導數連續，頂面使用由較早時間取得的導數。時空柱的完整邊界定義在<a href="./heat-maximum.html#boundary">下篇</a>。以下跟著原書做尺度微分，再補足截斷與正規化。</p>
+      </div>
+      <figure class="experiment" id="proof-lab">
+        <div data-drawing></div>
+        <div class="controls hb-controls">
+          <label>切換證明步驟<select id="proof-mode"><option value="original">原區域</option><option value="fixed">固定到單位熱球</option><option value="cut">截去奇異端點</option><option value="psi">輔助函數等值線</option></select></label>
+          <label><span>尺度 <output data-r></output></span><input id="proof-r" type="range" min=".65" max="2.4" step=".05" value="1.8"></label>
+          <label><span>截斷占時間深度之比 <output data-e></output></span><input id="proof-e" type="range" min=".005" max=".28" step=".005" value=".08"></label>
+        </div>
+        <figcaption><span data-formula></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>先平移，再固定區域。</strong>將 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 平移成 <span class="math-inline" data-tex="(0,0)">(0,0)</span>，簡記 <span class="math-inline" data-tex="E_r=E(0,0;r)">E_r=E(0,0;r)</span>。暫設 <span class="math-inline" data-tex="u">u</span> 光滑。原書先把前面的 <span class="math-inline" data-tex="1/4">1/4</span> 留到最後，定義</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        \phi(r)&amp;=\frac1{r^n}\iint_{E_r}u(y,s)\frac{|y|^2}{s^2}\,dy\,ds\\
+        &amp;=\iint_{E_1}u(rY,r^2S)\frac{|Y|^2}{S^2}\,dY\,dS .
+        \end{aligned}">\begin{aligned}
+        \phi(r)&amp;=\frac1{r^n}\iint_{E_r}u(y,s)\frac{|y|^2}{s^2}\,dy\,ds\\
+        &amp;=\iint_{E_1}u(rY,r^2S)\frac{|Y|^2}{S^2}\,dY\,dS .
+        \end{aligned}</div>
+        <p><span class="math-inline" data-tex="(y,s)=(rY,r^2 S)">(y,s)=(rY,r^2 S)</span> 的 Jacobian 是 <span class="math-inline" data-tex="r^{n+2}">r^{n+2}</span>，而權重縮為 <span class="math-inline" data-tex="r^{-2}|Y|^2/S^2">r^{-2}|Y|^2/S^2</span>，與 <span class="math-inline" data-tex="r^{-n}">r^{-n}</span> 抵消。對 <span class="math-inline" data-tex="r">r</span> 微分時，由固定區域內的可積權重控制。把積分換回 <span class="math-inline" data-tex="E_r">E_r</span>，鏈鎖律給出 <span class="math-inline" data-tex="\phi'(r)=A_r+B_r">\phi'(r)=A_r+B_r</span>，其中</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        r^{n+1}A_r&amp;=\iint_{E_r}(D_yu\cdot y)\,\frac{|y|^2}{s^2},\\
+        r^{n+1}B_r&amp;=\iint_{E_r}2u_s\,\frac{|y|^2}{s}.
+        \end{aligned}">\begin{aligned}
+        r^{n+1}A_r&amp;=\iint_{E_r}(D_yu\cdot y)\,\frac{|y|^2}{s^2},\\
+        r^{n+1}B_r&amp;=\iint_{E_r}2u_s\,\frac{|y|^2}{s}.
+        \end{aligned}</div>
+        <p>此處與以下雙重積分的省略測度均為 <span class="math-inline" data-tex="dy\,ds">dy\,ds</span>。時間項的 <span class="math-inline" data-tex="2">2</span> 來自 <span class="math-inline" data-tex="d(r^2S)/dr=2rS">d(r^2S)/dr=2rS</span>。</p>
+        <p><strong>把邊界寫進一個函數。</strong>引入原書的輔助函數 <span class="math-inline" data-tex="\psi=\log(r^n\Phi(y,-s))">\psi=\log(r^n\Phi(y,-s))</span>。在熱球的曲邊上 <span class="math-inline" data-tex="\psi=0">\psi=0</span>，在球內 <span class="math-inline" data-tex="\psi&gt;0">\psi&gt;0</span>，頂點則是奇異點。</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        \psi&amp;=-\frac n2\log(-4\pi s)+\frac{|y|^2}{4s}+n\log r,\\
+        D_y\psi&amp;=\frac{y}{2s},\qquad
+        \psi_s=-\frac n{2s}-\frac{|y|^2}{4s^2}.
+        \end{aligned}">\begin{aligned}
+        \psi&amp;=-\frac n2\log(-4\pi s)+\frac{|y|^2}{4s}+n\log r,\\
+        D_y\psi&amp;=\frac{y}{2s},\qquad
+        \psi_s=-\frac n{2s}-\frac{|y|^2}{4s^2}.
+        \end{aligned}</div>
+        <p>令 <span class="math-inline" data-tex="F=D_yu\cdot y">F=D_yu\cdot y</span>。在 <span class="math-inline" data-tex="E_r^\epsilon=E_r\cap\{s&lt;-\epsilon\}">E_r^\epsilon=E_r\cap\{s&lt;-\epsilon\}</span> 上，先將 <span class="math-inline" data-tex="r^{n+1}B_r">r^{n+1}B_r</span> 的截斷積分寫成 <span class="math-inline" data-tex="4\iint u_s\,y\cdot D_y\psi">4\iint u_s\,y\cdot D_y\psi</span>。空間分部積分給 <span class="math-inline" data-tex="-4\iint(nu_s+\partial_sF)\psi">-4\iint(nu_s+\partial_sF)\psi</span>。曲邊上 <span class="math-inline" data-tex="\psi=0">\psi=0</span>，而切平面是純時間法向，兩者都沒有留下空間邊界項。再對第二項作時間分部積分，得到</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        &amp;-4\iint_{E_r^\epsilon} nu_s\psi
+          +4\iint_{E_r^\epsilon}F\psi_s\\
+        &amp;\qquad-4\int_{|y|\le R(\epsilon)}
+               F(y,-\epsilon)\psi(y,-\epsilon)\,dy .
+        \end{aligned}">\begin{aligned}
+        &amp;-4\iint_{E_r^\epsilon} nu_s\psi
+          +4\iint_{E_r^\epsilon}F\psi_s\\
+        &amp;\qquad-4\int_{|y|\le R(\epsilon)}
+               F(y,-\epsilon)\psi(y,-\epsilon)\,dy .
+        \end{aligned}</div>
+        <p>曲邊仍因 <span class="math-inline" data-tex="\psi=0">\psi=0</span> 消失，最早端截面縮成一點。惟一留下的邊界項是截斷面。令 <span class="math-inline" data-tex="\tau=-s">\tau=-s</span>、<span class="math-inline" data-tex="L=\log(A/\tau)">L=\log(A/\tau)</span>，我們有 <span class="math-inline" data-tex="R^2=2n\tau L">R^2=2n\tau L</span> 且 <span class="math-inline" data-tex="0\le\psi\le nL/2">0\le\psi\le nL/2</span>。截斷面積分的絕對值至多 <span class="math-inline" data-tex="C\epsilon^{(n+1)/2}\log(A/\epsilon)^{(n+3)/2}">C\epsilon^{(n+1)/2}\log(A/\epsilon)^{(n+3)/2}</span>，趨近零。體積項也可取極限，例如 <span class="math-inline" data-tex="F|y|^2/s^2">F|y|^2/s^2</span> 的截面積分由 <span class="math-inline" data-tex="C\tau^{(n-1)/2}L^{(n+3)/2}">C\tau^{(n-1)/2}L^{(n+3)/2}</span> 控制，其他項僅需較弱的同類估計。由此，代入 <span class="math-inline" data-tex="\psi_s">\psi_s</span> 可得</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        r^{n+1}(A_r+B_r)
+        &amp;=\iint_{E_r}\left(-4nu_s\psi-\frac{2n}{s}F\right).
+        \end{aligned}">\begin{aligned}
+        r^{n+1}(A_r+B_r)
+        &amp;=\iint_{E_r}\left(-4nu_s\psi-\frac{2n}{s}F\right).
+        \end{aligned}</div>
+        <p>其中 <span class="math-inline" data-tex="4F\psi_s">4F\psi_s</span> 的最後一項是 <span class="math-inline" data-tex="-F|y|^2/s^2">-F|y|^2/s^2</span>，剛好消去 <span class="math-inline" data-tex="A_r">A_r</span>。再用 <span class="math-inline" data-tex="u_s=\Delta_yu">u_s=\Delta_yu</span>，將 <span class="math-inline" data-tex="-4n\Delta_yu\,\psi">-4n\Delta_yu\,\psi</span> 在空間分部積分一次，留下 <span class="math-inline" data-tex="4nD_yu\cdot D_y\psi=2nF/s">4nD_yu\cdot D_y\psi=2nF/s</span>，與另一項相消。這一步同樣可在 <span class="math-inline" data-tex="E_r^\epsilon">E_r^\epsilon</span> 上作，空間邊界項為零。於是 <span class="math-inline" data-tex="\phi'(r)=0">\phi'(r)=0</span>。</p>
+        <p><strong>算出總權重，再縮回中心。</strong>原書省略了下列正規化的計算。令 <span class="math-inline" data-tex="a=n/2">a=n/2</span>。極座標給出 <span class="math-inline" data-tex="\int_{|y|&lt;R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)">\int_{|y|&lt;R}|y|^2\,dy=n\omega_n R^{n+2}/(n+2)</span>。使用 <span class="math-inline" data-tex="\tau=Ae^{-v}">\tau=Ae^{-v}</span> 以及 <span class="math-inline" data-tex="R^2=2n\tau v">R^2=2n\tau v</span>，可得</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+        &amp;=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
+        C_n&amp;=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+             =\frac{a^{a+2}}{\Gamma(a+2)} .
+        \end{aligned}">\begin{aligned}
+        \frac{1}{4r^n}\iint_{E_r}\frac{|y|^2}{s^2}
+        &amp;=C_n\int_0^\infty v^{a+1}e^{-av}\,dv,\\
+        C_n&amp;=\frac{n\omega_n(2n)^{a+1}}{4(n+2)(4\pi)^a}
+             =\frac{a^{a+2}}{\Gamma(a+2)} .
+        \end{aligned}</div>
+        <p>最後一個等號用 <span class="math-inline" data-tex="\omega_n=\pi^a/\Gamma(a+1)">\omega_n=\pi^a/\Gamma(a+1)</span>。再令 <span class="math-inline" data-tex="w=av">w=av</span>，積分就是 <span class="math-inline" data-tex="\Gamma(a+2)/a^{a+2}">\Gamma(a+2)/a^{a+2}</span>，所以總權重確為 <span class="math-inline" data-tex="1">1</span>，同時證明了尺度微分所用的可積性。普通平均的時間密度以 <span class="math-inline" data-tex="v^a e^{-(a+1)v}">v^a e^{-(a+1)v}</span> 歸一化；加權平均則以 <span class="math-inline" data-tex="v^{a+1}e^{-av}">v^{a+1}e^{-av}</span> 歸一化。兩種密度的差別就藏在截面徑向權重裡。</p>
+        <p><span class="math-inline" data-tex="E_r">E_r</span> 縮向頂點時，<span class="math-inline" data-tex="u">u</span> 在其上的值一致趨近 <span class="math-inline" data-tex="u(0,0)">u(0,0)</span>。因為權重非負且總量固定，<span class="math-inline" data-tex="\phi(r)\to4u(0,0)">\phi(r)\to4u(0,0)</span>。既然 <span class="math-inline" data-tex="\phi">\phi</span> 恆定，這就給出公式。</p>
+        <p>對原本的 <span class="math-inline" data-tex="C^2_1">C^2_1</span> 解，依 Evans 提示先做光滑化。閉熱球在空間與初始底面留有正距離；若頂點位於 <span class="math-inline" data-tex="t=T">t=T</span>，取只採用較早時間平移的光滑核。平移量足夠小時，所有被取樣的點都還在 <span class="math-inline" data-tex="U_T">U_T</span>，卷積與 <span class="math-inline" data-tex="L=\partial_t-\Delta_y">L=\partial_t-\Delta_y</span> 交換，因此近似函數仍解熱方程。可選擇時間平移支撐在 <span class="math-inline" data-tex="(\delta/2,\delta)">(\delta/2,\delta)</span>，使近似函數在頂面也有平滑延伸。令 <span class="math-inline" data-tex="\delta\downarrow0">\delta\downarrow0</span>，原解在閉熱球上一致恢復，利用有限的總權重就能把平均公式傳回原解。</p>
+        <p><a href="./mean-value.html#why">Laplace 方程</a>也曾把平均值對尺度微分。這裡仍是把導數證成零，熱核的等值邊界與時間分部積分一起決定了新的平均方式。</p>
+      </div>
+    </section>
+    <section id="next" class="prose"><h2>那麼，最高溫可以從哪裡來？</h2><p>如果一個時空點已經達到全場最高溫，它的過去熱球裡還能有比較冷的點嗎？平均式將讓我們一路往過去追。</p><a class="next-lesson" href="./heat-maximum.html">接著讀：最高溫為什麼只能往過去追？</a></section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#snapshot">同時刻平均</a><a href="#scaling">兩種縮放</a><a href="#geometry">熱球的形狀</a><a href="#weights">兩種平均</a><a href="#proof">定理與證明</a></nav>
+      <p><a href="./heat.html">上一篇 · 熱核</a> · <a href="./heat-maximum.html">下一篇 · 拋物最大值原理</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 49–52，§2.3.2。截面極值、正規化與截斷細節為教學補充。</p>
+    </footer>
+  </main>
+</body>
+</html>
