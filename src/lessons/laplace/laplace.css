@@ -21,6 +21,6 @@
 @media (max-width: 530px) {
   .point-controls .controls { column-gap: .5rem; }
   .point-controls .controls label { flex-basis: 5.4rem; }
-  .point-controls .controls label span { font-size: .83rem; }
+  .point-controls .controls label > span { font-size: .83rem; }
   .region-key { display: block; }
 }

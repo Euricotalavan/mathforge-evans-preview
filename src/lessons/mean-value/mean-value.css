@@ -20,5 +20,7 @@
   .mv-pair > svg { width: 100%; max-width: 25rem; margin: auto; }
   .mv-controls label { flex-basis: 8rem; }
   .mv-pair svg .mv-label { font-size: 15px; }
+  .mv-single .mv-label { font-size: 20px; }
+  .mv-single .mv-key { font-size: 21px; }
   .readouts.three dd { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
 }
