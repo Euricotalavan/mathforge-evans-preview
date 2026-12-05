@@ -468,7 +468,16 @@ SOFTWARE.
         <p>任取 <span class="math-inline" data-tex="0&lt;t&lt;t_0">0&lt;t&lt;t_0</span>，分配嚴格遞減的時間 <span class="math-inline" data-tex="t_0&gt;t_1&gt;\cdots&gt;t_m=t">t_0&gt;t_1&gt;\cdots&gt;t_m=t</span>。每條空間線段就變成留在 <span class="math-inline" data-tex="U_T">U_T</span> 的向過去時空線段，逐段套用上面的結論，得到 <span class="math-inline" data-tex="u(x,t)=M">u(x,t)=M</span>。若目標正好是 <span class="math-inline" data-tex="x_0">x_0</span>，使用一條垂直的時空線段即可。最後用連續性令 <span class="math-inline" data-tex="t\uparrow t_0">t\uparrow t_0</span>、<span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span>，再讓 <span class="math-inline" data-tex="x">x</span> 趨近 <span class="math-inline" data-tex="\partial U">\partial U</span>，便得到整個 <span class="math-inline" data-tex="\overline U\times[0,t_0]">\overline U\times[0,t_0]</span> 的結論。</p>
         <p><strong>最大值原理跟著成立。</strong>閉時空區域是緊的，所以 <span class="math-inline" data-tex="M">M</span> 一定取得。若已在 <span class="math-inline" data-tex="\Gamma_T">\Gamma_T</span> 取得，結論立即成立。否則取一個位於 <span class="math-inline" data-tex="U_T">U_T</span> 的最大值點；沿著 <span class="math-inline" data-tex="x=x_0">x=x_0</span> 的垂直線往過去，每個 <span class="math-inline" data-tex="0&lt;t&lt;t_0">0&lt;t&lt;t_0</span> 的點都等於 <span class="math-inline" data-tex="M">M</span>，再令 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span>，於是底面上也取得 <span class="math-inline" data-tex="M">M</span>。這個論證不需要 <span class="math-inline" data-tex="U">U</span> 連通。對 <span class="math-inline" data-tex="-u">-u</span> 套用定理，就得到兩個版本的最小值原理。</p>
         <p>Evans 特別指出，結論延伸至 <span class="math-inline" data-tex="t_0">t_0</span> 與更早；若 <span class="math-inline" data-tex="t_0">t_0</span> 之後牆溫改變，未來仍可能跟著變。另一個推論是零側邊界、非負初值 <span class="math-inline" data-tex="g">g</span> 的情形。若 <span class="math-inline" data-tex="U">U</span> 連通且 <span class="math-inline" data-tex="g">g</span> 某處為正，最小值原理先給 <span class="math-inline" data-tex="u\ge0">u\ge0</span>。一旦某正時間有內點等於零，強最小值原理便迫使初值全為零，矛盾。所以正時間的空間內點全部嚴格為正。這與<a href="./heat.html#far">前篇全空間熱核的正值</a>呼應。</p>
-        <p>接下來原書定理 5 把有界柱體的最大值原理用於唯一性。兩個相同源項、相同拋物邊界資料的古典解相減，差滿足齊次方程且邊界為零。對差及其相反數套用最大值原理，便得到差恆為零。</p>
+        <h3 id="uniqueness">Theorem 5 · 有界區域上的唯一性</h3>
+        <p>沿用有界柱體，取 <span class="math-inline" data-tex="f\in C(U_T)">f\in C(U_T)</span>、<span class="math-inline" data-tex="g\in C(\Gamma_T)">g\in C(\Gamma_T)</span>。在 <span class="math-inline" data-tex="C_1^2(U_T)\cap C(\overline U_T)">C_1^2(U_T)\cap C(\overline U_T)</span> 中，下列問題至多有一個解。</p>
+        <div class="math-block" data-tex="\begin{cases}
+          u_t-\Delta u=f &amp; \text{於 } U_T,\\
+          u=g &amp; \text{於 } \Gamma_T .
+        \end{cases}\tag{22}">\begin{cases}
+          u_t-\Delta u=f &amp; \text{於 } U_T,\\
+          u=g &amp; \text{於 } \Gamma_T .
+        \end{cases}\tag{22}</div>
+        <p>兩個解的差 <span class="math-inline" data-tex="w">w</span> 及其相反數 <span class="math-inline" data-tex="-w">-w</span> 都滿足齊次方程，且在拋物邊界為零。由 Theorem 4 的最大值原理分別得到 <span class="math-inline" data-tex="w\le0">w\le0</span> 與 <span class="math-inline" data-tex="-w\le0">-w\le0</span>，故 <span class="math-inline" data-tex="w=0">w=0</span>。<a href="./heat-energy.html#energy">能量法</a>會在較強的邊界正則性假設下，再證一次這個唯一性結論。</p>
       </div>
     </section>
 

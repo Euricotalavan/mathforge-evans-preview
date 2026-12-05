@@ -47,6 +47,7 @@ function River() {
     <p><a href="./heat-maximum/index.html">閱讀拋物最大值原理〈最高溫為什麼只能往過去追？〉</a></p>
     <p><a href="./heat-cauchy/index.html">閱讀 Cauchy 問題〈熱能從無限遠處偷偷進來嗎？〉</a></p>
     <p><a href="./heat-regularity/index.html">閱讀正則性〈熱擴散如何消除粗糙？〉</a></p>
+    <p><a href="./heat-energy/index.html">閱讀能量法與反向唯一性〈時間能倒流嗎？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

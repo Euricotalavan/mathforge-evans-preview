@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時間能倒流嗎？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.4 · 能量法與反向唯一性</p>
+      <h1>時間能倒流嗎？</h1>
+      <p>把一滴墨水滴進清水。起初還看得見一絲絲黑色捲開，等到整杯水看起來只剩同一種灰，你還能畫出墨水剛落下去的形狀嗎？</p>
+      <p>把水裡的墨換成熱方程裡的溫度。你知道整段時間牆上的溫度，也能量到最後一刻整間房的溫度。這時兩段歷史可以幾乎一模一樣，卻不能剛好一模一樣。先看看這兩件事究竟差在哪裡。</p>
+    </header>
+
+    <section class="he-first" id="histories">
+      <div class="prose"><h2>兩段歷史，差到看不見</h2>
+        <p>兩根棒的端點都維持零度。其中一根多加了一排冷熱相間的條紋。把頻率拉高，再拖動時間。左圖的兩條線疊在一起時，請看右圖的差值和下方讀數。</p></div>
+      <figure class="experiment" id="histories-lab">
+        <div class="he-pair" data-drawing></div>
+        <div class="controls he-controls">
+          <label>左圖取片<select id="histories-view"><option value="current">目前時刻</option><option value="initial">初始時刻</option></select></label>
+          <label><span>初始差異 <output data-a></output></span><input id="histories-a" type="range" min="0" max="1.5" step=".05" value=".8"></label>
+          <label><span>條紋波數 <output data-k></output></span><input id="histories-k" type="range" min="1" max="32" step="1" value="6"></label>
+          <label><span>經過時間 <output data-t></output></span><input id="histories-t" type="range" min="0" max="2" step=".005" value=".05"></label>
+          <label><span>儀器解析度 <output data-p></output></span><input id="histories-p" type="range" min="0" max="16" step="1" value="5"></label>
+        </div>
+        <figcaption><span data-formula></span> 左圖深色虛線是 \(u\)，綠線是 \(v\)。右圖將非零差值放大到看得見，縱軸標示當前差值除以峰值。讀數一律取經過時間的差值，儀器以最大差異是否至少達到解析度判斷。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在 \(0<x<\pi\) 上取以下兩個解，整數 \(k\ge1\) 讓兩端的正弦項始終為零。</p>
+        \[\begin{aligned}
+          u(x,t)&=e^{-t}\sin x,\\
+          v(x,t)&=u(x,t)+ae^{-k^2t}\sin(kx).
+        \end{aligned}\]
+        <p>每個正弦模式的時間微分和空間二階微分都乘上 \(-k^2\)，所以兩個函數確實解熱方程。只要 \(a\ne0\)，有限時間的最大差異 \(|a|e^{-k^2t}\) 就仍為正。讀數先在對數域計算，所以連電腦無法直接儲存的小正數也能用科學記號表示。</p>
+      </div>
+    </section>
+
+    <section id="energy">
+      <div class="prose"><h2>把差異平方，就不會互相抵消</h2>
+        <p>取偶數波數。正的一瓣與負的一瓣正好抵消，直接積分差函數會得到零。切到平方圖，每一瓣都開始貢獻面積。再切到梯度平方，看看能量下降的斜率由什麼決定。</p></div>
+      <figure class="experiment" id="energy-lab">
+        <div class="he-pair" data-drawing></div>
+        <div class="controls he-controls">
+          <label>左圖顯示<select id="energy-view"><option value="w">有正有負的差值</option><option value="square" selected>差值平方</option><option value="gradient">梯度與梯度平方</option><option value="laplace">二階導數平方</option></select></label>
+          <label><span>初始振幅 <output data-a></output></span><input id="energy-a" type="range" min="0" max="1.5" step=".05" value="1"></label>
+          <label><span>波數 <output data-k></output></span><input id="energy-k" type="range" min="1" max="24" step="1" value="2"></label>
+          <label><span>取片時刻 <output data-t></output></span><input id="energy-t" type="range" min="0" max="1" step=".005" value=".055"></label>
+        </div>
+        <figcaption><span data-formula></span> 左圖按當前圖形的峰值縮放，面積讀數有乘回實際尺度。梯度圖的虛線是梯度，實線與底色是梯度平方，兩條曲線各以自己的峰值換算。右圖縱軸是相對初始能量，橘線是當前切線。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>一般地，稱 \(e(t)=\int_U w(x,t)^2\,dx\) 為差函數的 \(L^2\) 能量。它在量兩個溫度場的平方差。<a href="@lesson:energy-methods@">§2.2.5 的 Dirichlet 能量</a>含空間梯度平方，描述的是空間起伏，在這裡會出現在 \(e'(t)\) 裡。物理熱能還牽涉材料的熱容量，例如固定比熱與密度的模型用溫度的一次積分表示總顯熱。</p>
+        <p>圖中採 \(w=ae^{-k^2t}\sin(kx)\)。因為 \(\int_0^\pi \sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2\)，</p>
+        \[\begin{aligned}
+          e(t)&=\tfrac\pi2 a^2e^{-2k^2t},\\
+          e'(t)&=-2k^2e(t),\qquad e''(t)=4k^4e(t),\\
+          \int_0^\pi |w_x|^2\,dx&=k^2e(t),\\
+          \int_0^\pi (w_{xx})^2\,dx&=k^4e(t).
+        \end{aligned}\]
+        <p>有相同能量時，波數越高，梯度平方積分越大，這一刻的能量也就掉得越快。</p>
+        <h3>Theorem 10 · 初始值與邊界值問題的唯一性</h3>
+        <p>令 \(U\subset\mathbb R^n\) 為有界開集，\(\partial U\) 為 \(C^1\)，並給定 \(T>0\)。記 \(U_T=U\times(0,T]\)、\(\overline U_T=\overline U\times[0,T]\)，\(\Gamma_T=\overline U_T\setminus U_T\)。對已給的 \(f,g\)，考慮</p>
+        \[\begin{cases}
+          u_t-\Delta u=f & \text{於 } U_T,\\
+          u=g & \text{於 } \Gamma_T .
+        \end{cases}\tag{40}\]
+        <p>在 \(C_1^2(\overline U_T)\) 中，此問題至多有一個解。這裡的正則性要求空間到二階、時間到一階的連續導數延伸至閉柱體。</p>
+        <p><strong>證明。</strong>若 \(u,\tilde u\) 都解 (40)，則差 \(w=u-\tilde u\) 滿足</p>
+        \[\begin{cases}
+          w_t-\Delta w=0 & \text{於 } U_T,\\
+          w=0 & \text{於 } \Gamma_T .
+        \end{cases}\tag{41}\]
+        <p>所以初始底面 \(w(\cdot,0)=0\)，整段側邊界也有 \(w=0\)。由連續性、閉柱體的緊緻性及 \(U\) 有限體積，對 \(w^2\) 的時間差商可用一致可積的界控制，能將微分移入積分。對 \(0<t<T\)，</p>
+        \[\begin{aligned}
+          e'(t)&=2\int_U ww_t\,dx\\
+                &=2\int_U w\Delta w\,dx\\
+                &=2\int_{\partial U} w\,\partial_\nu w\,dS
+                   -2\int_U |Dw|^2\,dx\\
+                &=-2\int_U |Dw|^2\,dx\le0 .
+        \end{aligned}\]
+        <p>這裡用 \(C^1\) 邊界上的空間分部積分，\(\nu\) 是向外的單位法向量。側邊界上 \(w=0\)，第一項便消失了。由連續性，單調性延伸至兩個端點，所以 \(0\le e(t)\le e(0)=0\)。如果某點的 \(w\ne0\)，連續性會讓附近一小塊區域對平方積分作出嚴格正的貢獻。故 \(w\equiv0\)，兩個解相等。</p>
+        <p><a href="@lesson:heat-maximum@#uniqueness">定理 5 的最大值原理證明</a>用極值把 \(w\) 逐點夾到零。這裡則用整個區域的平方積分得到同一個唯一性結論。Evans 指出，這是 §2.2.5 定理 16 的含時版本。日後用弱解或 Sobolev 空間描述熱方程時，也會再遇到這種以積分控制解的方法。這個證明只比較已存在的解。</p>
+      </div>
+    </section>
+
+    <section id="decrease">
+      <div class="prose"><h2>一個數字降下來，能不能剛好降到零？</h2>
+        <p>這次你只知道兩根棒整段時間的側邊界一樣，以及最後一刻的溫度一樣。於是 \(e(T)=0\)。試著把圖裡的游標拉過 \(t=1\)。如果只知道能量一路下降，或甚至知道它是凸的，有沒有東西擋得住它提前碰到地板？</p></div>
+      <figure class="experiment" id="decrease-lab">
+        <div class="he-single" data-drawing></div>
+        <div class="controls he-controls"><label><span>取片時間 <output data-t></output></span><input id="decrease-t" type="range" min="0" max="2" step=".01" value=".8"></label></div>
+        <figcaption><span data-formula></span> 綠線是 \(A(t)=e^{-t}\)，橘虛線是 \(B(t)=(\max(1-t,0))^4\)。這裡比較的是兩個純量函數，橘線只用來檢查推理。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在 \(t<1\) 時，\(B'(t)=-4(1-t)^3\le0\)、\(B''(t)=12(1-t)^2\ge0\)。在 \(t\ge1\) 時它一直為零，前兩階導數在接合點也連續。因此單調性加上普通凸性，仍允許它在有限時間歸零。熱方程需要更強的不等式。</p>
+        <h3>Theorem 11 · 反向唯一性</h3>
+        <p>沿用有界開集 \(U\)、\(C^1\) 邊界及 \(T>0\)。設 \(u,\tilde u\in C^2(\overline U_T)\) 分別滿足下列問題，共用同一個側邊界值 \(g\)。</p>
+        \[\begin{cases}
+          u_t-\Delta u=0 & \text{於 }U_T,\\
+          u=g & \text{於 }\partial U\times[0,T].
+        \end{cases}\tag{42}\]
+        \[\begin{cases}
+          \tilde u_t-\Delta\tilde u=0 & \text{於 }U_T,\\
+          \tilde u=g & \text{於 }\partial U\times[0,T].
+        \end{cases}\tag{43}\]
+        <p>如果每個 \(x\in U\) 都有 \(u(x,T)=\tilde u(x,T)\)，則 \(u\equiv\tilde u\) 於 \(U_T\)，且依連續性在 \(t=0\) 也相同。初始相等在這裡是結論。</p>
+        <p><strong>證明，先再微分一次。</strong>仍取 \(w=u-\tilde u\)，能量仍為 \(e(t)=\int_U w^2\,dx\)。同前，</p>
+        \[e'(t)=-2\int_U |Dw|^2\,dx.\tag{44}\]
+        <p>由 \(C^2\) 假設，空間與時間的混合導數連續且可交換，\(D(w_t)=\partial_t(Dw)\)，再微分一次仍可合法移入積分。對每個固定側邊界點 \(x\)，\(w(x,t)\equiv0\)，故其時間導數 \(w_t(x,t)=0\)。再做一次空間分部積分，得到</p>
+        \[\begin{aligned}
+          e''(t)&=-4\int_U Dw\cdot Dw_t\,dx\\
+                &=4\int_U \Delta w\,w_t\,dx\\
+                &=4\int_U(\Delta w)^2\,dx .
+        \end{aligned}\tag{45}\]
+        <p>第二行省去的是 \(-4\int_{\partial U}w_t\,\partial_\nu w\,dS=0\)，第三行使用 \(w_t=\Delta w\)。推導先做於 \(0<t<T\)，端點的等式由連續性延伸，可視為單側導數。回上面的<a href="#energy">平方圖</a>選二階導數平方，就能看到 (45) 中的面積。這一步給了凸性，接下來還要把 \(e'\) 和 \(e''\) 連在一起。</p>
+      </div>
+    </section>
+
+    <section id="spectrum">
+      <div class="prose"><h2>兩段衰減相加，到了對數圖會彎起來</h2>
+        <p>把高頻振幅推到零，右圖會變成直線。再加回高頻：開頭掉得快，等高頻淡去後，剩下低頻慢慢掉。下方同時比較 \(ee''\) 與 \((e')^2\)，它們之間的空隙正是對數圖彎曲的來源。</p></div>
+      <figure class="experiment" id="spectrum-lab">
+        <div class="he-pair" data-drawing></div>
+        <div class="he-spectrum">
+          <div class="he-share" aria-hidden="true"><span data-lowbar></span><span data-highbar></span></div>
+          <p class="he-share-label" data-share></p>
+        </div>
+        <div class="controls he-controls">
+          <label>模式<select id="spectrum-kind"><option value="pair">低頻與高頻</option><option value="one">只有低頻</option></select></label>
+          <label><span>低頻振幅 <output data-a></output></span><input id="spectrum-a" type="range" min="0" max="1.5" step=".05" value=".55"></label>
+          <label><span>高頻振幅 <output data-b></output></span><input id="spectrum-b" type="range" min="0" max="1.5" step=".05" value="1"></label>
+          <label><span>高頻波數 <output data-k></output></span><input id="spectrum-k" type="range" min="2" max="14" step="1" value="4"></label>
+          <label><span>取片時間 <output data-t></output></span><input id="spectrum-t" type="range" min="0" max="1.3" step=".005" value=".05"></label>
+        </div>
+        <figcaption><span data-formula></span> 下方橫帶按當前的能量比例分配，高頻為橘色。右圖取自然對數。差距直接從模式交叉項算出，哪怕左右兩項四捨五入後相同，仍可辨別嚴格不等式。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>這張圖是有限正弦和的精確模型。對 \(w(x,t)=\sum_j a_j e^{-j^2t}\sin(jx)\)，由正交性消去空間積分中的交叉項。令 \(b_j(t)=\tfrac\pi2 a_j^2e^{-2j^2t}\)、\(\lambda_j=2j^2\)，則</p>
+        \[\begin{aligned}
+          e&=\sum_j b_j,\\
+          e'&=-\sum_j\lambda_j b_j
+             =-\pi\sum_j j^2a_j^2e^{-2j^2t},\\
+          e''&=\sum_j\lambda_j^2 b_j
+             =2\pi\sum_j j^4a_j^2e^{-2j^2t}.
+        \end{aligned}\]
+        <p>把兩個乘積展開、合併成對的項，便得到圖下方計算差距的方法。</p>
+        \[ee''-(e')^2
+           =\sum_{i<j} b_i b_j(\lambda_i-\lambda_j)^2.\]
+        <p>只有一個特徵值在起作用時取等號。不同特徵值各有非零權重，差距就嚴格為正。圖上額外顯示的有效衰減率是 \(-e'/e\)，等於此刻以能量份額加權的 \(\lambda_j\) 平均。</p>
+        <p><strong>回到一般證明。</strong>因 \(w=0\) 於側邊界，分部積分後，在 \(L^2(U)\) 對 \(w\) 與 \(-\Delta w\) 用 Cauchy–Schwarz：</p>
+        \[\begin{aligned}
+          \int_U|Dw|^2\,dx&=-\int_U w\Delta w\,dx,\\
+          \left(\int_U|Dw|^2\,dx\right)^2
+          &\le \left(\int_U w^2\,dx\right)
+                 \left(\int_U(\Delta w)^2\,dx\right).
+        \end{aligned}\]
+        <p>把第二行乘以 \(4\)，左邊由 (44) 是 \((e')^2\)，右邊由 (45) 是 \(ee''\)，因此</p>
+        \[ee''\ge(e')^2\qquad (0\le t\le T).\tag{46}\]
+        <p>只要 \(e>0\)，\(F=\log e\) 滿足 \(F'=e'/e\)，故</p>
+        \[F''=\frac{ee''-(e')^2}{e^2}\ge0.\]
+        <p>這就是對數凸性，也說明了有效衰減率 \(-e'/e\) 單調不增。試比對剛才會撞到零的 \(B(t)\)。在 \(t<1\)，\(\log B(t)=4\log(1-t)\) 的二階導數為 \(-4/(1-t)^2<0\)。它過不了這一關。</p>
+      </div>
+    </section>
+
+    <section id="chord">
+      <div class="prose"><h2>如果右端接近零，中間也會被拉下去</h2>
+        <p>凸函數的圖形在兩端點連成的弦下方。拖動右端或改變中間點的比例。切換到假設端點後，你可以把右端的能量指定得非常小，看中間點的上界會被拉到多低。</p></div>
+      <figure class="experiment" id="chord-lab">
+        <div class="he-single he-chord" data-drawing></div>
+        <div class="controls he-controls">
+          <label>端點模型<select id="chord-kind"><option value="real">精確的兩模式能量</option><option value="hypothetical">假設右端逼近零</option></select></label>
+          <label><span>左端 \(t_1\) <output data-l></output></span><input id="chord-l" type="range" min="0" max=".3" step=".01" value=".04"></label>
+          <label><span>右端 \(t\) <output data-r></output></span><input id="chord-r" type="range" min=".32" max="1" step=".01" value=".85"></label>
+          <label><span>中點比例 \(\theta\) <output data-f></output></span><input id="chord-f" type="range" min=".05" max=".95" step=".01" value=".5"></label>
+          <label><span>右端能量 \(10^{-p}\) <output data-p></output></span><input id="chord-p" type="range" min="1" max="550" step="1" value="16"></label>
+        </div>
+        <figcaption><span data-formula></span> 橘線是弦，藍點是中間點的上界。假設模式只畫端點給出的上界，沒有假設存在相應的熱方程解。</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>完成 Theorem 11 的證明。</strong>已知 \(e(T)=0\)。若 \(e\) 曾為正，選一個 \(e(t_1)>0\) 的時刻，再取 \([t_1,T]\) 內首次為零的時刻 \(t_2\)。零點集合非空且閉，故 \(t_2\) 存在。由連續性與 \(e\ge0\)，</p>
+        \[\begin{aligned}
+          e(t)&>0 \quad(t_1\le t<t_2),\\
+          e(t_2)&=0 .
+        \end{aligned}\tag{47}\]
+        <p>這樣只需要在正值區間取對數。沿用上節記號 \(F\)，即 Evans 在 (48) 寫的 \(f\)。</p>
+        \[F(t)=\log e(t)\quad(t_1\le t<t_2).\tag{48}\]
+        <p>由 (46) 得 \(F''\ge0\)，包含左端點的弦線不等式由連續性成立。對任意 \(0<\theta<1\) 與 \(t_1<t<t_2\)，</p>
+        \[\begin{aligned}
+          F((1-\theta)t_1+\theta t)
+          &\le (1-\theta)F(t_1)+\theta F(t),\\
+          e((1-\theta)t_1+\theta t)
+          &\le e(t_1)^{1-\theta}e(t)^\theta .
+        \end{aligned}\]
+        <p>第二行是對第一行取指數。固定 \(\theta\)，令 \(t\uparrow t_2\)。由 \(e\) 的連續性，右邊趨零，左邊趨向 \(e((1-\theta)t_1+\theta t_2)\)。這個時刻嚴格位於正值區間內，能量卻被迫等於零，矛盾。所以整段的 \(e\) 恆為零，再由連續性得到 \(u\equiv\tilde u\)。</p>
+      </div>
+    </section>
+
+    <section id="inverse">
+      <div class="prose"><h2>試著把熱擴散倒放</h2>
+        <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看左圖兩條幾乎疊在一起的終值，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
+      <figure class="experiment" id="inverse-lab">
+        <div class="he-pair" data-drawing></div>
+        <div class="controls he-controls">
+          <label><span>演化時間 \(T\) <output data-t></output></span><input id="inverse-t" type="range" min=".02" max="1.4" step=".005" value=".235"></label>
+          <label><span>終值雜訊 \(\delta\) <output data-p></output></span><input id="inverse-p" type="range" min="2" max="16" step="1" value="8"></label>
+          <label><span>雜訊波數 \(k\) <output data-k></output></span><input id="inverse-k" type="range" min="1" max="48" step="1" value="10"></label>
+          <label><span>保留波數 \(1\) 到 \(N\) <output data-n></output></span><input id="inverse-n" type="range" min="0" max="48" step="1" value="12"></label>
+        </div>
+        <figcaption><span data-formula></span> 左圖深色虛線是真終值，綠線是量測終值。右圖深色虛線是真初值，橘線是重建。在振幅太大時，兩條右圖曲線同除以標示的倍率，方便看見放大後的波形。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>這個教學模型固定真初值為 \(\sin x+0.42\sin(6x)\)。正向演化把第 \(k\) 個係數乘 \(e^{-k^2T}\)。量測端多出 \(\delta\sin(kx)\) 時，若第 \(k\) 模式保留，重建就多出振幅 \(\delta e^{k^2T}\)。若將該模式截掉，這筆雜訊不會進入重建，但真正的第 \(k\) 模式也一併被捨棄。圖上的 \(L^2\) 誤差同時計入保留的雜訊與漏掉的真模式。</p>
+        \[\begin{aligned}
+          a_k(T)&=e^{-k^2T}a_k(0),\\
+          a_k(0)&=e^{k^2T}a_k(T).
+        \end{aligned}\]
+        <h3>給定終值，究竟有哪三個問題？</h3>
+        <p>Hadamard 的良定性要求存在、唯一，以及資料小幅改動時解也只小幅改動。在逆向熱傳導裡，每一項都得分開檢查。</p>
+        <dl class="he-wellposed">
+          <dt>唯一性</dt>
+          <dd>Theorem 11 保證，在其古典解與整段側邊界條件的假設下，同一終值至多對應一段歷史。</dd>
+          <dt>存在性</dt>
+          <dd>給定 \(T>0\)，在零側邊界的 \(L^2(0,\pi)\) 模型，終值的正弦係數 \(b_k\) 必須讓 \((e^{k^2T}b_k)_k\) 平方可和，才能來自 \(L^2\) 初值。例如 \(b_k=e^{-k}\) 是光滑終值的係數，逆乘後卻不平方可和。</dd>
+          <dt>穩定性</dt>
+          <dd>即使只量測確實來自某個合法初值的終值，逆推在 \(L^2\) 下仍可能把任意小的誤差放大成固定大小。</dd>
+        </dl>
+        <p>明確地，令 \(S_T\) 是零側邊界的熱演化算子，取 \(g_k(x)=\sin(kx)\)。對固定 \(T>0\)，</p>
+        \[\begin{aligned}
+          \|g_k\|_2&=\sqrt{\pi/2},\\
+          \|S_Tg_k\|_2&=e^{-k^2T}\sqrt{\pi/2}\longrightarrow0 .
+        \end{aligned}\]
+        <p>每個 \(S_Tg_k\) 都真正在 \(S_T\) 的值域，並在 \(L^2\) 中趨向 \(0\)。其唯一的原像 \(g_k\) 卻沒有在 \(L^2\) 中趨向 \(0\)，所以 \(S_T^{-1}\) 在值域上以 \(L^2\) 範數衡量時，在 \(0\) 處不連續。這也解釋了為什麼即使能證明只有一個過去，量得準不準仍決定了你能找回多少。</p>
+      </div>
+    </section>
+
+    <section id="heat-map" class="prose">
+      <h2>整個熱方程，怎麼連在一起？</h2>
+      <p>沿著箭頭可以追到每個工具從哪裡來。最後一條能量法的路線，直接從方程與共同的側邊界出發。</p>
+      <ul class="he-dependencies">
+        <li><a href="@lesson:heat@#scaling">拋物縮放</a><span aria-hidden="true">→</span><a href="@lesson:heat@#kernel">熱核</a><span aria-hidden="true">→</span><span><a href="@lesson:heat@#initial">初值問題</a>、<a href="@lesson:heat@#duhamel">Duhamel 原理</a>、<a href="@lesson:heat@#far">無限傳播速度</a></span></li>
+        <li><a href="@lesson:heat@#kernel">熱核</a><span aria-hidden="true">→</span><a href="@lesson:heat-ball@#geometry">熱球</a><span aria-hidden="true">→</span><a href="@lesson:heat-ball@#proof">平均值公式</a><span aria-hidden="true">→</span><a href="@lesson:heat-maximum@#past">拋物（強）最大值原理</a></li>
+        <li><span><a href="@lesson:heat-maximum@#maximum">有界柱體最大值原理</a> ＋ <a href="@lesson:heat-cauchy@#barrier">成長條件與比較函數</a></span><span aria-hidden="true">→</span><a href="@lesson:heat-cauchy@#uniqueness">Cauchy 唯一性</a></li>
+        <li><span><a href="@lesson:heat@#duhamel">Duhamel</a> ＋ <a href="@lesson:heat-cauchy@#uniqueness">Cauchy 唯一性</a> ＋ <a href="@lesson:heat-regularity@#cutoff">局部截斷</a></span><span aria-hidden="true">→</span><a href="@lesson:heat-regularity@#separation">內部光滑性</a><span aria-hidden="true">→</span><a href="@lesson:heat-regularity@#estimates">導數估計</a></li>
+        <li><a href="#energy">能量法</a><span aria-hidden="true">→</span><a href="#energy">正向唯一性</a> <span class="he-branch">或接 <a href="#spectrum">Cauchy–Schwarz 與對數凸性</a><span aria-hidden="true"> → </span><a href="#chord">反向唯一性</a>。</span></li>
+      </ul>
+    </section>
+
+    <section id="next" class="prose">
+      <p class="reference">下篇 · Evans §2.4 Wave Equation，p. 63</p>
+      <h2>如果宇宙是二維的，聲音會有什麼不同？</h2>
+      <p>熱方程裡，一個熱點在任何正時間都能在遠處留下痕跡。煙火亮起時，遠處的你卻還要等一下才會聽見聲音。為什麼只多做一次時間微分，訊號就有了抵達的先後？如果聲音只能在平面上傳，煙火響過之後，你又會聽見什麼？</p>
+    </section>
+    <footer class="foot prose" id="contents">
+      <h2>本篇路線</h2>
+      <nav aria-label="本篇路線"><a href="#histories">兩段歷史</a><a href="#energy">能量消散</a><a href="#decrease">單調與凸性</a><a href="#spectrum">對數凸性</a><a href="#chord">反向唯一性</a><a href="#inverse">逆推實驗</a><a href="#heat-map">熱方程全章</a></nav>
+      <p><a href="@lesson:heat-regularity@">上一篇 · 熱擴散如何消除粗糙？</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.3.4，pp. 60–63。有限 Fourier 模式、逆推實驗與良定性討論是教學補充。§2.3 正文至此讀完，章末習題另計。</p>
+    </footer>
+  </main>
+</body>
+</html>

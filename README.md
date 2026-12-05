@@ -21,9 +21,9 @@ npm run build
 
 執行 `node scripts/build-lessons.mjs`（Node.js 22.13 以上，無需安裝套件），即可離線開啟 `dist/river/index.html`、`dist/laplace/index.html`、`dist/mean-value/index.html`、`dist/rigidity/index.html`、`dist/green-function/index.html` 及 `dist/energy-methods/index.html`。公式使用 `vendor/katex/` 內從 [mathforge-scratch](https://github.com/Euricotalavan/mathforge-scratch/tree/740bf6f82756178d8495ac240a6696f3f1ffc4b1) 帶入的引擎、WOFF2 字型與授權。新篇章以 `\(…\)`、`\[…\]` 寫靜態公式，互動讀數使用 `src/lessons/math.js`。
 
-熱方程教材位於 `dist/heat/index.html`、`dist/heat-ball/index.html`、`dist/heat-maximum/index.html`、`dist/heat-cauchy/index.html` 與 `dist/heat-regularity/index.html`。所有教材的右上角可選淺色、深色或跟隨系統；同源網站內以 localStorage 保留偏好。
+熱方程教材位於 `dist/heat/index.html`、`dist/heat-ball/index.html`、`dist/heat-maximum/index.html`、`dist/heat-cauchy/index.html`、`dist/heat-regularity/index.html` 與 `dist/heat-energy/index.html`。所有教材的右上角可選淺色、深色或跟隨系統；同源網站內以 localStorage 保留偏好。
 
-目前完成 Evans §2.1、§2.2 與 §2.3.1–§2.3.3（熱方程定理 1–9）。下一篇〈時間能倒流嗎？〉從第 60 頁 §2.3.4 Energy Methods 的定理 10 開始，接續定理 11（Backwards uniqueness）。章末習題另計。
+目前完成 Evans §2.1、§2.2 與 §2.3 的正文。第 12 篇〈時間能倒流嗎？〉涵蓋 §2.3.4 Energy Methods（定理 10–11），並以全章依賴圖銜接既有教材。下一篇從第 63 頁 §2.4 Wave Equation 開始。章末習題另計。
 
 ## 從哪裡開始讀程式
 
