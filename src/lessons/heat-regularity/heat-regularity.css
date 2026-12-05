@@ -1,0 +1,19 @@
+.hr-first { margin-block-start: 1.45rem; }
+.hr-pair, .hr-triptych { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .9rem; align-items: center; }
+.hr-triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hr-controls { padding-top: .45rem; }
+.hr-controls label { flex-basis: 9.2rem; }
+.hr-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.experiment > [data-drawing] > svg { max-width: 40rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+@media (max-width: 710px) {
+  .hr-triptych { grid-template-columns: 1fr; }
+  .hr-triptych svg { max-width: 24rem; margin-inline: auto; }
+}
+@media (max-width: 570px) {
+  .hr-pair { grid-template-columns: 1fr; }
+  .hr-pair svg { max-width: 24rem; margin-inline: auto; }
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 20px; }
+}

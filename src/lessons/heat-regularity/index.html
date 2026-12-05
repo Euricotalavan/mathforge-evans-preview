@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>熱擴散如何消除粗糙？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.3(b)–(c) · 正則性與局部估計</p>
+      <h1>熱擴散如何消除粗糙？</h1>
+      <p>把一段金屬加熱，讓旁邊仍然是冷的。初始斷面有一道突兀的落差，連斜率都沒辦法在那裡定義。過了一點點時間，還找得到那道落差嗎？</p>
+    </header>
+
+    <section id="rough" class="hr-first">
+      <div class="prose"><h2>高頻先淡下去</h2><p>先看方形脈衝，將時間拖到最小，再慢慢拉大。綠線上的尖變化會散開，底下的兩張圖是它此刻真正的空間導數。換成 Fourier 模式後，試著拉高頻率。</p></div>
+      <figure class="experiment" id="rough-lab">
+        <div class="hr-triptych" data-drawing></div>
+        <div class="controls hr-controls">
+          <label>初值<select id="rough-kind"><option value="box">方形脈衝</option><option value="wave">低頻與高頻疊加</option></select></label>
+          <label><span>正時間（對數刻度） <output data-t></output></span><input id="rough-t" type="range" min="-3" max="0" step=".025" value="-1.8"></label>
+          <label><span>高頻波數 <output data-k></output></span><input id="rough-k" type="range" min="2" max="14" step="1" value="8"></label>
+        </div>
+        <figcaption><span data-formula></span> 藍虛線是初值，綠線是正時間的解。導數圖的縱軸依當前幅度調整，刻度顯示實際導數值。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>方形脈衝經由<a href="@lesson:heat@#convolution">熱核卷積</a>變成一條光滑曲線。若初值是單個 \(\cos(kx)\)，精確解是 \(e^{-k^2t}\cos(kx)\)。微分一次和兩次，分別得到 \(-ke^{-k^2t}\sin(kx)\) 與 \(-k^2e^{-k^2t}\cos(kx)\)。圖中將頻率 \(1\) 和頻率 \(k\) 疊加，讓同一段時間如何消除高低頻更容易比較。</p>
+        <p><a href="@lesson:rigidity@#derivatives">Laplace 方程</a>也會壓低高頻，但必須向空間區域深處走。熱方程靠時間，把越細的振盪壓得越快。這些精確例子還留下了一個問題：如果你根本不知道整個空間的初值，只知道觀察點附近有個熱方程解，它也一定光滑嗎？</p>
+      </div>
+    </section>
+
+    <section id="cutoff">
+      <div class="prose"><h2>只借一小塊溫度圖，做出全空間問題</h2><p>把一張局部溫度圖的邊緣慢慢淡出。移動保留區的位置，看看原圖、遮罩與乘積如何變化。這個做法會製造源項，但我們可以選擇把它放在哪裡。</p></div>
+      <figure class="experiment" id="cutoff-lab">
+        <div class="hr-pair" data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>截斷的空間中心 <output data-c></output></span><input id="cutoff-c" type="range" min="-.55" max=".55" step=".025" value=".15"></label>
+          <label><span>空間過渡寬度 <output data-w></output></span><input id="cutoff-w" type="range" min=".07" max=".25" step=".005" value=".20"></label>
+          <label><span>取片時刻 <output data-s></output></span><input id="cutoff-s" type="range" min="-1" max="0" step=".02" value="-.42"></label>
+        </div>
+        <figcaption><span data-formula></span> 左圖深色內框是觀察區，淡綠是保留區，橘色是截斷導數可能產生源項的位置。右圖藍虛線是原函數，橘線是截斷，綠線是乘積。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>用一個光滑函數 \(\zeta\) 乘上 \(u\)。在要研究的地方，\(\zeta=1\)；到了外圍，讓 \(\zeta\) 平滑降到零。於是 \(v=\zeta u\) 能在外面補成零，成為全空間的函數。只要 \(\zeta\) 有變化，乘積就得付出代價。定義 \(L=\partial_t-\Delta\)，由乘積法則得到</p>
+        \[\begin{aligned}
+        L(\zeta u)
+          &=\zeta Lu+u(\zeta_t-\Delta\zeta)
+            -2D\zeta\cdot Du .
+        \end{aligned}\]
+        <p>對原本的熱方程解，\(\zeta Lu=0\)。其餘兩項只會在截斷函數的導數非零處產生。圖取 \(u(y,s)=1+y^2+2(s+1)\)，可把上式中的每個因子解析算出來。橘色區域標示可能的支撐，其中的項仍可能局部抵消。</p>
+      </div>
+    </section>
+
+    <section id="separation">
+      <div class="prose"><h2>把觀察點和奇異點一起移動</h2><p>你正在積分的是過去的源項。移動圓點，也就改變了核在積分座標中可能奇異的位置。只要圓點留在內部框，橘色的過渡區就再也碰不到它。</p></div>
+      <figure class="experiment" id="separation-lab">
+        <div data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>觀察點相對空間位置 <output data-x></output></span><input id="separation-x" type="range" min="-.5" max=".5" step=".025" value=".25"></label>
+          <label><span>觀察時刻 <output data-t></output></span><input id="separation-t" type="range" min="-.25" max="0" step=".01" value="-.1"></label>
+          <label><span>空間過渡寬度 <output data-w></output></span><input id="separation-w" type="range" min=".07" max=".25" step=".005" value=".20"></label>
+        </div>
+        <figcaption><span data-formula></span> 白邊圓點是核的奇異位置，水平或垂直虛線分別指出空間與時間的間隔。觀察時刻之後的源項以淡色呈現。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 8 · 光滑性</h3>
+        <p>若 \(u\in C^2_1(U_T)\) 且 \(u_t-\Delta u=0\) 於 \(U_T\)，則 \(u\in C^\infty(U_T)\)。結論是局部的，包含頂面由較早時間取得的導數；即使初始底面或側邊界的資料粗糙，也仍然成立於 \(U_T\)。</p>
+        <p>依 Evans 的記號，\(C(x,t;r)=\overline B(x,r)\times[t-r^2,t]\)。固定 \((x_0,t_0)\in U_T\)，取 \(r>0\) 夠小使閉柱 \(C=C(x_0,t_0;r)\subset U_T\)。再取同心同頂的兩個柱體</p>
+        \[C'=C(x_0,t_0;3r/4),\qquad C''=C(x_0,t_0;r/2).\]
+        <p>選平滑的 \(0\le\zeta\le1\)，在 \(C'\) 上恆為 \(1\)，在 \(C\) 的拋物邊界附近恆為零。在 \(\mathbb R^n\times[0,t_0]\) 的 \(C\) 外補零，頂面毋須裁掉。可用一個空間平頂函數和一個時間平頂函數的乘積達成。把半徑 \(r\) 的柱體畫成高 \(r^2\) 的框，正是為了讓每次放縮都跟熱方程一致。</p>
+        <p>先按原書暫假設 \(u\) 光滑。補零後 \(v=\zeta u\) 在全空間有界，初值為零，且</p>
+        \[\tilde f=v_t-\Delta v
+          =(\zeta_t-\Delta\zeta)u-2D\zeta\cdot Du.\]
+        <p>\(\tilde f\) 光滑，空間支撐緊，並遠離初始時刻。用<a href="@lesson:heat@#duhamel">定理 2 的 Duhamel 公式</a>得到一個零初值解 \(\tilde v\)。熱核質量等於一，故 \(|\tilde v(x,t)|\le t_0\sup|\tilde f|\)。\(v\) 與 \(\tilde v\) 都有界，因此由<a href="@lesson:heat-cauchy@#uniqueness">定理 7</a>，\(v=\tilde v\)。這個唯一性步驟讓表示公式確實表示原本的局部解，而不只是給出另一個全空間解。</p>
+        <p>在 \(C''\) 上 \(v=u\)。以 \(\Phi=\Phi(x-y,t-s)\) 為簡記，因為核在負時間為零，Duhamel 積分可寫在固定的 \(C\) 上。將式中的 \(-2\Phi D_y\zeta\cdot D_yu\) 對 \(y\) 分部積分，空間邊界項因截斷在側邊附近等於零而消失。時間 \(s=t\) 附近的被積函數由下文的分離條件控制。由此得到</p>
+        \[\begin{aligned}
+        u(x,t)&=\iint_C K(x,t,y,s)\,u(y,s)\,dy\,ds,\\
+        K&=\Phi(\zeta_s+\Delta_y\zeta)
+                         +2D_y\Phi\cdot D_y\zeta .
+        \end{aligned}\]
+        <p>仔細看正號的由來。移走 \(D_yu\) 時，散度給 \(2D_y\Phi\cdot D_y\zeta+2\Phi\Delta_y\zeta\)，與原方程裡的 \(-\Phi\Delta_y\zeta\) 合併，剩 \(+\Phi\Delta_y\zeta\)。對 \(t-s>0\)，\(D_y\Phi=(x-y)\Phi/[2(t-s)]\)。\(\zeta\) 與 \(K\) 中的截斷導數取在積分變數 \((y,s)\)，而不是觀察點。</p>
+        <p>再去掉暫時的光滑假設。在 \(C\) 的相對鄰域內對 \(u\) 作時空 mollification，得光滑的齊次解 \(u_\delta\)。若頂面正好在 \(t_0=T\)，可取時間平移只使用較早的 \(s\)，並且支撐離零有正距離；空間側面與初始底面則已有餘裕。常係數熱算子與卷積交換。對 \(u_\delta\) 使用剛推好的公式，等到 \(\delta\downarrow0\) 時 \(u_\delta\to u\) 在 \(C\) 上一致，利用下面對 \(K\) 的有界性便能取極限。</p>
+        <p>為什麼 \(K\) 不會吹起來？在 \(C'\) 內，所有出現在 \(K\) 的截斷導數均為零。對 \((x,t)\in C''\) 與 \((y,s)\in C\setminus C'\)，要嘛 \(|x-y|\ge r/4\)，要嘛 \(t-s\ge 5r^2/16\)。後一個數字是 \((3r/4)^2-(r/2)^2\)。若時間差可以逼近零，第一個空間間隔就把高斯指數壓得足夠小。</p>
+        <p>更明確地，熱核的任何固定階微分，在 \(\tau=t-s>0\) 的有界空間範圍裡，是有限和的 \(\tau\) 負冪及空間多項式乘上 \(e^{-|x-y|^2/(4\tau)}\)。若 \(|x-y|\ge r/4\)，其大小由 \(C\tau^{-N}e^{-c/\tau}\) 控制，故所有階都延拓為 \(\tau\le0\) 的零。若 \(t-s\) 有正下界，通常的光滑性就已足夠。因此 \(K\) 對 \((x,t)\) 的各階導數在稍微擴大的內柱與固定積分區域上都有一致界。</p>
+        <p>在固定的 \(C\) 上，連續的 \(u\) 有界。差商可由上述一致界控制，因而能任意次移入積分，給出存在且連續的任意階空間與時間微分。每個 \((x_0,t_0)\in U_T\) 都能這樣選柱體，便證明了整個 \(U_T\) 的光滑性。</p>
+      </div>
+    </section>
+
+    <section id="estimates">
+      <div class="prose"><h2>時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 \(r<1\)，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 \(r^{-1}\)，以及為什麼積分的尺度也要算進來。</p></div>
+      <figure class="experiment" id="scale-lab">
+        <div class="hr-pair" data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>局部半徑（對數刻度） <output data-r></output></span><input id="scale-r" type="range" min="-2" max=".6" step=".02" value="-.42"></label>
+          <label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
+          <label><span>時間微分階數 <output data-l></output></span><input id="scale-l" type="range" min="0" max="6" step="1" value="1"></label>
+          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+        </div>
+        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。左圖標實際尺度，右圖標正規化尺度。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 9 · 導數估計</h3>
+        <p>對每對整數 \(k,\ell\ge0\)，有常數 \(C_{k\ell}\)（在固定維度 \(n\) 下），使得對每個 \(C(x,t;r/2)\subset C(x,t;r)\subset U_T\) 及在 \(U_T\) 的古典齊次熱方程解 \(u\)，</p>
+        \[\max_{C(x,t;r/2)}|D_x^kD_t^\ell u|
+          \le\frac{C_{k\ell}}{r^{k+2\ell+n+2}}
+                 \|u\|_{L^1(C(x,t;r))}.\]
+        <p>\(D_x^k\) 可讀為任一 \(|\alpha|=k\) 的空間偏導；取有限個偏導的共同界只會改變常數。常數依賴維度、階數與單位柱的固定截斷選擇，與中心、\(r\) 或 \(u\) 無關。</p>
+        <p>先平移中心到 \((0,0)\)，並證 \(r=1\)。在 \(C(1)\) 中使用同一個固定截斷，則定理 8 的表示公式在 \(C(1/2)\) 成立。核 \(K\) 只在截斷的過渡區有貢獻，且該區與 \(C(1/2)\) 的奇異對角線分離。於是對每個 \(|\alpha|=k\)，可先移入微分，再取 \(K\) 的一致界。</p>
+        \[\begin{aligned}
+        |D_x^\alpha D_t^\ell u(x,t)|
+          &\le \iint_{C(1)}|D_x^\alpha D_t^\ell K|\,|u|\\
+          &\le C_{k\ell}\|u\|_{L^1(C(1))}.
+        \end{aligned}\]
+        <p>這裡的 \(C_{k\ell}\) 可取固定的單位柱上各相關核導數的最大值。空間分部積分已先把 \(Du\) 移到熱核與截斷上，因此右邊只需知道 \(u\) 本身。</p>
+        <p>現在令 \(v(X,S)=u(rX,r^2S)\)。鏈鎖律給 \(v_S-\Delta_X v=r^2(u_t-\Delta_xu)=0\)，所以可以對 \(v\) 用單位柱的估計。另一方面，</p>
+        \[\begin{aligned}
+        D_X^\alpha D_S^\ell v
+          &=r^{k+2\ell}(D_x^\alpha D_t^\ell u)(rX,r^2S),\\
+        \|v\|_{L^1(C(1))}
+          &=r^{-(n+2)}\|u\|_{L^1(C(r))}.
+        \end{aligned}\]
+        <p>第二行的 \(r^{-(n+2)}\) 來自 \(n\) 個空間維度各縮 \(r\) 倍、時間縮 \(r^2\) 倍。第一行除回 \(r^{k+2\ell}\)，即得所要求的指數 \(k+2\ell+n+2\)。與<a href="@lesson:rigidity@#derivatives">Laplace 的導數估計</a>相比，熱方程在時間多花兩份尺度：一份來自微分方向的權重，積分是另外按整個時空體積換算。這個換算談的是縮放規則，個別空間偏導與時間導數不必有相同數值。</p>
+        <p>Evans 在第 60 頁補充，固定 \(0<t\le T\) 時，\(x\mapsto u(x,t)\) 是解析的，並參照 Mikhailov。從上面的表示也能看出原因：固定 \(t\) 後，可讓 \(x\) 在足夠小的複數鄰域變動。當時間差很小、空間仍有間距時，\(\Re\sum_j(x_j-y_j)^2=|\Re x-y|^2-|\Im x|^2\) 仍有正下界；其餘點的時間差遠離零。核對複數 \(x\) 全純且一致可積，故其積分在該鄰域全純。時間則不一定解析。把<a href="@lesson:heat-cauchy@#uniqueness">前篇的平坦例子</a>沿時間平移，便能在一個正的內部時刻有所有時間導數為零，稍後的原點讀數卻為正。</p>
+      </div>
+    </section>
+
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3.4 Energy Methods</p>
+      <h2>時間能倒流嗎？</h2>
+      <p>一杯水裡細小的溫差幾乎全平了。如果你能精確量出現在每個位置的溫度，初始分布是否只有一個可能？即使唯一，給定的終值也未必能由先前演化得到，量測的一點誤差也可能在反推時被放大。下一篇從第 60 頁的定理 10 開始，再用定理 11 研究 backwards uniqueness。</p>
+    </section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#rough">粗糙資料</a><a href="#cutoff">截斷</a><a href="#separation">奇異性與光滑性</a><a href="#estimates">尺度與導數估計</a></nav>
+      <p><a href="@lesson:heat-cauchy@">上一篇 · 無界空間的唯一性</a></p><p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 57–60，定理 8、9 及解析性備註。</p>
+    </footer>
+  </main>
+</body>
+</html>

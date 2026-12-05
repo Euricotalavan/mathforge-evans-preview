@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>熱擴散如何消除粗糙？｜MathForge Evans</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-WorNoqou0t7TeHAyQ1G4LHRg+6PLNRfdmUU7QTbA59E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.hr-first { margin-block-start: 1.45rem; }
+.hr-pair, .hr-triptych { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .9rem; align-items: center; }
+.hr-triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hr-controls { padding-top: .45rem; }
+.hr-controls label { flex-basis: 9.2rem; }
+.hr-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.experiment > [data-drawing] > svg { max-width: 40rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+@media (max-width: 710px) {
+  .hr-triptych { grid-template-columns: 1fr; }
+  .hr-triptych svg { max-width: 24rem; margin-inline: auto; }
+}
+@media (max-width: 570px) {
+  .hr-pair { grid-template-columns: 1fr; }
+  .hr-pair svg { max-width: 24rem; margin-inline: auto; }
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 20px; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, ink, lin, seq, show, stroke, line, dot, text, title, svg, dashed, plate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {kernel, initialProfile} from 'data:text/javascript;base64,Y29uc3QgUElfU1FVQVJFRCA9IE1hdGguUEkgKiogMjsKY29uc3QgRk9VUl9QSSA9IDQgKiBNYXRoLlBJOwpjb25zdCBnYW1tYSA9IFswLCBNYXRoLnNxcnQoTWF0aC5QSSksIDEsIE1hdGguc3FydChNYXRoLlBJKSAvIDIsIDEsIDMgKiBNYXRoLnNxcnQoTWF0aC5QSSkgLyA0XTsKCmZ1bmN0aW9uIGxvZ0tlcm5lbChuLCByLCB0KSB7CiAgcmV0dXJuIC1uIC8gMiAqIChNYXRoLmxvZyhGT1VSX1BJKSArIE1hdGgubG9nKHQpKSAtIChyIC8gTWF0aC5zcXJ0KHQpKSAqKiAyIC8gNDsKfQoKZnVuY3Rpb24ga2VybmVsKG4sIHIsIHQpIHsKICByZXR1cm4gdCA8PSAwID8gKHQgPCAwIHx8IHIgIT09IDAgPyAwIDogSW5maW5pdHkpIDogTWF0aC5leHAobG9nS2VybmVsKG4sIHIsIHQpKTsKfQoKY29uc3Qgcm9kID0gKHgsIHQsIGEpID0+IHggKyBhICogTWF0aC5leHAoLVBJX1NRVUFSRUQgKiB0KSAqIE1hdGguc2luKE1hdGguUEkgKiB4KTsKY29uc3Qgc2ltaWxhcml0eSA9ICh4LCB0LCBzY2FsZSA9IDEpID0+IGtlcm5lbCgxLCB4IC8gc2NhbGUsIC4xNSArIHQgLyAoc2NhbGUgKiBzY2FsZSkpOwoKLy8gVGhlIHNwaGVyZSBpbnRlZ3JhbCBpcyBQKG4vMiwgUsKyLyg0dCkpLiBVc2UgdGhlIHNlcmllcyBmb3IgUCBhbmQKLy8gdGhlIGNvbnRpbnVlZCBmcmFjdGlvbiBmb3IgUSwgc28gdGhlIHNtYWxsIHRhaWwgaXMgbmV2ZXIgb2J0YWluZWQgYXMgMSAtIFAuCmZ1bmN0aW9uIHJhZGlhbE1hc3MobiwgcmFkaXVzLCB0aW1lKSB7CiAgY29uc3QgYSA9IG4gLyAyLCB6ID0gKHJhZGl1cyAvIE1hdGguc3FydCh0aW1lKSkgKiogMiAvIDQ7CiAgaWYgKHogPT09IDApIHJldHVybiB7aW5zaWRlOiAwLCBsb2dPdXRzaWRlOiAwfTsKICBpZiAoIU51bWJlci5pc0Zpbml0ZSh6KSkgcmV0dXJuIHtpbnNpZGU6IDEsIGxvZ091dHNpZGU6IC1JbmZpbml0eX07CiAgY29uc3QgZXhwb25lbnQgPSBhICogTWF0aC5sb2coeikgLSB6IC0gTWF0aC5sb2coZ2FtbWFbbl0pOwogIGlmICh6IDwgYSArIDEpIHsKICAgIGxldCB0ZXJtID0gMSAvIGEsIHN1bSA9IHRlcm07CiAgICBmb3IgKGxldCBrID0gMTsgayA8IDI1MDsgaysrKSB7CiAgICAgIHRlcm0gKj0geiAvIChhICsgayk7CiAgICAgIHN1bSArPSB0ZXJtOwogICAgICBpZiAodGVybSA8PSAyZS0xNiAqIHN1bSkgYnJlYWs7CiAgICB9CiAgICBjb25zdCBpbnNpZGUgPSBNYXRoLmV4cChleHBvbmVudCkgKiBzdW07CiAgICByZXR1cm4ge2luc2lkZSwgbG9nT3V0c2lkZTogTWF0aC5sb2cxcCgtaW5zaWRlKX07CiAgfQogIGxldCBiID0geiArIDEgLSBhLCBjID0gMWUzMDAsIGQgPSAxIC8gYiwgaCA9IGQ7CiAgZm9yIChsZXQgaSA9IDE7IGkgPCAyNTA7IGkrKykgewogICAgY29uc3QgayA9IGkgKiAoYSAtIGkpOwogICAgYiArPSAyOwogICAgZCA9IDEgLyAoYiArIGsgKiBkKTsKICAgIGMgPSBiICsgayAvIGM7CiAgICBjb25zdCBjb3JyZWN0aW9uID0gYyAqIGQ7CiAgICBoICo9IGNvcnJlY3Rpb247CiAgICBpZiAoTWF0aC5hYnMoY29ycmVjdGlvbiAtIDEpIDwgMmUtMTUpIGJyZWFrOwogIH0KICBjb25zdCBsb2dPdXRzaWRlID0gZXhwb25lbnQgKyBNYXRoLmxvZyhoKTsKICByZXR1cm4ge2luc2lkZTogLU1hdGguZXhwbTEobG9nT3V0c2lkZSksIGxvZ091dHNpZGV9Owp9Cgpjb25zdCBnYXVzc2lhbiA9ICh4LCB2YXJpYW5jZSkgPT4gTWF0aC5leHAoLXggKiB4IC8gKDIgKiB2YXJpYW5jZSkpIC8gTWF0aC5zcXJ0KDIgKiBNYXRoLlBJICogdmFyaWFuY2UpOwpjb25zdCBnYXVzc2lhblNwcmVhZCA9ICh4LCBzaWdtYSwgdCkgPT4gc2lnbWEgKiBNYXRoLnNxcnQoMiAqIE1hdGguUEkpICogZ2F1c3NpYW4oeCwgc2lnbWEgKiBzaWdtYSArIDIgKiB0KTsKY29uc3Qgd2F2ZU51bWJlciA9IHBhcmFtZXRlciA9PiBNYXRoLnJvdW5kKDIgKyAzICogcGFyYW1ldGVyKTsKCmZ1bmN0aW9uIGJveFNwcmVhZCh4LCB3aWR0aCwgdCkgewogIGNvbnN0IHIgPSBNYXRoLmFicyh4KTsKICBpZiAodCA9PT0gMCkgcmV0dXJuIHIgPCB3aWR0aCA/IDEgOiByID09PSB3aWR0aCA/IC41IDogMDsKICBjb25zdCBmYXIgPSByYWRpYWxNYXNzKDEsIHIgKyB3aWR0aCwgdCk7CiAgY29uc3QgbmVhciA9IHJhZGlhbE1hc3MoMSwgTWF0aC5hYnMociAtIHdpZHRoKSwgdCk7CiAgaWYgKHIgPD0gd2lkdGgpIHJldHVybiAoZmFyLmluc2lkZSArIG5lYXIuaW5zaWRlKSAvIDI7CiAgcmV0dXJuIC41ICogTWF0aC5leHAobmVhci5sb2dPdXRzaWRlKSAqIC1NYXRoLmV4cG0xKGZhci5sb2dPdXRzaWRlIC0gbmVhci5sb2dPdXRzaWRlKTsKfQoKZnVuY3Rpb24gaW5pdGlhbFByb2ZpbGUoa2luZCwgeCwgcGFyYW1ldGVyLCB0ID0gMCkgewogIHN3aXRjaCAoa2luZCkgewogICAgY2FzZSAnZG91YmxlJzogcmV0dXJuIGdhdXNzaWFuU3ByZWFkKHggKyBwYXJhbWV0ZXIsIC40NywgdCkgKyAuNzUgKiBnYXVzc2lhblNwcmVhZCh4IC0gcGFyYW1ldGVyLCAuNjEsIHQpOwogICAgY2FzZSAnYm94JzogcmV0dXJuIGJveFNwcmVhZCh4LCBwYXJhbWV0ZXIsIHQpOwogICAgY2FzZSAnd2F2ZSc6IHsKICAgICAgY29uc3QgayA9IHdhdmVOdW1iZXIocGFyYW1ldGVyKTsKICAgICAgcmV0dXJuIC44ICsgLjU1ICogTWF0aC5leHAoLWsgKiBrICogdCkgKiBNYXRoLmNvcyhrICogeCk7CiAgICB9CiAgICBkZWZhdWx0OiByZXR1cm4gZ2F1c3NpYW5TcHJlYWQoeCwgcGFyYW1ldGVyLCB0KTsKICB9Cn0KCmZ1bmN0aW9uIGNvbnZlcmdlbmNlKHQsIGRlbHRhKSB7CiAgY29uc3QgdmFsdWUgPSAxIC8gTWF0aC5zcXJ0KDEgKyA0ICogdCk7CiAgcmV0dXJuIHt2YWx1ZSwgZGlmZmVyZW5jZTogNCAqIHQgLyAoTWF0aC5zcXJ0KDEgKyA0ICogdCkgKiAoMSArIE1hdGguc3FydCgxICsgNCAqIHQpKSksCiAgICB2YXJpYXRpb246IC1NYXRoLmV4cG0xKC1kZWx0YSAqIGRlbHRhKSwgbG9nT3V0c2lkZTogcmFkaWFsTWFzcygxLCBkZWx0YSwgdCkubG9nT3V0c2lkZX07Cn0KCmNvbnN0IHB1bHNlQWdlID0gKHRpbWUsIGFycml2YWwpID0+IHRpbWUgPj0gYXJyaXZhbCA/IHRpbWUgLSBhcnJpdmFsIDogbnVsbDsKZnVuY3Rpb24gcHVsc2UoeCwgdGltZSwgYXJyaXZhbCwgc3RyZW5ndGgsIGNlbnRlciwgdmFyaWFuY2UgPSAuMTQpIHsKICBjb25zdCBhZ2UgPSBwdWxzZUFnZSh0aW1lLCBhcnJpdmFsKTsKICByZXR1cm4gYWdlID09PSBudWxsID8gMCA6IHN0cmVuZ3RoICogZ2F1c3NpYW4oeCAtIGNlbnRlciwgdmFyaWFuY2UgKyAyICogYWdlKTsKfQoKZnVuY3Rpb24gaW50ZWdyYXRlZEtlcm5lbCh4LCB0KSB7CiAgY29uc3QgdGFpbCA9IHJhZGlhbE1hc3MoMSwgTWF0aC5hYnMoeCksIHQpOwogIHJldHVybiAyICogdCAqIGtlcm5lbCgxLCB4LCB0KSAtIE1hdGguYWJzKHgpIC8gMiAqIE1hdGguZXhwKHRhaWwubG9nT3V0c2lkZSk7Cn0KCmNvbnN0IHNvdXJjZU9mZnNldCA9IC4xMjsKY29uc3QgY29udGludW91c1NvdXJjZSA9ICh4LCB0LCBxKSA9PgogIHEgKiBNYXRoLm1heCgwLCBpbnRlZ3JhdGVkS2VybmVsKHgsIHNvdXJjZU9mZnNldCArIHQpIC0gaW50ZWdyYXRlZEtlcm5lbCh4LCBzb3VyY2VPZmZzZXQpKTsKCmV4cG9ydCB7CiAgbG9nS2VybmVsLCBrZXJuZWwsIHJvZCwgc2ltaWxhcml0eSwgcmFkaWFsTWFzcywgZ2F1c3NpYW4sIGdhdXNzaWFuU3ByZWFkLCBpbml0aWFsUHJvZmlsZSwgd2F2ZU51bWJlciwKICBjb252ZXJnZW5jZSwgcHVsc2VBZ2UsIHB1bHNlLCBpbnRlZ3JhdGVkS2VybmVsLCBzb3VyY2VPZmZzZXQsIGNvbnRpbnVvdXNTb3VyY2UsCn07Cg==';
+import {mode, cutoff, gaps, derivativeScale, innerRadius, innerDepth, bottomFade} from 'data:text/javascript;base64,ZnVuY3Rpb24gbW9kZSh4LCB0LCBrKSB7CiAgY29uc3QgZW52ZWxvcGUgPSBNYXRoLmV4cCgtayAqIGsgKiB0KTsKICByZXR1cm4gewogICAgdmFsdWU6IGVudmVsb3BlICogTWF0aC5jb3MoayAqIHgpLAogICAgZHg6IC1rICogZW52ZWxvcGUgKiBNYXRoLnNpbihrICogeCksCiAgICBkeHg6IC1rICogayAqIGVudmVsb3BlICogTWF0aC5jb3MoayAqIHgpLAogICAgbG9nQW1wbGl0dWRlOiAtayAqIGsgKiB0LAogIH07Cn0KCi8vIEEgZmxhdC1hdC10aGUtZW5kcyBzbW9vdGggdHJhbnNpdGlvbiwgZXZhbHVhdGVkIHdpdGhvdXQgc3VidHJhY3RpbmcgdHdvCi8vIG5lYXJseSBlcXVhbCBzb2Z0IHN0ZXBzIHdoZW4gZm9ybWluZyB0aGUgZGVyaXZhdGl2ZS4KZnVuY3Rpb24gc21vb3RoU3RlcChxKSB7CiAgaWYgKHEgPD0gMCB8fCBxID49IDEpIHJldHVybiB7dmFsdWU6IE51bWJlcihxID49IDEpLCBkeDogMCwgZHh4OiAwfTsKICBjb25zdCBoID0gMSAvICgxIC0gcSkgLSAxIC8gcSwgcCA9IE1hdGguZXhwKC1NYXRoLmFicyhoKSk7CiAgY29uc3QgdmFsdWUgPSBoID49IDAgPyAxIC8gKDEgKyBwKSA6IHAgLyAoMSArIHApOwogIGlmIChwID09PSAwKSByZXR1cm4ge3ZhbHVlLCBkeDogMCwgZHh4OiAwfTsKICBjb25zdCBoMSA9IDEgLyBxICoqIDIgKyAxIC8gKDEgLSBxKSAqKiAyOwogIGNvbnN0IGgyID0gMiAvICgxIC0gcSkgKiogMyAtIDIgLyBxICoqIDM7CiAgY29uc3Qgd2VpZ2h0ID0gcCAvICgxICsgcCkgKiogMjsKICByZXR1cm4ge3ZhbHVlLCBkeDogd2VpZ2h0ICogaDEsIGR4eDogd2VpZ2h0ICogKCgxIC0gMiAqIHZhbHVlKSAqIGgxICoqIDIgKyBoMil9Owp9Cgpjb25zdCBpbm5lclJhZGl1cyA9IC43NSwgaW5uZXJEZXB0aCA9IGlubmVyUmFkaXVzICoqIDIsIGJvdHRvbUZhZGUgPSAuOTY7CmNvbnN0IGZpZWxkID0gKHksIHMpID0+IDEgKyB5ICogeSArIDIgKiAocyArIDEpOwoKZnVuY3Rpb24gY3V0b2ZmKHksIHMsIGNlbnRlciwgd2lkdGgpIHsKICBjb25zdCBkaXN0ID0gTWF0aC5hYnMoeSAtIGNlbnRlcik7CiAgY29uc3Qgc3BhY2UgPSBzbW9vdGhTdGVwKChpbm5lclJhZGl1cyArIHdpZHRoIC0gZGlzdCkgLyB3aWR0aCk7CiAgY29uc3QgdGltZSA9IHNtb290aFN0ZXAoKHMgKyBib3R0b21GYWRlKSAvIChib3R0b21GYWRlIC0gaW5uZXJEZXB0aCkpOwogIGNvbnN0IHpldGEgPSBzcGFjZS52YWx1ZSAqIHRpbWUudmFsdWU7CiAgY29uc3QgZHggPSAtTWF0aC5zaWduKHkgLSBjZW50ZXIpICogc3BhY2UuZHggKiB0aW1lLnZhbHVlIC8gd2lkdGg7CiAgY29uc3QgZHh4ID0gc3BhY2UuZHh4ICogdGltZS52YWx1ZSAvIHdpZHRoICoqIDI7CiAgY29uc3QgZHQgPSBzcGFjZS52YWx1ZSAqIHRpbWUuZHggLyAoYm90dG9tRmFkZSAtIGlubmVyRGVwdGgpOwogIGNvbnN0IHUgPSBmaWVsZCh5LCBzKTsKICByZXR1cm4ge3UsIHpldGEsIGR4LCBkeHgsIGR0LCBwcm9kdWN0OiB6ZXRhICogdSwgc291cmNlOiB1ICogKGR0IC0gZHh4KSAtIDQgKiB5ICogZHh9Owp9CgpmdW5jdGlvbiBnYXBzKHgsIHQsIGNlbnRlcikgewogIHJldHVybiB7c3BhY2U6IGlubmVyUmFkaXVzIC0gTWF0aC5hYnMoeCAtIGNlbnRlciksIHRpbWU6IHQgKyBpbm5lckRlcHRofTsKfQoKZnVuY3Rpb24gZGVyaXZhdGl2ZVNjYWxlKHIsIG4sIGssIGwpIHsKICBjb25zdCBsb2dhcml0aG0gPSBNYXRoLmxvZzEwKHIpOwogIHJldHVybiB7c3BhdGlhbDogLWsgKiBsb2dhcml0aG0sIHRlbXBvcmFsOiAtMiAqIGwgKiBsb2dhcml0aG0sCiAgICB2b2x1bWU6IC0obiArIDIpICogbG9nYXJpdGhtLCB0b3RhbDogLShrICsgMiAqIGwgKyBuICsgMikgKiBsb2dhcml0aG19Owp9CgpleHBvcnQge21vZGUsIHNtb290aFN0ZXAsIGN1dG9mZiwgZ2FwcywgZmllbGQsIGRlcml2YXRpdmVTY2FsZSwgaW5uZXJSYWRpdXMsIGlubmVyRGVwdGgsIGJvdHRvbUZhZGV9Owo=';
+
+renderDocumentMath();
+const lab = id => plate(id, renderSegments);
+const fmt = (v, d = 4) => texNumber(v, d).replace(/e([+-]?\d+)$/, (_, e) => String.raw`\times10^{${Number(e)}}`);
+const tick = a => a.map(v => [v, small(v)]);
+const small = v => Math.abs(v) < .01 && v !== 0 ? v.toExponential(1) : show(v, 2);
+const num = (v, d = 3) => Math.abs(v) < .001 && v !== 0 ? v.toExponential(1) : show(v,d);
+const marker = (x, y, color, size = 4.5) => dot(x, y, size, `fill="${color}" stroke="var(--paper)" stroke-width="1.7"`);
+const rect = (x,y,w,h,attrs) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${attrs}/>`;
+
+{
+  const f = lab('rough');
+  const boxWidth=.8, range=[-Math.PI,Math.PI], xt = [[-Math.PI,'−π'],[-Math.PI/2,'−π/2'],[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];
+  const samples=seq(...range,420);
+  const rawBox=x=>initialProfile('box',x,boxWidth,0);
+  f.watch(() => {
+    const kind=f.control('kind').value, t=10**f.number('t'), k=f.number('k'), wave=kind==='wave';
+    f.control('k').disabled=!wave;
+    function at(x,key){
+      if(wave) return mode(x,t,1)[key]+.55*mode(x,t,k)[key];
+      if(key==='value') return initialProfile('box',x,boxWidth,t);
+      const left=kernel(1,x+boxWidth,t), right=kernel(1,x-boxWidth,t);
+      if(key==='dx') return left-right;
+      return (-(x+boxWidth)*left+(x-boxWidth)*right)/(2*t);
+    }
+    const init=wave?x=>Math.cos(x)+.55*Math.cos(k*x):rawBox;
+    const derivative = (key,heading,color) => {
+      const fn=x=>at(x,key);
+      const peak=Math.max(.001,...samples.map(x=>Math.abs(fn(x))))*1.12;
+      return graph({heading, height:213,xDomain:range,yDomain:[-peak,peak],xticks:xt,
+        yticks:[-.8*peak,0,.8*peak], formatY:small,left:53,curves:[[fn,color]],samples});
+    };
+    f.draw(
+      graph({heading:'初值與正時間的解',height:213,xDomain:range,yDomain:wave?[-1.68,1.68]:[-.08,1.14],
+        xticks:xt, yticks:wave?[-1,0,1]:[0,.5,1],curves:[[init,blue,true],[x=>at(x,'value'),teal]],samples}),
+      derivative('dx','一階空間導數',warm),derivative('dxx','二階空間導數',teal));
+    f.values({t:num(t),k});
+    if(wave) {
+      const answer = .55*Math.exp(-k*k*t);
+      f.math('低頻振幅 ', [fmt(Math.exp(-t),6)], '；高頻振幅 ', [String.raw`0.55e^{-k^2t}\approx ${fmt(answer,6)}`], '。');
+    } else {
+      f.math('此刻中心值約 ', [fmt(at(0,'value'),6)], '。原始脈衝有跳躍，正時間的導數由兩個平移熱核算出。');
+    }
+  });
+}
+
+function cutoffMap({center,width,time,probe,figWidth=360}) {
+  const left=52, right=figWidth-29, top=43, bottom=208;
+  const x=lin(-1.68,1.68,left,right), y=lin(-1.06,.07,bottom,top);
+  const outline=(a,b,upper,lower,style)=>rect(x(a),y(upper),x(b)-x(a),y(lower)-y(upper),style);
+  const support=(a,b,low,high)=>{
+    const total=outline(a,b,high,low,'fill="var(--fill-warm)" opacity=".45"');
+    return time<=low?total:total+outline(a,b,Math.min(high,time),low,'fill="var(--fill-warm)" stroke="var(--shore)" stroke-width=".7"');
+  };
+  const edge=innerRadius+width;
+  let art=title(left,probe===undefined?'截斷區域與源項帶':'觀察點和源項支撐') +
+    outline(center-1,center+1,0,-1,'fill="var(--chart)" stroke="var(--track)" stroke-width="1.4"')+
+    outline(center-innerRadius,center+innerRadius,0,-innerDepth,'fill="var(--fill-green)"');
+  art+=support(center-edge,center+edge,-bottomFade,-innerDepth)+
+    support(center-edge,center-innerRadius,-innerDepth,0)+support(center+innerRadius,center+edge,-innerDepth,0);
+  art+=outline(center-.5,center+.5,0,-.25,'fill="var(--fill-green-deep)" stroke="var(--boat)" stroke-width="1.2"')+
+    line(left,y(time),right,y(time),dashed(gray))+
+    [-1,0,1].map(v=>text(x(v),228,show(v),'text-anchor="middle"')).join('')+
+    [-1,-.5,0].map(v=>text(left-7,y(v)+4,show(v),'text-anchor="end"')).join('')+
+    text(right+5,225,'y')+text(left-9,36,'s');
+  if(probe===undefined) {
+    const source=center+innerRadius+width/2;
+    art+=marker(x(source),y(time),warm);
+  } else {
+    const side=probe>=center?center+innerRadius:center-innerRadius;
+    art+=line(x(probe),y(time),x(side),y(time),dashed(ink))+
+      line(x(probe),y(time),x(probe),y(-innerDepth),dashed(ink))+
+      marker(x(probe),y(time),ink,5.05)+text(x(probe)+9,y(time)-7,'(x,t)');
+  }
+  return svg(figWidth,242,probe===undefined?'柱體截斷和過渡支撐':'核奇異位置和分離的截斷過渡支撐',art);
+}
+
+{
+  const f=lab('cutoff');
+  f.watch(()=>{
+    const center=f.number('c'),width=f.number('w'),s=f.number('s');
+    const sample=center+innerRadius+width/2, data=cutoff(sample,s,center,width);
+    const fn=x=>cutoff(x,s,center,width);
+    f.draw(cutoffMap({center,width,time:s}),
+      graph({heading:'同一片上的原值與截斷',height:242,xDomain:[-1.62,1.62],yDomain:[0,5.85],
+        xticks:tick([-1.5,-.75,0,.75,1.5]),yticks:[0,1,3,5],samples:seq(-1.62,1.62,320),
+        curves:[[x=>fn(x).u,blue,true],[x=>fn(x).zeta,warm],[x=>fn(x).product,teal]],
+        marks:[[sample,data.product,warm]],
+        extras:(x,_y,top,bottom)=>line(x(sample),top,x(sample),bottom,dashed(warm))}));
+    f.values({c:show(center,3),w:show(width,3),s:show(s)});
+    f.math('橘點 ', [String.raw`\zeta\approx ${fmt(data.zeta)}`], '，',
+      [String.raw`\zeta u\approx ${fmt(data.product)}`], '，由乘積法則算出的 ',
+      [String.raw`\tilde f\approx ${fmt(data.source)}`], '。');
+  });
+}
+
+{
+  const f=lab('separation');
+  f.watch(()=>{
+    const x=f.number('x'), t=f.number('t'), width=f.number('w'), separation=gaps(x,t,0);
+    f.draw(cutoffMap({center:0,width,time:t,probe:x,figWidth:525}));
+    f.values({x:show(x,3),t:show(t),w:show(width,3)});
+    f.math('向側面至少隔 ', [fmt(separation.space)], ' 個空間單位；向底部至少隔 ',
+      [fmt(separation.time)], ' 個時間單位。每一塊橘帶至少有一種間隔。');
+  });
+}
+
+function scaleCylinder(r, name) {
+  const x=lin(-1.25,1.25,51,323), y=lin(-1.13,.12,192,40);
+  const box=(radius,height,attrs)=>rect(x(-radius),y(0),x(radius)-x(-radius),y(-height)-y(0),attrs);
+  const bands=box(1,1,'fill="var(--fill-warm)" stroke="var(--shore)" stroke-width="1.35"')+
+    box(.75,.75**2,'fill="var(--fill-green)" stroke="var(--track)" stroke-dasharray="4 3"')+
+    box(.5,.5**2,'fill="var(--fill-green-deep)" stroke="var(--boat)" stroke-width="1.6"');
+  const art=title(51,name)+bands+
+    line(51,y(-1),323,y(-1),'class="grid"')+
+    line(51,y(-.25),323,y(-.25),'class="grid"')+
+    text(46,y(0)+4,'0','text-anchor="end"')+
+    text(46,y(-.25)+4,num(-(r*r)/4),'text-anchor="end"')+
+    text(46,y(-1)+4,num(-r*r),'text-anchor="end"')+
+    [-1,-.5,0,.5,1].map(v=>text(x(v),211,num(v*r),'text-anchor="middle"')).join('')+
+    text(332,211,'x')+text(45,36,'t')+marker(x(0),y(0),teal);
+  return svg(360,228,name,art);
+}
+
+{
+  const f=lab('scale');
+  f.watch(()=>{
+    const r=10**f.number('r'), n=Number(f.control('n').value), k=f.number('k'), ell=f.number('l');
+    const scales=derivativeScale(r,n,k,ell);
+    f.draw(scaleCylinder(r,'原尺度的三個柱體'),scaleCylinder(1,'換到單位柱體'));
+    f.values({r:num(r,4),k,l:ell});
+    f.math('外柱全寬 ', [fmt(2*r)], '、深度 ', [fmt(r*r)], '。尺度因子相乘 ',
+      [String.raw`r^{-${k}}\cdot r^{-${2*ell}}\cdot r^{-${n+2}}`], '，即 ',
+      [String.raw`10^{${fmt(scales.total,3)}}`],
+      '。前三項分別由空間微分、時間微分與積分體積而來。');
+  });
+}
+
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3.3(b)–(c) · 正則性與局部估計</p>
+      <h1>熱擴散如何消除粗糙？</h1>
+      <p>把一段金屬加熱，讓旁邊仍然是冷的。初始斷面有一道突兀的落差，連斜率都沒辦法在那裡定義。過了一點點時間，還找得到那道落差嗎？</p>
+    </header>
+
+    <section id="rough" class="hr-first">
+      <div class="prose"><h2>高頻先淡下去</h2><p>先看方形脈衝，將時間拖到最小，再慢慢拉大。綠線上的尖變化會散開，底下的兩張圖是它此刻真正的空間導數。換成 Fourier 模式後，試著拉高頻率。</p></div>
+      <figure class="experiment" id="rough-lab">
+        <div class="hr-triptych" data-drawing></div>
+        <div class="controls hr-controls">
+          <label>初值<select id="rough-kind"><option value="box">方形脈衝</option><option value="wave">低頻與高頻疊加</option></select></label>
+          <label><span>正時間（對數刻度） <output data-t></output></span><input id="rough-t" type="range" min="-3" max="0" step=".025" value="-1.8"></label>
+          <label><span>高頻波數 <output data-k></output></span><input id="rough-k" type="range" min="2" max="14" step="1" value="8"></label>
+        </div>
+        <figcaption><span data-formula></span> 藍虛線是初值，綠線是正時間的解。導數圖的縱軸依當前幅度調整，刻度顯示實際導數值。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>方形脈衝經由<a href="./heat.html#convolution">熱核卷積</a>變成一條光滑曲線。若初值是單個 <span class="math-inline" data-tex="\cos(kx)">\cos(kx)</span>，精確解是 <span class="math-inline" data-tex="e^{-k^2t}\cos(kx)">e^{-k^2t}\cos(kx)</span>。微分一次和兩次，分別得到 <span class="math-inline" data-tex="-ke^{-k^2t}\sin(kx)">-ke^{-k^2t}\sin(kx)</span> 與 <span class="math-inline" data-tex="-k^2e^{-k^2t}\cos(kx)">-k^2e^{-k^2t}\cos(kx)</span>。圖中將頻率 <span class="math-inline" data-tex="1">1</span> 和頻率 <span class="math-inline" data-tex="k">k</span> 疊加，讓同一段時間如何消除高低頻更容易比較。</p>
+        <p><a href="./rigidity.html#derivatives">Laplace 方程</a>也會壓低高頻，但必須向空間區域深處走。熱方程靠時間，把越細的振盪壓得越快。這些精確例子還留下了一個問題：如果你根本不知道整個空間的初值，只知道觀察點附近有個熱方程解，它也一定光滑嗎？</p>
+      </div>
+    </section>
+
+    <section id="cutoff">
+      <div class="prose"><h2>只借一小塊溫度圖，做出全空間問題</h2><p>把一張局部溫度圖的邊緣慢慢淡出。移動保留區的位置，看看原圖、遮罩與乘積如何變化。這個做法會製造源項，但我們可以選擇把它放在哪裡。</p></div>
+      <figure class="experiment" id="cutoff-lab">
+        <div class="hr-pair" data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>截斷的空間中心 <output data-c></output></span><input id="cutoff-c" type="range" min="-.55" max=".55" step=".025" value=".15"></label>
+          <label><span>空間過渡寬度 <output data-w></output></span><input id="cutoff-w" type="range" min=".07" max=".25" step=".005" value=".20"></label>
+          <label><span>取片時刻 <output data-s></output></span><input id="cutoff-s" type="range" min="-1" max="0" step=".02" value="-.42"></label>
+        </div>
+        <figcaption><span data-formula></span> 左圖深色內框是觀察區，淡綠是保留區，橘色是截斷導數可能產生源項的位置。右圖藍虛線是原函數，橘線是截斷，綠線是乘積。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>用一個光滑函數 <span class="math-inline" data-tex="\zeta">\zeta</span> 乘上 <span class="math-inline" data-tex="u">u</span>。在要研究的地方，<span class="math-inline" data-tex="\zeta=1">\zeta=1</span>；到了外圍，讓 <span class="math-inline" data-tex="\zeta">\zeta</span> 平滑降到零。於是 <span class="math-inline" data-tex="v=\zeta u">v=\zeta u</span> 能在外面補成零，成為全空間的函數。只要 <span class="math-inline" data-tex="\zeta">\zeta</span> 有變化，乘積就得付出代價。定義 <span class="math-inline" data-tex="L=\partial_t-\Delta">L=\partial_t-\Delta</span>，由乘積法則得到</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        L(\zeta u)
+          &amp;=\zeta Lu+u(\zeta_t-\Delta\zeta)
+            -2D\zeta\cdot Du .
+        \end{aligned}">\begin{aligned}
+        L(\zeta u)
+          &amp;=\zeta Lu+u(\zeta_t-\Delta\zeta)
+            -2D\zeta\cdot Du .
+        \end{aligned}</div>
+        <p>對原本的熱方程解，<span class="math-inline" data-tex="\zeta Lu=0">\zeta Lu=0</span>。其餘兩項只會在截斷函數的導數非零處產生。圖取 <span class="math-inline" data-tex="u(y,s)=1+y^2+2(s+1)">u(y,s)=1+y^2+2(s+1)</span>，可把上式中的每個因子解析算出來。橘色區域標示可能的支撐，其中的項仍可能局部抵消。</p>
+      </div>
+    </section>
+
+    <section id="separation">
+      <div class="prose"><h2>把觀察點和奇異點一起移動</h2><p>你正在積分的是過去的源項。移動圓點，也就改變了核在積分座標中可能奇異的位置。只要圓點留在內部框，橘色的過渡區就再也碰不到它。</p></div>
+      <figure class="experiment" id="separation-lab">
+        <div data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>觀察點相對空間位置 <output data-x></output></span><input id="separation-x" type="range" min="-.5" max=".5" step=".025" value=".25"></label>
+          <label><span>觀察時刻 <output data-t></output></span><input id="separation-t" type="range" min="-.25" max="0" step=".01" value="-.1"></label>
+          <label><span>空間過渡寬度 <output data-w></output></span><input id="separation-w" type="range" min=".07" max=".25" step=".005" value=".20"></label>
+        </div>
+        <figcaption><span data-formula></span> 白邊圓點是核的奇異位置，水平或垂直虛線分別指出空間與時間的間隔。觀察時刻之後的源項以淡色呈現。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 8 · 光滑性</h3>
+        <p>若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 且 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span> 於 <span class="math-inline" data-tex="U_T">U_T</span>，則 <span class="math-inline" data-tex="u\in C^\infty(U_T)">u\in C^\infty(U_T)</span>。結論是局部的，包含頂面由較早時間取得的導數；即使初始底面或側邊界的資料粗糙，也仍然成立於 <span class="math-inline" data-tex="U_T">U_T</span>。</p>
+        <p>依 Evans 的記號，<span class="math-inline" data-tex="C(x,t;r)=\overline B(x,r)\times[t-r^2,t]">C(x,t;r)=\overline B(x,r)\times[t-r^2,t]</span>。固定 <span class="math-inline" data-tex="(x_0,t_0)\in U_T">(x_0,t_0)\in U_T</span>，取 <span class="math-inline" data-tex="r&gt;0">r&gt;0</span> 夠小使閉柱 <span class="math-inline" data-tex="C=C(x_0,t_0;r)\subset U_T">C=C(x_0,t_0;r)\subset U_T</span>。再取同心同頂的兩個柱體</p>
+        <div class="math-block" data-tex="C'=C(x_0,t_0;3r/4),\qquad C''=C(x_0,t_0;r/2).">C'=C(x_0,t_0;3r/4),\qquad C''=C(x_0,t_0;r/2).</div>
+        <p>選平滑的 <span class="math-inline" data-tex="0\le\zeta\le1">0\le\zeta\le1</span>，在 <span class="math-inline" data-tex="C'">C'</span> 上恆為 <span class="math-inline" data-tex="1">1</span>，在 <span class="math-inline" data-tex="C">C</span> 的拋物邊界附近恆為零。在 <span class="math-inline" data-tex="\mathbb R^n\times[0,t_0]">\mathbb R^n\times[0,t_0]</span> 的 <span class="math-inline" data-tex="C">C</span> 外補零，頂面毋須裁掉。可用一個空間平頂函數和一個時間平頂函數的乘積達成。把半徑 <span class="math-inline" data-tex="r">r</span> 的柱體畫成高 <span class="math-inline" data-tex="r^2">r^2</span> 的框，正是為了讓每次放縮都跟熱方程一致。</p>
+        <p>先按原書暫假設 <span class="math-inline" data-tex="u">u</span> 光滑。補零後 <span class="math-inline" data-tex="v=\zeta u">v=\zeta u</span> 在全空間有界，初值為零，且</p>
+        <div class="math-block" data-tex="\tilde f=v_t-\Delta v
+          =(\zeta_t-\Delta\zeta)u-2D\zeta\cdot Du.">\tilde f=v_t-\Delta v
+          =(\zeta_t-\Delta\zeta)u-2D\zeta\cdot Du.</div>
+        <p><span class="math-inline" data-tex="\tilde f">\tilde f</span> 光滑，空間支撐緊，並遠離初始時刻。用<a href="./heat.html#duhamel">定理 2 的 Duhamel 公式</a>得到一個零初值解 <span class="math-inline" data-tex="\tilde v">\tilde v</span>。熱核質量等於一，故 <span class="math-inline" data-tex="|\tilde v(x,t)|\le t_0\sup|\tilde f|">|\tilde v(x,t)|\le t_0\sup|\tilde f|</span>。<span class="math-inline" data-tex="v">v</span> 與 <span class="math-inline" data-tex="\tilde v">\tilde v</span> 都有界，因此由<a href="./heat-cauchy.html#uniqueness">定理 7</a>，<span class="math-inline" data-tex="v=\tilde v">v=\tilde v</span>。這個唯一性步驟讓表示公式確實表示原本的局部解，而不只是給出另一個全空間解。</p>
+        <p>在 <span class="math-inline" data-tex="C''">C''</span> 上 <span class="math-inline" data-tex="v=u">v=u</span>。以 <span class="math-inline" data-tex="\Phi=\Phi(x-y,t-s)">\Phi=\Phi(x-y,t-s)</span> 為簡記，因為核在負時間為零，Duhamel 積分可寫在固定的 <span class="math-inline" data-tex="C">C</span> 上。將式中的 <span class="math-inline" data-tex="-2\Phi D_y\zeta\cdot D_yu">-2\Phi D_y\zeta\cdot D_yu</span> 對 <span class="math-inline" data-tex="y">y</span> 分部積分，空間邊界項因截斷在側邊附近等於零而消失。時間 <span class="math-inline" data-tex="s=t">s=t</span> 附近的被積函數由下文的分離條件控制。由此得到</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        u(x,t)&amp;=\iint_C K(x,t,y,s)\,u(y,s)\,dy\,ds,\\
+        K&amp;=\Phi(\zeta_s+\Delta_y\zeta)
+                         +2D_y\Phi\cdot D_y\zeta .
+        \end{aligned}">\begin{aligned}
+        u(x,t)&amp;=\iint_C K(x,t,y,s)\,u(y,s)\,dy\,ds,\\
+        K&amp;=\Phi(\zeta_s+\Delta_y\zeta)
+                         +2D_y\Phi\cdot D_y\zeta .
+        \end{aligned}</div>
+        <p>仔細看正號的由來。移走 <span class="math-inline" data-tex="D_yu">D_yu</span> 時，散度給 <span class="math-inline" data-tex="2D_y\Phi\cdot D_y\zeta+2\Phi\Delta_y\zeta">2D_y\Phi\cdot D_y\zeta+2\Phi\Delta_y\zeta</span>，與原方程裡的 <span class="math-inline" data-tex="-\Phi\Delta_y\zeta">-\Phi\Delta_y\zeta</span> 合併，剩 <span class="math-inline" data-tex="+\Phi\Delta_y\zeta">+\Phi\Delta_y\zeta</span>。對 <span class="math-inline" data-tex="t-s&gt;0">t-s&gt;0</span>，<span class="math-inline" data-tex="D_y\Phi=(x-y)\Phi/[2(t-s)]">D_y\Phi=(x-y)\Phi/[2(t-s)]</span>。<span class="math-inline" data-tex="\zeta">\zeta</span> 與 <span class="math-inline" data-tex="K">K</span> 中的截斷導數取在積分變數 <span class="math-inline" data-tex="(y,s)">(y,s)</span>，而不是觀察點。</p>
+        <p>再去掉暫時的光滑假設。在 <span class="math-inline" data-tex="C">C</span> 的相對鄰域內對 <span class="math-inline" data-tex="u">u</span> 作時空 mollification，得光滑的齊次解 <span class="math-inline" data-tex="u_\delta">u_\delta</span>。若頂面正好在 <span class="math-inline" data-tex="t_0=T">t_0=T</span>，可取時間平移只使用較早的 <span class="math-inline" data-tex="s">s</span>，並且支撐離零有正距離；空間側面與初始底面則已有餘裕。常係數熱算子與卷積交換。對 <span class="math-inline" data-tex="u_\delta">u_\delta</span> 使用剛推好的公式，等到 <span class="math-inline" data-tex="\delta\downarrow0">\delta\downarrow0</span> 時 <span class="math-inline" data-tex="u_\delta\to u">u_\delta\to u</span> 在 <span class="math-inline" data-tex="C">C</span> 上一致，利用下面對 <span class="math-inline" data-tex="K">K</span> 的有界性便能取極限。</p>
+        <p>為什麼 <span class="math-inline" data-tex="K">K</span> 不會吹起來？在 <span class="math-inline" data-tex="C'">C'</span> 內，所有出現在 <span class="math-inline" data-tex="K">K</span> 的截斷導數均為零。對 <span class="math-inline" data-tex="(x,t)\in C''">(x,t)\in C''</span> 與 <span class="math-inline" data-tex="(y,s)\in C\setminus C'">(y,s)\in C\setminus C'</span>，要嘛 <span class="math-inline" data-tex="|x-y|\ge r/4">|x-y|\ge r/4</span>，要嘛 <span class="math-inline" data-tex="t-s\ge 5r^2/16">t-s\ge 5r^2/16</span>。後一個數字是 <span class="math-inline" data-tex="(3r/4)^2-(r/2)^2">(3r/4)^2-(r/2)^2</span>。若時間差可以逼近零，第一個空間間隔就把高斯指數壓得足夠小。</p>
+        <p>更明確地，熱核的任何固定階微分，在 <span class="math-inline" data-tex="\tau=t-s&gt;0">\tau=t-s&gt;0</span> 的有界空間範圍裡，是有限和的 <span class="math-inline" data-tex="\tau">\tau</span> 負冪及空間多項式乘上 <span class="math-inline" data-tex="e^{-|x-y|^2/(4\tau)}">e^{-|x-y|^2/(4\tau)}</span>。若 <span class="math-inline" data-tex="|x-y|\ge r/4">|x-y|\ge r/4</span>，其大小由 <span class="math-inline" data-tex="C\tau^{-N}e^{-c/\tau}">C\tau^{-N}e^{-c/\tau}</span> 控制，故所有階都延拓為 <span class="math-inline" data-tex="\tau\le0">\tau\le0</span> 的零。若 <span class="math-inline" data-tex="t-s">t-s</span> 有正下界，通常的光滑性就已足夠。因此 <span class="math-inline" data-tex="K">K</span> 對 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 的各階導數在稍微擴大的內柱與固定積分區域上都有一致界。</p>
+        <p>在固定的 <span class="math-inline" data-tex="C">C</span> 上，連續的 <span class="math-inline" data-tex="u">u</span> 有界。差商可由上述一致界控制，因而能任意次移入積分，給出存在且連續的任意階空間與時間微分。每個 <span class="math-inline" data-tex="(x_0,t_0)\in U_T">(x_0,t_0)\in U_T</span> 都能這樣選柱體，便證明了整個 <span class="math-inline" data-tex="U_T">U_T</span> 的光滑性。</p>
+      </div>
+    </section>
+
+    <section id="estimates">
+      <div class="prose"><h2>時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 <span class="math-inline" data-tex="r&lt;1">r&lt;1</span>，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 <span class="math-inline" data-tex="r^{-1}">r^{-1}</span>，以及為什麼積分的尺度也要算進來。</p></div>
+      <figure class="experiment" id="scale-lab">
+        <div class="hr-pair" data-drawing></div>
+        <div class="controls hr-controls">
+          <label><span>局部半徑（對數刻度） <output data-r></output></span><input id="scale-r" type="range" min="-2" max=".6" step=".02" value="-.42"></label>
+          <label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
+          <label><span>時間微分階數 <output data-l></output></span><input id="scale-l" type="range" min="0" max="6" step="1" value="1"></label>
+          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+        </div>
+        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。左圖標實際尺度，右圖標正規化尺度。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 9 · 導數估計</h3>
+        <p>對每對整數 <span class="math-inline" data-tex="k,\ell\ge0">k,\ell\ge0</span>，有常數 <span class="math-inline" data-tex="C_{k\ell}">C_{k\ell}</span>（在固定維度 <span class="math-inline" data-tex="n">n</span> 下），使得對每個 <span class="math-inline" data-tex="C(x,t;r/2)\subset C(x,t;r)\subset U_T">C(x,t;r/2)\subset C(x,t;r)\subset U_T</span> 及在 <span class="math-inline" data-tex="U_T">U_T</span> 的古典齊次熱方程解 <span class="math-inline" data-tex="u">u</span>，</p>
+        <div class="math-block" data-tex="\max_{C(x,t;r/2)}|D_x^kD_t^\ell u|
+          \le\frac{C_{k\ell}}{r^{k+2\ell+n+2}}
+                 \|u\|_{L^1(C(x,t;r))}.">\max_{C(x,t;r/2)}|D_x^kD_t^\ell u|
+          \le\frac{C_{k\ell}}{r^{k+2\ell+n+2}}
+                 \|u\|_{L^1(C(x,t;r))}.</div>
+        <p><span class="math-inline" data-tex="D_x^k">D_x^k</span> 可讀為任一 <span class="math-inline" data-tex="|\alpha|=k">|\alpha|=k</span> 的空間偏導；取有限個偏導的共同界只會改變常數。常數依賴維度、階數與單位柱的固定截斷選擇，與中心、<span class="math-inline" data-tex="r">r</span> 或 <span class="math-inline" data-tex="u">u</span> 無關。</p>
+        <p>先平移中心到 <span class="math-inline" data-tex="(0,0)">(0,0)</span>，並證 <span class="math-inline" data-tex="r=1">r=1</span>。在 <span class="math-inline" data-tex="C(1)">C(1)</span> 中使用同一個固定截斷，則定理 8 的表示公式在 <span class="math-inline" data-tex="C(1/2)">C(1/2)</span> 成立。核 <span class="math-inline" data-tex="K">K</span> 只在截斷的過渡區有貢獻，且該區與 <span class="math-inline" data-tex="C(1/2)">C(1/2)</span> 的奇異對角線分離。於是對每個 <span class="math-inline" data-tex="|\alpha|=k">|\alpha|=k</span>，可先移入微分，再取 <span class="math-inline" data-tex="K">K</span> 的一致界。</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        |D_x^\alpha D_t^\ell u(x,t)|
+          &amp;\le \iint_{C(1)}|D_x^\alpha D_t^\ell K|\,|u|\\
+          &amp;\le C_{k\ell}\|u\|_{L^1(C(1))}.
+        \end{aligned}">\begin{aligned}
+        |D_x^\alpha D_t^\ell u(x,t)|
+          &amp;\le \iint_{C(1)}|D_x^\alpha D_t^\ell K|\,|u|\\
+          &amp;\le C_{k\ell}\|u\|_{L^1(C(1))}.
+        \end{aligned}</div>
+        <p>這裡的 <span class="math-inline" data-tex="C_{k\ell}">C_{k\ell}</span> 可取固定的單位柱上各相關核導數的最大值。空間分部積分已先把 <span class="math-inline" data-tex="Du">Du</span> 移到熱核與截斷上，因此右邊只需知道 <span class="math-inline" data-tex="u">u</span> 本身。</p>
+        <p>現在令 <span class="math-inline" data-tex="v(X,S)=u(rX,r^2S)">v(X,S)=u(rX,r^2S)</span>。鏈鎖律給 <span class="math-inline" data-tex="v_S-\Delta_X v=r^2(u_t-\Delta_xu)=0">v_S-\Delta_X v=r^2(u_t-\Delta_xu)=0</span>，所以可以對 <span class="math-inline" data-tex="v">v</span> 用單位柱的估計。另一方面，</p>
+        <div class="math-block" data-tex="\begin{aligned}
+        D_X^\alpha D_S^\ell v
+          &amp;=r^{k+2\ell}(D_x^\alpha D_t^\ell u)(rX,r^2S),\\
+        \|v\|_{L^1(C(1))}
+          &amp;=r^{-(n+2)}\|u\|_{L^1(C(r))}.
+        \end{aligned}">\begin{aligned}
+        D_X^\alpha D_S^\ell v
+          &amp;=r^{k+2\ell}(D_x^\alpha D_t^\ell u)(rX,r^2S),\\
+        \|v\|_{L^1(C(1))}
+          &amp;=r^{-(n+2)}\|u\|_{L^1(C(r))}.
+        \end{aligned}</div>
+        <p>第二行的 <span class="math-inline" data-tex="r^{-(n+2)}">r^{-(n+2)}</span> 來自 <span class="math-inline" data-tex="n">n</span> 個空間維度各縮 <span class="math-inline" data-tex="r">r</span> 倍、時間縮 <span class="math-inline" data-tex="r^2">r^2</span> 倍。第一行除回 <span class="math-inline" data-tex="r^{k+2\ell}">r^{k+2\ell}</span>，即得所要求的指數 <span class="math-inline" data-tex="k+2\ell+n+2">k+2\ell+n+2</span>。與<a href="./rigidity.html#derivatives">Laplace 的導數估計</a>相比，熱方程在時間多花兩份尺度：一份來自微分方向的權重，積分是另外按整個時空體積換算。這個換算談的是縮放規則，個別空間偏導與時間導數不必有相同數值。</p>
+        <p>Evans 在第 60 頁補充，固定 <span class="math-inline" data-tex="0&lt;t\le T">0&lt;t\le T</span> 時，<span class="math-inline" data-tex="x\mapsto u(x,t)">x\mapsto u(x,t)</span> 是解析的，並參照 Mikhailov。從上面的表示也能看出原因：固定 <span class="math-inline" data-tex="t">t</span> 後，可讓 <span class="math-inline" data-tex="x">x</span> 在足夠小的複數鄰域變動。當時間差很小、空間仍有間距時，<span class="math-inline" data-tex="\Re\sum_j(x_j-y_j)^2=|\Re x-y|^2-|\Im x|^2">\Re\sum_j(x_j-y_j)^2=|\Re x-y|^2-|\Im x|^2</span> 仍有正下界；其餘點的時間差遠離零。核對複數 <span class="math-inline" data-tex="x">x</span> 全純且一致可積，故其積分在該鄰域全純。時間則不一定解析。把<a href="./heat-cauchy.html#uniqueness">前篇的平坦例子</a>沿時間平移，便能在一個正的內部時刻有所有時間導數為零，稍後的原點讀數卻為正。</p>
+      </div>
+    </section>
+
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3.4 Energy Methods</p>
+      <h2>時間能倒流嗎？</h2>
+      <p>一杯水裡細小的溫差幾乎全平了。如果你能精確量出現在每個位置的溫度，初始分布是否只有一個可能？即使唯一，給定的終值也未必能由先前演化得到，量測的一點誤差也可能在反推時被放大。下一篇從第 60 頁的定理 10 開始，再用定理 11 研究 backwards uniqueness。</p>
+    </section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#rough">粗糙資料</a><a href="#cutoff">截斷</a><a href="#separation">奇異性與光滑性</a><a href="#estimates">尺度與導數估計</a></nav>
+      <p><a href="./heat-cauchy.html">上一篇 · 無界空間的唯一性</a></p><p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 57–60，定理 8、9 及解析性備註。</p>
+    </footer>
+  </main>
+</body>
+</html>
