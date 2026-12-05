@@ -71,12 +71,20 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
 {
   const f = lab('geometry');
   const bounds = [55, 328, 42, 205];
-  const x = lin(-1.6, 1.6, bounds[0], bounds[1]), y = lin(.3, 2.14, bounds[3], bounds[2]);
+  function windowBounds(n, r, time) {
+    if (f.control('view').value === 'fixed') {
+      return {space: 1.6, bottom: .3, top: 2.14, xs: [-1.5, -.75, 0, .75, 1.5], ts: [.5, 1, 1.5, 2]};
+    }
+    const A = depth(r), R = section(n, r, 1/Math.E).radius;
+    return {space: R*1.25, bottom: time-1.12*A, top: time+.18*A, xs: [-R, 0, R], ts: [time-A, time-A/2, time]};
+  }
   function draw() {
     const r = f.number('r'), n = Number(f.control('n').value), time = f.number('t'), fraction = f.number('f');
     const {age, radius, volume} = section(n, r, fraction), level = r ** -n;
+    const {space, bottom, top, xs, ts} = windowBounds(n, r, time);
+    const x = lin(-space, space, bounds[0], bounds[1]), y = lin(bottom, top, bounds[3], bounds[2]);
     const map = (dx, ago) => [x(dx), y(time - ago)];
-    const mapArt = grid(x, y, [-1.5, -.75, 0, .75, 1.5], [.5, 1, 1.5, 2], bounds, '達門檻的時空位置') +
+    const mapArt = grid(x, y, xs, ts, bounds, '達門檻的時空位置') +
       filled(edge(n, r, 1, map), 'var(--fill-green-deep)', stroke(teal, 2), .68) +
       path(edge(n, r * 2 ** (-1 / n), 1, map), dashed(teal)) +
       line(bounds[0], y(time - age), bounds[1], y(time - age), dashed(warm)) +
@@ -109,8 +117,10 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
   function move(event) {
     const box = drawing.querySelector('.hb-drag').getBoundingClientRect();
     const plotY = (event.clientY - box.top) * 237 / box.height;
-    const time = lin(bounds[3], bounds[2], .3, 2.14)(plotY);
-    f.control('f').value = (f.number('t') - time) / depth(f.number('r'));
+    const r = f.number('r'), time = f.number('t');
+    const {bottom, top} = windowBounds(Number(f.control('n').value), r, time);
+    const sliceTime = lin(bounds[3], bounds[2], bottom, top)(plotY);
+    f.control('f').value = (time - sliceTime) / depth(r);
     draw();
   }
   drawing.addEventListener('pointerdown', event => {

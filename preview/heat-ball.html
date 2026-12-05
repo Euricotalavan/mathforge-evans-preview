@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如果時間也有形狀呢？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iNgLgvx27j1Gjc6oUE1aSe9jnGxf4EVOSMiK0z5WFZY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-O3KCd+qcm/KkcK503eKOf3exp94yEirFDBsgAn5av5M=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -331,12 +331,20 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
 {
   const f = lab('geometry');
   const bounds = [55, 328, 42, 205];
-  const x = lin(-1.6, 1.6, bounds[0], bounds[1]), y = lin(.3, 2.14, bounds[3], bounds[2]);
+  function windowBounds(n, r, time) {
+    if (f.control('view').value === 'fixed') {
+      return {space: 1.6, bottom: .3, top: 2.14, xs: [-1.5, -.75, 0, .75, 1.5], ts: [.5, 1, 1.5, 2]};
+    }
+    const A = depth(r), R = section(n, r, 1/Math.E).radius;
+    return {space: R*1.25, bottom: time-1.12*A, top: time+.18*A, xs: [-R, 0, R], ts: [time-A, time-A/2, time]};
+  }
   function draw() {
     const r = f.number('r'), n = Number(f.control('n').value), time = f.number('t'), fraction = f.number('f');
     const {age, radius, volume} = section(n, r, fraction), level = r ** -n;
+    const {space, bottom, top, xs, ts} = windowBounds(n, r, time);
+    const x = lin(-space, space, bounds[0], bounds[1]), y = lin(bottom, top, bounds[3], bounds[2]);
     const map = (dx, ago) => [x(dx), y(time - ago)];
-    const mapArt = grid(x, y, [-1.5, -.75, 0, .75, 1.5], [.5, 1, 1.5, 2], bounds, '達門檻的時空位置') +
+    const mapArt = grid(x, y, xs, ts, bounds, '達門檻的時空位置') +
       filled(edge(n, r, 1, map), 'var(--fill-green-deep)', stroke(teal, 2), .68) +
       path(edge(n, r * 2 ** (-1 / n), 1, map), dashed(teal)) +
       line(bounds[0], y(time - age), bounds[1], y(time - age), dashed(warm)) +
@@ -369,8 +377,10 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
   function move(event) {
     const box = drawing.querySelector('.hb-drag').getBoundingClientRect();
     const plotY = (event.clientY - box.top) * 237 / box.height;
-    const time = lin(bounds[3], bounds[2], .3, 2.14)(plotY);
-    f.control('f').value = (f.number('t') - time) / depth(f.number('r'));
+    const r = f.number('r'), time = f.number('t');
+    const {bottom, top} = windowBounds(Number(f.control('n').value), r, time);
+    const sliceTime = lin(bounds[3], bounds[2], bottom, top)(plotY);
+    f.control('f').value = (time - sliceTime) / depth(r);
     draw();
   }
   drawing.addEventListener('pointerdown', event => {
@@ -537,8 +547,9 @@ SOFTWARE.
           <label>空間維度<select id="geometry-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
           <label><span>觀察時間 <output data-t></output></span><input id="geometry-t" type="range" min="1" max="2" step=".05" value="1.4"></label>
           <label><span>截面在深度中的比例 <output data-f></output></span><input id="geometry-f" type="range" min="0" max="1" step=".001" value=".368"></label>
+          <label>座標視窗<select id="geometry-view"><option value="local">放大目前的熱球</option><option value="fixed">固定時空刻度</option></select></label>
         </div>
-        <figcaption><span data-formula></span>。可在左圖上下拖曳截面。橫軸是穿過中心的空間座標，縱軸是原時間座標。高維時，左圖只畫單一徑向截面，體積讀數則包含整個 <span class="math-inline" data-tex="n">n</span> 維空間球。</figcaption>
+        <figcaption><span data-formula></span> 可在左圖上下拖曳截面。放大視窗適合觀察尖端，固定刻度可比較不同尺度的寬度與深度。橫軸穿過空間中心，縱軸讀原時間。高維時，左圖只畫單一徑向截面，體積則包含整個 <span class="math-inline" data-tex="n">n</span> 維空間球。</figcaption>
       </figure>
       <div class="prose">
         <p>Evans 用門檻 <span class="math-inline" data-tex="r^{-n}">r^{-n}</span> 定義熱球 <span class="math-inline" data-tex="E(x_0,t_0;r)">E(x_0,t_0;r)</span>，保留 <span class="math-inline" data-tex="s\le t_0">s\le t_0</span> 且 <span class="math-inline" data-tex="\Phi(x_0-y,t_0-s)\ge r^{-n}">\Phi(x_0-y,t_0-s)\ge r^{-n}</span> 的點。對 <span class="math-inline" data-tex="s&lt;t_0">s&lt;t_0</span> 這是通常的核值不等式。對 <span class="math-inline" data-tex="s=t_0">s=t_0</span>，只有觀察點能由區域內趨近，我們把它當成閉熱球的頂點。對 <span class="math-inline" data-tex="y\ne x_0">y\ne x_0</span>，核在時間差為零時延拓為零，因而同一時刻的其他位置都在外面。以下積分在嚴格不等式的內部進行；這和原書的閉區域慣例只差零測度的邊界。</p>

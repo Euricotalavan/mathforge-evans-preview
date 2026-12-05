@@ -59,8 +59,9 @@
           <label>空間維度<select id="geometry-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
           <label><span>觀察時間 <output data-t></output></span><input id="geometry-t" type="range" min="1" max="2" step=".05" value="1.4"></label>
           <label><span>截面在深度中的比例 <output data-f></output></span><input id="geometry-f" type="range" min="0" max="1" step=".001" value=".368"></label>
+          <label>座標視窗<select id="geometry-view"><option value="local">放大目前的熱球</option><option value="fixed">固定時空刻度</option></select></label>
         </div>
-        <figcaption><span data-formula></span>。可在左圖上下拖曳截面。橫軸是穿過中心的空間座標，縱軸是原時間座標。高維時，左圖只畫單一徑向截面，體積讀數則包含整個 \(n\) 維空間球。</figcaption>
+        <figcaption><span data-formula></span> 可在左圖上下拖曳截面。放大視窗適合觀察尖端，固定刻度可比較不同尺度的寬度與深度。橫軸穿過空間中心，縱軸讀原時間。高維時，左圖只畫單一徑向截面，體積則包含整個 \(n\) 維空間球。</figcaption>
       </figure>
       <div class="prose">
         <p>Evans 用門檻 \(r^{-n}\) 定義熱球 \(E(x_0,t_0;r)\)，保留 \(s\le t_0\) 且 \(\Phi(x_0-y,t_0-s)\ge r^{-n}\) 的點。對 \(s<t_0\) 這是通常的核值不等式。對 \(s=t_0\)，只有觀察點能由區域內趨近，我們把它當成閉熱球的頂點。對 \(y\ne x_0\)，核在時間差為零時延拓為零，因而同一時刻的其他位置都在外面。以下積分在嚴格不等式的內部進行；這和原書的閉區域慣例只差零測度的邊界。</p>
