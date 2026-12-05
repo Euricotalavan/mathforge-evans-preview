@@ -59,7 +59,8 @@
         <p>圖中採 \(w=ae^{-k^2t}\sin(kx)\)。因為 \(\int_0^\pi \sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2\)，</p>
         \[\begin{aligned}
           e(t)&=\tfrac\pi2 a^2e^{-2k^2t},\\
-          e'(t)&=-2k^2e(t),\qquad e''(t)=4k^4e(t),\\
+          e'(t)&=-2k^2e(t),\\
+          e''(t)&=4k^4e(t),\\
           \int_0^\pi |w_x|^2\,dx&=k^2e(t),\\
           \int_0^\pi (w_{xx})^2\,dx&=k^4e(t).
         \end{aligned}\]
@@ -154,13 +155,13 @@
            =\sum_{i<j} b_i b_j(\lambda_i-\lambda_j)^2.\]
         <p>只有一個特徵值在起作用時取等號。不同特徵值各有非零權重，差距就嚴格為正。圖上額外顯示的有效衰減率是 \(-e'/e\)，等於此刻以能量份額加權的 \(\lambda_j\) 平均。</p>
         <p><strong>回到一般證明。</strong>因 \(w=0\) 於側邊界，分部積分後，在 \(L^2(U)\) 對 \(w\) 與 \(-\Delta w\) 用 Cauchy–Schwarz：</p>
-        \[\begin{aligned}
-          \int_U|Dw|^2\,dx&=-\int_U w\Delta w\,dx,\\
-          \left(\int_U|Dw|^2\,dx\right)^2
-          &\le \left(\int_U w^2\,dx\right)
-                 \left(\int_U(\Delta w)^2\,dx\right).
-        \end{aligned}\]
-        <p>把第二行乘以 \(4\)，左邊由 (44) 是 \((e')^2\)，右邊由 (45) 是 \(ee''\)，因此</p>
+        \[\int_U|Dw|^2\,dx=-\int_U w\Delta w\,dx.\]
+        \[\begin{gathered}
+          \left(\int_U|Dw|^2\,dx\right)^2\\[-.25em]
+          \le \left(\int_U w^2\,dx\right)
+              \left(\int_U(\Delta w)^2\,dx\right).
+        \end{gathered}\]
+        <p>把這個不等式乘以 \(4\)，左邊由 (44) 是 \((e')^2\)，右邊由 (45) 是 \(ee''\)，因此</p>
         \[ee''\ge(e')^2\qquad (0\le t\le T).\tag{46}\]
         <p>只要 \(e>0\)，\(F=\log e\) 滿足 \(F'=e'/e\)，故</p>
         \[F''=\frac{ee''-(e')^2}{e^2}\ge0.\]
@@ -203,7 +204,7 @@
 
     <section id="inverse">
       <div class="prose"><h2>試著把熱擴散倒放</h2>
-        <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看左圖兩條幾乎疊在一起的終值，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
+        <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看終值圖上兩條幾乎疊在一起的曲線，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
       <figure class="experiment" id="inverse-lab">
         <div class="he-pair" data-drawing></div>
         <div class="controls he-controls">

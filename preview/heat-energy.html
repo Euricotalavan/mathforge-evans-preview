@@ -558,12 +558,14 @@ SOFTWARE.
         <p>圖中採 <span class="math-inline" data-tex="w=ae^{-k^2t}\sin(kx)">w=ae^{-k^2t}\sin(kx)</span>。因為 <span class="math-inline" data-tex="\int_0^\pi \sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2">\int_0^\pi \sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2</span>，</p>
         <div class="math-block" data-tex="\begin{aligned}
           e(t)&amp;=\tfrac\pi2 a^2e^{-2k^2t},\\
-          e'(t)&amp;=-2k^2e(t),\qquad e''(t)=4k^4e(t),\\
+          e'(t)&amp;=-2k^2e(t),\\
+          e''(t)&amp;=4k^4e(t),\\
           \int_0^\pi |w_x|^2\,dx&amp;=k^2e(t),\\
           \int_0^\pi (w_{xx})^2\,dx&amp;=k^4e(t).
         \end{aligned}">\begin{aligned}
           e(t)&amp;=\tfrac\pi2 a^2e^{-2k^2t},\\
-          e'(t)&amp;=-2k^2e(t),\qquad e''(t)=4k^4e(t),\\
+          e'(t)&amp;=-2k^2e(t),\\
+          e''(t)&amp;=4k^4e(t),\\
           \int_0^\pi |w_x|^2\,dx&amp;=k^2e(t),\\
           \int_0^\pi (w_{xx})^2\,dx&amp;=k^4e(t).
         \end{aligned}</div>
@@ -687,18 +689,17 @@ SOFTWARE.
            =\sum_{i&lt;j} b_i b_j(\lambda_i-\lambda_j)^2.</div>
         <p>只有一個特徵值在起作用時取等號。不同特徵值各有非零權重，差距就嚴格為正。圖上額外顯示的有效衰減率是 <span class="math-inline" data-tex="-e'/e">-e'/e</span>，等於此刻以能量份額加權的 <span class="math-inline" data-tex="\lambda_j">\lambda_j</span> 平均。</p>
         <p><strong>回到一般證明。</strong>因 <span class="math-inline" data-tex="w=0">w=0</span> 於側邊界，分部積分後，在 <span class="math-inline" data-tex="L^2(U)">L^2(U)</span> 對 <span class="math-inline" data-tex="w">w</span> 與 <span class="math-inline" data-tex="-\Delta w">-\Delta w</span> 用 Cauchy–Schwarz：</p>
-        <div class="math-block" data-tex="\begin{aligned}
-          \int_U|Dw|^2\,dx&amp;=-\int_U w\Delta w\,dx,\\
-          \left(\int_U|Dw|^2\,dx\right)^2
-          &amp;\le \left(\int_U w^2\,dx\right)
-                 \left(\int_U(\Delta w)^2\,dx\right).
-        \end{aligned}">\begin{aligned}
-          \int_U|Dw|^2\,dx&amp;=-\int_U w\Delta w\,dx,\\
-          \left(\int_U|Dw|^2\,dx\right)^2
-          &amp;\le \left(\int_U w^2\,dx\right)
-                 \left(\int_U(\Delta w)^2\,dx\right).
-        \end{aligned}</div>
-        <p>把第二行乘以 <span class="math-inline" data-tex="4">4</span>，左邊由 (44) 是 <span class="math-inline" data-tex="(e')^2">(e')^2</span>，右邊由 (45) 是 <span class="math-inline" data-tex="ee''">ee''</span>，因此</p>
+        <div class="math-block" data-tex="\int_U|Dw|^2\,dx=-\int_U w\Delta w\,dx.">\int_U|Dw|^2\,dx=-\int_U w\Delta w\,dx.</div>
+        <div class="math-block" data-tex="\begin{gathered}
+          \left(\int_U|Dw|^2\,dx\right)^2\\[-.25em]
+          \le \left(\int_U w^2\,dx\right)
+              \left(\int_U(\Delta w)^2\,dx\right).
+        \end{gathered}">\begin{gathered}
+          \left(\int_U|Dw|^2\,dx\right)^2\\[-.25em]
+          \le \left(\int_U w^2\,dx\right)
+              \left(\int_U(\Delta w)^2\,dx\right).
+        \end{gathered}</div>
+        <p>把這個不等式乘以 <span class="math-inline" data-tex="4">4</span>，左邊由 (44) 是 <span class="math-inline" data-tex="(e')^2">(e')^2</span>，右邊由 (45) 是 <span class="math-inline" data-tex="ee''">ee''</span>，因此</p>
         <div class="math-block" data-tex="ee''\ge(e')^2\qquad (0\le t\le T).\tag{46}">ee''\ge(e')^2\qquad (0\le t\le T).\tag{46}</div>
         <p>只要 <span class="math-inline" data-tex="e&gt;0">e&gt;0</span>，<span class="math-inline" data-tex="F=\log e">F=\log e</span> 滿足 <span class="math-inline" data-tex="F'=e'/e">F'=e'/e</span>，故</p>
         <div class="math-block" data-tex="F''=\frac{ee''-(e')^2}{e^2}\ge0.">F''=\frac{ee''-(e')^2}{e^2}\ge0.</div>
@@ -749,7 +750,7 @@ SOFTWARE.
 
     <section id="inverse">
       <div class="prose"><h2>試著把熱擴散倒放</h2>
-        <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看左圖兩條幾乎疊在一起的終值，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
+        <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看終值圖上兩條幾乎疊在一起的曲線，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
       <figure class="experiment" id="inverse-lab">
         <div class="he-pair" data-drawing></div>
         <div class="controls he-controls">
