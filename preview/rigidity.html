@@ -422,7 +422,7 @@ SOFTWARE.
         <div class="prose">
           <h2 id="derivatives-title">導數可以用球面上的函數值換回來</h2>
           <h3>定理 7 · 導數估計</h3>
-          <p>設 <span class="math-inline" data-tex="u">u</span> 在開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 調和，<span class="math-inline" data-tex="\overline{B(x_0,r)}\subset U">\overline{B(x_0,r)}\subset U</span>。對每個階數 <span class="math-inline" data-tex="k=|\alpha|">k=|\alpha|</span> 的多重指標 <span class="math-inline" data-tex="\alpha=(\alpha_1,\ldots,\alpha_n)">\alpha=(\alpha_1,\ldots,\alpha_n)</span>，有</p>
+          <p>設 <span class="math-inline" data-tex="u">u</span> 在開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 調和，<span class="math-inline" data-tex="B(x_0,r)\subset U">B(x_0,r)\subset U</span>。對每個階數 <span class="math-inline" data-tex="k=|\alpha|">k=|\alpha|</span> 的多重指標 <span class="math-inline" data-tex="\alpha=(\alpha_1,\ldots,\alpha_n)">\alpha=(\alpha_1,\ldots,\alpha_n)</span>，有</p>
           <div class="math-block" data-tex="\begin{gathered}
           |D^\alpha u(x_0)|\le C_k r^{-n-k}
                     \|u\|_{L^1(B(x_0,r))},\\[2pt]
@@ -434,7 +434,7 @@ SOFTWARE.
           C_0=\frac1{\alpha(n)},\\[2pt]
           C_k=\frac{(2^{n+1}nk)^k}{\alpha(n)}\quad(k\ge1).
           \end{gathered}</div>
-          <p><span class="math-inline" data-tex="\alpha(n)=|B(0,1)|">\alpha(n)=|B(0,1)|</span> 是單位球的體積，多重指標 <span class="math-inline" data-tex="\alpha">\alpha</span> 則記錄每個座標方向各微分幾次。以下簡記 <span class="math-inline" data-tex="L=\|u\|_{L^1(B(x_0,r))}">L=\|u\|_{L^1(B(x_0,r))}</span>。在 <span class="math-inline" data-tex="k=0">k=0</span>，球平均公式取絕對值就給 <span class="math-inline" data-tex="|u(x_0)|\le L/(\alpha(n)r^n)">|u(x_0)|\le L/(\alpha(n)r^n)</span>。</p>
+          <p><span class="math-inline" data-tex="\alpha(n)=|B(0,1)|">\alpha(n)=|B(0,1)|</span> 是單位球的體積，多重指標 <span class="math-inline" data-tex="\alpha">\alpha</span> 則記錄每個座標方向各微分幾次。先證閉球也留在 <span class="math-inline" data-tex="U">U</span> 內的情形，簡記 <span class="math-inline" data-tex="L=\|u\|_{L^1(B(x_0,r))}">L=\|u\|_{L^1(B(x_0,r))}</span>。在 <span class="math-inline" data-tex="k=0">k=0</span>，球平均公式取絕對值就給 <span class="math-inline" data-tex="|u(x_0)|\le L/(\alpha(n)r^n)">|u(x_0)|\le L/(\alpha(n)r^n)</span>。</p>
           <h3>一階 · 把微分移到球面</h3>
           <p>由定理 6，<span class="math-inline" data-tex="u">u</span> 可任意階微分。這使我們能交換偏導，得到 <span class="math-inline" data-tex="\Delta u_{x_i}=(\Delta u)_{x_i}=0">\Delta u_{x_i}=(\Delta u)_{x_i}=0</span>。取半徑 <span class="math-inline" data-tex="s">s</span> 的內球，以 <span class="math-inline" data-tex="u_{x_i}">u_{x_i}</span> 用平均值公式，再對向量場 <span class="math-inline" data-tex="u e_i">u e_i</span> 用散度定理。若 <span class="math-inline" data-tex="\nu">\nu</span> 是外單位法向量，就有</p>
           <div class="math-block" data-tex="\begin{aligned}
@@ -507,7 +507,8 @@ SOFTWARE.
                 \left(\frac{k}{k-1}\right)^n\\
             &amp;\le \frac{(Ak)^k L}{\alpha(n)r^{n+k}} .
           \end{aligned}</div>
-          <p>因為 <span class="math-inline" data-tex="k/(k-1)\le2">k/(k-1)\le2</span>，額外因子不超過 <span class="math-inline" data-tex="1/2">1/2</span>，所以原書的 <span class="math-inline" data-tex="C_k">C_k</span> 足夠。歸納完成。也可以把估計寫成 <span class="math-inline" data-tex="C_k\alpha(n)r^{-k}">C_k\alpha(n)r^{-k}</span> 乘上球內的 <span class="math-inline" data-tex="|u|">|u|</span> 平均。尺度縮到一半而平均不變時，容許的 <span class="math-inline" data-tex="k">k</span> 階導數大小會放寬 <span class="math-inline" data-tex="2^k">2^k</span> 倍。靠近牆面時，能拿來估計的球就可能小得多。</p>
+          <p>因為 <span class="math-inline" data-tex="k/(k-1)\le2">k/(k-1)\le2</span>，額外因子不超過 <span class="math-inline" data-tex="1/2">1/2</span>，所以原書的 <span class="math-inline" data-tex="C_k">C_k</span> 足夠。歸納完成。對一般 <span class="math-inline" data-tex="B(x_0,r)\subset U">B(x_0,r)\subset U</span>，先用半徑 <span class="math-inline" data-tex="s&lt;r">s&lt;r</span> 的球，再令 <span class="math-inline" data-tex="s\uparrow r">s\uparrow r</span>，由單調收斂得到同一個界。若 <span class="math-inline" data-tex="|u|">|u|</span> 的積分無限，右側為無限大。</p>
+          <p>也可以把估計寫成 <span class="math-inline" data-tex="C_k\alpha(n)r^{-k}">C_k\alpha(n)r^{-k}</span> 乘上球內的 <span class="math-inline" data-tex="|u|">|u|</span> 平均。尺度縮到一半而平均不變時，容許的 <span class="math-inline" data-tex="k">k</span> 階導數大小會放寬 <span class="math-inline" data-tex="2^k">2^k</span> 倍。靠近牆面時，能拿來估計的球就可能小得多。</p>
         </div>
       </section>
 
