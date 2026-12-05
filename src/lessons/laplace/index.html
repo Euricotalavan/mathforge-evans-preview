@@ -53,8 +53,8 @@
             <button type="button" data-bowl>碗形</button><button type="button" data-saddle>馬鞍形</button>
           </div>
           <div class="controls">
-            <label for="curve-a"><span>\(x\) 方向的二階導數 <output data-a for="curve-a"></output></span><input id="curve-a" type="range" min="-4" max="4" step=".25" value="2"></label>
-            <label for="curve-b"><span>\(y\) 方向的二階導數 <output data-b for="curve-b"></output></span><input id="curve-b" type="range" min="-4" max="4" step=".25" value="2"></label>
+            <label for="curvature-a"><span>\(x\) 方向的二階導數 <output data-a for="curvature-a"></output></span><input id="curvature-a" type="range" min="-4" max="4" step=".25" value="2"></label>
+            <label for="curvature-b"><span>\(y\) 方向的二階導數 <output data-b for="curvature-b"></output></span><input id="curvature-b" type="range" min="-4" max="4" step=".25" value="2"></label>
           </div>
           <figcaption data-formula></figcaption>
         </figure>
@@ -126,14 +126,14 @@
         </figure>
         <div class="prose">
           <p>設 \(\alpha(n)=|B(0,1)|\)，\(\sigma_{n-1}=n\alpha(n)\) 是單位球面的面積。半徑 \(r\) 的球有體積 \(\alpha(n)r^n\)，對半徑微分就得到面積 \(\sigma_{n-1}r^{n-1}\)。這正好是徑向 ODE 裡乘在 \(v'\) 前面的 \(r^{n-1}\)。</p>
-          <p>把導熱常數取為 1。若用球的外法向量 \(\nu_{\rm ball}=x/r\)，每單位面積淨流出為 \(-v'(r)\)。我們要求每顆球包住的總流出都是 1，就必須取 \(A=-1/\sigma_{n-1}\)。再選定加法常數，得到 Evans 的基本解</p>
+          <p>把導熱常數取為 1。若用球的外法向量 \(\nu_{\rm ball}=x/r\)，每單位面積淨流出為 \(-v'(r)\)。我們要求每顆球包住的總流出都是 1，就必須取 \(A=-1/\sigma_{n-1}\)。再選定加法常數，得到 \(x\ne0\) 時的 Evans 基本解</p>
           \[
           \Phi(x)=
           \begin{cases}
             -\dfrac{1}{2\pi}\log|x|,& n=2,\\[5pt]
             \dfrac{|x|^{2-n}}{(n-2)\sigma_{n-1}},& n\ge3,
           \end{cases}
-          \qquad x\ne0.
+          .
           \]
           <p>這個 \(\Phi\) 在原點以外調和，而且</p>
           \[
@@ -159,14 +159,14 @@
           </div>
           <div class="potential-key"><span>負位勢</span><span class="potential-colors"></span><span>正位勢</span></div>
           <fieldset class="point-controls"><legend>點源 A</legend><div class="controls">
-            <label for="point-aq"><span>強度 \(q_A\) <output data-aq for="point-aq"></output></span><input id="point-aq" type="range" min="-2" max="2" step=".1" value="1"></label>
-            <label for="point-ax"><span>位置 \(x_A\) <output data-ax for="point-ax"></output></span><input id="point-ax" type="range" min="-2" max="2" step=".1" value="-.9"></label>
-            <label for="point-ay"><span>位置 \(y_A\) <output data-ay for="point-ay"></output></span><input id="point-ay" type="range" min="-1.2" max="1.2" step=".1" value=".3"></label>
+            <label for="points-aq"><span>強度 \(q_A\) <output data-aq for="points-aq"></output></span><input id="points-aq" type="range" min="-2" max="2" step=".1" value="1"></label>
+            <label for="points-ax"><span>位置 \(x_A\) <output data-ax for="points-ax"></output></span><input id="points-ax" type="range" min="-2" max="2" step=".1" value="-.9"></label>
+            <label for="points-ay"><span>位置 \(y_A\) <output data-ay for="points-ay"></output></span><input id="points-ay" type="range" min="-1.2" max="1.2" step=".1" value=".3"></label>
           </div></fieldset>
           <fieldset class="point-controls"><legend>點源 B</legend><div class="controls">
-            <label for="point-bq"><span>強度 \(q_B\) <output data-bq for="point-bq"></output></span><input id="point-bq" type="range" min="-2" max="2" step=".1" value="-1"></label>
-            <label for="point-bx"><span>位置 \(x_B\) <output data-bx for="point-bx"></output></span><input id="point-bx" type="range" min="-2" max="2" step=".1" value=".9"></label>
-            <label for="point-by"><span>位置 \(y_B\) <output data-by for="point-by"></output></span><input id="point-by" type="range" min="-1.2" max="1.2" step=".1" value="-.3"></label>
+            <label for="points-bq"><span>強度 \(q_B\) <output data-bq for="points-bq"></output></span><input id="points-bq" type="range" min="-2" max="2" step=".1" value="-1"></label>
+            <label for="points-bx"><span>位置 \(x_B\) <output data-bx for="points-bx"></output></span><input id="points-bx" type="range" min="-2" max="2" step=".1" value=".9"></label>
+            <label for="points-by"><span>位置 \(y_B\) <output data-by for="points-by"></output></span><input id="points-by" type="range" min="-1.2" max="1.2" step=".1" value="-.3"></label>
           </div></fieldset>
           <figcaption><div class="math-block" data-formula></div><div data-probe></div></figcaption>
         </figure>
@@ -219,13 +219,15 @@
           \end{cases}
           \]
           <p>二維的積分恰好是 \(\frac{\varepsilon^2}{2}|\log\varepsilon|+\frac{\varepsilon^2}{4}\)，高維則是 \(\varepsilon^2/[2(n-2)]\)。因此兩者都有限。又因 \(f\) 的緊支撐，卷積對每個 \(x\) 都絕對收斂。</p>
-          <p>現在令 \(y\mapsto x-y\)。這個變數代換的 Jacobian 絕對值為 1，而且奇異點移到固定的 \(y=0\)。寫成 \(u(x)=\int_{\mathbb R^n}\Phi(y)f(x-y)\,dy\) 後，\(x\) 的變動只會碰到 \(f\)。差商變成</p>
+          <p>現在令 \(y\mapsto x-y\)。這個變數代換的 Jacobian 絕對值為 1，而且奇異點移到固定的 \(y=0\)。寫成 \(u(x)=\int_{\mathbb R^n}\Phi(y)f(x-y)\,dy\) 後，\(x\) 的變動只會碰到 \(f\)。對函數 \(v\)，記它沿 \(e_i\) 的差商為</p>
+          \[
+          D_{h,i}v(z)=\frac{v(z+he_i)-v(z)}{h}.
+          \]
+          <p>因此 \(u\) 的差商直接寫成</p>
           \[
           \begin{aligned}
-            \frac{u(x+he_i)-u(x)}{h}
-              &=\int_{\mathbb R^n}\Phi(y)Q_h(x,y)\,dy,\\
-            Q_h(x,y)
-              &=\frac{f(x+he_i-y)-f(x-y)}{h}.
+            D_{h,i}u(x)&=\int_{\mathbb R^n}\Phi(y)Q_h(x,y)\,dy,\\
+            Q_h(x,y)&=D_{h,i}f(x-y).
           \end{aligned}
           \]
           <p>固定一個 \(x_*\)，讓 \(x\) 在它附近、\(|h|\le1\)。可選一個固定的大球 \(B_R\)，讓 \(Q_h(x,\cdot)\) 和對應的導數在球外皆為零。微積分基本定理給 \(Q_h(x,y)=\int_0^1\partial_i f(x+she_i-y)\,ds\)。因此它一致有界於 \(\|\partial_i f\|_\infty\)，並以 \(\partial_i f\) 的一致連續性，一致收斂到 \(\partial_i f(x-y)\)。支配函數是 \(C|\Phi(y)|\mathbf1_{B_R}(y)\)，剛剛已證它可積分。</p>
