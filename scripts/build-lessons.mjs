@@ -10,7 +10,8 @@ const vendor = 'vendor/katex/';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
-  'mean-value': {'./model.js': 'src/lessons/mean-value/model.js'},
+  'mean-value': {'./model.js': 'src/lessons/mean-value/model.js', '../figures.js': 'src/lessons/figures.js'},
+  rigidity: {'./model.js': 'src/lessons/rigidity/model.js', '../figures.js': 'src/lessons/figures.js'},
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
@@ -68,7 +69,7 @@ async function buildChapter(chapter, context) {
     preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
     `<script type="module">${script}</script>`,
     `<!-- ${license.replace(/--/g, '–')} -->`,
-  ].join('\n')).replace(/@lesson:(river|laplace|mean-value)@/g, (_, dest) => preview ? `./${dest}.html` : `../${dest}/index.html`);
+  ].join('\n')).replace(/@lesson:(river|laplace|mean-value|rigidity)@/g, (_, dest) => preview ? `./${dest}.html` : `../${dest}/index.html`);
   const target = new URL(preview ? `preview/${chapter}.html` : `dist/${chapter}/index.html`, root);
   await mkdir(new URL('./', target), {recursive: true});
   await writeFile(target, page);

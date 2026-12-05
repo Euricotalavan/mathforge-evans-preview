@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從一圈溫度的震盪，推導調和函數的導數估計、解析性與 Harnack 不等式。">
+  <title>一個函數，究竟能藏多少秘密？｜MathForge</title>
+  <link rel="icon" href="data:,">
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到教材</a>
+  <header class="masthead">
+    <a class="brand" href="@lesson:mean-value@">MathForge</a>
+    <span>Laplace 方程 · 局部估計</span>
+    <a class="contents-link" href="#contents">本篇目錄</a>
+  </header>
+  <main id="lesson">
+    <article>
+      <header class="opening prose">
+        <p class="reference">Evans §2.2.3 · 定理 7–11</p>
+        <h1>一個函數，<br>究竟能藏多少秘密？</h1>
+        <p>兩位數學家各拿到一套儀器。第一位只能量房間裡的溫度，第二位還能量溫度的變化率，連第一百階導數都能讀出來。看起來，第二位知道得多得多。</p>
+        <p>但房間已達熱平衡，而且裡面沒有熱源。第一位光靠量到的溫度，究竟能對那些讀不到的導數知道多少？先把牆上的溫度調成一圈冷熱交錯的條紋。</p>
+      </header>
+
+      <section id="waves" aria-labelledby="waves-title">
+        <h2 class="prose" id="waves-title">牆上愈吵，房間裡還聽得到嗎？</h2>
+        <figure class="experiment" id="modes-lab" aria-labelledby="waves-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls rg-controls">
+            <label for="modes-m"><span>角向頻率 \(m\) <output data-m></output></span><input id="modes-m" type="range" min="1" max="24" value="5"></label>
+            <label for="modes-r"><span>觀察半徑 \(r\) <output data-r></output></span><input id="modes-r" type="range" min="0" max="1" step=".01" value=".65"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>把頻率拉高，牆上的振幅一直是 1。再看虛線圓上的角向曲線，它還在同樣的位置上下起伏，幅度卻小了很多。這個例子是 \(u_m(r,\theta)=r^m\cos(m\theta)\)，也就是 \((x+iy)^m\) 的實部，故在整個圓盤調和。離牆固定一段距離，\(r<1\)，每提高一階頻率，振幅就多乘一個 \(r\)。</p>
+          <p>我們現在知道這一族的內部震盪如何衰減。要對任意調和函數下結論，得換一個辦法。上一篇的平均值公式剛好派得上用場，因為調和函數的<strong>導數本身也調和</strong>。</p>
+        </div>
+      </section>
+
+      <section id="derivatives" aria-labelledby="derivatives-title">
+        <div class="prose">
+          <h2 id="derivatives-title">導數可以用球面上的函數值換回來</h2>
+          <h3>定理 7 · 導數估計</h3>
+          <p>設 \(u\) 在開集 \(U\subset\mathbb R^n\) 調和，\(\overline{B(x_0,r)}\subset U\)。對每個階數 \(k=|\alpha|\) 的多重指標 \(\alpha=(\alpha_1,\ldots,\alpha_n)\)，有</p>
+          \[
+          \begin{gathered}
+          |D^\alpha u(x_0)|\le C_k r^{-n-k}
+                    \|u\|_{L^1(B(x_0,r))},\\[2pt]
+          C_0=\frac1{\alpha(n)},\qquad
+          C_k=\frac{(2^{n+1}nk)^k}{\alpha(n)}\quad(k\ge1).
+          \end{gathered}
+          \]
+          <p>\(\alpha(n)=|B(0,1)|\) 是單位球的體積，多重指標 \(\alpha\) 則記錄每個座標方向各微分幾次。以下簡記 \(L=\|u\|_{L^1(B(x_0,r))}\)。在 \(k=0\)，球平均公式取絕對值就給 \(|u(x_0)|\le L/(\alpha(n)r^n)\)。</p>
+          <h3>一階 · 把微分移到球面</h3>
+          <p>由定理 6，\(u\) 可任意階微分。這使我們能交換偏導，得到 \(\Delta u_{x_i}=(\Delta u)_{x_i}=0\)。取半徑 \(s\) 的內球，以 \(u_{x_i}\) 用平均值公式，再對向量場 \(u e_i\) 用散度定理。若 \(\nu\) 是外單位法向量，就有</p>
+          \[
+          \begin{aligned}
+          |u_{x_i}(x_0)|
+            &=\left|\frac{\int_{\partial B(x_0,s)}u\nu_i\,dS}
+                            {\alpha(n)s^n}\right|\\
+            &\le \frac ns\sup_{\partial B(x_0,s)}|u|.
+          \end{aligned}
+          \]
+          <p>最後一步用了 \(|\nu_i|\le1\)，以及球面面積除以體積等於 \(n/s\)。先把圖上的階數留在 1，拖著橘點繞內球一圈。橘點走到哪裡，以它為中心的小球就跟到哪裡。</p>
+        </div>
+        <figure class="experiment" id="estimate-lab" aria-labelledby="derivatives-title">
+          <div data-drawing></div>
+          <div class="controls rg-controls">
+            <label for="estimate-k"><span>導數階數 \(k\) <output data-k></output></span><input id="estimate-k" type="range" min="1" max="12" value="1"></label>
+            <label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
+            <label class="rg-select">證明中的位置<select id="estimate-step"><option value="inclusion">球的包含關係</option><option value="surface">從導數到球面</option><option value="bound">整理估計常數</option></select></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>當 \(s=r/2\) 時，對任何 \(x\in\partial B(x_0,r/2)\)，若 \(y\in B(x,r/2)\)，則 \(|y-x_0|\le|y-x|+|x-x_0|<r\)。因此 \(B(x,r/2)\subset B(x_0,r)\)。在 \(x\) 用零階估計，再取球面的上確界，就得到</p>
+          \[
+          \begin{aligned}
+          |u_{x_i}(x_0)|
+            &\le \frac{2n}{r}\sup_{\partial B(x_0,r/2)}|u|\\
+            &\le \frac{2n}{r}\frac{2^n}{\alpha(n)r^n}L\\
+            &=\frac{2^{n+1}n}{\alpha(n)r^{n+1}}L.
+          \end{aligned}
+          \]
+          <p>\(2n\) 來自內球的面積與體積之比，\(2^n\) 則是半徑減半時的小球體積倒數帶來的倍數。到這裡，原本要量的導數，全換成了函數值的積分。</p>
+          <h3>高階 · 每次估計都得留出空間</h3>
+          <p>把圖上的階數拉到 \(k\ge2\)。這次選 \(s=r/k\)，在內球面上每個 \(x\) 都保留半徑 \((k-1)r/k\) 的球；兩段半徑相加恰為 \(r\)。這是選擇在哪些球上使用估計的幾何圖。</p>
+          <p>假設估計成立到 \(k-1\)。寫 \(\alpha=\beta+e_i\)，其中 \(|\beta|=k-1\)。令 \(A=2^{n+1}n\)。對調和函數 \(D^\beta u\) 先用一階球面估計，再在每個球面點 \(x\) 用歸納假設及小球的包含關係。</p>
+          \[
+          \begin{aligned}
+          |D^\alpha u(x_0)|
+            &\le \frac{nk}{r}\sup_{\partial B(x_0,r/k)}
+                           |D^\beta u|,\\
+          |D^\beta u(x)|
+            &\le
+            \frac{(A(k-1))^{k-1} L}
+                 {\alpha(n)((k-1)r/k)^{n+k-1}}.
+          \end{aligned}
+          \]
+          <p>把第二式代入第一式，將 \(k-1\) 的 \(k-1\) 次方約掉，得到</p>
+          \[
+          \begin{aligned}
+          |D^\alpha u(x_0)|
+            &\le \frac{(Ak)^k L}{\alpha(n)r^{n+k}}\,
+                \frac{1}{2^{n+1}}
+                \left(\frac{k}{k-1}\right)^n\\
+            &\le \frac{(Ak)^k L}{\alpha(n)r^{n+k}} .
+          \end{aligned}
+          \]
+          <p>因為 \(k/(k-1)\le2\)，額外因子不超過 \(1/2\)，所以原書的 \(C_k\) 足夠。歸納完成。也可以把估計寫成 \(C_k\alpha(n)r^{-k}\) 乘上球內的 \(|u|\) 平均。尺度縮到一半而平均不變時，容許的 \(k\) 階導數大小會放寬 \(2^k\) 倍。靠近牆面時，能拿來估計的球就可能小得多。</p>
+        </div>
+      </section>
+
+      <section id="liouville" aria-labelledby="liouville-title">
+        <div class="prose">
+          <h2 id="liouville-title">宇宙愈大，容許的溫差斜率愈小</h2>
+          <p>想像整個無限大的宇宙都在熱平衡，且所有溫度始終介於同一組上下界。這回球外沒有牆，想量多大一顆球都行。把半徑往右拉，看理論上容許的梯度怎麼變。</p>
+        </div>
+        <figure class="experiment" id="universe-lab" aria-labelledby="liouville-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls rg-controls"><label for="universe-r"><span>球半徑 \(r\)（對數刻度） <output data-r></output></span><input id="universe-r" type="range" min="0" max="8" step=".1" value="1"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <h3>定理 8 · Liouville 定理</h3>
+          <p>若 \(u\) 在整個 \(\mathbb R^n\) 調和且有界，則 \(u\) 是常數。任取 \(x_0\in\mathbb R^n\)，定理 7 對每個一階偏導都給同樣的上界。從分量改用歐幾里得範數，多出 \(\sqrt n\)。球內的 \(L^1\) 範數至多是體積乘上全域上界，於是</p>
+          \[
+          \begin{aligned}
+          |Du(x_0)|
+            &\le \frac{\sqrt n C_1}{r^{n+1}}
+                           \|u\|_{L^1(B(x_0,r))}\\
+            &\le \frac{\sqrt n C_1\alpha(n)}r
+                           \|u\|_\infty.
+          \end{aligned}
+          \]
+          <p>同一個 \(Du(x_0)\) 必須服從所有 \(r>0\) 的上界。令 \(r\to\infty\)，得到 \(Du(x_0)=0\)。對每個 \(x_0\) 都如此，因此 \(u\) 沿任何線段都不變，是常數。</p>
+          <p>拿 \(u(x)=x_1\) 測試兩個假設。它在全空間調和，卻無界；限制到單位球後，它有界且仍非恆定，這時球無法一路放大到無限。圖中一路下降的是<strong>理論上界</strong>，全空間有界調和函數的實際梯度已經是零。</p>
+        </div>
+      </section>
+
+      <section id="representation" aria-labelledby="representation-title">
+        <div class="prose">
+          <h2 id="representation-title">熱源固定後，還能把整個答案抬高</h2>
+          <p>有熱源時，溫度場可以彎曲。回想 <a href="@lesson:laplace@">基本解那一篇</a>，我們可以把各點的源項乘上基本解後累加，造出一個特解。現在把整條位勢一起抬高，源項和曲率都不動。Liouville 定理說，在全空間的有界解裡，這是唯一剩下的自由。</p>
+        </div>
+        <figure class="experiment" id="potential-lab" aria-labelledby="representation-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls rg-controls"><label for="potential-c"><span>加法常數 \(C\) <output data-c></output></span><input id="potential-c" type="range" min="-.8" max=".8" step=".02" value="0"></label></div>
+          <figcaption data-formula></figcaption>
+          <p class="rg-note">三維徑向模型，曲線沿半徑繪製。位勢以 4096 點複合中點法計算每段積分，顯示值的絕對誤差小於 0.003。</p>
+        </figure>
+        <div class="prose">
+          <p>圖上的固定源項 \(f(s)=8\exp(-1/(1-s^2))\)（\(0\le s<1\)），在 \(s\ge1\) 為零，其中 \(s=|x|\)。它在支撐邊界的各階導數都接到零。對三維徑向位勢，方程是 \(-(r^2v')'=r^2 f(r)\)。從原點積分一次，利用 \(r^2v'(r)\to0\)，再用 \(v(\infty)=0\) 積分第二次（或交換積分次序），就得到</p>
+          \[
+          \begin{aligned}
+          v(r)&=\frac1r\int_0^{\min(r,1)}s^2 f(s)\,ds\\
+              &\quad+\int_{\min(r,1)}^1 s f(s)\,ds .
+          \end{aligned}
+          \]
+          <p>在 \(r=0\)，第一項取連續極限 0。第一張圖的兩條位勢只差 \(C\)；第二張圖的綠線同時是 \(f\) 與 \(-\Delta(v+C)\)。</p>
+          <h3>定理 9 · 表示公式</h3>
+          <p>設 \(n\ge3\)，\(f\in C_c^2(\mathbb R^n)\)。任一滿足 \(-\Delta u=f\) 的全空間有界古典解，都有</p>
+          \[
+          u(x)=\int_{\mathbb R^n}\Phi(x-y)f(y)\,dy+C .
+          \]
+          <p>定理 1 給特解 \(\tilde u=\Phi*f\in C^2(\mathbb R^n)\)。為看出它有界，把積分分成 \(|x-y|<1\) 和其餘兩塊。第一塊的絕對值不超過 \(\|f\|_\infty\int_{|z|<1}|\Phi(z)|\,dz\)，由基本解的局部可積分性有限。第二塊不超過 \(\sup_{|z|\ge1}|\Phi(z)|\,\|f\|_1\)，因為 \(f\) 有緊支撐，而 \(n\ge3\) 時的 \(\Phi\) 在遠處衰減，所以也有限。兩個界都與 \(x\) 無關。若 \(\operatorname{supp} f\subset B(0,R)\)，當 \(|x|>2R\) 時還有 \(|x-y|\ge|x|/2\)，故 \(\tilde u(x)=O(|x|^{2-n})\)。</p>
+          <p>任一其他有界解與 \(\tilde u\) 相減，得到全空間有界調和函數。由定理 8，差值只能是常數。加任意常數也確實給有界解，所以表示式包含所有答案。</p>
+          <h3>原書 Remark · 二維的遠處是對數</h3>
+          <p>二維基本解 \(\Phi(x)=-(2\pi)^{-1}\log|x|\) 在無限遠不有界，因此卷積也<strong>可能</strong>無界。對緊支撐的 \(f\)，把 \(\log|x-y|\) 拆成 \(\log|x|+O(|x|^{-1})\)，後一項在支撐上一致成立。於是遠處的主項是 \(-(\int f)/(2\pi)\cdot\log|x|\)。總源量非零時，這個位勢無法用加常數變有界；若 \(\int f=0\)，對數項抵消，位勢反而在遠處趨零，在有限區域也因連續而有界。</p>
+        </div>
+      </section>
+
+      <section id="analytic" aria-labelledby="analytic-title">
+        <div class="prose">
+          <h2 id="analytic-title">知道每一階導數，還可能猜錯嗎？</h2>
+          <p>在原點看 \(e^t\)，每階導數都是 1，Taylor 級數確實重建它。再看平坦函數 \(h(t)=e^{-1/t^2}\)（\(t\ne0\)），並設 \(h(0)=0\)。它在原點的每階導數都是零，可是一離開原點就大於零。因為在 \(t\ne0\) 的任何階導數都可寫成 \(t^{-1}\) 的多項式乘上 \(e^{-1/t^2}\)，靠近 0 時連除以任何固定次方的 \(t\) 都趨零，所以可用差商逐階證出原點的導數為零。這是一個光滑函數的例子。</p>
+          <p>再看真正的調和函數 \(u(x,y)=e^x\cos y=\operatorname{Re}e^{x+iy}\)。取對角線 \(x=y=t\)，比較它和在原點截斷的多變數 Taylor 多項式。拉動階數，觀察探針上的實際誤差。</p>
+        </div>
+        <figure class="experiment" id="series-lab" aria-labelledby="analytic-title">
+          <div class="mv-pair" data-drawing></div>
+          <div class="controls rg-controls">
+            <label for="series-k"><span>保留到幾階 \(k\) <output data-k></output></span><input id="series-k" type="range" min="0" max="24" value="3"></label>
+            <label for="series-t"><span>對角線探針 \(t\) <output data-t></output></span><input id="series-t" type="range" min="-1.2" max="1.2" step=".02" value="1"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>右圖畫的是 \(e^t\cos t\) 和 \(P_k(t,t)=\operatorname{Re}\sum_{j=0}^k((1+i)t)^j/j!\)。圖下誤差由複指數尾項計算，避免直接相減兩個已捨入的近似值。這個特定函數的級數在全平面收斂；一般調和函數首先能保證的是每點附近的局部重建。</p>
+          <h3>定理 10 · 解析性</h3>
+          <p>若 \(u\) 在 \(U\) 調和，則 \(u\) 在 \(U\) 解析。固定 \(x_0\in U\)。如果 \(\partial U\ne\varnothing\)，取 \(r=\operatorname{dist}(x_0,\partial U)/4\)。在 \(U=\mathbb R^n\) 時，直接取任意有限的 \(r>0\)。定義</p>
+          \[
+          M=\frac{\|u\|_{L^1(B(x_0,2r))}}{\alpha(n)r^n},
+          \qquad A=2^{n+1}n .
+          \]
+          <p>閉球 \(\overline B(x_0,2r)\) 留在 \(U\) 裡，所以 \(M<\infty\)。每個 \(x\in B(x_0,r)\) 的球 \(B(x,r)\) 都包含在 \(B(x_0,2r)\)。用定理 7 可得到同時適用於所有這些 \(x\) 的估計</p>
+          \[
+          |D^\alpha u(x)|\le
+                    M\left(\frac Ar\right)^k k^k,\qquad k=|\alpha|\ge1 .
+          \]
+          <p>零階另用 \(C_0\) 給 \(|u(x)|\le M\)。當 \(k\ge1\)，由 \(\sum_{j=1}^k\log j\ge\int_1^k\log s\,ds\) 得 \(k^k\le e^k k!\)。此外，\(\alpha!=\alpha_1!\cdots\alpha_n!\)，由多項式定理</p>
+          \[
+          n^k=\sum_{|\gamma|=k}\frac{k!}{\gamma!}
+          \quad\Longrightarrow\quad
+          k!\le n^k\alpha!\quad(|\alpha|=k).
+          \]
+          <p>各項都是正的，所以只取其中一項就能得到右式。合起來變成階乘型的導數估計</p>
+          \[
+          |D^\alpha u(x)|\le M B^{|\alpha|}\alpha!,
+          \qquad B=\frac{2^{n+1}n^2e}{r}.
+          \]
+          <p>現在令 \(h=x-x_0\)，沿直線看單變數函數 \(g(t)=u(x_0+th)\)。鏈鎖律反覆微分，再以多項式定理整理各混合偏導，就有</p>
+          \[
+          \frac{g^{(k)}(t)}{k!}
+           =\sum_{|\alpha|=k}
+                  \frac{D^\alpha u(x_0+th)}{\alpha!}h^\alpha .
+          \]
+          <p>把 \(g\) 在 0 展開到 \(N-1\) 階，在 \(t=1\) 評值。單變數 Taylor 定理給某個 \(\tau\in(0,1)\)，使得</p>
+          \[
+          \begin{aligned}
+          u(x_0+h)&=\sum_{|\alpha|<N}
+                    \frac{D^\alpha u(x_0)}{\alpha!}h^\alpha+R_N,\\
+          R_N&=\sum_{|\alpha|=N}
+                   \frac{D^\alpha u(x_0+\tau h)}{\alpha!}h^\alpha .
+          \end{aligned}
+          \]
+          <p>因為 \(k!/\alpha!\ge1\)，上面的多項式定理也告訴我們：階數正好為 \(N\) 的多重指標至多 \(n^N\) 個。又 \(|h^\alpha|\le |h|^N\)。Evans 取的充分半徑是</p>
+          \[
+          |h|<\frac{r}{2^{n+2}n^3e}=\frac1{2nB}.
+          \]
+          <p>這保證整段 \(x_0+\tau h\) 都在導數估計的球內。每項餘項至多 \(M(B|h|)^N\)，所以</p>
+          \[
+          |R_N|\le M n^N(B|h|)^N\le \frac M{2^N}\longrightarrow0 .
+          \]
+          <p>同一個界也控制 Taylor 級數各階的絕對值總和，故級數絕對收斂，且和等於 \(u(x_0+h)\)。這對每個 \(x_0\) 成立，證明了實解析性。</p>
+        </div>
+        <figure class="experiment" id="remainder-lab" aria-label="Evans 的 Taylor 餘項理論上界">
+          <div data-drawing></div>
+          <div class="controls rg-controls"><label for="remainder-n"><span>首個省略階數 \(N\) <output data-n></output></span><input id="remainder-n" type="range" min="1" max="50" value="6"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose"><p>上圖畫的是理論比例 \(2^{-N}\)，和前面探針讀到的實際誤差不同。光滑性讓我們有資格展開到任意一階，階乘型的估計則讓這些展開真正收斂回函數。</p></div>
+      </section>
+
+      <section id="harnack" aria-labelledby="harnack-title">
+        <div class="prose">
+          <h2 id="harnack-title">同一個房間，兩處能差幾倍？</h2>
+          <p>現在只比較溫度本身。房間裡的溫度一直非負，兩個人在遠離牆壁的同一片連通區域內走動。若其中一個人讀到的溫度很低，另一個人會不會讀到它的一百萬倍？</p>
+        </div>
+        <figure class="experiment" id="ratio-lab" aria-labelledby="harnack-title">
+          <div data-drawing></div>
+          <div class="controls rg-controls">
+            <label for="ratio-a"><span>斜率 \(a\) <output data-a></output></span><input id="ratio-a" type="range" min="0" max=".99" step=".01" value=".7"></label>
+            <label for="ratio-rho"><span>觀察半徑 \(\rho\) <output data-rho></output></span><input id="ratio-rho" type="range" min=".1" max=".99" step=".01" value=".65"></label>
+            <label class="rg-select">調和模型<select id="ratio-mode"><option value="positive">正值線性場</option><option value="signed">變號線性場</option></select></label>
+          </div>
+          <dl class="readouts three"><div><dt>觀察區域上確界</dt><dd data-max></dd></div><div><dt>觀察區域下確界</dt><dd data-min></dd></div><div class="boat"><dt>兩者比值</dt><dd data-ratio></dd></div></dl>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>在 \(u_a(x,y)=1+ax\) 的模型裡，開圓盤 \(V=B(0,\rho)\) 的上、下確界是 \(1+a\rho\)、\(1-a\rho\)，也就是閉圓盤上真正取得的最大、最小值。把 \(a\) 和 \(\rho\) 都拉大，可看見比值為什麼會變大。它只是這個解析例子的比值。改成 \(u=x\)，觀察區域仍在原處，現在同時有正值與負值，任何正的 \(C\) 都無法讓 \(\sup_V u\le C\inf_V u\)。</p>
+          <h3>定理 11 · Harnack 不等式</h3>
+          <p>設 \(V\Subset U\) 為連通開集，亦即 \(\overline V\) 緊且包含在 \(U\) 內。存在只由區域決定的 \(C>0\)，使每個在 \(U\) 上非負的調和函數 \(u\) 都滿足</p>
+          \[
+          \sup_V u\le C\inf_V u .
+          \]
+          <p>固定環境 \(U\) 時，原書說 \(C\) 只依賴 \(V\)。證明中會用到 \(V\) 的形狀及它離 \(U\) 邊界的距離，與 \(u\) 無關。它控制的是相對大小，並非兩點的絕對差值。</p>
+          <p>令 \(\delta=\operatorname{dist}(\overline V,\partial U)>0\)，取 \(r=\delta/4\)；全空間則取任意一個固定有限的 \(r>0\)。下面的局部比較對 \(\overline V\) 上的點也成立。若 \(|x-y|\le r\)，由三角不等式，\(B(y,r)\subset B(x,2r)\Subset U\)。平均值公式加上非負性，讓我們可以丟掉大球中多出的區域。</p>
+          \[
+          \begin{aligned}
+          u(x)&=\frac1{\alpha(n)(2r)^n}\int_{B(x,2r)}u\\
+              &\ge\frac1{\alpha(n)(2r)^n}\int_{B(y,r)}u
+               =2^{-n}u(y).
+          \end{aligned}
+          \]
+          <p>交換 \(x,y\) 得 \(u(x)\le2^n u(y)\)。這一次的倍數 \(2^n\) 就是兩顆球的體積比。若兩人隔得很遠，讓比較沿著一串短距離的步驟傳過去。</p>
+        </div>
+        <figure class="experiment" id="chain-lab" aria-label="彎曲通道內的有限球鏈">
+          <div data-drawing></div>
+          <div class="controls rg-controls">
+            <label for="chain-a"><span>觀察點 A 沿通道的位置 <output data-a></output></span><input id="chain-a" type="range" min="0" max="100" value="12"></label>
+            <label for="chain-b"><span>觀察點 B 沿通道的位置 <output data-b></output></span><input id="chain-b" type="range" min="0" max="100" value="88"></label>
+            <label for="chain-gap"><span>通道離外部邊界的安全距離 <output data-gap></output></span><input id="chain-gap" type="range" min="24" max="68" value="48"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>沿圖中的彎曲通道移動兩個點。綠色覆蓋的是觀察區域，較淡的背景留出了到外部邊界的空間。相鄰節點不超過 \(r\)，開頭的兩個圈示意第一步的包含關係。圖上的累積倍數來自這條球鏈。</p>
+          <p>證明還要一個對<strong>所有點對都相同</strong>的鏈長上界。以 \(V\) 中的點為中心、半徑 \(r/2\) 的開球可蓋住 \(\overline V\)，因為 \(V\) 在 \(\overline V\) 稠密。由緊性取出有限覆蓋，共 \(J\) 顆球。把兩顆球在 \(V\) 內相交時連成一條邊。這張圖必連通：若能分成兩個互不相交的群組，兩群各自與 \(V\) 相交後的聯集會把 \(V\) 分成兩個互不相交、非空的相對開集。</p>
+          <p>任取 \(x,y\in V\)，先從 \(x\) 到蓋住它的球心，再走一條沒有重複球的路徑到蓋住 \(y\) 的球心，最後到 \(y\)。相鄰球心的距離小於 \(r\)，兩端的距離小於 \(r/2\)。全程至多 \(J+1\) 步，每步乘上至多 \(2^n\)。因此 \(u(x)\le 2^{n(J+1)}u(y)\)。先對 \(x\) 取上確界，再對 \(y\) 取下確界，即得結論。</p>
+          <p>這裡非負性讓大球積分能壓住小球積分，連通性保證覆蓋的球能接成鏈，緊包含同時保證球放得進 \(U\) 與覆蓋能取有限。若非負調和函數在 \(U\) 的一個內點取零，球平均和非負性會迫使它在附近整顆球都為零。零點集便在該連通分支內相對開且相對閉，故在整個分支恆為零。</p>
+        </div>
+      </section>
+
+      <section id="next" class="prose">
+        <h2>如果房間真的有牆，要怎麼算？</h2>
+        <p>一圈平均原來能管到所有階導數，也能管住無限空間裡的有界解。加上熱源，全空間位勢只留下一個常數的自由。回到有限的房間，平均還能限制兩點的相對大小。</p>
+        <p>可是，給定一間形狀複雜的房間、牆溫和內部熱源，我們還沒算出每個位置的溫度。下一篇從 §2.2.4 Green’s Function 開始。先為一個點源補上一個調和修正，讓它符合這間房的邊界，再把各點源的貢獻組合起來。基本解、Dirac measure 和卷積會在這裡重新派上用場。</p>
+      </section>
+    </article>
+    <footer id="contents" class="prose foot">
+      <nav aria-label="本篇目錄">
+        <h2>本篇目錄</h2>
+        <a href="#waves">高頻震盪</a><a href="#derivatives">導數估計</a><a href="#liouville">Liouville</a><a href="#representation">表示公式</a><a href="#analytic">解析性</a><a href="#harnack">Harnack</a>
+      </nav>
+      <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., 第 28–32 頁，定理 7–11 與二維基本解 Remark 撰寫。</p>
+      <a class="next-lesson" href="@lesson:mean-value@">回到〈知道一圈，就知道中心。〉</a>
+    </footer>
+  </main>
+</body>
+</html>

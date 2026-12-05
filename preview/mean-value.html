@@ -6,7 +6,7 @@
   <meta name="description" content="從一圈溫度計讀出中心，接著用平均值證明最大值原理、唯一性與光滑性。">
   <title>知道一圈，就知道中心。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eEnUTNRkkl19UI7szI9gnH0ijdVrQYZsaRcm7CaaVWc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UH9AKwSIYuKlVruzRScP7gwSffeZK9J++mmosAG71zI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -152,63 +152,10 @@ main #observers { margin-block-start: 1.15rem; }
 <script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
 import {roomValue, roomAverages, meanBalance, poissonCandidate, bump, smoothAbsolute, radialSmoothing} from 'data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIHJvb21WYWx1ZShjLCBhLCBiLCB4LCB5LCBoYXJtb25pYykgewogIHJldHVybiBjICsgKGhhcm1vbmljID8gYSAqIHggKyBiICogKHggKiB4IC0geSAqIHkpIDogYSAqICh4ICogeCArIHkgKiB5KSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiByb29tQXZlcmFnZXMoYywgYSwgciwgaGFybW9uaWMpIHsKICBjb25zdCBzaGlmdCA9IGhhcm1vbmljID8gMCA6IGEgKiByICogcjsKICByZXR1cm4ge2NlbnRlcjogYywgY2lyY2xlOiBjICsgc2hpZnQsIGRpc2s6IGMgKyBzaGlmdCAvIDJ9Owp9CgovLyB1ID0gMjAgKyAzeCArIDQoeMKy4oiSecKyKSArIHEoeMKyK3nCsikKZXhwb3J0IGZ1bmN0aW9uIG1lYW5CYWxhbmNlKHEsIHIpIHsKICByZXR1cm4gewogICAgbWVhbjogMjAgKyBxICogciAqIHIsCiAgICBkZXJpdmF0aXZlOiAyICogcSAqIHIsCiAgICBpbnRlZ3JhbDogNCAqIE1hdGguUEkgKiBxICogciAqIHIsCiAgICBub3JtYWw6IHRoZXRhID0+IDMgKiBNYXRoLmNvcyh0aGV0YSkgKyA4ICogciAqIE1hdGguY29zKDIgKiB0aGV0YSkgKyAyICogcSAqIHIsCiAgfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHBvaXNzb25DYW5kaWRhdGUoYSwgeCwgeSkgewogIGNvbnN0IGJ1bXAgPSAxIC0geCAqIHggLSB5ICogeTsKICBjb25zdCB1ID0gMjAgKyAzICogeCArIDIgKiBidW1wOwogIHJldHVybiB7dSwgdjogdSArIGEgKiBidW1wLCBkaWZmZXJlbmNlOiAtYSAqIGJ1bXAsIHJlc2lkdWFsOiA0ICogYX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBidW1wKHQpIHsKICByZXR1cm4gTWF0aC5hYnModCkgPCAxID8gTWF0aC5leHAoLTEgLyAoMSAtIHQgKiB0KSkgOiAwOwp9CgpleHBvcnQgY29uc3QgbWlkcG9pbnRDb3VudCA9IDgxOTI7CmNvbnN0IG1pZHBvaW50cyA9IEFycmF5LmZyb20oe2xlbmd0aDogbWlkcG9pbnRDb3VudH0sIChfLCBpKSA9PiAoaSArIC41KSAvIG1pZHBvaW50Q291bnQpOwpjb25zdCB3ZWlnaHRzID0gbWlkcG9pbnRzLm1hcChidW1wKTsKY29uc3Qgc3VtID0gd2VpZ2h0cy5yZWR1Y2UoKGFjYywgbmV4dCkgPT4gYWNjICsgbmV4dCwgMCk7CmNvbnN0IG1vbWVudDJEID0gd2VpZ2h0cy5yZWR1Y2UoKGFjYywgdywgaSkgPT4gYWNjICsgdyAqIG1pZHBvaW50c1tpXSAqKiAzLCAwKSAvCiAgd2VpZ2h0cy5yZWR1Y2UoKGFjYywgdywgaSkgPT4gYWNjICsgdyAqIG1pZHBvaW50c1tpXSwgMCk7CgpleHBvcnQgZnVuY3Rpb24gc21vb3RoQWJzb2x1dGUoeCwgZXBzaWxvbikgewogIGNvbnN0IGEgPSBNYXRoLmFicyh4KTsKICBpZiAoYSA+PSBlcHNpbG9uKSByZXR1cm4gYTsKICAvLyBDb21iaW5pbmcgdGhlIHR3byBzeW1tZXRyaWMgc2FtcGxlcyBnaXZlcyBtYXgofHh8LCBlcHNpbG9uKnQpLgogIHJldHVybiB3ZWlnaHRzLnJlZHVjZSgoYWNjLCB3LCBpKSA9PiBhY2MgKyB3ICogTWF0aC5tYXgoYSwgZXBzaWxvbiAqIG1pZHBvaW50c1tpXSksIDApIC8gc3VtOwp9CgpleHBvcnQgZnVuY3Rpb24gcmFkaWFsU21vb3RoaW5nKGVwc2lsb24pIHsKICByZXR1cm4ge2hhcm1vbmljOiAwLCBxdWFkcmF0aWM6IDQgKiBlcHNpbG9uICogZXBzaWxvbiAqIG1vbWVudDJEfTsKfQo=';
 
-const teal = '#006958', warm = '#a24c19', blue = '#285f9b', gray = '#7e9689', ink = '#172b28';
-const tau = 2 * Math.PI;
-const lin = (lo, hi, a, b) => x => a + (b - a) * (x - lo) / (hi - lo);
-const seq = (lo, hi, n) => Array.from({length: n + 1}, (_, i) => lo + (hi - lo) * i / n);
-const show = (value, digits = 2) => String(Number(value.toFixed(digits))).replace('-', '−');
+import {teal, warm, blue, gray, ink, tau, lin, seq, show, stroke, line, dot, text, title, path, svg, polar, dashed, arrow, plate as makePlate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICcjMDA2OTU4Jywgd2FybSA9ICcjYTI0YzE5JywgYmx1ZSA9ICcjMjg1ZjliJywgZ3JheSA9ICcjN2U5Njg5JywgaW5rID0gJyMxNzJiMjgnOwpjb25zdCB0YXUgPSAyICogTWF0aC5QSTsKY29uc3QgbGluID0gKGxvLCBoaSwgYSwgYikgPT4geCA9PiBhICsgKGIgLSBhKSAqICh4IC0gbG8pIC8gKGhpIC0gbG8pOwpjb25zdCBzZXEgPSAobG8sIGhpLCBuKSA9PiBBcnJheS5mcm9tKHtsZW5ndGg6IG4gKyAxfSwgKF8sIGkpID0+IGxvICsgKGhpIC0gbG8pICogaSAvIG4pOwpjb25zdCBzaG93ID0gKHZhbHVlLCBkaWdpdHMgPSAyKSA9PiBTdHJpbmcoTnVtYmVyKHZhbHVlLnRvRml4ZWQoZGlnaXRzKSkpLnJlcGxhY2UoJy0nLCAn4oiSJyk7CmNvbnN0IHN0cm9rZSA9IChjb2xvciwgd2lkdGggPSAxKSA9PiBgc3Ryb2tlPSIke2NvbG9yfSIgc3Ryb2tlLXdpZHRoPSIke3dpZHRofSJgOwpjb25zdCBsaW5lID0gKHgsIHksIGEsIGIsIGF0dHJzID0gJycpID0+IGA8bGluZSB4MT0iJHt4fSIgeTE9IiR7eX0iIHgyPSIke2F9IiB5Mj0iJHtifSIgJHthdHRyc30vPmA7CmNvbnN0IGRvdCA9ICh4LCB5LCByLCBhdHRycyA9ICcnKSA9PiBgPGNpcmNsZSBjeD0iJHt4fSIgY3k9IiR7eX0iIHI9IiR7cn0iICR7YXR0cnN9Lz5gOwpjb25zdCB0ZXh0ID0gKHgsIHksIHN0ciwgYXR0cnMgPSAnJykgPT4gYDx0ZXh0IGNsYXNzPSJtdi1sYWJlbCIgeD0iJHt4fSIgeT0iJHt5fSIgJHthdHRyc30+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHRpdGxlID0gKHgsIHN0cikgPT4gYDx0ZXh0IGNsYXNzPSJtdi1rZXkiIHg9IiR7eH0iIHk9IjI0Ij4ke3N0cn08L3RleHQ+YDsKY29uc3QgcGF0aCA9IChwb2ludHMsIGF0dHJzID0gJycpID0+IGA8cGF0aCBjbGFzcz0icGxvdC1saW5lIiBkPSIke3BvaW50cy5tYXAoKFt4LHldLCBpKSA9PiAoaSA/ICdMJyA6ICdNJykgKyB4LnRvRml4ZWQoMikgKyAnLCcgKyB5LnRvRml4ZWQoMikpLmpvaW4oJyAnKX0iICR7YXR0cnN9Lz5gOwpjb25zdCBzdmcgPSAodywgaCwgbmFtZSwgYXJ0KSA9PiBgPHN2ZyBjbGFzcz0iJHt3ID4gNDAwID8gJ212LXNpbmdsZScgOiAnJ30iIHZpZXdCb3g9IjAgMCAke3d9ICR7aH0iIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iJHtuYW1lfSI+JHthcnR9PC9zdmc+YDsKY29uc3QgcG9sYXIgPSAoY3gsIGN5LCByLCBhKSA9PiBbY3ggKyByICogTWF0aC5jb3MoYSksIGN5IC0gciAqIE1hdGguc2luKGEpXTsKY29uc3QgZGFzaGVkID0gKGNvbG9yID0gZ3JheSkgPT4gc3Ryb2tlKGNvbG9yLCAxLjQpICsgJyBzdHJva2UtZGFzaGFycmF5PSI1IDQiJzsKCmZ1bmN0aW9uIGFycm93KHN0YXJ0LCBlbmQsIGNvbG9yKSB7CiAgY29uc3QgW3gsIHldID0gZW5kOwogIGNvbnN0IGEgPSBNYXRoLmF0YW4yKHkgLSBzdGFydFsxXSwgeCAtIHN0YXJ0WzBdKTsKICBjb25zdCBiYWNrID0gWy0uNSwgLjVdLm1hcChkID0+IFt4IC0gNiAqIE1hdGguY29zKGEgKyBkKSwgeSAtIDYgKiBNYXRoLnNpbihhICsgZCldKTsKICByZXR1cm4gbGluZSguLi5zdGFydCwgLi4uZW5kLCBzdHJva2UoY29sb3IsIDEuOCkpICsgcGF0aChbYmFja1swXSwgZW5kLCBiYWNrWzFdXSwgc3Ryb2tlKGNvbG9yLCAxLjgpKTsKfQoKZnVuY3Rpb24gcGxhdGUoaWQsIHJlbmRlclNlZ21lbnRzKSB7CiAgY29uc3Qgcm9vdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy1sYWInKTsKICBjb25zdCBlbCA9IGtleSA9PiByb290LnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLScgKyBrZXkgKyAnXScpOwogIGNvbnN0IGNvbnRyb2wgPSBrZXkgPT4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQgKyAnLScgKyBrZXkpOwogIHJldHVybiB7CiAgICBlbCwgY29udHJvbCwgbnVtYmVyOiBrZXkgPT4gY29udHJvbChrZXkpLnZhbHVlQXNOdW1iZXIsCiAgICBkcmF3KC4uLmRpYWdyYW1zKSB7IGVsKCdkcmF3aW5nJykuaW5uZXJIVE1MID0gZGlhZ3JhbXMuam9pbignJyk7IH0sCiAgICB2YWx1ZXModmFsdWVzKSB7CiAgICAgIGZvciAoY29uc3QgW2tleSwgdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIGVsKGtleSkudGV4dENvbnRlbnQgPSB2YWx1ZTsKICAgIH0sCiAgICBtYXRoKC4uLnNlZ21lbnRzKSB7IHJlbmRlclNlZ21lbnRzKGVsKCdmb3JtdWxhJyksIC4uLnNlZ21lbnRzKTsgfSwKICAgIHdhdGNoKGRyYXcpIHsKICAgICAgZm9yIChjb25zdCBpbnB1dCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ2lucHV0LCBzZWxlY3QnKSkgaW5wdXQuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCBkcmF3KTsKICAgICAgZHJhdygpOwogICAgfSwKICB9Owp9CgovLyBUaGUgZ3JhcGhzIGluIHBhaXJlZCBwbGF0ZXMgc2hhcmUgYSBjb21wYWN0IGdlb21ldHJ5IGFuZCBzdGFjayBvbiBhIHBob25lLgpmdW5jdGlvbiBncmFwaCh7eERvbWFpbiwgeURvbWFpbiwgeHRpY2tzLCB5dGlja3MsIHdpZHRoID0gMzYwLCBoZWlnaHQgPSAyMzUsIGhlYWRpbmcsIGN1cnZlcywgbWFya3MgPSBbXSwgZXh0cmFzfSkgewogIGNvbnN0IGxlZnQgPSA0OCwgcmlnaHQgPSB3aWR0aCAtIDIxLCB0b3AgPSA0NSwgYm90dG9tID0gaGVpZ2h0IC0gMzA7CiAgY29uc3QgeCA9IGxpbiguLi54RG9tYWluLCBsZWZ0LCByaWdodCksIHkgPSBsaW4oLi4ueURvbWFpbiwgYm90dG9tLCB0b3ApOwogIGxldCBhcnQgPSB0aXRsZShsZWZ0LCBoZWFkaW5nKSArIGxpbmUobGVmdCwgdG9wLCBsZWZ0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKSArCiAgICBsaW5lKGxlZnQsIGJvdHRvbSwgcmlnaHQsIGJvdHRvbSwgJ2NsYXNzPSJheGlzIicpOwogIGZvciAoY29uc3QgdiBvZiB5dGlja3MpIGFydCArPSBsaW5lKGxlZnQsIHkodiksIHJpZ2h0LCB5KHYpLCAnY2xhc3M9ImdyaWQiJykgKyB0ZXh0KGxlZnQgLSA2LCB5KHYpICsgNCwgc2hvdyh2KSwgJ3RleHQtYW5jaG9yPSJlbmQiJyk7CiAgZm9yIChjb25zdCBbdiwgbGFiZWxdIG9mIHh0aWNrcykgYXJ0ICs9IGxpbmUoeCh2KSwgYm90dG9tLCB4KHYpLCBib3R0b20gKyA1LCAnY2xhc3M9ImF4aXMiJykgKwogICAgdGV4dCh4KHYpLCBib3R0b20gKyAyMSwgbGFiZWwsICd0ZXh0LWFuY2hvcj0ibWlkZGxlIicpOwogIGlmIChleHRyYXMpIGFydCArPSBleHRyYXMoeCwgeSwgdG9wLCBib3R0b20pOwogIGZvciAoY29uc3QgW2ZuLCBjb2xvciwgZ2hvc3RdIG9mIGN1cnZlcykgewogICAgYXJ0ICs9IHBhdGgoc2VxKC4uLnhEb21haW4sIDE1MCkubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSIjZmFmOWYzIiBzdHJva2Utd2lkdGg9IjEuNCJgKTsKICByZXR1cm4gc3ZnKHdpZHRoLCBoZWlnaHQsIGhlYWRpbmcsIGFydCk7Cn0KCmV4cG9ydCB7IHRlYWwsIHdhcm0sIGJsdWUsIGdyYXksIGluaywgdGF1LCBsaW4sIHNlcSwgc2hvdywgc3Ryb2tlLCBsaW5lLCBkb3QsIHRleHQsIHRpdGxlLCBwYXRoLCBzdmcsIHBvbGFyLCBkYXNoZWQsIGFycm93LCBwbGF0ZSwgZ3JhcGggfTsK';
+
+const plate = id => makePlate(id, renderSegments);
 const tnum = value => texNumber(value, 3);
-const stroke = (color, width = 1) => `stroke="${color}" stroke-width="${width}"`;
-const line = (x, y, a, b, attrs = '') => `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" ${attrs}/>`;
-const dot = (x, y, r, attrs = '') => `<circle cx="${x}" cy="${y}" r="${r}" ${attrs}/>`;
-const text = (x, y, str, attrs = '') => `<text class="mv-label" x="${x}" y="${y}" ${attrs}>${str}</text>`;
-const title = (x, str) => `<text class="mv-key" x="${x}" y="24">${str}</text>`;
-const path = (points, attrs = '') => `<path class="plot-line" d="${points.map(([x,y], i) => (i ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2)).join(' ')}" ${attrs}/>`;
-const svg = (w, h, name, art) => `<svg class="${w > 400 ? 'mv-single' : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}">${art}</svg>`;
-const polar = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
-const dashed = (color = gray) => stroke(color, 1.4) + ' stroke-dasharray="5 4"';
-
-function arrow(start, end, color) {
-  const [x, y] = end;
-  const a = Math.atan2(y - start[1], x - start[0]);
-  const back = [-.5, .5].map(d => [x - 6 * Math.cos(a + d), y - 6 * Math.sin(a + d)]);
-  return line(...start, ...end, stroke(color, 1.8)) + path([back[0], end, back[1]], stroke(color, 1.8));
-}
-
-function plate(id) {
-  const root = document.getElementById(id + '-lab');
-  const el = key => root.querySelector('[data-' + key + ']');
-  const control = key => document.getElementById(id + '-' + key);
-  return {
-    el, control, number: key => control(key).valueAsNumber,
-    draw(...diagrams) { el('drawing').innerHTML = diagrams.join(''); },
-    values(values) {
-      for (const [key, value] of Object.entries(values)) el(key).textContent = value;
-    },
-    math(...segments) { renderSegments(el('formula'), ...segments); },
-    watch(draw) {
-      for (const input of root.querySelectorAll('input, select')) input.addEventListener('input', draw);
-      draw();
-    },
-  };
-}
-
-// The graphs in paired plates share a compact geometry and stack on a phone.
-function graph({xDomain, yDomain, xticks, yticks, width = 360, height = 235, heading, curves, marks = [], extras}) {
-  const left = 48, right = width - 21, top = 45, bottom = height - 30;
-  const x = lin(...xDomain, left, right), y = lin(...yDomain, bottom, top);
-  let art = title(left, heading) + line(left, top, left, bottom, 'class="axis"') +
-    line(left, bottom, right, bottom, 'class="axis"');
-  for (const v of yticks) art += line(left, y(v), right, y(v), 'class="grid"') + text(left - 6, y(v) + 4, show(v), 'text-anchor="end"');
-  for (const [v, label] of xticks) art += line(x(v), bottom, x(v), bottom + 5, 'class="axis"') +
-    text(x(v), bottom + 21, label, 'text-anchor="middle"');
-  if (extras) art += extras(x, y, top, bottom);
-  for (const [fn, color, ghost] of curves) {
-    art += path(seq(...xDomain, 150).map(t => [x(t), y(fn(t))]), ghost ? dashed(color) : stroke(color, 2.6));
-  }
-  for (const [a, b, color] of marks) art += dot(x(a), y(b), 4.4, `fill="${color}" stroke="#faf9f3" stroke-width="1.4"`);
-  return svg(width, height, heading, art);
-}
 
 const heat = document.createElement('canvas');
 heat.width = heat.height = 136;
@@ -727,6 +674,7 @@ SOFTWARE.
       </nav>
       <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., 第 25–28 頁的定理 2–6 與附錄 §C.5 撰寫。互動模型是本篇的教學示例。</p>
       <a class="next-lesson" href="./laplace.html">回到〈一個被邊界操控的世界〉</a>
+      <a class="next-lesson" href="./rigidity.html">續讀〈一個函數，究竟能藏多少秘密？〉</a>
     </footer>
   </main>
 </body>
