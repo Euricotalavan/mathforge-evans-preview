@@ -14,6 +14,7 @@ const chapters = {
   rigidity: {'./model.js': 'src/lessons/rigidity/model.js', '../figures.js': 'src/lessons/figures.js'},
   'green-function': {'./model.js': 'src/lessons/green-function/model.js', '../figures.js': 'src/lessons/figures.js'},
   'energy-methods': {'./model.js': 'src/lessons/energy-methods/model.js', '../figures.js': 'src/lessons/figures.js'},
+  heat: {'./model.js': 'src/lessons/heat/model.js', '../figures.js': 'src/lessons/figures.js'},
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
@@ -49,7 +50,7 @@ function tagMath(page, katex, chapter) {
 
 async function buildChapter(chapter, context) {
   const dir = `src/lessons/${chapter}/`;
-  const {katex, css, license, engine, preview} = context;
+  const {katex, css, license, engine, theme, preview} = context;
   const [source, entry, extraCss] = await Promise.all([
     read(dir + 'index.html'), read(dir + chapter + '.js'),
     chapter === 'river' ? '' : read(dir + chapter + '.css'),
@@ -62,10 +63,11 @@ async function buildChapter(chapter, context) {
   }));
   const script = scriptText(urls.reduce((code, [specifier, url]) => code.replace(`'${specifier}'`, () => `'${url}'`), entry));
   const enginePolicy = preview ? "'self'" : `'${digest(engine)}'`;
-  const policy = `default-src 'none'; script-src ${enginePolicy} '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
+  const policy = `default-src 'none'; script-src ${enginePolicy} '${digest(theme)}' '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
   const {html, count} = tagMath(source, katex, chapter);
   const page = html.replace('<!-- lesson assets -->', () => [
     `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
+    `<script>${theme}</script>`,
     preview ? `<link rel="stylesheet" href="./katex.min.css">` : `<style>${context.katexCss}</style>`,
     `<style>${css}\n${extraCss}</style>`,
     preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
@@ -82,9 +84,10 @@ async function buildChapter(chapter, context) {
 }
 
 export async function buildLessons({only = Object.keys(chapters), preview = false} = {}) {
-  const [katexSource, vendorCss, license, css] = await Promise.all([
+  const [katexSource, vendorCss, license, css, controlsCss, themeSource] = await Promise.all([
     read(vendor + 'katex.min.js'), read(vendor + 'katex.min.css'),
     read(vendor + 'KATEX-LICENSE.txt'), read('src/lessons/lesson.css'),
+    read('src/lessons/theme-control.css'), read('src/lessons/theme.js'),
   ]);
   const module = {exports: {}};
   runInNewContext(katexSource, {module, exports: module.exports}, {filename: 'katex.min.js'});
@@ -95,7 +98,8 @@ export async function buildLessons({only = Object.keys(chapters), preview = fals
       (_, filename) => `url(../${vendor}${filename}) format("woff2")`);
     await writeFile(new URL('preview/katex.min.css', root), webFonts);
   }
-  const context = {katex: module.exports, css, license, engine: scriptText(katexSource), katexCss, katexSource, preview};
+  const context = {katex: module.exports, css: css + '\n' + controlsCss, license, engine: scriptText(katexSource),
+    theme: scriptText(themeSource), katexCss, katexSource, preview};
   await Promise.all(only.map(chapter => buildChapter(chapter, context)));
 }
 

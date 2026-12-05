@@ -1,4 +1,4 @@
-const teal = '#006958', warm = '#a24c19', blue = '#285f9b', gray = '#7e9689', ink = '#172b28';
+const teal = 'var(--boat)', warm = 'var(--shore)', blue = 'var(--figure-blue)', gray = 'var(--figure-gray)', ink = 'var(--ink)';
 const tau = 2 * Math.PI;
 const lin = (lo, hi, a, b) => x => a + (b - a) * (x - lo) / (hi - lo);
 const seq = (lo, hi, n) => Array.from({length: n + 1}, (_, i) => lo + (hi - lo) * i / n);
@@ -39,19 +39,20 @@ function plate(id, renderSegments) {
 }
 
 // The graphs in paired plates share a compact geometry and stack on a phone.
-function graph({xDomain, yDomain, xticks, yticks, width = 360, height = 235, heading, curves, marks = [], extras}) {
+function graph({xDomain, yDomain, xticks, yticks, width = 360, height = 235, heading, curves, marks = [], extras,
+  formatY = show, samples = seq(...xDomain, 150)}) {
   const left = 48, right = width - 21, top = 45, bottom = height - 30;
   const x = lin(...xDomain, left, right), y = lin(...yDomain, bottom, top);
   let art = title(left, heading) + line(left, top, left, bottom, 'class="axis"') +
     line(left, bottom, right, bottom, 'class="axis"');
-  for (const v of yticks) art += line(left, y(v), right, y(v), 'class="grid"') + text(left - 6, y(v) + 4, show(v), 'text-anchor="end"');
+  for (const v of yticks) art += line(left, y(v), right, y(v), 'class="grid"') + text(left - 6, y(v) + 4, formatY(v), 'text-anchor="end"');
   for (const [v, label] of xticks) art += line(x(v), bottom, x(v), bottom + 5, 'class="axis"') +
     text(x(v), bottom + 21, label, 'text-anchor="middle"');
   if (extras) art += extras(x, y, top, bottom);
   for (const [fn, color, ghost] of curves) {
-    art += path(seq(...xDomain, 150).map(t => [x(t), y(fn(t))]), ghost ? dashed(color) : stroke(color, 2.6));
+    art += path(samples.map(t => [x(t), y(fn(t))]), ghost ? dashed(color) : stroke(color, 2.6));
   }
-  for (const [a, b, color] of marks) art += dot(x(a), y(b), 4.4, `fill="${color}" stroke="#faf9f3" stroke-width="1.4"`);
+  for (const [a, b, color] of marks) art += dot(x(a), y(b), 4.4, `fill="${color}" stroke="var(--chart)" stroke-width="1.4"`);
   return svg(width, height, heading, art);
 }
 

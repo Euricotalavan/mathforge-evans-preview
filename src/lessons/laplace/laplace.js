@@ -99,8 +99,8 @@ function curvatureLab() {
     const A = a.valueAsNumber, B = b.valueAsNumber;
     const project = (x, y) => [290 + 111 * (x - y),
       158 + 38 * (x + y) - 19 * (A * x * x + B * y * y)];
-    const mesh = range(-1, 1, 10).map(s => curve(samples.map(t => project(s, t)), stroke('#7d9e90')) +
-      curve(samples.map(t => project(t, s)), stroke('#7d9e90'))).join('');
+    const mesh = range(-1, 1, 10).map(s => curve(samples.map(t => project(s, t)), stroke('var(--track)')) +
+      curve(samples.map(t => project(t, s)), stroke('var(--track)'))).join('');
     const east = project(1, 0), west = project(0, 1);
     view.draw(325, '二次曲面的等角線框。綠線是 x 方向剖面，橘線是 y 方向剖面。', `
       ${mesh}
@@ -289,7 +289,7 @@ function surgeryLab() {
     }).join('');
     view.draw(265, '淺綠是球外區域，淺藍是挖除的小球。球外區域的外法向量指向洞內。', `
       <rect x="50" y="14" width="480" height="238" rx="4" fill="${tealFill}"/>
-      ${circle(...center, R, `fill="#dfe8f5" ${stroke(ochre, 3)}`)}
+      ${circle(...center, R, `fill="var(--fill-blue)" ${stroke(ochre, 3)}`)}
       ${arrows}
       ${dot(...center, ink, 4)}
       ${text(72, 48, '球外')}

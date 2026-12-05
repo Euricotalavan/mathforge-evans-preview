@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>熱可以瞬間傳遍宇宙嗎？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.3–2.3.1 · Heat Equation</p>
+      <h1>熱可以瞬間傳遍宇宙嗎？</h1>
+      <p>想像一根長得望不到盡頭的冰冷金屬棒。你在其中一點短暫加熱。靠得近的地方先出現明顯溫升，這很合理。那麼，一光年外的溫度計要等多久，才會讀到第一點變化？</p>
+      <p>經典熱方程的答案很奇怪。只要過了任何正的時間，溫升就已經大於零，小到難以想像也一樣。要看懂這件事，先從一根看得見兩端的金屬棒開始。</p>
+    </header>
+
+    <section id="equilibrium">
+      <div class="prose"><h2>把平衡之前的時間放回來</h2><p>棒的兩端維持在 0 和 1。中間多出來的那團熱會怎麼變？按播放，留意曲線和綠色虛線的距離。</p></div>
+      <figure class="experiment" id="rod-lab">
+        <div data-drawing></div>
+        <div class="heat-key"><span>冷 · 0</span><i></i><span>熱 · 1.45</span></div>
+        <div class="controls heat-controls">
+          <label><span>經過時間 <output data-t></output></span><input id="rod-t" type="range" min="0" max=".65" step=".005" value="0"></label>
+          <label><span>初始熱團幅度 <output data-a></output></span><input id="rod-a" type="range" min="0" max=".85" step=".01" value=".72"></label>
+          <div class="heat-playback"><button type="button" data-play>播放</button><button type="button" data-reset>重播</button></div>
+        </div>
+        <figcaption><span data-formula></span>。這是有限棒的解析例子。虛線是平衡溫度，色帶使用固定溫標。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在<a href="@lesson:laplace@#equilibrium">前篇的熱平衡</a>裡，溫度已經不隨時間改變。現在從 \(u(x,0)=x+a\sin(\pi x)\) 出發，色帶和曲線用的是同一個解 \(u(x,t)=x+ae^{-\pi^2 t}\sin(\pi x)\)。正弦項的時間導數和空間二階導數都等於 \(-\pi^2ae^{-\pi^2 t}\sin(\pi x)\)。它逐漸衰減，留下二階導數為零的 \(u(x)=x\)。</p>
+        <p>把視野縮到棒裡的一小段，或房間裡的一小塊光滑區域 \(V\)。假設 \(u\) 是熱量密度，\(F\) 是熱通量密度，\(\nu\) 是這小塊區域的外法向量。熱量變少的速率，等於流出去的速率。若還有體積熱源 \(q\)，則</p>
+        \[\begin{aligned}
+        \frac{d}{dt}\int_V u\,dx
+        &=-\int_{\partial V}F\cdot\nu\,dS+\int_V q\,dx\\
+        &=\int_V(-\operatorname{div}F+q)\,dx .
+        \end{aligned}\]
+        <p>因為 \(V\) 可以任選，局部規則是 \(u_t=-\operatorname{div}F+q\)。按照 Fourier 熱傳導定律，熱沿降溫最快的方向流。在均質材料中，寫作 \(F=-\kappa Du\)，其中 \(\kappa>0\) 表示擴散有多快。定比熱與固定密度下，熱量密度和溫度成正比，因此同一推導也適用於溫度，只要用相應單位表示熱源。得到 \(u_t-\kappa\Delta u=q\)。</p>
+        <p>把時間改成 \(\tau=\kappa t\)，令 \(v(x,\tau)=u(x,\tau/\kappa)\)，就有 \(v_\tau-\Delta v=q(x,\tau/\kappa)/\kappa\)。以下用 Evans 的單位，把擴散係數取為 1。這個方程也描述濃度擴散，並出現在布朗運動的機率密度裡。</p>
+      </div>
+    </section>
+
+    <section id="scaling">
+      <div class="prose"><h2>距離乘兩倍，時間乘四倍</h2><p>把第二條棒的空間刻度拉長。左圖走一小段時間，看看為了到達同樣的相對形狀，右圖的鐘必須走多久。把放大倍率從 2 拉到 10 再試一次。</p></div>
+      <figure class="experiment" id="scale-lab">
+        <div class="heat-pair" data-drawing></div>
+        <div class="controls heat-controls">
+          <label><span>左圖時鐘 <output data-t></output></span><input id="scale-t" type="range" min="0" max="2" step=".01" value=".4"></label>
+          <label><span>距離倍率 <output data-lambda></output></span><input id="scale-lambda" type="range" min="1" max="10" step=".25" value="2"></label>
+          <div class="heat-playback"><button type="button" data-play>播放</button><button type="button" data-reset>重播</button></div>
+        </div>
+        <figcaption><span data-formula></span>。兩圖各有自己的空間刻度。橘色記號標出一個標準差的位置，曲線會繼續延伸。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>如果 \(u(x,t)\) 解齊次熱方程，對 \(\lambda\ne0\) 設 \(v(x,t)=u(\lambda x,\lambda^2t)\)，鏈鎖律給出</p>
+        \[\begin{aligned}
+        v_t(x,t)&=\lambda^2 u_t(\lambda x,\lambda^2t),\\
+        v_{x_i x_i}(x,t)&=\lambda^2 u_{x_i x_i}(\lambda x,\lambda^2t).
+        \end{aligned}\]
+        <p>兩項一起乘 \(\lambda^2\)，所以 \(v_t-\Delta v=0\) 在對應的時空區域成立。上圖用的是放大空間的逆變換 \(U(X/\lambda,T/\lambda^2)\)。拉大 \(\lambda\) 倍時，為讓新舊剖面在對應位置相合，時間必須拉大 \(\lambda^2\) 倍。</p>
+        <p>因此 \(|x|^2/t\) 在這種縮放下保持不變，等價地，可用 \(x/\sqrt t\) 衡量「相對於現在擴散的尺度，離中心多遠」。\(\sqrt t\) 是典型距離，遠超出這段距離的變化仍可能存在。這個刻度會幫我們找出一個點熱源的形狀。</p>
+      </div>
+    </section>
+
+    <section id="kernel">
+      <div class="prose"><h2>一個點，怎麼長成一座鐘形山？</h2><p>把經過時間拉長，曲線會變寬，中心也會降低。切到三維看看。同一半徑上的點雖然有相同的高度，稍微外移的一圈，卻可以裝下更多體積。</p></div>
+      <figure class="experiment" id="kernel-lab">
+        <div class="heat-pair" data-drawing></div>
+        <div class="controls heat-controls">
+          <label><span>經過時間（對數） <output data-t></output></span><input id="kernel-t" type="range" min="-2" max=".5" step=".01" value="-.65"></label>
+          <label>空間維度<select id="kernel-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+          <label><span>觀察球半徑 <output data-r></output></span><input id="kernel-r" type="range" min=".1" max="6" step=".025" value="1.3"></label>
+        </div>
+        <figcaption><span data-formula></span>。左圖虛線是較早的 \(t/2\)，和橘線共用縱軸。右圖把每個半徑的球殼面積乘進去，陰影就是目前觀察半徑內的質量。曲線在繪圖範圍以外仍延伸。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>如果把時間縮回去，可以用同一個剖面描述整段過程嗎？Evans 尋找滿足 \(u(x,t)=\lambda^\alpha u(\lambda^\beta x,\lambda t)\) 的特殊解，對所有 \(\lambda>0\) 成立。令 \(\lambda=t^{-1}\)，並設 \(v(y)=u(y,1)\)，便得到</p>
+        \[u(x,t)=t^{-\alpha}v(y),\qquad y=t^{-\beta}x.\]
+        <p>空間微分穿過 \(v\) 時會帶出 \(t^{-\beta}\)。時間微分除了作用在前面的 \(t^{-\alpha}\)，也會移動 \(y\)。逐項算得</p>
+        \[\begin{aligned}
+        u_t&=-t^{-\alpha-1}(\alpha v+\beta y\cdot Dv),\\
+        \Delta_xu&=t^{-\alpha-2\beta}\Delta_y v .
+        \end{aligned}\]
+        <p>選 \(\beta=1/2\) 讓兩邊的時間因子相同，方程只剩 \(\alpha v+\tfrac12y\cdot Dv+\Delta v=0\)。若 \(v\) 可積且帶有非零總質量，代換 \(x=\sqrt t\,y\) 後，總量帶著因子 \(t^{n/2-\alpha}\)。要讓總量固定，就取 \(\alpha=n/2\)。</p>
+        <p>沒有哪個方向應該比較特別，於是試 \(v(y)=w(r)\)，\(r=|y|\)。由<a href="@lesson:laplace@#radial">徑向 Laplacian</a>，對 \(r>0\)，</p>
+        \[0=w''+\frac{n-1}{r}w'+\frac r2 w'+\frac n2 w.\]
+        <p>乘上 \(r^{n-1}\)，前兩項合成 \((r^{n-1}w')'\)，後兩項合成 \(\tfrac12(r^nw)'\)。積分一次得到 \(r^{n-1}w'+\tfrac12r^nw=A\)。為了找局部集中的脈衝，要求 \(r^{n-1}w'\) 和 \(r^nw\) 都在無窮遠趨近零，因此 \(A=0\)。餘下的一階式 \(w'=-(r/2)w\) 可以積分，用 \(e^{r^2/4}\) 乘上左右便知 \(e^{r^2/4}w\) 是常數。這就是 Gaussian 出現的理由。</p>
+        <p>把得到的 \(w(r)=Be^{-r^2/4}\) 代回去，並用下面的引理選 \(B=(4\pi)^{-n/2}\)。這給出熱方程的基本解，也稱熱核（heat kernel）。</p>
+        \[\Phi(x,t)=
+          \begin{cases}
+          (4\pi t)^{-n/2}e^{-|x|^2/(4t)},&t>0,\\
+          0,&t<0.
+          \end{cases}\]
+        <p>Evans 對正、負時間分別定義。在 \(t=0,\ x\ne0\) 可光滑補成零，因為固定遠離 \(x=0\) 時，指數衰減壓過每個 \(t^{-1}\) 的冪次。奇異點在 \((0,0)\)，初始質量的意義會在稍後說明。原書也在 §4.3.1 給了另一種推導。</p>
+        <h3>Lemma · 熱核積分為 1</h3>
+        <p>先算 \(I=\int_{\mathbb R}e^{-z^2}\,dz\)。把同樣的積分乘上自己，由 Tonelli 定理及平面極座標，</p>
+        \[\begin{aligned}
+        I^2&=\int_{\mathbb R^2}e^{-(z_1^2+z_2^2)}\,dz\\
+           &=2\pi\int_0^\infty r e^{-r^2}\,dr=\pi .
+        \end{aligned}\]
+        <p>所以 \(I=\sqrt\pi\)。對熱核作 \(x=2\sqrt t\,z\) 的代換，把各座標的積分拆開，就得到每個 \(t>0\) 都有</p>
+        \[\begin{aligned}
+          \int_{\mathbb R^n}\Phi(x,t)\,dx
+          &=\pi^{-n/2}\int_{\mathbb R^n} e^{-|z|^2}\,dz\\
+          &=\pi^{-n/2}\prod_{i=1}^n\int_{\mathbb R}e^{-z_i^2}\,dz_i=1 .
+        \end{aligned}\]
+        <p>看圖時可以用另一種方式記帳。令 \(\sigma_{n-1}\) 為單位球面面積，半徑 \(R\) 內的質量為 \(\sigma_{n-1}\int_0^R r^{n-1}\Phi(r,t)\,dr\)。一維也要把正負兩側算進去，此時 \(\sigma_0=2\)。右圖讀數由這個徑向積分計算。提高時間，固定球裡可以變少，全空間加起來仍是一份。<a href="@lesson:laplace@#flux">Laplace 基本解</a>以單位總通量定標，這次用的是單位總質量。</p>
+      </div>
+    </section>
+
+    <section id="far">
+      <div class="prose"><h2>去宇宙另一端讀溫度計</h2><p>把溫度計往遠處拖。線性圖很快就貼到橫軸，改看對數，溫度仍然有一個讀數。把儀器調得再靈敏一點，看看能不能讀到它。</p></div>
+      <figure class="experiment" id="far-lab">
+        <div data-drawing></div>
+        <div class="controls heat-controls">
+          <label><span>經過時間（對數） <output data-t></output></span><input id="far-t" type="range" min="-8" max="1" step=".05" value="-1"></label>
+          <label><span>溫度計距離（對數） <output data-r></output></span><input id="far-r" type="range" min="-2" max="10" step=".05" value="1"></label>
+          <label><span>最低可測值的指數 <output data-p></output></span><input id="far-p" type="range" min="1" max="1000" step="1" value="30"></label>
+          <label>縱軸尺度<select id="far-mode"><option value="log">對數（相對峰值）</option><option value="linear">線性（相對峰值）</option></select></label>
+        </div>
+        <figcaption><span data-formula></span><span class="heat-status" data-result></span>。模型以一維與擴散係數為 1 的尺度計算。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>每個有限位置、每個正時間，\(\log\Phi\) 都是有限的。這一行公式可以在浮點數容納不了 \(\Phi\) 本身時繼續使用。</p>
+        \[\log\Phi(x,t)=-\frac n2\log(4\pi t)-\frac{|x|^2}{4t}.\]
+        <p>指數化後必定嚴格大於零。線性圖貼近橫軸，可能只是圖的解析度不夠；直接用浮點數算，也可能下溢成零。儀器的偵測下限是第三件事。它決定多小的變化能被量到，並不改寫方程給出的值。</p>
+        <p>這就是經典 Fourier 擴散模型的「無限傳播速度」。假如把它一路外推到光年的距離，模型仍給出非零的尾巴；這不表示真實世界能靠熱傳導超光速傳訊。熱方程是宏觀的擴散近似，沒有描述微觀傳熱的有限傳遞時間。Evans 接下來會在 §2.4.3 對比波動方程的有限傳播速度。</p>
+      </div>
+    </section>
+
+    <section id="convolution">
+      <div class="prose"><h2>現在把整條棒都交給點熱源</h2><p>點熱源會變成一座 Gaussian 山。一開始整片溫度分布都不一樣時，就把每小段看成一個較小的熱源。移動初值上的取樣點，看看那一小段會如何分散到兩側。</p></div>
+      <figure class="experiment" id="mix-lab">
+        <div class="heat-pair" data-drawing></div>
+        <div class="controls heat-controls">
+          <label>初始分布<select id="mix-type"><option value="single">單峰 Gaussian</option><option value="double">雙峰 Gaussian</option><option value="box">方形脈衝</option><option value="wave">高頻起伏</option></select></label>
+          <label><span>初值參數 <output data-param></output></span><input id="mix-param" type="range" min=".35" max="2" step=".05" value=".8"></label>
+          <label><span>經過時間（對數） <output data-t></output></span><input id="mix-t" type="range" min="-2.2" max=".35" step=".01" value="-.65"></label>
+          <label><span>源點取樣位置 <output data-y></output></span><input id="mix-y" type="range" min="-4" max="4" step=".05" value=".65"></label>
+        </div>
+        <figcaption><span data-formula></span>。橘線在左圖是初值，右圖是一小段 \(g(y)\Delta y\) 的貢獻。各小段一起積分，才得到左圖的綠線。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>在 \(y\) 位置那一小段，初始熱量約為 \(g(y)\,\Delta y\)，時間 \(t\) 後對 \(x\) 的貢獻約為 \(\Phi(x-y,t)g(y)\,\Delta y\)。連續地把每個位置加起來，就跟<a href="@lesson:laplace@#superposition">之前組裝 Poisson 位勢</a>一樣，得到卷積</p>
+        \[u(x,t)=\int_{\mathbb R^n}\Phi(x-y,t)g(y)\,dy.\]
+        <p>圖中 Gaussian 用配方算卷積，質量不變、方差從 \(\sigma^2\) 增到 \(\sigma^2+2t\)。高頻例子的 \(g(x)=0.8+0.55\cos(kx)\) 經過時間 \(t\)，振幅恰好乘 \(e^{-k^2t}\)。這可由 Gaussian 的 Fourier 積分算出，也可直接代入方程和初值檢查。方形脈衝則由兩端間的 Gaussian 積分求值，使用不完全 Gamma 函數計算；在跳點的正時間極限是兩側平均，因此它是超出下列連續初值假設的教學例子。</p>
+        <p>如果 \(g\ge0\)、連續有界，而且某處嚴格為正，該點附近一整小塊都會貢獻正值。卷積裡的核又處處為正，故任意 \(t>0\) 時，所有 \(x\) 都有 \(u(x,t)>0\)。換成會變號的 \(g\)，則正、負貢獻可能抵消。</p>
+      </div>
+    </section>
+
+    <section id="initial">
+      <div class="prose"><h2>把時間縮回零</h2><p>卷積是加權平均，怎麼最後會變回你指定的那一點？試著同時縮小時間和橘色近區域。要讓兩份誤差都小，近區域得夠窄，還得留得住幾乎所有權重。</p></div>
+      <figure class="experiment" id="initial-lab">
+        <div class="heat-pair" data-drawing></div>
+        <div class="controls heat-controls">
+          <label><span>經過時間（對數） <output data-t></output></span><input id="initial-t" type="range" min="-5" max="0" step=".025" value="-1.25"></label>
+          <label><span>近區域半徑 <output data-d></output></span><input id="initial-d" type="range" min=".025" max="2.5" step=".025" value=".8"></label>
+        </div>
+        <figcaption><span data-formula></span>。固定中心 \(x_0=0\) 與 \(g(y)=e^{-y^2}\)，淡色帶是近區域，帶外的權重由整條實線的 Gaussian 尾端計算。</figcaption>
+      </figure>
+      <div class="prose">
+        <h3>Theorem 1 · 全空間初值問題</h3>
+        <p>設 \(g\in C(\mathbb R^n)\cap L^\infty(\mathbb R^n)\)，對 \(t>0\) 以上述卷積定義 \(u\)。則 \(u\in C^\infty(\mathbb R^n\times(0,\infty))\)，且 \(u_t-\Delta u=0\)。對每個 \(x_0\in\mathbb R^n\)，從 \(t>0\) 令 \((x,t)\to(x_0,0)\)，有 \(u(x,t)\to g(x_0)\)。</p>
+        <p>積分絕對收斂，因為引理給出 \(\int\Phi=1\)，所以 \(|u|\le\|g\|_\infty\)。在正時間的任一緊時空區域，\(t\) 有正下界與有限上界，\(x\) 也有界。核的任一階導數都由有限個多項式乘 Gaussian 的項組成，大小由 \(C(1+|y|^m)e^{-c|y|^2}\) 統一控制，其中 \(c>0\) 可依該區域選取。乘上有界的 \(g\) 後仍可積，故可用控制收斂把差商移入積分，反覆微分得到 \(C^\infty\)。簡記 \(L=\partial_t-\Delta_x\)，則</p>
+        \[Lu=\int_{\mathbb R^n}(L\Phi)(x-y,t)g(y)\,dy=0,\]
+        <p>其中最後一步用了熱核本身滿足 \(L\Phi=0\)。</p>
+        <p>核對初值時，固定 \(x_0\) 與 \(\eta>0\)。由連續性選 \(\delta>0\)，使 \(|y-x_0|<\delta\) 時 \(|g(y)-g(x_0)|<\eta\)。用總質量 1 將 \(g(x_0)\) 也放進卷積，再對絕對差積分。近區域那份 \(I\) 不超過 \(\eta\int\Phi=\eta\)。遠區域那份 \(J\) 裡，若 \(|x-x_0|<\delta/2\)，有 \(|x-y|\ge |y-x_0|/2\)。因此代換 \(z=(y-x_0)/\sqrt t\) 後，</p>
+        \[\begin{aligned}
+        J&\le \frac{C}{t^{n/2}}\int_{|y-x_0|\ge\delta}
+            e^{-\frac{|y-x_0|^2}{16t}}\,dy\\
+         &=C\int_{|z|\ge\delta/\sqrt t}e^{-|z|^2/16}\,dz
+          \longrightarrow0 .
+        \end{aligned}\]
+        <p>先固定 \(\delta\) 讓時間歸零，再讓 \(\eta\) 變小，就得到所求的時空聯合極限。這裡的 \(\delta\) 隨中心點選取。若另外假設 \(g\) 一致連續，才可以用同一個連續模數在整個空間取得一致收斂。</p>
+        <p><a href="@lesson:mean-value@#mollify">標準 mollifier</a>用縮小的緊支撐收攏權重，<a href="@lesson:green-function@#half-poisson">半空間 Poisson 核</a>用離牆高度，熱核則用 \(\sqrt t\)。三者都有「總權重為一、遠處的權重趨近零」的近似單位元機制。對任意有界連續測試函數 \(g\)，特別令 \(x_0=0\) 可得 \(\int\Phi(y,t)g(y)\,dy\to g(0)\)。因此常把基本解的初值寫成 \(\delta_0\)，意思是測試函數讀到一份集中於原點的質量。</p>
+      </div>
+    </section>
+
+    <section id="duhamel">
+      <div class="prose"><h2>同一個現在，裝得下許多個過去</h2><p>在時間軸上放兩次熱脈衝。把第一次向左挪，到了現在它已經攤得更開；把第二次移到觀察時刻以後，那份熱還沒發生。若每一刻都有小脈衝，我們可以沿時間把已經發生的份量加起來。</p></div>
+      <figure class="experiment" id="source-lab">
+        <div class="heat-pair" data-drawing></div>
+        <div class="controls heat-controls">
+          <label>熱源形式<select id="source-mode"><option value="pulses">兩次瞬間脈衝</option><option value="steady">持續放熱</option></select></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="source-t" type="range" min="0" max="4" step=".025" value="2.2"></label>
+          <div class="heat-playback"><button type="button" data-play>播放</button><button type="button" data-reset>重播</button></div>
+          <label data-pulse-control><span>第一次放熱 <output data-a></output></span><input id="source-a" type="range" min="0" max="4" step=".05" value=".45"></label>
+          <label data-pulse-control><span>第一次熱量 <output data-qa></output></span><input id="source-qa" type="range" min="0" max="2" step=".05" value="1.25"></label>
+          <label data-pulse-control><span>第二次放熱 <output data-b></output></span><input id="source-b" type="range" min="0" max="4" step=".05" value="1.8"></label>
+          <label data-pulse-control><span>第二次熱量 <output data-qb></output></span><input id="source-qb" type="range" min="0" max="2" step=".05" value="1"></label>
+          <label data-steady-control hidden><span>每單位時間的熱量 <output data-q></output></span><input id="source-q" type="range" min="0" max="3" step=".05" value="1.6"></label>
+        </div>
+        <figcaption><span data-formula></span><span class="heat-status" data-age></span></figcaption>
+      </figure>
+      <div class="prose">
+        <p>圖中的脈衝是以一維 Gaussian 分布瞬間加入熱量的教學例子，分別從 \(x=-1.5\) 和 \(x=1.5\) 出發。持續模式用 \(f(x,s)=q\Phi(x,a)\)，\(a=0.12\)。Gaussian 卷積把兩個核的時間相加，所以年齡 \(h\) 的貢獻密度是 \(q\Phi(x,a+h)\)。圖上用一個原始函數精確累加。</p>
+        \[\begin{aligned}
+        A(\rho,x)&=2\rho\Phi(x,\rho)\\
+           &\quad-\frac{|x|}{2}\operatorname{erfc}\!\left(\frac{|x|}{2\sqrt\rho}\right),\\
+        \partial_\rho A(\rho,x)&=\Phi(x,\rho).
+        \end{aligned}\]
+        <p>因而 \(u(x,t)=q[A(a+t,x)-A(a,x)]\)，全空間累積熱量為 \(qt\)。其中 \(\operatorname{erfc}(z)=(2/\sqrt\pi)\int_z^\infty e^{-r^2}\,dr\)，讀數以徑向 Gaussian 積分計算它。時間脈衝與無緊支撐的 Gaussian 源項是額外例子；持續模型的積分與所需微分可由 Gaussian 衰減直接驗證。</p>
+        <p>正式地，想解 \(u_t-\Delta u=f\) 且 \(u(\cdot,0)=0\)。對每個過去時刻 \(s\)，先把 \(f(\cdot,s)\) 當成一個從 \(s\) 開始的齊次初值，讓它擴散 \(t-s\) 的時間。Theorem 1 告訴我們那份溫度為 \(\int\Phi(x-y,t-s)f(y,s)\,dy\)。最後對所有 \(0\le s<t\) 加總，這就是 Duhamel 原理。</p>
+        \[u(x,t)=\int_0^t\int_{\mathbb R^n}\Phi(x-y,t-s)f(y,s)\,dy\,ds.\]
+        <h3>Theorem 2 · 非齊次初值問題</h3>
+        <p>依原書，假設 \(f\in C^2_1(\mathbb R^n\times[0,\infty))\) 且對空間變數有緊支撐。\(C^2_1\) 指函數、至二階的空間導數和一階時間導數連續。上式定義的 \(u\) 屬 \(C^2_1(\mathbb R^n\times(0,\infty))\)，滿足 \(u_t-\Delta u=f\)，且當 \((x,t)\to(x_0,0)\)、\(t>0\) 時 \(u(x,t)\to0\)，對每個 \(x_0\) 成立。</p>
+        <p>當 \(s\uparrow t\) 時，核的年齡趨近零，不能把核的時間導數直接塞進原式。先把積分變數換成年齡 \(h=t-s\) 與空間位移 \(z=x-y\)。令</p>
+        \[\begin{aligned}
+        F(x,t,h)&=\int_{\mathbb R^n}\Phi(z,h)f(x-z,t-h)\,dz,\\
+        u(x,t)&=\int_0^t F(x,t,h)\,dh .
+        \end{aligned}\]
+        <p>在任一有限時間區間 \([0,T]\)，由空間緊支撐與連續性，\(f\) 和這裡用到的導數都有一致界。核的質量是 1，故 \(F\) 與移到 \(f\) 上的差商都有可對 \(h\) 積分的界。先對 \(h>0\) 用控制收斂通過空間積分，再通過時間積分。空間一、二階導數由 \(\int_0^t\int\Phi(z,h)D_x^j f(x-z,t-h)\,dz\,dh\) 給出。時間差商還多出上端 \(h=t>0\) 的一小段，由該處的連續性得</p>
+        \[\begin{aligned}
+        u_t(x,t)&=\int_0^t\int_{\mathbb R^n}
+              \Phi(z,h)f_t(x-z,t-h)\,dz\,dh\\
+              &\quad+K,\\
+        K&=\int_{\mathbb R^n}\Phi(z,t)f(x-z,0)\,dz .
+        \end{aligned}\]
+        <p>對 \(h>0\)，這些內積分在 \(x,t\) 上連續。靠近 \(h=0\) 的區段則由「長度乘一致界」控制，長度可任意縮小；同樣把上端的變動區段估掉，即得 \(u,D_xu,D_x^2u,u_t\) 的連續性。</p>
+        <p>固定 \(x,t\)，簡寫 \(f_h(z)=f(x-z,t-h)\)。注意 \(f_t=-\partial_h f_h\)，且 \(\Delta_x f(x-z,t-h)=\Delta_z f_h(z)\)。切開 \(0<\varepsilon<t\) 的兩段，</p>
+        \[E(h)=\int_{\mathbb R^n}\Phi(z,h)(-\partial_h-\Delta_z)f_h(z)\,dz.\]
+        \[u_t-\Delta u=I_\varepsilon+J_\varepsilon+K,\]
+        <p>其中 \(I_\varepsilon=\int_\varepsilon^t E(h)\,dh\)，\(J_\varepsilon=\int_0^\varepsilon E(h)\,dh\)。</p>
+        <p>因為核的空間積分為 1，\(|J_\varepsilon|\le\varepsilon(\|f_t\|_\infty+\|\Delta f\|_\infty)\)，這些界取在 \([0,T]\)。在 \(I_\varepsilon\) 裡，時間分部積分把 \(-\partial_h\) 移到 \(\Phi\) 上，空間分部積分兩次把 \(-\Delta_z\) 移過去。空間邊界項由緊支撐消失，得到</p>
+        \[\begin{aligned}
+        I_\varepsilon={}&F(x,t,\varepsilon)-F(x,t,t)\\
+           &+\int_\varepsilon^t\int_{\mathbb R^n}
+             (L\Phi)(z,h)f_h(z)\,dz\,dh ,
+        \end{aligned}\]
+        <p>這裡 \(L=\partial_h-\Delta_z\) 作用在核的年齡和位移上，雙重積分為零，\(F(x,t,t)=K\) 抵消。剩下的 \(F(x,t,\varepsilon)\) 正是原時間變數裡最後一瞬的貢獻。把 \(f(x-z,t-\varepsilon)\) 換成 \(f(x-z,t)\)，誤差至多 \(\varepsilon\|f_t\|_\infty\)。再用 Theorem 1 的初值恢復，得到 \(F(x,t,\varepsilon)\to f(x,t)\)。因此 \(u_t-\Delta u=f\)。最後 \(\|u(\cdot,t)\|_\infty\le t\sup_{0\le s\le t}\|f(\cdot,s)\|_\infty\to0\)，完成零初值的驗證。</p>
+        <p>非零初值 \(g\) 和非零源項 \(f\) 同時出現時，在兩定理的假設下由線性疊加得到</p>
+        \[\begin{aligned}
+        u(x,t)={}&\int_{\mathbb R^n}\Phi(x-y,t)g(y)\,dy\\
+                 &+\int_0^t\int_{\mathbb R^n}\Phi(x-y,t-s)f(y,s)\,dy\,ds .
+        \end{aligned}\]
+        <p>這建立了一個解。何種空間成長條件下能保證唯一性，會在後續正式處理。Duhamel 原理也適用於其他線性方程。<a href="@lesson:river@#source">Transport 的源項</a>沿著特徵線累積，熱方程則先讓每一份源項向空間擴散、再累積到現在。Evans 也在 §2.4.2 把同一原理用到波動方程。</p>
+      </div>
+    </section>
+
+    <section class="prose" id="next">
+      <p class="reference">下篇 · Evans §2.3.2 Mean-value Formula</p>
+      <h2>如果時間也有形狀呢？</h2>
+      <p>熱核把不同的距離和不同的過去放在同一份帳裡。回想調和函數，我們只用一個球面的平均就讀到球心。在熱方程裡，現在可以接收過去的資訊，過去卻不能讀取未來。若還能取平均，該對什麼形狀取平均？下一篇從 heat ball 開始。</p>
+    </section>
+    <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線">
+      <a href="#equilibrium">熱平衡的過程</a><a href="#scaling">拋物尺度</a><a href="#kernel">基本解與引理</a><a href="#far">遠方溫度計</a><a href="#convolution">卷積</a><a href="#initial">初值恢復</a><a href="#duhamel">Duhamel 原理</a>
+    </nav><p><a href="@lesson:energy-methods@">上一篇 · 能量法</a></p>
+    <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 42–49，§2.3.1 的 Lemma、Theorems 1–2 與附註。互動模型為教學補充。</p></footer>
+  </main>
+</body>
+</html>

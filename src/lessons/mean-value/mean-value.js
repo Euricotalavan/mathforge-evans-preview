@@ -43,10 +43,10 @@ function room() {
     const roomDiagram = svg(360, 235, answer.hidden ? '封閉圓房間和圓周溫度計' : '圓盤熱圖、中心、取樣圓周與溫度計', `
       <defs><clipPath id="mv-disc"><circle cx="180" cy="124" r="92"/></clipPath></defs>
       ${title(18, answer.hidden ? '先從牆上讀數' : '室內溫度分布')}
-      ${dot(180, 124, 92, 'fill="#e2eee5" stroke="#7e9689" stroke-width="2"')}
+      ${dot(180, 124, 92, 'fill="var(--fill-green)" stroke="var(--figure-gray)" stroke-width="2"')}
       ${raster}
       ${dot(180, 124, 92 * r, 'fill="none" ' + dashed(teal))}
-      ${angles.map(theta => dot(...polar(180, 124, 92 * r, theta), 5.3, `fill="${warm}" stroke="#fff8e5" stroke-width="1.5"`)).join('')}
+      ${angles.map(theta => dot(...polar(180, 124, 92 * r, theta), 5.3, `fill="${warm}" stroke="var(--paper)" stroke-width="1.5"`)).join('')}
       ${revealCenter}
     `);
     const yMin = Math.min(0, c - Math.abs(a) - Math.abs(b));
@@ -84,7 +84,7 @@ function balance() {
       return arrow(polar(cx, cy, R, a), polar(cx, cy, R + 9 + Math.abs(speed) * .8, a), color);
     }).join('');
     p.draw(svg(360,235,'圓周上的外法向量。顏色表示法向導數正負，箭頭均朝外。', title(18,'外法向取樣') +
-      dot(cx,cy,R,`fill="${q > 0 ? '#f2d8bc' : q < 0 ? '#d9e5f4' : '#dcebe0'}" ${stroke(teal,2)}`) +
+      dot(cx,cy,R,`fill="${q > 0 ? 'var(--fill-warm)' : q < 0 ? 'var(--fill-blue)' : 'var(--fill-green)'}" ${stroke(teal,2)}`) +
       arrows + dot(cx,cy,3,`fill="${ink}"`)),
       graph({xDomain:[0,1],yDomain:[13,27],xticks:[[0,'0'],[.5,'0.5'],[1,'1']],
         yticks:[14,20,26],heading:'球面平均 M 隨半徑的變化',
@@ -123,7 +123,7 @@ function shape() {
 function spread() {
   const p = plate('spread');
   const body = 'M 216 89 C 195 47 171 36 135 36 C 84 36 52 79 52 128 C 52 177 84 215 135 215 C 170 215 201 199 216 165 L 364 165 C 379 199 410 215 445 215 C 496 215 528 177 528 128 C 528 79 496 36 445 36 C 409 36 385 47 364 89 Z';
-  const active = '#b6d7c2', idle = '#e4eee6';
+  const active = 'var(--fill-green-deep)', idle = 'var(--fill-green)';
   const steps = ['起點','小球','開與閉','連通分支'];
   p.watch(() => {
     const step = p.number('step'), joined = p.control('domain').value === 'connected';
@@ -131,7 +131,7 @@ function spread() {
     const domains = joined
       ? `<path d="${body}" fill="${step === 3 ? active : idle}" ${stroke(gray,2)}/>`
       : dot(135,126,90,`fill="${step === 3 ? active : idle}" ${stroke(gray,2)}`) +
-        dot(445,126,90,`fill="#dce7f3" ${stroke(gray,2)}`);
+        dot(445,126,90,`fill="var(--fill-blue)" ${stroke(gray,2)}`);
     const proof = step === 1 ? dot(135,126,42,`fill="${active}" ${dashed(teal)}`) :
       step === 2 ? centers.map(x=>dot(x,126,32,`fill="${active}" fill-opacity=".46" ${dashed(teal)}`)).join('') : '';
     p.draw(svg(580,243,'最高值集合的邏輯示意。分開的區域不接收左邊的推論。', title(18,'依序成立的推論') +
@@ -169,7 +169,7 @@ function mollify() {
   const p = plate('mollify');
   p.watch(() => {
     const e = p.number('eps');
-    const support = (x,y,top,bottom) => `<rect x="${x(-e)}" y="${top}" width="${x(e)-x(-e)}" height="${bottom-top}" fill="#dfebdf"/>` +
+    const support = (x,y,top,bottom) => `<rect x="${x(-e)}" y="${top}" width="${x(e)-x(-e)}" height="${bottom-top}" fill="var(--fill-green)"/>` +
       line(x(-e),top,x(-e),bottom,dashed(gray)) + line(x(e),top,x(e),bottom,dashed(gray));
     p.draw(
       graph({xDomain:[-1.25,1.25],yDomain:[0,1.3],xticks:realTicks,yticks:[0,.5,1],
@@ -190,8 +190,8 @@ function fixed() {
     const rings = [.22,.44,.65,.83,1].map(f => dot(cx,cy,R*f,`fill="none" ${stroke(teal,1.1)} opacity="${.22 + .75*bump(f)/bump(0)}"`)).join('');
     const result = radialSmoothing(e);
     p.draw(svg(360,235,'單位圓盤內固定探針與同心取樣圓。各圈核權重取決於半徑。',title(18,'同心球面的權重') +
-      dot(177,119,85,'fill="#f8faf1" stroke="#7e9689" stroke-width="2"') +
-      dot(cx,cy,R,'fill="#e4eee4"') + rings + dot(cx,cy,R,'fill="none" ' + dashed(teal)) +
+      dot(177,119,85,'fill="var(--fill-open)" stroke="var(--figure-gray)" stroke-width="2"') +
+      dot(cx,cy,R,'fill="var(--fill-green)"') + rings + dot(cx,cy,R,'fill="none" ' + dashed(teal)) +
       dot(cx,cy,4,`fill="${ink}"`) + text(177,224,'核整個留在單位圓盤內','text-anchor="middle"')),
       graph({xDomain:[0,.7],yDomain:[-.15,2.15],xticks:[[0,'0'],[.35,'0.35'],[.7,'0.7']],yticks:[0,1,2],
         heading:'各圈平均減去探針原值',curves:[[()=>0,teal],[r=>4*r*r,warm]],marks:[[e,0,teal],[e,4*e*e,warm]],

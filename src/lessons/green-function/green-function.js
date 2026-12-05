@@ -8,7 +8,7 @@ const lab = id => plate(id, renderSegments);
 const fill = color => 'fill="' + color + '"';
 const ring = (x, y, r, color) => dot(x, y, r, fill('none') + ' ' + stroke(color, 1.6));
 const pin = (p, color, label, dx = 9, dy = -10) =>
-  dot(...p, 6, fill(color) + ' stroke="#faf9f3" stroke-width="1.5"') + text(p[0] + dx, p[1] + dy, label, fill(ink));
+  dot(...p, 6, fill(color) + ' stroke="var(--paper)" stroke-width="1.5"') + text(p[0] + dx, p[1] + dy, label, fill(ink));
 const deg = a => Math.round((a * 360 / tau + 360) % 360);
 const radians = d => d * tau / 360;
 const format = x => texNumber(Math.abs(x) < 1e-12 ? 0 : x, 5);
@@ -127,10 +127,10 @@ function wallTrace(source, mark) {
     const sep = distance(x, y);
     const radius = box.radius * Math.min(.22, sep / 3, (1 - Math.max(Math.hypot(...x), Math.hypot(...y))) / 2);
     let art = title(22, '從同一塊區域挖出兩個小洞') +
-      dot(box.cx, box.cy, box.radius, fill('#d6e9df') + ' ' + stroke(ink, 1.5));
+      dot(box.cx, box.cy, box.radius, fill('var(--water)') + ' ' + stroke(ink, 1.5));
     if (radius > 1) {
       for (const [p, color] of [[a, warm], [b, blue]]) {
-        art += dot(...p, radius, fill('#faf9f3') + ' ' + stroke(color, 1.3));
+        art += dot(...p, radius, fill('var(--paper)') + ' ' + stroke(color, 1.3));
         for (const theta of [.65, 2.9, 4.6]) art += arrow(polar(...p, radius + 9, theta), polar(...p, Math.max(radius - 5, 1), theta), color);
       }
     }

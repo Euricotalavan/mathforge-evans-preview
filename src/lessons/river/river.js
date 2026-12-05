@@ -49,8 +49,8 @@ function yGrid(y, values, name) {
 function vessel(x, y, b = 1) {
   const direction = b < 0 ? -1 : 1;
   return `<g transform="translate(${x},${y}) scale(${direction},1)">
-    <path d="M-17 6 Q-6 13 14 8M-12 12Q-2 16 8 13" fill="none" stroke="#faf9f3" stroke-width="2" stroke-linecap="round"/>
-    <path d="M-15 -5 Q3 -12 18 0 Q6 11 -15 5Z" fill="#faf9f3" stroke="${ink.boat}" stroke-width="2"/>
+    <path d="M-17 6 Q-6 13 14 8M-12 12Q-2 16 8 13" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-15 -5 Q3 -12 18 0 Q6 11 -15 5Z" fill="var(--paper)" stroke="${ink.boat}" stroke-width="2"/>
     <path d="M-8 -4l1 8m7 -9l1 8m-6 9l10 -21" stroke="${ink.boat}" stroke-width="1.7" stroke-linecap="round"/>
   </g>`;
 }
@@ -80,7 +80,7 @@ function observers() {
     const curve = path(gridX.map(position => [x(position), y(u(position))]));
     const dockX = x(dock);
     const boatX = x(boat);
-    const stops = gridX.map((position, i) => `<stop offset="${i / (gridX.length - 1)}" stop-color="#007864" stop-opacity="${u(position)}"/>`).join('');
+    const stops = gridX.map((position, i) => `<stop offset="${i / (gridX.length - 1)}" stop-color="var(--dye)" stop-opacity="${u(position)}"/>`).join('');
     const flow = b === 0 ? '靜水' : b > 0 ? '水往右流 →' : '← 水往左流';
     view.drawing.innerHTML = svg(315, '上方是河面和兩位觀察者，下方曲線顯示相同位置的濃度。', `
       <defs>
@@ -90,10 +90,10 @@ function observers() {
       ${label(34, 23, '河面')}${label(549, 23, flow, 'class="label" text-anchor="end"')}
       <g clip-path="url(#river-bank)">
         <rect x="34" y="30" width="515" height="87" fill="var(--water)"/>
-        <path d="M42 52q14 -4 31 0m39 3q11 -4 24 0m72 -5q16 -3 28 0m62 54q14 -4 28 0m87 -48q15 -3 27 0m47 45q16 -4 31 0M46 99q12 -3 23 0m69 2q20 -4 36 0m83 -47q12 -3 23 0m87 2q10 -2 20 0" fill="none" stroke="#fbfcf6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M42 52q14 -4 31 0m39 3q11 -4 24 0m72 -5q16 -3 28 0m62 54q14 -4 28 0m87 -48q15 -3 27 0m47 45q16 -4 31 0M46 99q12 -3 23 0m69 2q20 -4 36 0m83 -47q12 -3 23 0m87 2q10 -2 20 0" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"/>
         <rect x="34" y="63" width="515" height="36" fill="url(#observer-dye)"/>
       </g>
-      <path d="M${dockX - 6} 32v38h12V32Z" fill="#f4d4b5" stroke="${ink.shore}" stroke-width="1.8"/>
+      <path d="M${dockX - 6} 32v38h12V32Z" fill="var(--fill-warm)" stroke="${ink.shore}" stroke-width="1.8"/>
       <path d="M${dockX - 5} 40h10m-10 8h10m-10 8h10m-10 8h10" stroke="${ink.shore}" stroke-width="1"/>
       ${vessel(boatX, 96, b)}
       ${yGrid(y, [0, 0.5, 1], '濃度 u')}

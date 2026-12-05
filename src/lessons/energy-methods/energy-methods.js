@@ -21,7 +21,7 @@ function rodPlot(heading, yDomain, yticks, curves, extras) {
       rodPlot('斜率 w′', [-3.25, 3.25], [-3, 0, 3], [[x => perturbationSlope(a, x), blue]]),
       rodPlot('斜率平方 (w′)²', [0, 10.2], [0, 4, 8], [[square, teal]],
         (x, y) => path([[x(0), y(0)], ...seq(0, 1, 100).map(t => [x(t), y(square(t))]), [x(1), y(0)]],
-          'style="fill:#b8dbce"')),
+          'style="fill:var(--fill-green-deep)"')),
     );
     f.values({a: show(a)});
     f.math([String.raw`\int_0^1 |w'|^2\,dx=\frac{\pi^2 a^2}{2}\approx ${texNumber(squaredSlopeIntegral(a), 5)}`]);

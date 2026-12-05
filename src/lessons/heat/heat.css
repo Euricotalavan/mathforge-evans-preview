@@ -1,0 +1,24 @@
+.heat-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1rem; align-items: center; }
+.heat-pair > svg { min-width: 0; }
+.experiment > [data-drawing] > svg { max-width: 40rem; margin-inline: auto; }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.heat-controls { padding-top: .45rem; }
+.heat-controls label { flex-basis: 9.5rem; }
+.heat-controls label[hidden] { display: none; }
+.heat-controls select { display: block; width: 100%; min-height: 2rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--ink); background: var(--paper); font: inherit; }
+.heat-playback { display: flex; gap: .4rem; flex-wrap: wrap; }
+.heat-playback button:last-child { background: transparent; border-color: var(--track); color: var(--boat); }
+.heat-key { display: flex; justify-content: center; align-items: center; gap: .6rem; color: var(--muted); font-size: .85rem; }
+.heat-key i { width: min(40%, 11rem); height: .48rem; background: linear-gradient(90deg, #235697, #f3dca3 52%, #b54e29); }
+.heat-status { display: block; margin-block-start: .35rem; }
+.heat-rail { cursor: ew-resize; touch-action: pan-y; }
+.heat-rail:active { cursor: grabbing; }
+#equilibrium { margin-block-start: 1.4rem; }
+@media (max-width: 560px) {
+  .heat-pair { grid-template-columns: 1fr; }
+  .heat-pair > svg { max-width: 24rem; margin-inline: auto; }
+  .heat-controls label { flex-basis: 7.5rem; }
+  .mv-single .mv-label { font-size: 18px; }
+  .mv-single .mv-key { font-size: 20px; }
+}

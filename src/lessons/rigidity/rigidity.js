@@ -4,7 +4,7 @@ import {modeAmplitude, modeValue, estimateGeometry, universeBound, sourceDensity
 
 const lab = id => plate(id, renderSegments);
 const tex = v => texNumber(v, 4);
-const at = (x, y, color, r = 4.5) => dot(x,y,r,`fill="${color}" stroke="#faf9f3" stroke-width="1.5"`);
+const at = (x, y, color, r = 4.5) => dot(x,y,r,`fill="${color}" stroke="var(--chart)" stroke-width="1.5"`);
 const xTicks = [[-1,'−1'],[0,'0'],[1,'1']];
 const angularTicks = [[0,'0'],[Math.PI,'π'],[tau,'2π']];
 const radiusTicks = [[0,'0'],[1,'1'],[2,'2'],[3,'3']];
@@ -61,8 +61,8 @@ function estimates() {
     const params = estimateGeometry(k), {inner, shifted, surfaceFactor2D, constant2D} = params;
     const [px,py] = polar(cx,cy,R*inner,angle*Math.PI/180);
     const focused = stage === 'surface' ? teal : warm;
-    const main = dot(cx,cy,R,'fill="#e3eee4" ' + stroke(gray,2)) +
-      dot(px,py,R*shifted,'fill="#edb58c" fill-opacity=".24" ' + dashed(warm)) +
+    const main = dot(cx,cy,R,'fill="var(--fill-green)" ' + stroke(gray,2)) +
+      dot(px,py,R*shifted,'fill="var(--shore)" fill-opacity=".24" ' + dashed(warm)) +
       dot(cx,cy,R*inner,'fill="none" ' + stroke(teal,stage==='surface'?4:2.2)) +
       line(cx,cy,px,py,dashed(gray)) + at(cx,cy,ink,4) + at(px,py,focused,6);
     const labels = title(316,'二維截面示意') + text(316,76,'外球半徑 r') +
@@ -105,7 +105,7 @@ function universe() {
     const bound = universeBound(x);
     p.values({r:'10^' + show(x)});
     p.draw(svg(360,235,'圓的尺寸依半徑的對數放大，圖中沒有溫度場',title(18,'放大取樣球') +
-      dot(180,126,R,'fill="#dcebe1" ' + stroke(teal,2)) + at(180,126,ink,3) +
+      dot(180,126,R,'fill="var(--fill-green)" ' + stroke(teal,2)) + at(180,126,ink,3) +
       text(180,230,'示意半徑使用對數尺度','text-anchor="middle"')),
       graph({xDomain:[0,8],yDomain:[-7,2],xticks:[[0,'0'],[4,'4'],[8,'8']],yticks:[-6,-3,0],
         heading:'梯度上界的對數',curves:[[t=>Math.log10(universeBound(t)),teal]],
@@ -187,10 +187,10 @@ function chains() {
     const a = p.number('a'), b = p.number('b'), gap = p.number('gap');
     const {r,steps,points} = channelChain(a/100,b/100,gap);
     const centers = seq(0,1,150).map(channelPoint);
-    const cover = path(centers,stroke('#edf1e7',2*(gap+16))) +
-      path(centers,stroke('#c9e3d0',32));
-    const first = steps ? dot(...points[0],2*r,'fill="#fff9ec" fill-opacity=".6" '+dashed(teal)) +
-      dot(...points[1],r,'fill="#e7b584" fill-opacity=".4" '+dashed(warm)) : '';
+    const cover = path(centers,stroke('var(--fill-open)',2*(gap+16))) +
+      path(centers,stroke('var(--fill-green-deep)',32));
+    const first = steps ? dot(...points[0],2*r,'fill="var(--fill-open)" fill-opacity=".6" '+dashed(teal)) +
+      dot(...points[1],r,'fill="var(--shore)" fill-opacity=".4" '+dashed(warm)) : '';
     const link = steps ? path(points,stroke(teal,2)) + points.map(v=>dot(...v,2.3,`fill="${teal}"`)).join('') : '';
     const end = points[steps];
     p.draw(svg(580,316,'彎曲通道、可移動的觀察點、同一條通道上的球鏈和首對取樣球',

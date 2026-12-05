@@ -42,6 +42,7 @@ function River() {
     <p><a href="./rigidity/index.html">閱讀調和函數估計〈一個函數，究竟能藏多少秘密？〉</a></p>
     <p><a href="./green-function/index.html">閱讀 Green 函數〈如何為一個房間量身打造物理定律？〉</a></p>
     <p><a href="./energy-methods/index.html">閱讀能量法〈房間為什麼選擇最低能量？〉</a></p>
+    <p><a href="./heat/index.html">閱讀熱方程〈熱可以瞬間傳遍宇宙嗎？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>
@@ -92,12 +93,8 @@ function App() {
   const [group, setGroup] = useState(getGroup);
   useEffect(()=>{
     const onHash=()=>setGroup(getGroup());
-    const dark=matchMedia('(prefers-color-scheme: dark)');
-    const onTheme=()=>{document.documentElement.dataset.theme=dark.matches?'dark':'light';};
-    onTheme();
     window.addEventListener('hashchange',onHash);
-    dark.addEventListener('change',onTheme);
-    return ()=>{window.removeEventListener('hashchange',onHash);dark.removeEventListener('change',onTheme);};
+    return ()=>window.removeEventListener('hashchange',onHash);
   },[]);
   return <main>
     <header><h1>MathForge｜偏微分方程實驗室</h1><p>挑一個實驗，改一個數字，看看圖形和讀數怎麼變。這是可以獨立操作的試閱，不是完整課程。</p></header>
