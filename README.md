@@ -17,7 +17,11 @@ npm run build
 
 用瀏覽器開啟 `dist/index.html`。建置後這是一個單檔網頁，離線可用，不需要啟動伺服器。
 
-傳輸方程教材位於 `src/lessons/river/`。執行 `node scripts/build-river.mjs`（Node.js 22.13 以上，無需安裝相依套件），就能開啟 `dist/river/index.html`，或用靜態伺服器瀏覽 `/river/`。本篇涵蓋 Evans §2.1 正文，最後用 Burgers 方程的特徵線相撞銜接 §3.2 與 §3.4。章末習題另計。
+### 互動教材
+
+執行 `node scripts/build-lessons.mjs`（Node.js 22.13 以上，無需安裝套件），即可直接開啟 `dist/river/index.html` 或 `dist/laplace/index.html`。兩篇都可離線開啟，公式使用 `vendor/katex/` 內從 [mathforge-scratch](https://github.com/Euricotalavan/mathforge-scratch/tree/740bf6f82756178d8495ac240a6696f3f1ffc4b1) 帶入的引擎、WOFF2 字型與授權。新篇章以 `\(…\)`、`\[…\]` 寫靜態公式，互動讀數使用 `src/lessons/math.js`。
+
+目前完成 Evans §2.1 與 §2.2 至 §2.2.1（第 17–24 頁，含定理 1）。下一篇從 §2.2.2 的平均值公式與定理 2 開始。章末習題另計。
 
 ## 從哪裡開始讀程式
 

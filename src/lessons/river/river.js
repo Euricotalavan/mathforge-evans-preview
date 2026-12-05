@@ -1,5 +1,6 @@
 import {characteristic, concentration} from './transport.js';
 import {clamp, rate, readSource} from './source.js';
+import {renderDocumentMath, renderSegments, texNumber} from '../math.js';
 
 const ink = {boat: 'var(--boat)', shore: 'var(--shore)', track: 'var(--track)'};
 const grid = (a, b, count) => Array.from({length: count + 1}, (_, i) => a + (b - a) * i / count);
@@ -20,6 +21,9 @@ function scene(id) {
   return {
     root,
     drawing: root.querySelector('[data-drawing]'),
+    formula(name, ...segments) {
+      renderSegments(root.querySelector('[data-' + name + ']'), ...segments);
+    },
     text(values) {
       for (const [name, value] of Object.entries(values)) {
         root.querySelector(`[data-${name}]`).textContent = value;
@@ -101,9 +105,11 @@ function observers() {
       ${symbol(dockX, 72, ink.shore, true)}${symbol(boatX, 94, ink.boat)}
       ${symbol(dockX, y(dockValue), ink.shore, true, 6)}${symbol(boatX, y(boatValue), ink.boat, false, 5)}
     `);
-    view.text({time: number(t), speed: number(b), shore: reading(dockValue), boat: reading(boatValue),
-      'shore-x': `固定在 x = ${number(dock)}`, 'boat-x': `x₀ + bt = ${number(boat)}`,
-      'observer-formula': `u(x,t) = exp(−(x − bt)²)。這一刻 bt = ${number(b * t)}，小船的出發位置 x₀ = ${number(departure)}。`});
+    view.text({time: number(t), speed: number(b), shore: reading(dockValue), boat: reading(boatValue)});
+    view.formula('shore-x', '固定在 ', ['x=' + texNumber(dock, 2)]);
+    view.formula('boat-x', ['x_0+bt=' + texNumber(boat, 2)]);
+    view.formula('observer-formula', ['u(x,t)=e^{-(x-bt)^2}'], '。這一刻 ',
+      ['bt=' + texNumber(b * t, 2)], '，小船的出發位置 ', ['x_0=' + texNumber(departure, 2)], '。');
   }
 
   function stop() {
@@ -164,9 +170,11 @@ function trace() {
       `<g clip-path="url(#trace-window)">${lines}</g>` + initialLine + marks +
       label(549, 24, '透過特徵線往回找', 'class="label boat-ink label-accent" text-anchor="end"') +
       label(34, 289, 't = 0 的初始平面');
-    view.text({time: number(t), position: number(finish), initial: reading(value), current: reading(value),
-      foot: `(${number(foot)}, 0)`, end: `(${number(finish)}, ${number(t)})`,
-      'trace-formula': `點選淺綠區，或用兩把尺選點。流速 b = 1.2，出發位置 x − tb = ${number(foot)}。`});
+    view.text({time: number(t), position: number(finish), initial: reading(value), current: reading(value)});
+    view.formula('foot', ['(' + texNumber(foot, 2) + ',0)']);
+    view.formula('end', ['(' + texNumber(finish, 2) + ',' + texNumber(t, 2) + ')']);
+    view.formula('trace-formula', '點選淺綠區，或用兩把尺選點。流速 ', ['b=1.2'], '，出發位置 ',
+      ['x-tb=' + texNumber(foot, 2)], '。');
   }
 
   function coordinates(event) {
@@ -220,7 +228,10 @@ function jump() {
       <path d="${floors} M${x(left)},52H${x(right)}" class="plot-line" stroke="${ink.boat}" stroke-width="3"/>
       ${edges}${label(549, 25, '橘虛線：初始形狀', 'class="label shore-ink" text-anchor="end"')}
     `);
-    view.text({time: number(t), 'jump-formula': `b = 1。此刻 ${number(left)} ≤ x ≤ ${number(right)} 的濃度是 1，其他地方是 0。實心點是界面上採用的值。`});
+    view.text({time: number(t)});
+    view.formula('jump-formula', ['b=1'], '。此刻 ',
+      [texNumber(left, 2) + '\\le x\\le ' + texNumber(right, 2)],
+      ' 的濃度是 1，其他地方是 0。實心點是界面上採用的值。');
   }
   time.addEventListener('input', draw);
   draw();
@@ -266,8 +277,10 @@ function sources() {
       ${areas}${line(x(t), 67, x(t), 251, 'class="axis" stroke-dasharray="4 5"')}
       ${symbol(x(t), y(activeRate), ink.boat, false, 5)}
     `);
-    view.text({time: number(t), strength: number(a), initial: reading(initial), added: reading(added), total: reading(initial + added),
-      'source-formula': `船在 x = ${number(boat)}。第一處已加 ${reading(parts[0])}，第二處已加 ${reading(parts[1])}。此刻新增速率 ${reading(activeRate)}。`});
+    view.text({time: number(t), strength: number(a), initial: reading(initial), added: reading(added), total: reading(initial + added)});
+    view.formula('source-formula', '船在 ', ['x=' + texNumber(boat, 2)],
+      '。第一處已加 ', [texNumber(parts[0])], '，第二處已加 ', [texNumber(parts[1])],
+      '。此刻新增速率 ', [texNumber(activeRate)], '。');
   }
   time.addEventListener('input', draw);
   strength.addEventListener('input', draw);
@@ -311,15 +324,20 @@ function collision() {
       label(549, y(1) - 10, '臨界時間', 'class="label shore-ink" text-anchor="end"') +
       `<g clip-path="url(#collision-window)">${lines}${crossing}</g>` +
       symbol(x(follow(-a, t)), y(t), ink.boat, false, 6) + symbol(x(follow(a, t)), y(t), ink.shore, true, 6));
-    view.text({time: number(t), back: `x = ${number(follow(-a, t))}`, front: `x = ${number(follow(a, t))}`,
-      'back-speed': `初始濃度、速度皆為 ${reading(g(-a))}`, 'front-speed': `初始濃度、速度皆為 ${reading(g(a))}`,
-      'collision-status': status});
+    view.text({time: number(t)});
+    view.formula('back', ['x=' + texNumber(follow(-a, t), 2)]);
+    view.formula('front', ['x=' + texNumber(follow(a, t), 2)]);
+    view.formula('back-speed', '初始濃度、速度皆為 ', [texNumber(g(-a))]);
+    view.formula('front-speed', '初始濃度、速度皆為 ', [texNumber(g(a))]);
+    if (t === 1) view.formula('collision-status', '臨界時間。', ['a=0'], ' 的解失去有限斜率。');
+    else view.formula('collision-status', status);
   }
   time.addEventListener('input', draw);
   critical.addEventListener('click', () => { time.value = '1'; draw(); });
   draw();
 }
 
+renderDocumentMath();
 observers();
 trace();
 jump();

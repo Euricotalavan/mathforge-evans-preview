@@ -9,6 +9,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:river": "node scripts/build-river.mjs",
+    "build:lessons": "node scripts/build-lessons.mjs",
     "test": "node scripts/test.mjs"
   },
   "dependencies": {

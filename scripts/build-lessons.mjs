@@ -1,0 +1,97 @@
+import {createHash} from 'node:crypto';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import * as nodeModule from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {runInNewContext} from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFile(new URL(path, root), 'utf8');
+const vendor = 'vendor/katex/';
+const chapters = {
+  river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
+  laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
+};
+const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
+  const {transform} = await import('esbuild');
+  return (await transform(code, {loader: 'ts'})).code;
+});
+const digest = code => 'sha256-' + createHash('sha256').update(code).digest('base64');
+const scriptText = code => code.replace(/<\/script/gi, '<\\/script');
+const escapeHtml = value => value.replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]);
+
+async function embedFonts(css) {
+  const faces = [...css.matchAll(/src:url\((KaTeX_[\w-]+\.woff2)\)[^}]+/g)];
+  for (const [src, filename] of faces) {
+    const bytes = await readFile(new URL(vendor + filename, root));
+    css = css.replace(src, `src:url(data:font/woff2;base64,${bytes.toString('base64')}) format("woff2")`);
+  }
+  return css;
+}
+
+function tagMath(page, katex, chapter) {
+  let count = 0;
+  const html = page.replace(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g, (_, block, inline) => {
+    const displayMode = block !== undefined;
+    const tex = (block ?? inline).trim();
+    try { katex.renderToString(tex, {displayMode, strict: 'error', throwOnError: true}); }
+    catch (error) { throw new Error(`${chapter}: malformed TeX ${tex}`, {cause: error}); }
+    const name = displayMode ? 'div' : 'span';
+    const type = displayMode ? 'math-block' : 'math-inline';
+    count++;
+    return `<${name} class="${type}" data-tex="${escapeHtml(tex)}">${escapeHtml(tex)}</${name}>`;
+  });
+  return {html, count};
+}
+
+async function buildChapter(chapter, context) {
+  const dir = `src/lessons/${chapter}/`;
+  const {katex, css, license, engine, preview} = context;
+  const [source, entry, extraCss] = await Promise.all([
+    read(dir + 'index.html'), read(dir + chapter + '.js'),
+    chapter === 'laplace' ? read(dir + 'laplace.css') : '',
+  ]);
+  const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
+  const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {
+    const code = await read(path);
+    const js = path.endsWith('.ts') ? await stripTypes(code) : code;
+    return [specifier, `data:text/javascript;base64,${Buffer.from(js).toString('base64')}`];
+  }));
+  const script = scriptText(urls.reduce((code, [specifier, url]) => code.replace(`'${specifier}'`, () => `'${url}'`), entry));
+  const enginePolicy = preview ? "'self'" : `'${digest(engine)}'`;
+  const policy = `default-src 'none'; script-src ${enginePolicy} '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
+  const {html, count} = tagMath(source, katex, chapter);
+  const page = html.replace('<!-- lesson assets -->', () => [
+    `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
+    preview ? `<link rel="stylesheet" href="./katex.min.css">` : `<style>${context.katexCss}</style>`,
+    `<style>${css}\n${extraCss}</style>`,
+    preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
+    `<script type="module">${script}</script>`,
+    `<!-- ${license.replace(/--/g, '–')} -->`,
+  ].join('\n')).replace(/@lesson:(river|laplace)@/g, (_, dest) => preview ? `./${dest}.html` : `../${dest}/index.html`);
+  const target = new URL(preview ? `preview/${chapter}.html` : `dist/${chapter}/index.html`, root);
+  await mkdir(new URL('./', target), {recursive: true});
+  await writeFile(target, page);
+  console.log(`Built ${preview ? 'preview/' + chapter + '.html' : 'dist/' + chapter + '/index.html'} · ${count} TeX expressions checked`);
+}
+
+export async function buildLessons({only = Object.keys(chapters), preview = false} = {}) {
+  const [katexSource, vendorCss, license, css] = await Promise.all([
+    read(vendor + 'katex.min.js'), read(vendor + 'katex.min.css'),
+    read(vendor + 'KATEX-LICENSE.txt'), read('src/lessons/lesson.css'),
+  ]);
+  const module = {exports: {}};
+  runInNewContext(katexSource, {module, exports: module.exports}, {filename: 'katex.min.js'});
+  const katexCss = preview ? '' : await embedFonts(vendorCss);
+  if (preview) {
+    await mkdir(new URL('preview/', root), {recursive: true});
+    const webFonts = vendorCss.replace(/url\((KaTeX_[\w-]+\.woff2)\)[^}]+/g,
+      (_, filename) => `url(../${vendor}${filename}) format("woff2")`);
+    await writeFile(new URL('preview/katex.min.css', root), webFonts);
+  }
+  const context = {katex: module.exports, css, license, engine: scriptText(katexSource), katexCss, katexSource, preview};
+  await Promise.all(only.map(chapter => buildChapter(chapter, context)));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await buildLessons({preview: process.argv.includes('--preview')});
+}

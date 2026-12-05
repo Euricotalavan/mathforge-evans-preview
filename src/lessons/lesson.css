@@ -42,17 +42,21 @@ h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: 
 h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
 .prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
 .prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
-.prose i, .math-inline { font-family: 'Cambria Math', 'STIX Two Text', Georgia, serif; }
-.math-inline { white-space: normal; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
 .prose sup, .prose sub { line-height: 0; }
 main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); scroll-margin-top: 1.2rem; }
 main #observers { margin-block-start: 1.15rem; }
-math[display='block'] { max-width: 100%; overflow-x: auto; padding-block: .4rem; margin-block: .8rem; font-size: clamp(.9rem, 2.3vw, 1.25rem); }
 .experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
 .experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .experiment .river-visual svg { max-height: 27rem; }
 .experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
-.experiment figcaption i { font-family: 'Cambria Math', Georgia, serif; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
 .trace-plot { touch-action: pan-y; cursor: crosshair; }
 .axis { stroke: var(--track); stroke-width: 1; }
 .grid { stroke: var(--grid); stroke-width: 1; }
@@ -88,6 +92,7 @@ math[display='block'] { max-width: 100%; overflow-x: auto; padding-block: .4rem;
 .foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
 .foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
 .foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
 
 @media (max-width: 530px) {
   .masthead { padding-inline: .85rem; gap: .65rem; font-size: .78rem; }
@@ -100,6 +105,7 @@ math[display='block'] { max-width: 100%; overflow-x: auto; padding-block: .4rem;
   .controls button { min-width: 4.1rem; }
   .readouts dt { font-size: .82rem; }
   .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -21,4 +21,5 @@ await writeFile('dist/index.html',`<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${csp}"><title>MathForge｜偏微分方程實驗室</title><link rel="icon" href="data:,"><style>${css}</style></head><body><div id="app"></div><noscript>請啟用 JavaScript 以操作實驗。</noscript><script>${js}</script></body></html>
 `);
 console.log('Built dist/index.html (self-contained)');
-await import('./build-river.mjs');
+const {buildLessons} = await import('./build-lessons.mjs');
+await buildLessons();

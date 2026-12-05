@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從牆溫、馬鞍和一個縮小的球，走到 Evans 的 Poisson 方程與基本解。">
+  <title>一個被邊界操控的世界｜MathForge</title>
+  <link rel="icon" href="data:,">
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到教材</a>
+  <header class="masthead">
+    <a href="https://mathforge-evans-preview.eurico303.chatgpt.site/" class="brand">MathForge</a>
+    <span>偏微分方程 · Laplace 方程</span>
+    <a href="#contents" class="contents-link">本篇目錄</a>
+  </header>
+  <main id="lesson">
+    <article>
+      <header class="opening prose">
+        <p class="reference">Evans §2.2–2.2.1 · Laplace’s Equation</p>
+        <h1>一個被邊界操控的世界</h1>
+        <p>有一間完全封閉的房間。你進不去，也放不進溫度計。你唯一能做的，是把每面牆調成你指定的溫度。</p>
+        <p>等溫度都穩定下來，你能只靠牆上的設定，知道房間裡每一個位置有多熱嗎？我們先把房間壓成一根細棒，只留下兩面牆。</p>
+      </header>
+
+      <section id="equilibrium" aria-labelledby="equilibrium-title">
+        <h2 class="prose" id="equilibrium-title">兩端一調，中間就跟著動</h2>
+        <figure class="experiment" id="rod-lab" aria-label="金屬棒的熱平衡">
+          <div data-drawing></div>
+          <dl class="readouts"><div class="boat"><dt>正中央</dt><dd data-center></dd></div><div class="shore"><dt>右端與左端的溫差</dt><dd data-difference></dd></div></dl>
+          <div class="controls">
+            <label for="rod-left"><span>左端溫度 <output data-left for="rod-left"></output></span><input id="rod-left" type="range" min="0" max="100" value="18"></label>
+            <label for="rod-right"><span>右端溫度 <output data-right for="rod-right"></output></span><input id="rod-right" type="range" min="0" max="100" value="78"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>把兩端調成同一個溫度，整根棒就變成同一種顏色。再把一端調高，溫度圖像便斜起來。中間每一截都還可以有熱流經過。達到穩定時，流進一小截的熱有多少，流出去的就有多少。</p>
+          <p>假設棒身均勻、側面隔熱、棒內沒有熱源，熱通量與溫度斜率成正比、方向相反。每一截的進出抵消，斜率就處處一樣，也就是 \(u''=0\)。指定 \(u(0)=L\) 和 \(u(1)=R\) 便只剩一條直線 \(u(x)=(1-x)L+xR\)。</p>
+          <p>搬回房間後，熱可以從左右經過，也可以從前後或上下經過。沿一個方向量到的彎曲，還能告訴我們什麼？</p>
+        </div>
+      </section>
+
+      <section id="curvature" aria-labelledby="curvature-title">
+        <div class="prose">
+          <h2 id="curvature-title">從一條路看是山谷，轉身卻變成山脊</h2>
+          <p>先選碗形，再換馬鞍。沿著兩條著色的線看原點。當一條往上彎、另一條往下彎時，原點到底是高還是低？試著只調一支滑桿，讓兩個方向的二階導數正好抵消。</p>
+        </div>
+        <figure class="experiment" id="curvature-lab" aria-labelledby="curvature-title">
+          <div data-drawing></div>
+          <div class="controls preset-row">
+            <button type="button" data-bowl>碗形</button><button type="button" data-saddle>馬鞍形</button>
+          </div>
+          <div class="controls">
+            <label for="curve-a"><span>\(x\) 方向的二階導數 <output data-a for="curve-a"></output></span><input id="curve-a" type="range" min="-4" max="4" step=".25" value="2"></label>
+            <label for="curve-b"><span>\(y\) 方向的二階導數 <output data-b for="curve-b"></output></span><input id="curve-b" type="range" min="-4" max="4" step=".25" value="2"></label>
+          </div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>同一個點，可以沿 \(x\) 方向往上彎、同時沿 \(y\) 方向往下彎。二階導數的總和記為 Laplacian。若 \(U\subset\mathbb R^n\) 是開集，對 \(u\in C^2(U)\) 定義</p>
+          \[ \Delta u=\sum_{i=1}^n\partial_{x_i}^2 u=\operatorname{tr}(D^2u). \]
+          <p>若在 \(U\) 內處處 \(\Delta u=0\)，就稱 \(u\) 是 <dfn>調和函數</dfn>（harmonic function）。馬鞍 \(x^2-y^2\) 在整個平面都調和，碗 \(x^2+y^2\) 則有 \(\Delta u=4\)。</p>
+          <p>在一個孤立的山峰，往任何方向都沒法走得更高。二階導數的總和是零，只能先告訴我們峰頂的 Hessian 得是零。要連平坦的峰頂也排除，可以在一顆小球裡改看 \(u+\eta|x|^2\)，其中 \(\eta>0\)。它的 Laplacian 是 \(2n\eta>0\)，所以最大值只能在球面。令 \(\eta\downarrow0\)，原來的 \(u\) 也不會比球面最大值更高。</p>
+          <p>同樣的想法也回答了房間的一半問題。若有兩個連續到牆面的調和溫度，而且牆溫相同，它們的差在牆上處處為零。把上面的擾動用在兩個差值 \(u-v\) 和 \(v-u\) 上，在有界房間裡令 \(\eta\downarrow0\)，就得到 \(u=v\)。這證明牆溫可以決定已存在的平衡解。如何從牆溫把整個解算出來，後面還會遇到。</p>
+          <h3>把一小塊空間當成收支帳</h3>
+          <p>設 \(u\) 是溫度或濃度，\(\mathbf F\) 是通量密度。挑一個平滑的子區域 \(V\) 且 \(\overline V\subset U\)。穩定而且無內部來源時，穿過邊界的淨流出為零。令 \(\nu\) 是外單位法向量，Gauss–Green 公式給出</p>
+          \[
+            \int_V\operatorname{div}\mathbf F\,dx
+            =\int_{\partial V}\mathbf F\cdot\nu\,dS=0.
+          \]
+          <p>若連續的 \(\operatorname{div}\mathbf F\) 在某點為正，就能取一個夠小的球讓上式的左側為正，負值也一樣矛盾。於是 \(\operatorname{div}\mathbf F=0\)。對均勻材料，Fourier 熱傳導定律給 \(\mathbf F=-k\nabla u\)，其中 \(k>0\) 為常數。合起來便是 \(\Delta u=0\)。擴散的 Fick 定律與均勻導體中的 Ohm 定律也有同樣的結構。</p>
+          <p>如果某處持續產生熱，淨流出就要等於生成量。將常數 \(k\) 吸收進源項 \(f\)，方程成了 \(-\Delta u=f\)。現在想一個極端情況。假如只有房間中央一個點在供熱，周圍會長成什麼樣子？</p>
+        </div>
+      </section>
+
+      <section id="radial" aria-labelledby="radial-title">
+        <div class="prose">
+          <h2 id="radial-title">轉一圈都一樣，就只剩下距離</h2>
+          <p>先把牆想成很遠，只看原點的一個等向點源。繞著它轉一圈，所有觀看方向都一樣。圖上只留下離中心的距離 \(r\)。切換維度，留意二維曲線穿過零，高維曲線則向零靠近。各張圖的縱軸依實際數值重新定標。</p>
+        </div>
+        <figure class="experiment" id="radial-lab" aria-labelledby="radial-title">
+          <div data-drawing></div>
+          <fieldset class="dimension-picker"><legend>空間維度</legend>
+            <label><input type="radio" name="dimension" value="2">二維</label>
+            <label><input type="radio" name="dimension" value="3" checked>三維</label>
+            <label><input type="radio" name="dimension" value="4">四維</label>
+            <label><input type="radio" name="dimension" value="5">五維</label>
+          </fieldset>
+          <div class="controls"><label for="radial-radius"><span>讀取距離 \(r\) <output data-radius for="radial-radius"></output></span><input id="radial-radius" type="range" min=".2" max="3" step=".05" value=".6"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>用正交矩陣 \(Q\) 旋轉座標，\(D^2(u\circ Q)(x)=Q^\top D^2u(Qx)Q\)。取跡得到 \(\Delta(u\circ Q)(x)=\Delta u(Qx)\)。因此找旋轉對稱的解是自然的起點。我們設 \(u(x)=v(r)\)、\(r=|x|>0\)，暫時避開原點。</p>
+          <p>固定方向 \(i\)，由 \(\partial_{x_i}r=x_i/r\) 和鏈鎖律得到</p>
+          \[
+          \begin{aligned}
+             \partial_{x_i}u &=v'(r)\frac{x_i}{r},\\
+             \partial_{x_i}^2u
+             &=v''(r)\frac{x_i^2}{r^2}
+               +v'(r)\left(\frac1r-\frac{x_i^2}{r^3}\right).
+          \end{aligned}
+          \]
+          <p>對 \(i\) 加起來，\(\sum_i x_i^2=r^2\)，第一項只留下一個 \(v''\)，第二項的係數是 \(n/r-1/r\)。所以</p>
+          \[
+          \begin{aligned}
+            \Delta u &=v''+\frac{n-1}{r}v'\\
+                     &=r^{1-n}\bigl(r^{n-1}v'\bigr)'.
+          \end{aligned}
+          \]
+          <p>令這個式子為零，便得到 \(r^{n-1}v'(r)=A\)，包含常數解 \(A=0\)。積分一次，二維的 \(v'\) 與 \(1/r\) 成正比，積出對數。更高維的 \(v'\) 與 \(r^{1-n}\) 成正比，積出 \(r^{2-n}\)。三維是 \(1/r\)，四維是 \(1/r^2\)，五維是 \(1/r^3\)。二維的位勢可以加常數，這裡將 \(r=1\) 選為零點。它往遠處會持續降低，徑向梯度的大小則仍然趨近零。</p>
+        </div>
+      </section>
+
+      <section id="flux" aria-labelledby="flux-title">
+        <div class="prose">
+          <h2 id="flux-title">球縮小了，穿出去的總量卻一樣</h2>
+          <p>想像有一顆透明球罩住熱源，把球半徑往下拉。通過的表面變小了，每一小塊表面就得分攤更多熱。下面是三維球的截面，箭頭愈長表示通量密度愈大，長度採壓縮尺度。</p>
+        </div>
+        <figure class="experiment" id="flux-lab" aria-labelledby="flux-title">
+          <div data-drawing></div>
+          <dl class="readouts three"><div><dt>球面面積</dt><dd data-area></dd></div><div class="shore"><dt>每單位面積的通量</dt><dd data-density></dd></div><div class="boat"><dt>總通量</dt><dd data-total></dd></div></dl>
+          <div class="controls"><label for="flux-radius"><span>球面半徑 \(r\) <output data-radius for="flux-radius"></output></span><input id="flux-radius" type="range" min=".06" max="1.5" step=".01" value=".85"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>設 \(\alpha(n)=|B(0,1)|\)，\(\sigma_{n-1}=n\alpha(n)\) 是單位球面的面積。半徑 \(r\) 的球有體積 \(\alpha(n)r^n\)，對半徑微分就得到面積 \(\sigma_{n-1}r^{n-1}\)。這正好是徑向 ODE 裡乘在 \(v'\) 前面的 \(r^{n-1}\)。</p>
+          <p>把導熱常數取為 1。若用球的外法向量 \(\nu_{\rm ball}=x/r\)，每單位面積淨流出為 \(-v'(r)\)。我們要求每顆球包住的總流出都是 1，就必須取 \(A=-1/\sigma_{n-1}\)。再選定加法常數，得到 Evans 的基本解</p>
+          \[
+          \Phi(x)=
+          \begin{cases}
+            -\dfrac{1}{2\pi}\log|x|,& n=2,\\[5pt]
+            \dfrac{|x|^{2-n}}{(n-2)\sigma_{n-1}},& n\ge3,
+          \end{cases}
+          \qquad x\ne0.
+          \]
+          <p>這個 \(\Phi\) 在原點以外調和，而且</p>
+          \[
+          \int_{\partial B_r} -\nabla\Phi\cdot\nu_{\rm ball}\,dS
+          =\frac{\sigma_{n-1}r^{n-1}}{\sigma_{n-1}r^{n-1}}
+          =1.
+          \]
+          <h3>原點裡藏著一個點源</h3>
+          <p>任何小的正半徑都量得到 1。可以想成每顆球都把同一份熱源包進去了，即使球的體積趨近零。Dirac measure \(\delta_0\) 把質量 1 全放在原點。它對含有原點的集合給 1，對其他集合給 0。用連續的測試函數 \(\psi\) 去量它，只會讀到 \(\int\psi\,d\delta_0=\psi(0)\)。</p>
+          <p>因此我們預期 \(-\Delta\Phi=\delta_0\)。等一下會用積分證明這句話的意思。先把單個點源移到別處，看看兩個點源碰在一起時會怎樣。</p>
+        </div>
+      </section>
+
+      <section id="superposition" aria-labelledby="superposition-title">
+        <div class="prose">
+          <h2 id="superposition-title">把點源一個一個放進去</h2>
+          <p>移動或改變兩個點源的強度。偏暖是正位勢，偏冷是負位勢，淺色接近零。這是一張三維 Newton 位勢的 \(z=0\) 切片，圖上的兩個源也都在 \(z=0\)。十字是固定在原點的讀數探針。</p>
+        </div>
+        <figure class="experiment" id="points-lab" aria-labelledby="superposition-title">
+          <div class="potential-map" data-map>
+            <canvas width="320" height="192" role="img" aria-label="兩個三維點源的位勢在 z 等於零平面上的切片"></canvas>
+            <svg viewBox="0 0 580 348" data-overlay aria-hidden="true"></svg>
+          </div>
+          <div class="potential-key"><span>負位勢</span><span class="potential-colors"></span><span>正位勢</span></div>
+          <fieldset class="point-controls"><legend>點源 A</legend><div class="controls">
+            <label for="point-aq"><span>強度 \(q_A\) <output data-aq for="point-aq"></output></span><input id="point-aq" type="range" min="-2" max="2" step=".1" value="1"></label>
+            <label for="point-ax"><span>位置 \(x_A\) <output data-ax for="point-ax"></output></span><input id="point-ax" type="range" min="-2" max="2" step=".1" value="-.9"></label>
+            <label for="point-ay"><span>位置 \(y_A\) <output data-ay for="point-ay"></output></span><input id="point-ay" type="range" min="-1.2" max="1.2" step=".1" value=".3"></label>
+          </div></fieldset>
+          <fieldset class="point-controls"><legend>點源 B</legend><div class="controls">
+            <label for="point-bq"><span>強度 \(q_B\) <output data-bq for="point-bq"></output></span><input id="point-bq" type="range" min="-2" max="2" step=".1" value="-1"></label>
+            <label for="point-bx"><span>位置 \(x_B\) <output data-bx for="point-bx"></output></span><input id="point-bx" type="range" min="-2" max="2" step=".1" value=".9"></label>
+            <label for="point-by"><span>位置 \(y_B\) <output data-by for="point-by"></output></span><input id="point-by" type="range" min="-1.2" max="1.2" step=".1" value="-.3"></label>
+          </div></fieldset>
+          <figcaption><div class="math-block" data-formula></div><div data-probe></div></figcaption>
+        </figure>
+        <div class="prose">
+          <p>把原點的基本解平移到 \(y\)，得到 \(\Phi(x-y)\)。它在 \(x\ne y\) 的位置都調和。對一群位置 \(y_j\)、強度 \(q_j\) 的點源，把每一份貢獻加起來，得到 \(\sum_j q_j\Phi(x-y_j)\)。只要避開所有點源，對有限和取 Laplacian 就會得到零。</p>
+          <p>若熱源平滑地分布在空間，切出一小塊體積 \(\Delta V_j\)，就可以把那塊近似成強度 \(f(y_j)\Delta V_j\) 的點源。想把有限和換成積分，便得到卷積</p>
+          \[
+          u(x)=(\Phi*f)(x)=\int_{\mathbb R^n}\Phi(x-y)f(y)\,dy.
+          \]
+          <p>這時每個起點 \(y\) 都能有貢獻。你或許會想，除了 \(y=x\) 以外，\(\Delta_x\Phi(x-y)=0\)。一個點的體積等於零，那麼直接把 Laplacian 放進積分，難道不會得到 \(\Delta u=0\)？</p>
+        </div>
+      </section>
+
+      <section id="singularity" aria-labelledby="singularity-title">
+        <div class="prose">
+          <h2 id="singularity-title">一個點的體積是零，它周圍的微分呢？</h2>
+          <p>把截斷半徑縮小一個十倍、再縮小一個十倍。橫軸每往右移一格，就多納入一層更靠近原點的薄殼。這些殼變小了，但各自新增的積分竟然一樣多。</p>
+        </div>
+        <figure class="experiment" id="singular-lab" aria-labelledby="singularity-title">
+          <div data-drawing></div>
+          <div class="controls"><label for="singular-cut"><span>截斷半徑 \(\varepsilon=10^{-k}\) <output data-epsilon for="singular-cut"></output></span><input id="singular-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>從基本解微分，令 \(r=|y|\)、\(\theta=y/r\)，可得</p>
+          \[
+          \begin{aligned}
+            D\Phi(y)&=-\frac{y}{\sigma_{n-1}r^n},\\[2pt]
+            D^2\Phi(y)&=\frac{n\theta\theta^\top-I}{\sigma_{n-1}r^n}.
+          \end{aligned}
+          \]
+          <p>因此 \(|D\Phi(y)|\le Cr^{1-n}\)，\(|D^2\Phi(y)|\le Cr^{-n}\)，常數只依賴 \(n\)。徑向和切向的 Hessian 特徵值分別為 \((n-1)/(\sigma_{n-1}r^n)\) 與 \(-1/(\sigma_{n-1}r^n)\)，所以二階導數的大小確實是 \(r^{-n}\) 階，兩種方向的帶號總和則是零。</p>
+          <p>薄殼體積帶來 \(r^{n-1}\,dr\)，乘上 \(r^{-n}\) 只剩 \(dr/r\)。忽略不隨半徑改變的常數，從半徑 \(\varepsilon\) 積到 1 就是</p>
+          \[ \int_\varepsilon^1\frac{dr}{r}=-\log\varepsilon. \]
+          <p>對固定 \(x\) 且 \(f(x)\ne0\)，連續性讓 \(|f(y)|\) 在 \(x\) 附近離零有一段距離，故 \(\|D^2\Phi(x-y)\|\,|f(y)|\) 在鄰域內的積分發散。逐項把二階導數移進卷積，失去了可用的局部可積分上界。先加總點態 Hessian 的跡雖然在原點外是零，仍無法拿這個零替代卷積的 Laplacian。</p>
+        </div>
+      </section>
+
+      <section id="theorem" aria-labelledby="theorem-title">
+        <div class="prose">
+          <h2 id="theorem-title">把微分移到比較平順的一邊</h2>
+          <p><strong>Evans 定理 1。</strong>設 \(n\ge2\)、\(f\in C_c^2(\mathbb R^n)\)，也就是 \(f\) 有連續的二階導數且具緊支撐。令 \(u=\Phi*f\)。則 \(u\in C^2(\mathbb R^n)\)，且在 \(\mathbb R^n\) 上逐點滿足 \(-\Delta u=f\)。</p>
+          <h3>先確認卷積能微分</h3>
+          <p>\(\Phi\) 在原點附近局部可積分。對 \(0<\varepsilon\le 1/2\)，極座標給出</p>
+          \[
+          \int_{B_\varepsilon}|\Phi(y)|\,dy
+          =\begin{cases}
+           \displaystyle\int_0^\varepsilon r|\log r|\,dr,& n=2,\\[4pt]
+           \displaystyle\frac{1}{n-2}\int_0^\varepsilon r\,dr,&n\ge3.
+          \end{cases}
+          \]
+          <p>二維的積分恰好是 \(\frac{\varepsilon^2}{2}|\log\varepsilon|+\frac{\varepsilon^2}{4}\)，高維則是 \(\varepsilon^2/[2(n-2)]\)。因此兩者都有限。又因 \(f\) 的緊支撐，卷積對每個 \(x\) 都絕對收斂。</p>
+          <p>現在令 \(y\mapsto x-y\)。這個變數代換的 Jacobian 絕對值為 1，而且奇異點移到固定的 \(y=0\)。寫成 \(u(x)=\int_{\mathbb R^n}\Phi(y)f(x-y)\,dy\) 後，\(x\) 的變動只會碰到 \(f\)。差商變成</p>
+          \[
+          \begin{aligned}
+            \frac{u(x+he_i)-u(x)}{h}
+              &=\int_{\mathbb R^n}\Phi(y)Q_h(x,y)\,dy,\\
+            Q_h(x,y)
+              &=\frac{f(x+he_i-y)-f(x-y)}{h}.
+          \end{aligned}
+          \]
+          <p>固定一個 \(x_*\)，讓 \(x\) 在它附近、\(|h|\le1\)。可選一個固定的大球 \(B_R\)，讓 \(Q_h(x,\cdot)\) 和對應的導數在球外皆為零。微積分基本定理給 \(Q_h(x,y)=\int_0^1\partial_i f(x+she_i-y)\,ds\)。因此它一致有界於 \(\|\partial_i f\|_\infty\)，並以 \(\partial_i f\) 的一致連續性，一致收斂到 \(\partial_i f(x-y)\)。支配函數是 \(C|\Phi(y)|\mathbf1_{B_R}(y)\)，剛剛已證它可積分。</p>
+          <p>所以可以把差商的極限移進積分，得到一階導數。對 \(\partial_i f\) 再用同一個差商論證，支配常數換成 \(\|\partial_{ij}f\|_\infty\)，便得到</p>
+          \[
+          \begin{aligned}
+             \partial_i u(x)&=\int\Phi(y)\partial_i f(x-y)\,dy,\\
+             \partial_{ij} u(x)&=\int\Phi(y)\partial_{ij} f(x-y)\,dy.
+          \end{aligned}
+          \]
+          <p>這裡兩個積分都在 \(\mathbb R^n\)。對任意多重指標 \(|\beta|\le2\)，當 \(x\to x_*\) 時，\(\partial^\beta f(x-y)\to\partial^\beta f(x_*-y)\)，而同一顆 \(B_R\) 上的 \(C|\Phi|\) 仍可作支配。支配收斂給出所有這些導數的連續性，故 \(u\in C^2(\mathbb R^n)\)。</p>
+          <h3>挖一個洞，留下一面新的邊界</h3>
+          <p>現在才把微分從 \(f\) 移回 \(\Phi\)。固定 \(x\)，寫 \(w(y)=f(x-y)\)，則 \(\Delta_y w(y)=(\Delta f)(x-y)\)。在 \(y=0\) 挖出半徑 \(\varepsilon\) 的球。箭頭是球外區域的外法向量。沿箭頭走，你是離開那片積分區域，走進洞裡。</p>
+        </div>
+        <figure class="experiment" id="surgery-lab" aria-label="挖除奇異點後的兩個積分區域">
+          <div data-drawing></div>
+          <ul class="region-key">
+            <li>淺藍是球內 \(I_\varepsilon\)</li><li>淺綠是球外 \(J_\varepsilon\)</li><li>橘線是球面 \(\partial B_\varepsilon\)</li>
+          </ul>
+          <div class="controls"><label for="surgery-cut"><span>挖除半徑 \(\varepsilon\) <output data-epsilon for="surgery-cut"></output></span><input id="surgery-cut" type="range" min=".06" max="1" step=".01" value=".55"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          \[
+          \begin{aligned}
+          \Delta u(x)&=I_\varepsilon+J_\varepsilon,\\
+          I_\varepsilon&=\int_{B_\varepsilon}\Phi\,\Delta_y w\,dy,\\
+          J_\varepsilon&=\int_{|y|>\varepsilon}\Phi\,\Delta_y w\,dy.
+          \end{aligned}
+          \]
+          <p>球內的 \(I_\varepsilon\) 可以直接估。由前面的極座標計算，乘上 \(\|\Delta f\|_\infty\) 得到</p>
+          \[
+            |I_\varepsilon|\le
+            \begin{cases}
+            C\varepsilon^2|\log\varepsilon|,&n=2,\\
+            C\varepsilon^2,&n\ge3.
+            \end{cases}
+          \]
+          <p>所以 \(I_\varepsilon\to0\)。球外的積分可以在環域 \(\Omega_{\varepsilon,R}=B_R\setminus\overline{B_\varepsilon}\) 上處理，取 \(R\) 夠大，讓 \(w\) 和它的導數在外圍球面附近都為零。在內圈，環域的外法向量是 \(\nu=-y/\varepsilon\)。</p>
+          <p>第一次分部積分，把 \(\Delta_yw\) 的一個導數移給 \(\Phi\)。記球面剩下的那項為 \(L_\varepsilon\)，體積積分為 \(K_\varepsilon\)。</p>
+          \[
+          \begin{aligned}
+            J_\varepsilon&=K_\varepsilon+L_\varepsilon,\\
+            K_\varepsilon&=-\int_{\Omega_{\varepsilon,R}}\!
+                   \nabla\Phi\cdot\nabla w\,dy,\\
+            L_\varepsilon&=\int_{\partial B_\varepsilon}\!
+                   \Phi\,\partial_\nu w\,dS.
+          \end{aligned}
+          \]
+          <p>\(\Phi\) 在內圈上是常數，\(|\partial_\nu w|\le\|Df\|_\infty\)。乘上球面面積，二維得到 \(C\varepsilon|\log\varepsilon|\)，高維得到 \(C\varepsilon^{2-n}\varepsilon^{n-1}=C\varepsilon\)，所以 \(L_\varepsilon\to0\)。</p>
+          <p>第二次分部積分，把 \(K_\varepsilon\) 中 \(w\) 的導數也移給 \(\Phi\)。球外 \(\Delta\Phi=0\)，外圍球面上 \(w=0\)，只剩內圈。</p>
+          \[
+          \begin{aligned}
+          K_\varepsilon
+            &=\int_{\Omega_{\varepsilon,R}}\! w\,\Delta\Phi\,dy\\
+            &\quad-\int_{\partial B_\varepsilon}\! w\,\partial_\nu\Phi\,dS\\
+            &=-\int_{\partial B_\varepsilon}\! w\,\partial_\nu\Phi\,dS.
+          \end{aligned}
+          \]
+          <p>在那一圈上，\(\nabla\Phi=-y/(\sigma_{n-1}\varepsilon^n)\) 也指向中心。所以 \(\partial_\nu\Phi=1/(\sigma_{n-1}\varepsilon^{n-1})\)，剛好是球面面積的倒數。負號留在外頭，裡面整筆則是一個球面平均。</p>
+          \[
+          \begin{aligned}
+            K_\varepsilon
+             &=-\frac{\int_{\partial B_\varepsilon}f(x-y)\,dS_y}
+                     {\sigma_{n-1}\varepsilon^{n-1}}\\
+             &=-\frac{\int_{\partial B(x,\varepsilon)}f(z)\,dS_z}
+                     {|\partial B(x,\varepsilon)|}.
+          \end{aligned}
+          \]
+        </div>
+      </section>
+
+      <section id="limit" aria-labelledby="limit-title">
+        <div class="prose">
+          <h2 id="limit-title">面積消失了，讀數留下來了</h2>
+          <p>用一個可以精確積分的例子看看這三項。在三維、\(x=0\)，取光滑緊支撐的 \(f\)，讓它在單位球內等於 \(2+y_1+|y|^2\)。這可以用一個在單位球上恆等於 1 的光滑截斷乘上多項式。圖上的球面是截面示意，平均值算的是整個三維球面。</p>
+        </div>
+        <figure class="experiment" id="limit-lab" aria-labelledby="limit-title">
+          <div data-drawing></div>
+          <dl class="readouts three"><div><dt>\(I_\varepsilon\)</dt><dd data-inner></dd></div><div class="shore"><dt>\(L_\varepsilon\)</dt><dd data-boundary></dd></div><div class="boat"><dt>\(K_\varepsilon\)</dt><dd data-average></dd></div></dl>
+          <div class="controls"><label for="limit-cut"><span>球面半徑 \(\varepsilon\) <output data-epsilon for="limit-cut"></output></span><input id="limit-cut" type="range" min=".02" max="1" step=".01" value=".8"></label></div>
+          <figcaption data-formula></figcaption>
+        </figure>
+        <div class="prose">
+          <p>線性項 \(y_1\) 在球面兩側成對抵消。平方項在球面上恆為 \(\varepsilon^2\)，所以球面平均是 \(2+\varepsilon^2\)。在球內 \(\Delta w=6\)，而在球面上 \(\partial_\nu w=y_1/\varepsilon-2\varepsilon\)。代入 \(\Phi=1/(4\pi|y|)\)，便精確得到 \(I_\varepsilon=3\varepsilon^2\)、\(L_\varepsilon=-2\varepsilon^2\)、\(K_\varepsilon=-(2+\varepsilon^2)\)。</p>
+          <p>回到一般的 \(f\)。球面平均與 \(f(x)\) 的差，其絕對值不超過 \(\sup_{|z-x|=\varepsilon}|f(z)-f(x)|\)。依連續性，這個上界趨近零。把三項放回 \(\Delta u(x)\)，便證完定理。</p>
+          \[
+          \begin{aligned}
+            I_\varepsilon&\longrightarrow0,\\
+            L_\varepsilon&\longrightarrow0,\\
+            K_\varepsilon&\longrightarrow-f(x),\\[2pt]
+            -\Delta u(x)&=f(x).
+          \end{aligned}
+          \]
+          <p>同一個證明也說清楚 \(-\Delta\Phi=\delta_0\) 的意思。取 \(f(z)=\psi(-z)\)，其中 \(\psi\in C_c^\infty(\mathbb R^n)\)，將定理用在 \(x=0\)。利用已證明的卷積微分公式，可得 \(\int_{\mathbb R^n}\Phi(y)(-\Delta\psi(y))\,dy=\psi(0)\)。這就是分布意義下的等式。原點的資訊在第二次分部積分時，透過球面的邊界項被保留下來。</p>
+        </div>
+      </section>
+
+      <section id="next" class="prose" aria-labelledby="next-title">
+        <h2 id="next-title">再回到那間進不去的房間</h2>
+        <p>如果房間是圓的，裡面沒有熱源，你在整面圓周上各放一支溫度計，把讀數取平均，就能算出中心的溫度。這次球面可以有真正的大小。調和函數的平均值性質會讓中心值和所有可用半徑的平均值精確相等。</p>
+        <p>更奇怪的是，如果一個連續函數具有適當的局部平均值性質，光靠這個條件就能推出它無限次可微，甚至是實解析的。為什麼一個「取平均」的動作，能迫使函數變得如此光滑？</p>
+      </section>
+    </article>
+    <footer class="prose foot" id="contents">
+      <nav aria-label="本篇目錄">
+        <h2>本篇目錄</h2>
+        <a href="#equilibrium">平衡</a><a href="#curvature">彎曲</a><a href="#radial">徑向基本解</a><a href="#flux">單位通量</a><a href="#superposition">點源疊加</a><a href="#singularity">奇異性</a><a href="#theorem">定理 1</a><a href="#limit">邊界項極限</a>
+      </nav>
+      <p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.2–2.2.1（第 19–24 頁）撰寫。金屬棒、馬鞍、點源圖和球面平均的數值例子是本篇的教學示例。</p>
+      <a class="next-lesson" href="@lesson:river@">回到〈站在正確的地方，時間就停止了。〉</a>
+    </footer>
+  </main>
+</body>
+</html>

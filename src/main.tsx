@@ -36,7 +36,8 @@ function River() {
   const {shore, boat} = sample(profile,b,t);
   const format = (c: number) => c > 0 && c < .005 ? '小於 0.005' : Number(c.toFixed(2)).toString();
   return <>
-    <p><a href="./river/index.html">閱讀傳輸方程全文〈站在正確的地方，時間就停止了。〉</a></p>
+    <p><a href="./river/index.html">閱讀傳輸方程〈站在正確的地方，時間就停止了。〉</a></p>
+    <p><a href="./laplace/index.html">閱讀 Laplace 方程〈一個被邊界操控的世界〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>
