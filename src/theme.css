@@ -1,0 +1,27 @@
+/* Theme tokens. Components use semantic roles; no external fonts or assets. */
+:root {
+  color-scheme: light;
+  --background: #f7f8f7; --surface: #ffffff; --surface-subtle: #f2f4f2;
+  --text: #202320; --text-secondary: #626862; --border: #dde1dd; --border-strong: #b2bab2;
+  --accent: #486c5c; --accent-hover: #3d5e50; --accent-soft: #e6efea; --on-accent: #ffffff;
+  --warning: #795921; --warning-soft: #f5ecd9; --danger: #93483f; --danger-soft: #f8e7e3;
+  --success: #436749; --success-soft: #e7f0e7;
+  --ink: var(--text); --muted: var(--text-secondary); --line: var(--border); --paper: var(--background); --blue: var(--accent);
+  --font: system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;
+}
+:root[data-theme="eye-care"] {
+  color-scheme: light;
+  --background: #eee9dc; --surface: #f6f1e6; --surface-subtle: #e8e1d2;
+  --text: #302d27; --text-secondary: #676155; --border: #d7cfbf; --border-strong: #aaa08c;
+  --accent: #4d665a; --accent-hover: #40574c; --accent-soft: #dde5de; --on-accent: #ffffff;
+  --warning: #785a2b; --warning-soft: #eee4cf; --danger: #884d47; --danger-soft: #efe0dd;
+  --success: #48644c; --success-soft: #dfe8df;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #161916; --surface: #1d211e; --surface-subtle: #242925;
+  --text: #e8ebe7; --text-secondary: #abb2aa; --border: #303630; --border-strong: #667366;
+  --accent: #93b5a4; --accent-hover: #a8c7b7; --accent-soft: #26372f; --on-accent: #16251e;
+  --warning: #dfbd83; --warning-soft: #342d20; --danger: #e6aaa2; --danger-soft: #392725;
+  --success: #a4c6aa; --success-soft: #25352a;
+}

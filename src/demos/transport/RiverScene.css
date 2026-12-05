@@ -1,0 +1,39 @@
+/* Semantic app tokens keep the field illustration legible in all three paper themes. */
+.river-scene {
+  --river-paper:color-mix(in srgb,var(--surface-subtle) 88%,var(--warning));
+  --river-water:#d4e9ef;
+  --river-channel:#c8e3eb;
+  --river-dye:#ab4c18;
+  --river-ripple:color-mix(in srgb,var(--river-water) 62%,var(--accent));
+  --river-ink:var(--text);
+  --river-grid:var(--border-strong);
+  --river-wood:color-mix(in srgb,var(--surface) 68%,var(--warning));
+  --river-wood-ink:color-mix(in srgb,var(--text) 63%,var(--warning));
+  --river-hull:color-mix(in srgb,var(--surface) 80%,var(--text));
+}
+[data-theme="dark"] .river-scene{--river-water:#233d48;--river-channel:#294653;--river-dye:#ffc17d}
+[data-theme="eye-care"] .river-scene{--river-water:#d4e6de;--river-channel:#c5dbd1;--river-dye:#a64b17}
+.river-scene__caption {justify-content:space-between}
+.river-scene__cameras{display:inline-flex;align-items:stretch;flex-wrap:wrap;gap:3px;margin:.2rem 0 .3rem;padding:3px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-subtle)}
+.river-scene__cameras button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;border:1px solid transparent;border-radius:6px;padding:.35rem .9rem;font-size:.9rem;color:var(--muted)}
+.river-scene__cameras button[aria-pressed=true]{background:var(--surface);color:var(--accent);border-color:var(--accent);font-weight:700}
+.river-scene__cameras button:focus-visible{position:relative;z-index:1}
+.river-scene__viewhint{font-size:.87rem;line-height:1.5;color:var(--text-secondary);margin:.15rem 0 .6rem}
+.river-scene__sheet {position:relative; isolation:isolate}
+.river-scene__map {height:auto;display:block;width:100%;border-radius:8px;user-select:none;-webkit-user-select:none}
+.river-scene__map text {font-family:inherit;font-variant-numeric:tabular-nums}
+.river-scene__contour {stroke:color-mix(in srgb,var(--river-paper) 73%,var(--river-wood-ink))}
+.river-scene__stones{fill:color-mix(in srgb,var(--river-wood) 72%,var(--river-wood-ink));stroke:var(--river-wood-ink);stroke-width:.55}
+.river-scene__label {font-size:11px;fill:var(--river-ink);font-weight:600}
+.river-scene__waterlabel{paint-order:stroke;stroke:var(--river-water);stroke-width:3.3;stroke-linejoin:round}
+.river-scene__tick {font-size:11px;fill:var(--river-ink)}
+.river-scene__axis {font-size:10px;fill:var(--river-ink)}
+.river-scene button.river-scene__handle {display:block;position:absolute;transform:translate(-50%,-50%);width:max(13%,44px);height:max(21%,44px);padding:0;margin:0;border:0;box-shadow:none;border-radius:12px;background:transparent;color:inherit;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.river-scene button.river-scene__handle:active {cursor:grabbing}
+@media(hover:hover){.river-scene button.river-scene__handle:not(:disabled):hover{outline:1px dashed var(--river-wood-ink);outline-offset:-3px}}
+.river-scene button.river-scene__handle:focus-visible {outline:2px dashed var(--accent);outline-offset:0}
+.river-scene button.river-scene__handle:disabled {pointer-events:none;opacity:1}
+.river-scene__guide,.river-scene__note {font-size:.85rem;line-height:1.5; margin:.45rem 0 0}
+.river-scene__note {color:var(--muted);font-size:.78rem}
+@media(max-width:520px){.river-scene__label{font-size:15px}.river-scene__tick{font-size:13px}.river-scene__axis{font-size:12px}}
+@media(forced-colors:active){.river-scene__map{forced-color-adjust:none;--river-paper:Canvas;--river-water:Canvas;--river-channel:Canvas;--river-dye:Highlight;--river-ink:CanvasText;--river-grid:CanvasText;--river-ripple:GrayText;--river-wood:ButtonFace;--river-wood-ink:ButtonText;--river-hull:Canvas}}

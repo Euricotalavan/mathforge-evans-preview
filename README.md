@@ -1,0 +1,34 @@
+# MathForge｜Evans PDE 互動實驗
+
+MathForge 的 PDE 互動圖原始碼。這個倉庫可以獨立執行，沒有登入、後端、資料庫或 API 金鑰。
+
+- **直接試玩**：[公開試閱](https://mathforge-evans-preview.eurico303.chatgpt.site/) · [給 Agents 的試閱索引](https://mathforge-evans-preview.eurico303.chatgpt.site/index.json)
+- **本倉庫另外收錄**「熱能量與時間倒轉」。它可在本機建置後操作，不在上方六組線上試閱內。
+
+## 本機執行
+
+準備 Node.js 22 或更新版本與 npm。在倉庫目錄執行：
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+用瀏覽器開啟 `dist/index.html`。建置後這是一個單檔網頁，離線可用，不需要啟動伺服器。
+
+## 從哪裡開始讀程式
+
+`src/main.tsx` 組裝七組實驗；`src/demos/` 存放原始的 React/SVG 實驗元件、模型、CSS 和模型測試。先看模型，再看元件如何將數值畫成圖。
+
+| 實驗組 | 模型與元件目錄（位於 `src/demos/`） |
+| --- | --- |
+| 河流與調和函數 | `transport/`（`RiverScene.tsx`）、`analytic/`、`harnack/` |
+| 平衡與點源 | `equilibrium/` |
+| 從邊界到能量 | `green/`、`halfspace/`、`ball/`、`energy/` |
+| 沿路加料與熱擴散 | `transport/`（`SourceScene.tsx`）、`heat-kernel/` |
+| Heat ball | `heat-ball/` |
+| Cutoff 與熱方程 | `heat-cutoff/` |
+| 熱能量與時間倒轉 | `heat-energy/`（`model.ts`、`Scene.tsx`、`model.test.ts`） |
+
+實驗是 MathForge 原創的教學示例，主題參考 Lawrence C. Evans, *Partial Differential Equations*, 2nd ed.。這不是教科書的電子版或完整課程；不含教材 PDF、題庫、帳號、私有網站程式或學習資料。

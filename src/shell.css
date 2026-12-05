@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); font: 16px/1.65 var(--font); }
+main { max-width: 61rem; margin: auto; padding: clamp(1rem, 4vw, 2.25rem); }
+header p, footer { color: var(--text-secondary); }
+h1 { font-size: clamp(1.65rem, 5vw, 2.6rem); line-height: 1.2; }
+button, input, select { font: inherit; color: inherit; }
+button, select { background: var(--surface); border: 1px solid var(--border-strong); border-radius: .5rem; padding: .45rem .75rem; }
+button { cursor: pointer; }
+input { accent-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+nav, .choices { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem 0; }
+nav { border-block: 1px solid var(--border); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .65rem; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: .5rem; }
+nav a[aria-current], .choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.choices button { min-height: 44px; }
+figure { margin-inline: 0; }
+svg { max-width: 100%; }
+.dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem,1fr)); gap: .5rem 1rem; }
+.dials label { display: grid; gap: .2rem; }
+.dials input { width: 100%; min-height: 44px; }
+.meters { display: flex; gap: 2rem; flex-wrap: wrap; }
+.meters dd { margin: 0; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+footer { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: .8rem; }

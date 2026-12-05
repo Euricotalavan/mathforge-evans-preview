@@ -1,0 +1,103 @@
+import React, {useEffect, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import './theme.css';
+import './shell.css';
+import {RiverScene} from './demos/transport/RiverScene';
+import './demos/transport/RiverScene.css';
+import {sample, type Profile} from './demos/transport/model';
+import {SourceScene} from './demos/transport/SourceScene';
+import './demos/transport/SourceScene.css';
+import {AnalyticScene} from './demos/analytic/Scene';
+import './demos/analytic/Scene.css';
+import {HarnackScene} from './demos/harnack/Scene';
+import './demos/harnack/Scene.css';
+import {EquilibriumScene} from './demos/equilibrium/Scene';
+import './demos/equilibrium/Scene.css';
+import {GreenScene} from './demos/green/Scene';
+import './demos/green/Scene.css';
+import {HalfspaceScene} from './demos/halfspace/Scene';
+import './demos/halfspace/Scene.css';
+import {BallScene} from './demos/ball/Scene';
+import './demos/ball/Scene.css';
+import {EnergyScene} from './demos/energy/Scene';
+import './demos/energy/Scene.css';
+import {HeatKernelScene} from './demos/heat-kernel/Scene';
+import './demos/heat-kernel/Scene.css';
+import {HeatBallScene} from './demos/heat-ball/Scene';
+import './demos/heat-ball/Scene.css';
+import {HeatCutoffScene} from './demos/heat-cutoff/Scene';
+import './demos/heat-cutoff/Scene.css';
+import {HeatEnergyScene} from './demos/heat-energy/Scene';
+import './demos/heat-energy/Scene.css';
+
+function River() {
+  const [b, setB] = useState(1), [t, setT] = useState(1);
+  const [profile, setProfile] = useState<Profile>('smooth');
+  const {shore, boat} = sample(profile,b,t);
+  const format = (c: number) => c > 0 && c < .005 ? '小於 0.005' : Number(c.toFixed(2)).toString();
+  return <>
+    <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
+    <div className="dials">
+      <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>
+      <label>時間 t：{t}<input id="river-time" type="range" min="0" max="3" step=".01" value={t} onChange={e=>setT(Number(e.target.value))}/></label>
+      <label>染料的起始形狀<select value={profile} onChange={e=>setProfile(e.target.value as Profile)}><option value="smooth">鐘形</option><option value="step">方塊</option></select></label>
+    </div>
+    <RiverScene profile={profile} b={b} t={t} onTime={setT}/>
+    <dl className="meters"><div><dt>碼頭濃度</dt><dd id="shore">{format(shore.c)}</dd></div><div><dt>船上濃度</dt><dd id="boat">{format(boat.c)}</dd></div></dl>
+    <p>色帶是一維濃度的解析解；河岸和水紋只是示意。調整流速會重算整趟航行。</p>
+  </>;
+}
+type Lab = {id: string; title: string; Scene: React.ComponentType};
+type Group = {id: string; title: string; labs: Lab[]};
+const groups: Group[] = [
+  {id:'transport',title:'河流與調和函數',labs:[
+    {id:'river',title:'河上與岸上',Scene:River},
+    {id:'analytic',title:'Taylor 近似',Scene:AnalyticScene},
+    {id:'harnack',title:'Harnack 球鏈',Scene:HarnackScene}]},
+  {id:'equilibrium',title:'平衡與點源',labs:[{id:'equilibrium',title:'平衡與點源',Scene:EquilibriumScene}]},
+  {id:'elliptic',title:'從邊界到能量',labs:[
+    {id:'green',title:'Green’s function',Scene:GreenScene},
+    {id:'halfspace',title:'半空間的 Poisson kernel',Scene:HalfspaceScene},
+    {id:'ball',title:'球上的反演',Scene:BallScene},
+    {id:'energy',title:'Laplace 的能量方法',Scene:EnergyScene}]},
+  {id:'diffusion',title:'沿路加料與熱擴散',labs:[
+    {id:'source',title:'沿途加料',Scene:SourceScene},
+    {id:'heat-kernel',title:'Heat kernel',Scene:HeatKernelScene}]},
+  {id:'heat-ball',title:'Heat ball',labs:[{id:'heat-ball',title:'Heat ball',Scene:HeatBallScene}]},
+  {id:'heat-cutoff',title:'Cutoff 與熱方程',labs:[{id:'heat-cutoff',title:'Cutoff 與熱方程',Scene:HeatCutoffScene}]},
+  {id:'heat-energy',title:'熱能量與時間倒轉',labs:[{id:'heat-energy',title:'熱能量與時間倒轉',Scene:HeatEnergyScene}]}
+];
+const getGroup = () => groups.find(g => '#'+g.id === location.hash) ?? groups[0];
+
+function Experiments({group}: {group: Group}) {
+  const [selected, choose] = useState(group.labs[0]);
+  const Scene = selected.Scene;
+  return <>
+    {group.labs.length>1 && <div className="choices" aria-label="選擇實驗">{group.labs.map(lab =>
+      <button type="button" key={lab.id} data-lab={lab.id} aria-pressed={selected.id===lab.id}
+        aria-controls="active-lab" onClick={()=>choose(lab)}>{lab.title}</button>)}</div>}
+    <section id="active-lab" data-active={selected.id} aria-labelledby="lab-heading">
+      <h2 id="lab-heading">{selected.title}</h2>
+      <Scene key={selected.id}/>
+    </section>
+  </>;
+}
+function App() {
+  const [group, setGroup] = useState(getGroup);
+  useEffect(()=>{
+    const onHash=()=>setGroup(getGroup());
+    const dark=matchMedia('(prefers-color-scheme: dark)');
+    const onTheme=()=>{document.documentElement.dataset.theme=dark.matches?'dark':'light';};
+    onTheme();
+    window.addEventListener('hashchange',onHash);
+    dark.addEventListener('change',onTheme);
+    return ()=>{window.removeEventListener('hashchange',onHash);dark.removeEventListener('change',onTheme);};
+  },[]);
+  return <main>
+    <header><h1>MathForge｜偏微分方程實驗室</h1><p>挑一個實驗，改一個數字，看看圖形和讀數怎麼變。這是可以獨立操作的試閱，不是完整課程。</p></header>
+    <nav aria-label="選擇實驗組">{groups.map(g=><a key={g.id} href={'#'+g.id} aria-current={g.id===group.id?'true':undefined}>{g.title}</a>)}</nav>
+    <Experiments key={group.id} group={group}/>
+    <footer>不用登入。這個檔案不需要連線、不會上傳或保存你的操作。</footer>
+  </main>;
+}
+createRoot(document.getElementById('app')!).render(<App/>);

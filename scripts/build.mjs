@@ -1,0 +1,23 @@
+import {createHash} from 'node:crypto';
+import {mkdir, writeFile} from 'node:fs/promises';
+import {build} from 'esbuild';
+
+const bundle = await build({
+  entryPoints:['src/main.tsx'], outfile:'dist/app.js', write:false,
+  bundle:true, format:'iife', platform:'browser', target:'es2022', jsx:'automatic',
+  minify:true, legalComments:'inline', define:{'process.env.NODE_ENV':'"production"'},
+});
+const asset = ext => {
+  const file=bundle.outputFiles.find(f=>f.path.endsWith('.'+ext));
+  if (!file) throw new Error('Missing '+ext+' bundle');
+  return file.text;
+};
+const js=asset('js').replace(/<\/script/gi,'<\\/script'), css=asset('css');
+if (/@import\b|url\(\s*['"]?(?!#)[a-z./]/i.test(css)) throw Error('Unexpected nonlocal CSS asset');
+const hash=createHash('sha256').update(js).digest('base64');
+const csp="default-src 'none'; script-src 'sha256-"+hash+"'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+await mkdir('dist',{recursive:true});
+await writeFile('dist/index.html',`<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${csp}"><title>MathForge｜偏微分方程實驗室</title><link rel="icon" href="data:,"><style>${css}</style></head><body><div id="app"></div><noscript>請啟用 JavaScript 以操作實驗。</noscript><script>${js}</script></body></html>
+`);
+console.log('Built dist/index.html (self-contained)');
