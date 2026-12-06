@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線如何用無數條直線重新描述？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-mtD2dupmM1wOuxRVJKVgwNIjmrnSwad0ijpKoXTe7bo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+
+.nl-opening { margin-block-start: 1.5rem; }
+.nl-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.nl-controls label { flex-basis: 10rem; }
+.nl-controls select { display: block; width: 100%; min-height: 2.4rem; padding: .2rem .35rem; color: var(--ink); background: var(--paper); border: 1px solid var(--track); border-radius: .25rem; font: inherit; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.nl-actions button { min-height: 2.5rem; padding: .25rem .7rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--boat); background: var(--paper); cursor: pointer; }
+.nl-lab [data-formula] { display: block; margin-bottom: .45rem; color: var(--ink); }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hj-handle { touch-action: none; cursor: grab; }
+.hj-handle:active { cursor: grabbing; }
+.hj-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
+.hj-compare > div, .hj-dependency { border: 1px solid var(--line); padding: .75rem; background: var(--chart); }
+.hj-number-line { height: 1.5rem; position: relative; margin-block: .35rem; }
+.hj-number-line::before { position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--track); content: ""; }
+.hj-number-line span { position: absolute; inset: calc(50% - .25rem) auto auto 57%; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--shore); }
+.hj-route-sample { display: flex; justify-content: space-between; color: var(--boat); margin-block: .35rem; }
+.hj-dependency a { display: inline; }
+#next { scroll-margin-top: 4.3rem; }
+@media (max-width: 640px) {
+  .nl-pair, .hj-compare { grid-template-columns: 1fr; }
+  .nl-pair svg { max-width: 27rem; margin-inline: auto; }
+  .nl-controls label { flex-basis: 8rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">
+import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, seq, show, dashed, line, path, plate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {conjugateFamily, wellValue, wellEnvelope, wellConjugate} from 'data:text/javascript;base64,CmV4cG9ydCBjb25zdCByb3V0ZVByZXNldHMgPSB7CiAgc3RlYWR5OiBbWzEgLyAzLCAwXSwgWzIgLyAzLCAwXV0sCiAgZmFzdDogW1suNTgsIDBdLCBbLjg0LCAwXV0sCiAgZGV0b3VyOiBbWy4yNywgLjU1XSwgWy43NCwgLjMyXV0sCiAgcGF1c2U6IFtbMCwgMF0sIFsuNDksIDBdXSwKfTsKCmV4cG9ydCBmdW5jdGlvbiByb3V0ZUNvc3QocG9pbnRzLCBkdXJhdGlvbikgewogIGNvbnN0IGR0ID0gZHVyYXRpb24gLyAocG9pbnRzLmxlbmd0aCAtIDEpOwogIGNvbnN0IHNwZWVkcyA9IHBvaW50cy5zbGljZSgxKS5tYXAoKFt4LCB5XSwgaW5kZXgpID0+IHsKICAgIGNvbnN0IFtweCwgcHldID0gcG9pbnRzW2luZGV4XTsKICAgIHJldHVybiBNYXRoLmh5cG90KHggLSBweCwgeSAtIHB5KSAvIGR0OwogIH0pOwogIGNvbnN0IGxlbmd0aCA9IGR0ICogc3BlZWRzLnJlZHVjZSgoc3VtLCBzcGVlZCkgPT4gc3VtICsgc3BlZWQsIDApOwogIGNvbnN0IHNxdWFyZUludGVncmFsID0gZHQgKiBzcGVlZHMucmVkdWNlKChzdW0sIHNwZWVkKSA9PiBzdW0gKyBzcGVlZCAqKiAyLCAwKTsKICByZXR1cm4ge2R0LCBzcGVlZHMsIGxlbmd0aCwgc3F1YXJlSW50ZWdyYWwsIGFjdGlvbjogc3F1YXJlSW50ZWdyYWwgLyAyfTsKfQoKZXhwb3J0IGNvbnN0IHZhcmlhdGlvblBhdGggPSAocywgYSwgZXBzaWxvbiwgaikgPT4gYSAqIE1hdGguc2luKE1hdGguUEkgKiBzKSArIGVwc2lsb24gKiBNYXRoLnNpbihqICogTWF0aC5QSSAqIHMpOwpleHBvcnQgZnVuY3Rpb24gdmFyaWF0aW9uQWN0aW9uKGEsIGVwc2lsb24sIGopIHsKICBjb25zdCBtb2RlT25lID0gYSArIChqID09PSAxID8gZXBzaWxvbiA6IDApOwogIGNvbnN0IG1vZGVUd28gPSBqID09PSAyID8gMiAqIGVwc2lsb24gOiAwOwogIHJldHVybiAuNSArIE1hdGguUEkgKiogMiAvIDQgKiAobW9kZU9uZSAqKiAyICsgbW9kZVR3byAqKiAyKTsKfQpleHBvcnQgY29uc3QgdmFyaWF0aW9uU2xvcGUgPSAoYSwgaikgPT4gaiA9PT0gMSA/IE1hdGguUEkgKiogMiAqIGEgLyAyIDogMDsKCmV4cG9ydCBmdW5jdGlvbiBzdGF0aW9uYXJ5T3NjaWxsYXRvcihtLCBrLCByYXRpbywgZXBzaWxvbikgewogIGNvbnN0IGNyaXRpY2FsID0gTWF0aC5QSSAqIE1hdGguc3FydChtIC8gayk7CiAgY29uc3QgZHVyYXRpb24gPSByYXRpbyAqIGNyaXRpY2FsOwogIC8vIEZhY3RvcmVkIGZvcm0ga2VlcHMgdGhlIHNpZ24gYW5kIHplcm8gYXQgdGhlIGNyaXRpY2FsIHJhdGlvLgogIGNvbnN0IGNvZWZmaWNpZW50ID0gayAqIGNyaXRpY2FsIC8gNCAqICgxIC0gcmF0aW8pICogKDEgKyByYXRpbykgLyByYXRpbzsKICByZXR1cm4ge2NyaXRpY2FsLCBkdXJhdGlvbiwgY29lZmZpY2llbnQsIGFjdGlvbjogY29lZmZpY2llbnQgKiBlcHNpbG9uICoqIDJ9Owp9CgpleHBvcnQgZnVuY3Rpb24gb3NjaWxsYXRvcihtLCBrLCB4MCwgdjAsIHRpbWUpIHsKICBjb25zdCBvbWVnYSA9IE1hdGguc3FydChrIC8gbSk7CiAgY29uc3QgYyA9IE1hdGguY29zKG9tZWdhICogdGltZSksIHMgPSBNYXRoLnNpbihvbWVnYSAqIHRpbWUpOwogIGNvbnN0IHggPSB4MCAqIGMgKyB2MCAvIG9tZWdhICogczsKICBjb25zdCB2ID0gLW9tZWdhICogeDAgKiBzICsgdjAgKiBjOwogIGNvbnN0IHAgPSBtICogdjsKICBjb25zdCBraW5ldGljID0gbSAqIHYgKiogMiAvIDI7CiAgY29uc3QgcG90ZW50aWFsID0gayAqIHggKiogMiAvIDI7CiAgcmV0dXJuIHt4LCB2LCBwLCBmb3JjZTogLWsgKiB4LCBraW5ldGljLCBwb3RlbnRpYWwsIG9tZWdhLAogICAgbGFncmFuZ2lhbjoga2luZXRpYyAtIHBvdGVudGlhbCwgaGFtaWx0b25pYW46IGtpbmV0aWMgKyBwb3RlbnRpYWx9Owp9CgpleHBvcnQgY29uc3Qgd2VsbFZhbHVlID0gdiA9PiAodiAqKiAyIC0gMSkgKiogMjsKZXhwb3J0IGNvbnN0IHdlbGxTbG9wZSA9IHYgPT4gNCAqIHYgKiAodiAqKiAyIC0gMSk7CmV4cG9ydCBjb25zdCB3ZWxsRW52ZWxvcGUgPSB2ID0+IE1hdGguYWJzKHYpIDw9IDEgPyAwIDogd2VsbFZhbHVlKHYpOwoKZnVuY3Rpb24gYnJhY2tldGVkUm9vdChhLCBiLCB0YXJnZXQsIGluY3JlYXNpbmcpIHsKICBjb25zdCBzaWduID0gaW5jcmVhc2luZyA/IDEgOiAtMTsKICBpZiAod2VsbFNsb3BlKGEpID09PSB0YXJnZXQpIHJldHVybiBhOwogIGlmICh3ZWxsU2xvcGUoYikgPT09IHRhcmdldCkgcmV0dXJuIGI7CiAgZm9yIChsZXQgaSA9IDA7IGkgPCA1NiAmJiBiIC0gYSA+IDFlLTEzICogTWF0aC5tYXgoMSwgTWF0aC5hYnMoYSksIE1hdGguYWJzKGIpKTsgaSsrKSB7CiAgICBjb25zdCBtaWQgPSAoYSArIGIpIC8gMjsKICAgIGlmIChzaWduICogKHdlbGxTbG9wZShtaWQpIC0gdGFyZ2V0KSA8IDApIGEgPSBtaWQ7CiAgICBlbHNlIGIgPSBtaWQ7CiAgfQogIHJldHVybiAoYSArIGIpIC8gMjsKfQoKY29uc3QgdHVybmluZyA9IDEgLyBNYXRoLnNxcnQoMyk7CmV4cG9ydCBmdW5jdGlvbiB3ZWxsUm9vdHMocCkgewogIGlmIChwID09PSAwKSByZXR1cm4gWy0xLCAwLCAxXTsKICBjb25zdCBib3VuZCA9IDIgKyBNYXRoLmNicnQoTWF0aC5hYnMocCkpOwogIGNvbnN0IGludGVydmFscyA9IFtbLWJvdW5kLCAtdHVybmluZywgdHJ1ZV0sIFstdHVybmluZywgdHVybmluZywgZmFsc2VdLCBbdHVybmluZywgYm91bmQsIHRydWVdXTsKICBjb25zdCByb290cyA9IFtdOwogIGZvciAoY29uc3QgW2EsIGIsIGluY3JlYXNpbmddIG9mIGludGVydmFscykgewogICAgY29uc3QgZmEgPSB3ZWxsU2xvcGUoYSksIGZiID0gd2VsbFNsb3BlKGIpOwogICAgaWYgKHAgPj0gTWF0aC5taW4oZmEsIGZiKSAmJiBwIDw9IE1hdGgubWF4KGZhLCBmYikpIHsKICAgICAgY29uc3Qgcm9vdCA9IGJyYWNrZXRlZFJvb3QoYSwgYiwgcCwgaW5jcmVhc2luZyk7CiAgICAgIGlmIChyb290ICE9PSByb290cy5hdCgtMSkpIHJvb3RzLnB1c2gocm9vdCk7CiAgICB9CiAgfQogIHJldHVybiByb290czsKfQoKZXhwb3J0IGZ1bmN0aW9uIHdlbGxDb25qdWdhdGUocCkgewogIGNvbnN0IHJvb3RzID0gd2VsbFJvb3RzKHApOwogIC8vIFJlZmxlY3Rpb24gcnVsZXMgb3V0IHRoZSBvcHBvc2l0ZSBoYWxmLWxpbmUgd2hlbiBwIGlzIG5vbnplcm8uCiAgLy8gT24gdGhlIG1hdGNoaW5nIGhhbGYtbGluZSB0aGUgb25seSBsb2NhbCBtYXhpbXVtIGlzIHRoZSBvdXRlciByb290LgogIGNvbnN0IHdpbm5lcnMgPSBwID09PSAwID8gWy0xLCAxXSA6IFtwID4gMCA/IHJvb3RzLmF0KC0xKSA6IHJvb3RzWzBdXTsKICBjb25zdCBtYXhpbXVtID0gcCAqIHdpbm5lcnNbMF0gLSB3ZWxsVmFsdWUod2lubmVyc1swXSk7CiAgcmV0dXJuIHtyb290cywgd2lubmVycywgbWF4aW11bX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBtb21lbnR1bVNlY3Rpb24oa2luZCwgbSwgdikgewogIGlmIChraW5kID09PSAncXVhcnRpYycpIHJldHVybiB7TDogeCA9PiB4ICoqIDQgLyA0LCBzbG9wZTogeCA9PiB4ICoqIDMsIHJvb3RzOiBbTWF0aC5jYnJ0KHYgKiogMyldfTsKICBpZiAoa2luZCA9PT0gJ2ZsYXQnKSB7CiAgICBjb25zdCBzbG9wZSA9IHggPT4gTWF0aC5zaWduKHgpICogTWF0aC5tYXgoTWF0aC5hYnMoeCkgLSAuNSwgMCk7CiAgICByZXR1cm4ge0w6IHggPT4gc2xvcGUoeCkgKiogMiAvIDIsIHNsb3BlLCByb290czogc2xvcGUodikgPT09IDAgPyBbXSA6IFt2XSwgaW50ZXJ2YWw6IHNsb3BlKHYpID09PSAwID8gWy0uNSwgLjVdIDogbnVsbH07CiAgfQogIGlmIChraW5kID09PSAnZG91YmxlJykgcmV0dXJuIHtMOiB3ZWxsVmFsdWUsIHNsb3BlOiB3ZWxsU2xvcGUsIHJvb3RzOiB3ZWxsUm9vdHMod2VsbFNsb3BlKHYpKX07CiAgcmV0dXJuIHtMOiB4ID0+IG0gKiB4ICoqIDIgLyAyLCBzbG9wZTogeCA9PiBtICogeCwgcm9vdHM6IFt2XX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBjb25qdWdhdGVGYW1pbHkoa2luZCwgbSwgcSkgewogIGlmIChraW5kID09PSAncG93ZXInKSB7CiAgICBjb25zdCByID0gcSAvIChxIC0gMSk7CiAgICByZXR1cm4ge0w6IHYgPT4gTWF0aC5hYnModikgKiogcSAvIHEsIEg6IHAgPT4gTWF0aC5hYnMocCkgKiogciAvIHIsCiAgICAgIHNsb3BlOiB2ID0+IE1hdGguc2lnbih2KSAqIE1hdGguYWJzKHYpICoqIChxIC0gMSksCiAgICAgIGFyZ21heDogcCA9PiBNYXRoLnNpZ24ocCkgKiBNYXRoLmFicyhwKSAqKiAoMSAvIChxIC0gMSkpfTsKICB9CiAgY29uc3QgbWFzcyA9IGtpbmQgPT09ICd1bml0JyA/IDEgOiBtOwogIHJldHVybiB7TDogdiA9PiBtYXNzICogdiAqKiAyIC8gMiwgSDogcCA9PiBwICoqIDIgLyAoMiAqIG1hc3MpLAogICAgc2xvcGU6IHYgPT4gbWFzcyAqIHYsIGFyZ21heDogcCA9PiBwIC8gbWFzc307Cn0K';
+
+renderDocumentMath();
+const value = (name, x) => [name + '=' + texNumber(x, 4)];
+const ticks = values => values.map(x => [x,show(x)]);
+const set = (f,key,value) => {
+  const input=f.control(key);
+  input.value=String(value);
+  input.dispatchEvent(new Event('input'));
+};
+
+{
+  const f = plate('support', renderSegments);
+  f.el('touch').addEventListener('click',()=>set(f,'gap',0));
+  f.watch(()=>{
+    const p=f.number('p'), gap=f.number('gap'), H=p*p/2;
+    const domain=[-2.5,2.5], intercept=-H+gap;
+    const best=v=>p*v-H;
+    const trial=v=>p*v+intercept;
+    const objective=v=>p*v-v*v/2;
+    const axis=ticks([-2,0,2]);
+    f.draw(graph({heading:'同一斜率 · 比較直線高度',xDomain:domain,yDomain:[-9.4,4.6],
+      xticks:axis,yticks:[-8,-4,0,4],curves:[[v=>v*v/2,teal],[best,gray,true],[trial,warm]],marks:[[p,H,blue]],
+      extras:(x,y)=>line(x(0),y(-H),x(0),y(intercept),dashed(warm))}),
+    graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[-8.5,2.7],
+      xticks:axis,yticks:[-8,-4,0,2],curves:[[objective,blue]],marks:[[p,H,warm]],
+      extras:(x,y)=>line(x(-2.5),y(-intercept),x(2.5),y(-intercept),dashed(gray))}));
+    f.values({p:show(p),gap:show(gap)});
+    const status=gap<0?'直線還能往上抬。':gap>0?'直線穿過凸函數。':'現在是支撐線。';
+    f.math(value('v^*',p),' · ',value('b',intercept),' · ',value('L^*(p)',H),'。',status);
+  });
+}
+
+{
+  const f=plate('dual',renderSegments);
+  const family=()=>conjugateFamily(f.control('kind').value,f.number('m'),f.number('q'));
+  f.el('equal').addEventListener('click',()=>set(f,'v',family().argmax(f.number('p'))));
+  f.watch(()=>{
+    const kind=f.control('kind').value;
+    const p=f.number('p'), v=f.number('v'), m=f.number('m'), q=f.number('q');
+    f.control('m').disabled=kind!=='mass';
+    f.control('q').disabled=kind!=='power';
+    const {L,H,slope,argmax}=family();
+    const best=argmax(p), h=H(p), ell=L(best);
+    const trial=L(v), needed=slope(v);
+    const gap=Math.max(0,h+trial-p*v);
+    const vWidth=Math.max(1.5,Math.abs(v),Math.abs(best))*1.12;
+    const pWidth=Math.max(2.05,Math.abs(p))*1.1;
+    const LRange=[-Math.abs(p)*vWidth-h-.15,Math.max(L(vWidth),p*vWidth-h,.1)*1.05];
+    const HRange=[-Math.abs(best)*pWidth-ell-.15,Math.max(H(pWidth),Math.abs(best)*pWidth-ell,.1)*1.05];
+    const primal=graph({heading:'原函數 L · 橫軸速度 v',xDomain:[-vWidth,vWidth],yDomain:LRange,
+      xticks:ticks([-vWidth/1.12,0,vWidth/1.12]),yticks:[0,L(vWidth)],curves:[[L,teal],[v=>p*v-h,warm,true]],
+      marks:[[best,ell,warm],[v,trial,Math.abs(best-v)<1e-8?warm:blue]]});
+    const dual=graph({heading:'凸共軛 H · 橫軸斜率 p',xDomain:[-pWidth,pWidth],yDomain:HRange,
+      xticks:ticks([-2,0,2]),yticks:[0,H(pWidth)],curves:[[H,teal],[p=>p*best-ell,warm,true]],marks:[[p,h,warm]]});
+    f.draw(...(f.control('view').value==='dual'?[dual,primal]:[primal,dual]));
+    f.values({p:show(p),v:show(v,3),m:show(m),q:show(q)});
+    f.math(value('v^*',best),' · ',value('H(p)',h),' · ',value('DL(v)',needed),' · ',value('H(p)+L(v)-pv',gap),'。');
+  });
+}
+
+{
+  const f=plate('well',renderSegments);
+  const domain=[-1.62,1.62], pDomain=[-3,3], xTicks=ticks([-1.5,-1,0,1,1.5]);
+  const samples=seq(...pDomain,160);
+  const cached=new Map(samples.map(p=>[p,wellConjugate(p).maximum]));
+  f.el('zero').addEventListener('click',()=>set(f,'p',0));
+  f.watch(()=>{
+    const p=f.number('p');
+    const {roots,winners,maximum}=wellConjugate(p);
+    const objective=v=>p*v-wellValue(v);
+    const floor = Math.min(...domain.map(objective),-1)-.45;
+    const localMaximum = v => 12*v*v-4>1e-8;
+    const rootColor = v => winners.includes(v)?warm:localMaximum(v)?blue:gray;
+    f.draw(graph({heading:'雙井 L · 雙重凸共軛',xDomain:domain,yDomain:[-8.6,3.4],
+      xticks:xTicks,yticks:[-8,-4,0,2],curves:[[wellValue,teal],[wellEnvelope,blue,true],[v=>p*v-maximum,warm,true]],
+      marks:winners.map(v=>[v,wellValue(v),warm])}),
+    graph({heading:'凸共軛 L* · 橫軸斜率 p',xDomain:pDomain,yDomain:[0,3.8],
+      xticks:ticks([-3,0,3]),yticks:[0,1,2,3],samples,curves:[[p=>cached.get(p),teal]],
+      marks:[[p,maximum,warm]]}),
+    graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[floor,Math.max(1,maximum+.5)],
+      xticks:xTicks,yticks:[-8,-4,0,2].filter(y=>y>=floor&&y<=Math.max(1,maximum+.5)),curves:[[objective,teal]],
+      marks:roots.map(v=>[v,objective(v),rootColor(v)]),
+      extras:(x,y)=>line(x(domain[0]),y(maximum),x(domain[1]),y(maximum),dashed(gray))}));
+    f.values({p:show(p,3)});
+    f.math(value('L^*(p)',maximum),'。全域最大化速度為 ',winners.map(v=>show(v,5)).join('、'),
+      '。駐點共 '+roots.length+' 個。');
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.2(a) · Legendre transform</p><h1>一條曲線如何用無數條直線重新描述？</h1><p>把尺放在碗底下面。先固定尺的斜率，然後慢慢把它往上推。只要尺還沒穿過碗底，能推到多高？改變斜率再做一次。這些剛好貼住碗底的直線，足以把整個碗底重新畫出來。</p></header>
+<section class="nl-opening" id="support"><div class="prose"><h2>把一把尺往上推</h2><p>先看 <span class="math-inline" data-tex="L(v)=v^2/2">L(v)=v^2/2</span>。同斜率的直線寫成 <span class="math-inline" data-tex="y=pv+b">y=pv+b</span>。只要有某個 <span class="math-inline" data-tex="v">v</span> 的直線高度超過 <span class="math-inline" data-tex="L(v)">L(v)</span>，尺就穿過了曲線。移動左圖橘線，觀察它在哪個高度剛好碰到曲線。</p></div>
+<figure class="experiment nl-lab" id="support-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>直線的斜率 p <output data-p></output></span><input id="support-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>與支撐位置的垂直位移 <output data-gap></output></span><input id="support-gap" type="range" min="-2" max="1.2" step="0.01" value="-0.7"></label></div><div class="nl-actions"><button type="button" data-touch>移到剛好接觸</button></div>
+<figcaption><span data-formula></span>左圖實線可上下移，虛線是剛好撐住曲線的位置。右圖的最高點決定支撐線的截距。</figcaption></figure>
+<div class="prose"><p>要在每個 <span class="math-inline" data-tex="v">v</span> 都有 <span class="math-inline" data-tex="pv+b\le L(v)">pv+b\le L(v)</span>，必須 <span class="math-inline" data-tex="b\le L(v)-pv">b\le L(v)-pv</span> 對每個 <span class="math-inline" data-tex="v">v</span> 成立。最大的允許截距是 <span class="math-inline" data-tex="b_*=\inf_v(L(v)-pv)">b_*=\inf_v(L(v)-pv)</span>。換一個符號就是 <span class="math-inline" data-tex="H(p)=-b_*=\sup_v(pv-L(v))">H(p)=-b_*=\sup_v(pv-L(v))</span>。在此 <span class="math-inline" data-tex="pv-v^2/2=p^2/2-(v-p)^2/2">pv-v^2/2=p^2/2-(v-p)^2/2</span>。最高點 <span class="math-inline" data-tex="v^*=p">v^*=p</span>，支撐線為 <span class="math-inline" data-tex="y=pv-p^2/2">y=pv-p^2/2</span>。</p></div></section>
+<section class="prose" id="transform"><h2>每個斜率，都找得到一條支撐線嗎？</h2>
+<p>Evans 回到 (1)，移除位置依賴，以下 <span class="math-inline" data-tex="H=H(p)">H=H(p)</span>、<span class="math-inline" data-tex="L=L(v)">L=L(v)</span>。假設 <span class="math-inline" data-tex="L:\mathbb R^n\to\mathbb R">L:\mathbb R^n\to\mathbb R</span> 處處取有限值，滿足</p>
+<div class="math-block" data-tex="v\longmapsto L(v)\quad\text{是凸函數},\tag{11}">v\longmapsto L(v)\quad\text{是凸函數},\tag{11}</div>
+<div class="math-block" data-tex="\lim_{|v|\to\infty}\frac{L(v)}{|v|}=+\infty.\tag{12}">\lim_{|v|\to\infty}\frac{L(v)}{|v|}=+\infty.\tag{12}</div>
+<p>有限凸函數在全空間連續。可以在任一基準點 <span class="math-inline" data-tex="v_0">v_0</span> 周圍取一個立方體。由凸性，函數值在立方體被頂點的最大值 <span class="math-inline" data-tex="M">M</span> 控制。取半徑 <span class="math-inline" data-tex="\rho&gt;0">\rho&gt;0</span> 的球在立方體內。對 <span class="math-inline" data-tex="h\ne0">h\ne0</span>、<span class="math-inline" data-tex="|h|\le\rho">|h|\le\rho</span>，從 <span class="math-inline" data-tex="v_0">v_0</span> 向 <span class="math-inline" data-tex="v_0\pm\rho h/|h|">v_0\pm\rho h/|h|</span> 內插得 <span class="math-inline" data-tex="L(v_0\pm h)\le L(v_0)+(M-L(v_0))|h|/\rho">L(v_0\pm h)\le L(v_0)+(M-L(v_0))|h|/\rho</span>。用對稱兩點的中點不等式可反推 <span class="math-inline" data-tex="L(v_0+h)\ge L(v_0)-(M-L(v_0))|h|/\rho">L(v_0+h)\ge L(v_0)-(M-L(v_0))|h|/\rho</span>，故連續。</p>
+<p><strong>Legendre transform（凸共軛，也稱 Fenchel transform）</strong>定義為</p>
+<div class="math-block" data-tex="L^*(p)=\sup_{v\in\mathbb R^n}\{p\cdot v-L(v)\},\qquad p\in\mathbb R^n.\tag{13}">L^*(p)=\sup_{v\in\mathbb R^n}\{p\cdot v-L(v)\},\qquad p\in\mathbb R^n.\tag{13}</div>
+<p>固定 <span class="math-inline" data-tex="p">p</span>，由 <span class="math-inline" data-tex="p\cdot v\le |p||v|">p\cdot v\le |p||v|</span> 與 (12)，目標函數 <span class="math-inline" data-tex="p\cdot v-L(v)\to-\infty">p\cdot v-L(v)\to-\infty</span>。外面夠遠時低於在 <span class="math-inline" data-tex="v=0">v=0</span> 的值，故只需到某個閉球內找。連續性和緊性使這個 supremum 確實是有限且可取得的最大值。若 <span class="math-inline" data-tex="L">L</span> 在最大化點 <span class="math-inline" data-tex="v^*">v^*</span> 可微，就有 <span class="math-inline" data-tex="p=DL(v^*)">p=DL(v^*)</span>。凸性給反向，因為 <span class="math-inline" data-tex="L(v)\ge L(v^*)+DL(v^*)\cdot(v-v^*)">L(v)\ge L(v^*)+DL(v^*)\cdot(v-v^*)</span>。嚴格凸時，目標函數嚴格凹，最大化點唯一。不可微處也可以貼住支撐超平面，條件是 <span class="math-inline" data-tex="p\in\partial L(v^*)">p\in\partial L(v^*)</span>。</p>
+<p>寫 <span class="math-inline" data-tex="v^*=\mathbf v(p)">v^*=\mathbf v(p)</span> 為任一最大化點，則 <span class="math-inline" data-tex="L^*(p)=p\cdot\mathbf v(p)-L(\mathbf v(p))">L^*(p)=p\cdot\mathbf v(p)-L(\mathbf v(p))</span>。若上一節的光滑反解假設也成立，這個值正是其 Hamiltonian。原書自此使用</p>
+<div class="math-block" data-tex="H=L^*.\tag{14}">H=L^*.\tag{14}</div>
+<p>凸性給連續性與支撐超平面。超線性讓最大值能取得。嚴格凸性給唯一性。光滑反解則另需檢查，例如 <span class="math-inline" data-tex="v^4/4">v^4/4</span> 的反解在零點的表現。</p></section>
+<section class="prose" id="duality"><h2>換個座標，還能完整換回去</h2>
+<p><strong>定理 3（Convex duality of Hamiltonian and Lagrangian）。</strong> 若有限的 <span class="math-inline" data-tex="L">L</span> 滿足 (11)–(12)，且 <span class="math-inline" data-tex="H">H</span> 由 (13)–(14) 定義，則 <span class="math-inline" data-tex="H">H</span> 也凸且超線性，並且</p>
+<div class="math-block" data-tex="L=H^*.\tag{15}">L=H^*.\tag{15}</div>
+<p><strong>第一步。</strong> 對固定 <span class="math-inline" data-tex="v">v</span>，<span class="math-inline" data-tex="p\mapsto p\cdot v-L(v)">p\mapsto p\cdot v-L(v)</span> 為仿射函數。若 <span class="math-inline" data-tex="0\le\lambda\le 1">0\le\lambda\le 1</span>，將 <span class="math-inline" data-tex="\lambda p+(1-\lambda)q">\lambda p+(1-\lambda)q</span> 代入 (13)，再把每項各自用上確界控制。</p>
+<div class="math-block" data-tex="\begin{aligned}
+H(\lambda p+(1-\lambda)q)
+ &amp;=\sup_v\{\lambda(p\cdot v-L(v))\\
+ &amp;\qquad +(1-\lambda)(q\cdot v-L(v))\}\\
+ &amp;\le\lambda H(p)+(1-\lambda)H(q).
+\end{aligned}">\begin{aligned}
+H(\lambda p+(1-\lambda)q)
+ &amp;=\sup_v\{\lambda(p\cdot v-L(v))\\
+ &amp;\qquad +(1-\lambda)(q\cdot v-L(v))\}\\
+ &amp;\le\lambda H(p)+(1-\lambda)H(q).
+\end{aligned}</div>
+<p>所以 <span class="math-inline" data-tex="H">H</span> 的凸性來自仿射函數族的上確界。</p>
+<p><strong>第二步。</strong> 任取 <span class="math-inline" data-tex="R&gt;0">R&gt;0</span> 且 <span class="math-inline" data-tex="p\ne0">p\ne0</span>，在 (13) 試代 <span class="math-inline" data-tex="v=Rp/|p|">v=Rp/|p|</span>。令 <span class="math-inline" data-tex="C_R=\max_{\overline B(0,R)} L">C_R=\max_{\overline B(0,R)} L</span>，得到 <span class="math-inline" data-tex="H(p)\ge R|p|-C_R">H(p)\ge R|p|-C_R</span>。取 <span class="math-inline" data-tex="|p|\to\infty">|p|\to\infty</span>，比值下極限至少為 <span class="math-inline" data-tex="R">R</span>。因 <span class="math-inline" data-tex="R">R</span> 可任意大，<span class="math-inline" data-tex="H">H</span> 超線性。</p>
+<p><strong>第三步。</strong> <span class="math-inline" data-tex="H(p)\ge p\cdot v-L(v)">H(p)\ge p\cdot v-L(v)</span> 對所有 <span class="math-inline" data-tex="p,v">p,v</span> 成立，故取 supremum 得 <span class="math-inline" data-tex="H^*(v)\le L(v)">H^*(v)\le L(v)</span>。反向依 Evans 附錄 §B.1，有限凸函數每點都有支撐超平面。固定 <span class="math-inline" data-tex="v">v</span>，取它的支撐斜率 <span class="math-inline" data-tex="q">q</span>，使 <span class="math-inline" data-tex="L(w)\ge L(v)+q\cdot(w-v)">L(w)\ge L(v)+q\cdot(w-v)</span> 對所有 <span class="math-inline" data-tex="w">w</span> 成立。若 <span class="math-inline" data-tex="L">L</span> 可微，取 <span class="math-inline" data-tex="q=DL(v)">q=DL(v)</span>。原書將雙重共軛重寫為</p>
+<div class="math-block" data-tex="H^*(v)=\sup_p\inf_w\{p\cdot(v-w)+L(w)\}.">H^*(v)=\sup_p\inf_w\{p\cdot(v-w)+L(w)\}.</div>
+<p>這只把減去 supremum 改寫成 infimum。取 <span class="math-inline" data-tex="p=q">p=q</span>，內部表達式始終至少為 <span class="math-inline" data-tex="L(v)">L(v)</span>，而 <span class="math-inline" data-tex="w=v">w=v</span> 等號成立。故 <span class="math-inline" data-tex="H^*(v)\ge L(v)">H^*(v)\ge L(v)</span>，證畢。</p>
+<h3>兩個函數，各自讀出對方的斜率</h3>
+<p>從定義直接得到 <strong>Fenchel–Young 不等式</strong> <span class="math-inline" data-tex="H(p)+L(v)\ge p\cdot v">H(p)+L(v)\ge p\cdot v</span>。差恰為零，等價於 <span class="math-inline" data-tex="v">v</span> 是 (13) 的最大化點，也等價於 <span class="math-inline" data-tex="p">p</span> 是 <span class="math-inline" data-tex="L">L</span> 在 <span class="math-inline" data-tex="v">v</span> 的支撐斜率。由 (15) 交換兩者，可知同一等號也等價於 <span class="math-inline" data-tex="v">v</span> 是 <span class="math-inline" data-tex="H">H</span> 在 <span class="math-inline" data-tex="p">p</span> 的支撐斜率。於是原書式 (16) 的三句，在 <span class="math-inline" data-tex="L">L</span> 於 <span class="math-inline" data-tex="v">v</span> 可微、<span class="math-inline" data-tex="H">H</span> 於 <span class="math-inline" data-tex="p">p</span> 可微的條件下彼此等價（原書另見本章第 11 題）：</p>
+<div class="math-block" data-tex="p\cdot v=H(p)+L(v),\qquad p=DL(v),\qquad v=DH(p).\tag{16}">p\cdot v=H(p)+L(v),\qquad p=DL(v),\qquad v=DH(p).\tag{16}</div>
+<p>在不可微的點，可以用 <span class="math-inline" data-tex="p\in\partial L(v)">p\in\partial L(v)</span> 與 <span class="math-inline" data-tex="v\in\partial H(p)">v\in\partial H(p)</span> 的等價敘述。因此定理 3 和雙重共軛本身都不需要可微性。</p></section>
+<section id="pairs"><div class="prose"><h2>翻譯一次，再翻譯回來</h2><p>教學補充。改變斜率，橘點會在兩個函數上一起移動。再把試算點 <span class="math-inline" data-tex="v">v</span> 拖離橘色接觸點，看看 Fenchel–Young 的差值。</p></div>
+<figure class="experiment nl-lab" id="dual-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>函數家族<select id="dual-kind"><option value="unit">二次</option><option value="mass">含質量的二次</option><option value="power">冪次</option></select></label><label>主圖<select id="dual-view"><option value="primal">原函數 L</option><option value="dual">凸共軛 H</option></select></label><label><span>斜率 p <output data-p></output></span><input id="dual-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>試算等號差值的 v <output data-v></output></span><input id="dual-v" type="range" min="-4" max="4" step="any" value="0.2"></label><label><span>二次項質量 m <output data-m></output></span><input id="dual-m" type="range" min="0.5" max="3" step="0.05" value="1.5"></label><label><span>冪次 q <output data-q></output></span><input id="dual-q" type="range" min="1.5" max="4" step="0.05" value="2.5"></label></div><div class="nl-actions"><button type="button" data-equal>讓 v 達到等號</button></div>
+<figcaption><span data-formula></span>左右兩圖同步。切換主圖可以交換觀看順序。橘點是共軛配對，藍點是差值試算的速度。</figcaption></figure>
+<div class="prose"><p>二次族 <span class="math-inline" data-tex="L(v)=mv^2/2">L(v)=mv^2/2</span> 可配方成 <span class="math-inline" data-tex="pv-mv^2/2=p^2/(2m)-(m/2)(v-p/m)^2">pv-mv^2/2=p^2/(2m)-(m/2)(v-p/m)^2</span>，故 <span class="math-inline" data-tex="v^*=p/m">v^*=p/m</span>、<span class="math-inline" data-tex="H(p)=p^2/(2m)">H(p)=p^2/(2m)</span>。取 <span class="math-inline" data-tex="m=1">m=1</span> 得 <span class="math-inline" data-tex="L=H">L=H</span>。將相同配方用在 <span class="math-inline" data-tex="vp-p^2/(2m)">vp-p^2/(2m)</span>，最大化點 <span class="math-inline" data-tex="p=mv">p=mv</span> 給 <span class="math-inline" data-tex="H^*(v)=mv^2/2">H^*(v)=mv^2/2</span>。</p>
+<p>令 <span class="math-inline" data-tex="q&gt;1,\ r=q/(q-1)">q&gt;1,\ r=q/(q-1)</span>。對 <span class="math-inline" data-tex="L(v)=|v|^q/q">L(v)=|v|^q/q</span>，駐點條件是 <span class="math-inline" data-tex="p=\operatorname{sgn}(v)|v|^{q-1}">p=\operatorname{sgn}(v)|v|^{q-1}</span>，唯一反解 <span class="math-inline" data-tex="v^*=\operatorname{sgn}(p)|p|^{r-1}">v^*=\operatorname{sgn}(p)|p|^{r-1}</span>（<span class="math-inline" data-tex="p=0">p=0</span> 時取零）。所以 <span class="math-inline" data-tex="pv^*=|p|^r">pv^*=|p|^r</span>，且 <span class="math-inline" data-tex="|v^*|^q=|p|^r">|v^*|^q=|p|^r</span>，給 <span class="math-inline" data-tex="H(p)=|p|^r(1-1/q)=|p|^r/r">H(p)=|p|^r(1-1/q)=|p|^r/r</span>。交換 <span class="math-inline" data-tex="q,r">q,r</span> 便翻譯回 <span class="math-inline" data-tex="H^*(v)=|v|^q/q">H^*(v)=|v|^q/q</span>。兩種運算都由凸性及超線性保證比較的是全域最大值。</p></div></section>
+<section id="nonconvex"><div class="prose"><h2>一把尺摸不到雙井中間的隆起</h2><p>教學延伸取 <span class="math-inline" data-tex="L(v)=(v^2-1)^2">L(v)=(v^2-1)^2</span>。在 <span class="math-inline" data-tex="p=0">p=0</span>，<span class="math-inline" data-tex="-L(v)">-L(v)</span> 於 <span class="math-inline" data-tex="v=\pm1">v=\pm1</span> 同達最大值。<span class="math-inline" data-tex="v=0">v=0</span> 也讓導數為零，卻是 <span class="math-inline" data-tex="-L">-L</span> 的局部極小點。稍微改變 <span class="math-inline" data-tex="p">p</span>，其中一個井會成為嚴格的全域最佳點。</p></div>
+<figure class="experiment nl-lab" id="well-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>選支撐線的斜率 p <output data-p></output></span><input id="well-p" type="range" min="-3" max="3" step="0.001" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>看兩個接觸點</button></div>
+<figcaption><span data-formula></span>實線畫原函數或凸共軛，虛線標出雙重凸共軛與支撐線。橘點標出所有全域最大化點。第三圖用藍點標局部但非全域最大值，灰點標其他駐點。</figcaption></figure>
+<div class="prose"><p>每個 <span class="math-inline" data-tex="p">p</span> 的目標 <span class="math-inline" data-tex="pv-(v^2-1)^2">pv-(v^2-1)^2</span> 在無窮遠趨於負無窮，因此全域最大值必在 <span class="math-inline" data-tex="4v(v^2-1)=p">4v(v^2-1)=p</span> 的實根。圖將三次式按導數符號分成三段，枚舉全部實根，計算並比較目標值。對 <span class="math-inline" data-tex="p&gt;0">p&gt;0</span>，把負速度反射到正側會嚴格提高目標值，且正側的最大點必在 <span class="math-inline" data-tex="v&gt;1">v&gt;1</span> 的嚴格單調支。<span class="math-inline" data-tex="p&lt;0">p&lt;0</span> 由對稱性得到另一側。橘色全域最大與藍色非全域局部最大分開顯示。</p>
+<p>雙重共軛仍是仿射下界的上確界。對 <span class="math-inline" data-tex="|v|\le1">|v|\le1</span> 而言，任意仿射下界在 <span class="math-inline" data-tex="v=\pm1">v=\pm1</span> 都不超過零，內插也不超過零。常數零可達此界。若 <span class="math-inline" data-tex="|v|&gt;1">|v|&gt;1</span>，取 <span class="math-inline" data-tex="p=4v(v^2-1)">p=4v(v^2-1)</span>，由剛才的全域最大化判別知道該斜率的支撐線在 <span class="math-inline" data-tex="v">v</span> 達到 <span class="math-inline" data-tex="L(v)">L(v)</span>。因此</p>
+<div class="math-block" data-tex="L^{**}(v)=\begin{cases}0&amp; |v|\le1,\\ (v^2-1)^2&amp; |v|&gt;1.\end{cases}">L^{**}(v)=\begin{cases}0&amp; |v|\le1,\\ (v^2-1)^2&amp; |v|&gt;1.\end{cases}</div>
+<p>這是此例的凸包絡。一般有限維的 Fenchel–Moreau 定理對真（proper）、下半連續、凸的函數給 <span class="math-inline" data-tex="L=L^{**}">L=L^{**}</span>。這一節的原書定理只用上面已證明的有限、凸且超線性的版本。雙井正好顯示凸性在翻譯回來時所扮演的角色。</p></div></section>
+<section class="prose" id="map"><h2>兩條路，下一篇會接在一起</h2>
+<nav class="hj-dependency" aria-label="V18 數學依賴圖">
+<p><a href="./path-action.html#route">路徑最佳化</a> → <a href="./path-action.html#action">作用量</a> → <a href="./path-action.html#variation">一階變分</a> → <a href="./path-action.html#euler">Euler–Lagrange</a> → <a href="./hamilton-ode.html#momentum">動量</a> → <a href="./hamilton-ode.html#hamiltonian">Hamiltonian</a> → <a href="./hamilton-ode.html#hamilton">Hamilton’s ODE</a> → <a href="./hamilton-ode.html#characteristics">Hamilton–Jacobi 特徵</a> → <a href="#next">Hopf–Lax</a></p>
+<p><a href="#transform">凸性</a> → <a href="#support">支撐線</a> → <a href="#transform">Legendre transform</a> → <a href="#duality">Lagrangian ↔ Hamiltonian</a> → <a href="#next">Hopf–Lax</a></p></nav>
+<h3 id="next">V19 · 如何從無數條路中選出答案？</h3>
+<p>把現在的位置 <span class="math-inline" data-tex="x">x</span> 固定，允許粒子從任意 <span class="math-inline" data-tex="y">y</span> 出發。每個起點各有一筆初始成本 <span class="math-inline" data-tex="g(y)">g(y)</span>，每條移動路徑也會另外收費。當幾條特徵線在同一個地方碰頭，我們能不能用總成本來選出合理的解？</p>
+<p>下一篇從原書第 118 頁 §3.3.2(b)「Hopf–Lax formula」的第一段開始，先接回 §3.2.5 的特徵式 (64)，再處理最優路徑、Jensen 不等式與最小值存在性。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#support">支撐線</a><a href="#transform">凸共軛</a><a href="#duality">定理 3 與證明</a><a href="#pairs">共軛例子</a><a href="#nonconvex">雙井</a><a href="#map">數學依賴圖與下篇</a></nav>
+<p><a href="./hamilton-ode.html">上一篇 · 為什麼物理學家要發明 Hamiltonian？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 115–118，§3.3.2 開頭及 (a)、定理 3、式 (11)–(16)，止於 (b) 前。</p></footer>
+</main></body></html>

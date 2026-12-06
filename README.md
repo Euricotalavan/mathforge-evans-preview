@@ -33,6 +33,8 @@ V16 涵蓋第 94–99 頁 §3.2.1 Derivation of characteristic ODE 與 §3.2.2 E
 
 V17 補齊第 99–110 頁 §3.2.3 Boundary conditions、§3.2.4 Local solution、§3.2.5 Applications。characteristic-boundary 收錄 (24)–(36) 與引理 1，characteristic-local 收錄 (37)–(65)、引理 2、定理 2 與原書例 4–6。§3.2 正文至此完成。下一輪從第 110 頁 §3.3 Introduction to Hamilton–Jacobi Equations 開始。
 
+V18 延續 Evans 第二版 pp. 110–118。第 30 篇 path-action 收錄 §3.3 導入、§3.3.1(a)、定理 1、式 (1)–(7) 與 Newton 例子。第 31 篇 hamilton-ode 收錄 §3.3.1(b)、定理 2、式 (8)–(10)、力學例與 Arnold 附註。第 32 篇 legendre-transform 收錄 §3.3.2 開頭與 (a)、定理 3、式 (11)–(16)。V19 從第 118 頁 §3.3.2(b)「Hopf–Lax formula」第一段開始，接續 §3.2.5 式 (64)，正式公式是後續第 119 頁的定理 4、式 (21)。
+
 ## 從哪裡開始讀程式
 
 `src/main.tsx` 組裝七組實驗；`src/demos/` 存放原始的 React/SVG 實驗元件、模型、CSS 和模型測試。先看模型，再看元件如何將數值畫成圖。

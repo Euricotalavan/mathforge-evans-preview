@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼物理學家要發明 Hamiltonian？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Y3OoI1Um8tmU17fk1KAWOuZpFUbQHXccdDPVR6tCLSI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+
+.nl-opening { margin-block-start: 1.5rem; }
+.nl-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.nl-controls label { flex-basis: 10rem; }
+.nl-controls select { display: block; width: 100%; min-height: 2.4rem; padding: .2rem .35rem; color: var(--ink); background: var(--paper); border: 1px solid var(--track); border-radius: .25rem; font: inherit; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.nl-actions button { min-height: 2.5rem; padding: .25rem .7rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--boat); background: var(--paper); cursor: pointer; }
+.nl-lab [data-formula] { display: block; margin-bottom: .45rem; color: var(--ink); }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hj-handle { touch-action: none; cursor: grab; }
+.hj-handle:active { cursor: grabbing; }
+.hj-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
+.hj-compare > div, .hj-dependency { border: 1px solid var(--line); padding: .75rem; background: var(--chart); }
+.hj-number-line { height: 1.5rem; position: relative; margin-block: .35rem; }
+.hj-number-line::before { position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--track); content: ""; }
+.hj-number-line span { position: absolute; inset: calc(50% - .25rem) auto auto 57%; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--shore); }
+.hj-route-sample { display: flex; justify-content: space-between; color: var(--boat); margin-block: .35rem; }
+.hj-dependency a { display: inline; }
+#next { scroll-margin-top: 4.3rem; }
+@media (max-width: 640px) {
+  .nl-pair, .hj-compare { grid-template-columns: 1fr; }
+  .nl-pair svg { max-width: 27rem; margin-inline: auto; }
+  .nl-controls label { flex-basis: 8rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">
+import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal, warm, blue, gray, seq, show, stroke, line, dot, text, title, path, svg, dashed, arrow, plate, graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {oscillator, momentumSection} from 'data:text/javascript;base64,CmV4cG9ydCBjb25zdCByb3V0ZVByZXNldHMgPSB7CiAgc3RlYWR5OiBbWzEgLyAzLCAwXSwgWzIgLyAzLCAwXV0sCiAgZmFzdDogW1suNTgsIDBdLCBbLjg0LCAwXV0sCiAgZGV0b3VyOiBbWy4yNywgLjU1XSwgWy43NCwgLjMyXV0sCiAgcGF1c2U6IFtbMCwgMF0sIFsuNDksIDBdXSwKfTsKCmV4cG9ydCBmdW5jdGlvbiByb3V0ZUNvc3QocG9pbnRzLCBkdXJhdGlvbikgewogIGNvbnN0IGR0ID0gZHVyYXRpb24gLyAocG9pbnRzLmxlbmd0aCAtIDEpOwogIGNvbnN0IHNwZWVkcyA9IHBvaW50cy5zbGljZSgxKS5tYXAoKFt4LCB5XSwgaW5kZXgpID0+IHsKICAgIGNvbnN0IFtweCwgcHldID0gcG9pbnRzW2luZGV4XTsKICAgIHJldHVybiBNYXRoLmh5cG90KHggLSBweCwgeSAtIHB5KSAvIGR0OwogIH0pOwogIGNvbnN0IGxlbmd0aCA9IGR0ICogc3BlZWRzLnJlZHVjZSgoc3VtLCBzcGVlZCkgPT4gc3VtICsgc3BlZWQsIDApOwogIGNvbnN0IHNxdWFyZUludGVncmFsID0gZHQgKiBzcGVlZHMucmVkdWNlKChzdW0sIHNwZWVkKSA9PiBzdW0gKyBzcGVlZCAqKiAyLCAwKTsKICByZXR1cm4ge2R0LCBzcGVlZHMsIGxlbmd0aCwgc3F1YXJlSW50ZWdyYWwsIGFjdGlvbjogc3F1YXJlSW50ZWdyYWwgLyAyfTsKfQoKZXhwb3J0IGNvbnN0IHZhcmlhdGlvblBhdGggPSAocywgYSwgZXBzaWxvbiwgaikgPT4gYSAqIE1hdGguc2luKE1hdGguUEkgKiBzKSArIGVwc2lsb24gKiBNYXRoLnNpbihqICogTWF0aC5QSSAqIHMpOwpleHBvcnQgZnVuY3Rpb24gdmFyaWF0aW9uQWN0aW9uKGEsIGVwc2lsb24sIGopIHsKICBjb25zdCBtb2RlT25lID0gYSArIChqID09PSAxID8gZXBzaWxvbiA6IDApOwogIGNvbnN0IG1vZGVUd28gPSBqID09PSAyID8gMiAqIGVwc2lsb24gOiAwOwogIHJldHVybiAuNSArIE1hdGguUEkgKiogMiAvIDQgKiAobW9kZU9uZSAqKiAyICsgbW9kZVR3byAqKiAyKTsKfQpleHBvcnQgY29uc3QgdmFyaWF0aW9uU2xvcGUgPSAoYSwgaikgPT4gaiA9PT0gMSA/IE1hdGguUEkgKiogMiAqIGEgLyAyIDogMDsKCmV4cG9ydCBmdW5jdGlvbiBzdGF0aW9uYXJ5T3NjaWxsYXRvcihtLCBrLCByYXRpbywgZXBzaWxvbikgewogIGNvbnN0IGNyaXRpY2FsID0gTWF0aC5QSSAqIE1hdGguc3FydChtIC8gayk7CiAgY29uc3QgZHVyYXRpb24gPSByYXRpbyAqIGNyaXRpY2FsOwogIC8vIEZhY3RvcmVkIGZvcm0ga2VlcHMgdGhlIHNpZ24gYW5kIHplcm8gYXQgdGhlIGNyaXRpY2FsIHJhdGlvLgogIGNvbnN0IGNvZWZmaWNpZW50ID0gayAqIGNyaXRpY2FsIC8gNCAqICgxIC0gcmF0aW8pICogKDEgKyByYXRpbykgLyByYXRpbzsKICByZXR1cm4ge2NyaXRpY2FsLCBkdXJhdGlvbiwgY29lZmZpY2llbnQsIGFjdGlvbjogY29lZmZpY2llbnQgKiBlcHNpbG9uICoqIDJ9Owp9CgpleHBvcnQgZnVuY3Rpb24gb3NjaWxsYXRvcihtLCBrLCB4MCwgdjAsIHRpbWUpIHsKICBjb25zdCBvbWVnYSA9IE1hdGguc3FydChrIC8gbSk7CiAgY29uc3QgYyA9IE1hdGguY29zKG9tZWdhICogdGltZSksIHMgPSBNYXRoLnNpbihvbWVnYSAqIHRpbWUpOwogIGNvbnN0IHggPSB4MCAqIGMgKyB2MCAvIG9tZWdhICogczsKICBjb25zdCB2ID0gLW9tZWdhICogeDAgKiBzICsgdjAgKiBjOwogIGNvbnN0IHAgPSBtICogdjsKICBjb25zdCBraW5ldGljID0gbSAqIHYgKiogMiAvIDI7CiAgY29uc3QgcG90ZW50aWFsID0gayAqIHggKiogMiAvIDI7CiAgcmV0dXJuIHt4LCB2LCBwLCBmb3JjZTogLWsgKiB4LCBraW5ldGljLCBwb3RlbnRpYWwsIG9tZWdhLAogICAgbGFncmFuZ2lhbjoga2luZXRpYyAtIHBvdGVudGlhbCwgaGFtaWx0b25pYW46IGtpbmV0aWMgKyBwb3RlbnRpYWx9Owp9CgpleHBvcnQgY29uc3Qgd2VsbFZhbHVlID0gdiA9PiAodiAqKiAyIC0gMSkgKiogMjsKZXhwb3J0IGNvbnN0IHdlbGxTbG9wZSA9IHYgPT4gNCAqIHYgKiAodiAqKiAyIC0gMSk7CmV4cG9ydCBjb25zdCB3ZWxsRW52ZWxvcGUgPSB2ID0+IE1hdGguYWJzKHYpIDw9IDEgPyAwIDogd2VsbFZhbHVlKHYpOwoKZnVuY3Rpb24gYnJhY2tldGVkUm9vdChhLCBiLCB0YXJnZXQsIGluY3JlYXNpbmcpIHsKICBjb25zdCBzaWduID0gaW5jcmVhc2luZyA/IDEgOiAtMTsKICBpZiAod2VsbFNsb3BlKGEpID09PSB0YXJnZXQpIHJldHVybiBhOwogIGlmICh3ZWxsU2xvcGUoYikgPT09IHRhcmdldCkgcmV0dXJuIGI7CiAgZm9yIChsZXQgaSA9IDA7IGkgPCA1NiAmJiBiIC0gYSA+IDFlLTEzICogTWF0aC5tYXgoMSwgTWF0aC5hYnMoYSksIE1hdGguYWJzKGIpKTsgaSsrKSB7CiAgICBjb25zdCBtaWQgPSAoYSArIGIpIC8gMjsKICAgIGlmIChzaWduICogKHdlbGxTbG9wZShtaWQpIC0gdGFyZ2V0KSA8IDApIGEgPSBtaWQ7CiAgICBlbHNlIGIgPSBtaWQ7CiAgfQogIHJldHVybiAoYSArIGIpIC8gMjsKfQoKY29uc3QgdHVybmluZyA9IDEgLyBNYXRoLnNxcnQoMyk7CmV4cG9ydCBmdW5jdGlvbiB3ZWxsUm9vdHMocCkgewogIGlmIChwID09PSAwKSByZXR1cm4gWy0xLCAwLCAxXTsKICBjb25zdCBib3VuZCA9IDIgKyBNYXRoLmNicnQoTWF0aC5hYnMocCkpOwogIGNvbnN0IGludGVydmFscyA9IFtbLWJvdW5kLCAtdHVybmluZywgdHJ1ZV0sIFstdHVybmluZywgdHVybmluZywgZmFsc2VdLCBbdHVybmluZywgYm91bmQsIHRydWVdXTsKICBjb25zdCByb290cyA9IFtdOwogIGZvciAoY29uc3QgW2EsIGIsIGluY3JlYXNpbmddIG9mIGludGVydmFscykgewogICAgY29uc3QgZmEgPSB3ZWxsU2xvcGUoYSksIGZiID0gd2VsbFNsb3BlKGIpOwogICAgaWYgKHAgPj0gTWF0aC5taW4oZmEsIGZiKSAmJiBwIDw9IE1hdGgubWF4KGZhLCBmYikpIHsKICAgICAgY29uc3Qgcm9vdCA9IGJyYWNrZXRlZFJvb3QoYSwgYiwgcCwgaW5jcmVhc2luZyk7CiAgICAgIGlmIChyb290ICE9PSByb290cy5hdCgtMSkpIHJvb3RzLnB1c2gocm9vdCk7CiAgICB9CiAgfQogIHJldHVybiByb290czsKfQoKZXhwb3J0IGZ1bmN0aW9uIHdlbGxDb25qdWdhdGUocCkgewogIGNvbnN0IHJvb3RzID0gd2VsbFJvb3RzKHApOwogIC8vIFJlZmxlY3Rpb24gcnVsZXMgb3V0IHRoZSBvcHBvc2l0ZSBoYWxmLWxpbmUgd2hlbiBwIGlzIG5vbnplcm8uCiAgLy8gT24gdGhlIG1hdGNoaW5nIGhhbGYtbGluZSB0aGUgb25seSBsb2NhbCBtYXhpbXVtIGlzIHRoZSBvdXRlciByb290LgogIGNvbnN0IHdpbm5lcnMgPSBwID09PSAwID8gWy0xLCAxXSA6IFtwID4gMCA/IHJvb3RzLmF0KC0xKSA6IHJvb3RzWzBdXTsKICBjb25zdCBtYXhpbXVtID0gcCAqIHdpbm5lcnNbMF0gLSB3ZWxsVmFsdWUod2lubmVyc1swXSk7CiAgcmV0dXJuIHtyb290cywgd2lubmVycywgbWF4aW11bX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBtb21lbnR1bVNlY3Rpb24oa2luZCwgbSwgdikgewogIGlmIChraW5kID09PSAncXVhcnRpYycpIHJldHVybiB7TDogeCA9PiB4ICoqIDQgLyA0LCBzbG9wZTogeCA9PiB4ICoqIDMsIHJvb3RzOiBbTWF0aC5jYnJ0KHYgKiogMyldfTsKICBpZiAoa2luZCA9PT0gJ2ZsYXQnKSB7CiAgICBjb25zdCBzbG9wZSA9IHggPT4gTWF0aC5zaWduKHgpICogTWF0aC5tYXgoTWF0aC5hYnMoeCkgLSAuNSwgMCk7CiAgICByZXR1cm4ge0w6IHggPT4gc2xvcGUoeCkgKiogMiAvIDIsIHNsb3BlLCByb290czogc2xvcGUodikgPT09IDAgPyBbXSA6IFt2XSwgaW50ZXJ2YWw6IHNsb3BlKHYpID09PSAwID8gWy0uNSwgLjVdIDogbnVsbH07CiAgfQogIGlmIChraW5kID09PSAnZG91YmxlJykgcmV0dXJuIHtMOiB3ZWxsVmFsdWUsIHNsb3BlOiB3ZWxsU2xvcGUsIHJvb3RzOiB3ZWxsUm9vdHMod2VsbFNsb3BlKHYpKX07CiAgcmV0dXJuIHtMOiB4ID0+IG0gKiB4ICoqIDIgLyAyLCBzbG9wZTogeCA9PiBtICogeCwgcm9vdHM6IFt2XX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBjb25qdWdhdGVGYW1pbHkoa2luZCwgbSwgcSkgewogIGlmIChraW5kID09PSAncG93ZXInKSB7CiAgICBjb25zdCByID0gcSAvIChxIC0gMSk7CiAgICByZXR1cm4ge0w6IHYgPT4gTWF0aC5hYnModikgKiogcSAvIHEsIEg6IHAgPT4gTWF0aC5hYnMocCkgKiogciAvIHIsCiAgICAgIHNsb3BlOiB2ID0+IE1hdGguc2lnbih2KSAqIE1hdGguYWJzKHYpICoqIChxIC0gMSksCiAgICAgIGFyZ21heDogcCA9PiBNYXRoLnNpZ24ocCkgKiBNYXRoLmFicyhwKSAqKiAoMSAvIChxIC0gMSkpfTsKICB9CiAgY29uc3QgbWFzcyA9IGtpbmQgPT09ICd1bml0JyA/IDEgOiBtOwogIHJldHVybiB7TDogdiA9PiBtYXNzICogdiAqKiAyIC8gMiwgSDogcCA9PiBwICoqIDIgLyAoMiAqIG1hc3MpLAogICAgc2xvcGU6IHYgPT4gbWFzcyAqIHYsIGFyZ21heDogcCA9PiBwIC8gbWFzc307Cn0K';
+
+renderDocumentMath();
+const value = (name, x) => [name + '=' + texNumber(x, 4)];
+const ticks = values => values.map(x => [x,show(x)]);
+const dotAt = (x,y,color,r=5) => dot(x,y,r,'fill="'+color+'" stroke="var(--chart)" stroke-width="1.2"');
+
+{
+  const f = plate('momentum', renderSegments);
+  f.el('zero').addEventListener('click', () => {
+    f.control('v').value = '0';
+    f.control('v').dispatchEvent(new Event('input'));
+  });
+  f.watch(() => {
+    const kind = f.control('kind').value, m = f.number('m'), v = f.number('v');
+    f.control('m').disabled = kind !== 'quadratic';
+    const {L,slope,roots,interval} = momentumSection(kind,m,v);
+    const p = slope(v), y = L(v);
+    const tangent = x => y + p * (x - v);
+    const domain = [-1.6,1.6], velocity = ticks([-1.5,0,1.5]);
+    const lower = Math.min(-.4,...domain.map(tangent)) - .12;
+    const upper = Math.max(1,...domain.map(tangent),...seq(...domain,48).map(L)) + .18;
+    const bound = Math.max(1,Math.abs(slope(1.6))) * 1.12;
+    f.draw(graph({heading:'速度截面 L(v) · 選定切線',xDomain:domain,yDomain:[lower,upper],
+      xticks:velocity,yticks:[0,1,2,3].filter(x=>x<upper),curves:[[L,teal],[tangent,warm,true]],marks:[[v,y,warm]]}),
+    graph({heading:'速度 v · 對應動量 p',xDomain:domain,yDomain:[-bound,bound],
+      xticks:velocity,yticks:[-bound/1.12,0,bound/1.12],curves:[[slope,blue]],
+      marks:roots.map(x=>[x,p,Math.abs(v-x)<1e-8?warm:teal]),
+      extras:(X,Y)=>line(X(-1.6),Y(p),X(1.6),Y(p),dashed(warm))+
+        (interval?line(X(interval[0]),Y(0),X(interval[1]),Y(0),stroke(warm,7)):'')}));
+    f.values({m:show(m),v:show(v,3)});
+    const inverses = interval ? '動量為零時，整個平台都是反解。' : '同一動量對到的速度為 '+roots.map(x=>show(x,5)).join('、')+'。';
+    f.math(value('v',v),' · ',value('p',p),'。',inverses);
+  });
+}
+
+for (const id of ['osc','phase']) {
+  const f = plate(id, renderSegments);
+  const phase = id === 'phase';
+  const time = f.control('t');
+  const play = f.el('play');
+  const horizon = Number(time.max);
+  let frame = null, start = 0, origin = 0;
+  let settings, samples;
+
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = '播放';
+    play.setAttribute('aria-pressed','false');
+  }
+
+  function draw() {
+    const {m,k,x0,v0,xBound,pBound,vBound} = settings;
+    const t = f.number('t');
+    const stateAt = s => oscillator(m,k,x0,v0,s);
+    const point = stateAt(t);
+    const largeSpring = 316;
+    const X = x => 190 + 112 * x / xBound;
+    const ball = X(point.x);
+    const forceLength = point.force / (k * xBound) * 57;
+    const forceY = 79;
+    const spring = [[40,116],...Array.from({length:13},(_,i)=>[46 + i*(ball-65)/12,i%2?106:126]),[ball-12,116]];
+    const springPlot = title(28,'沿水平滑軌振動') + line(41,141,largeSpring,141,'class="axis"') +
+      line(37,82,37,146,stroke(gray,4)) + line(X(0),89,X(0),160,dashed(gray)) +
+      path(spring,stroke(teal,2.4)) + dotAt(ball,116,warm,13) +
+      (Math.abs(forceLength) > 3 ? arrow([ball,forceY],[ball+forceLength,forceY],blue) : '') +
+      text(X(0),177,'平衡位置','text-anchor="middle"');
+    const tAxis = ticks([0,3,6,9,12]);
+    const timeline = (heading, key, bound, color) => graph({heading,xDomain:[0,horizon],yDomain:[-bound,bound],
+      xticks:tAxis,yticks:[-bound/1.22,0,bound/1.22],samples,
+      curves:[[s=>stateAt(s)[key],color]],marks:[[t,point[key],warm]],
+      extras:(x,y,top,bottom)=>line(x(t),top,x(t),bottom,dashed(warm))});
+    const diagrams = [svg(360,215,'彈簧、粒子與恢復力',springPlot),
+      timeline('時間 s · 位置 x','x',xBound,teal),
+      timeline(phase?'時間 s · 動量 p':'時間 s · 速度 v',phase?'p':'v',phase?pBound:vBound,blue)];
+
+    if (phase) {
+      const energy = oscillator(m,k,x0,v0,0).hamiltonian;
+      const rx = Math.sqrt(2 * energy / k);
+      const rp = Math.sqrt(2 * energy * m);
+      diagrams.push(graph({heading:'相空間 · 等能量軌道',xDomain:[-xBound,xBound],yDomain:[-pBound,pBound],
+        xticks:ticks([-xBound/1.22,0,xBound/1.22]),yticks:[-pBound/1.22,0,pBound/1.22],curves:[],
+        marks:[[point.x,point.p,warm]],extras:(x,y)=>{
+          const guide = Math.min(xBound * Math.sqrt(k),pBound / Math.sqrt(m));
+          const scales = [.45,.72,1].map(scale=>[guide*scale/Math.sqrt(k),guide*scale*Math.sqrt(m)]);
+          const ellipse = (a,b) => seq(0,2*Math.PI,100).map(theta=>[x(a*Math.cos(theta)),y(b*Math.sin(theta))]);
+          return scales.map(([a,b])=>path(ellipse(a,b),dashed(gray))).join('') +
+            path(ellipse(rx,rp),stroke(teal,2.6));
+        }}));
+    }
+    f.draw(...diagrams);
+    f.values({m:show(m),k:show(k),x:show(x0),initial:show(f.number('initial')),t:show(t)});
+    f.math(value('x',point.x),' · ',value('v',point.v),' · ',value('p',point.p),' · ',value('F',point.force),
+      ' ｜ ',value('K',point.kinetic),' · ',value('U',point.potential),' · ',value('L',point.lagrangian),' · ',value('H',point.hamiltonian),'。');
+  }
+
+  function updateSettings() {
+    const m = f.number('m'), k = f.number('k'), x0 = f.number('x');
+    const v0 = phase ? f.number('initial') / m : f.number('initial');
+    const omega = Math.sqrt(k / m);
+    const amp = Math.hypot(x0,v0/omega);
+    const xBound = 1.22 * Math.max(.5,amp);
+    const vBound = 1.22 * Math.max(.5,omega * amp);
+    settings = {m,k,x0,v0,xBound,pBound:m*vBound,vBound};
+    samples = seq(0,horizon,Math.max(140,Math.ceil(horizon * omega * 12)));
+    draw();
+  }
+
+  function animate(now) {
+    if (!start) start = now;
+    const next = Math.min(horizon, origin + (now - start) / 1000);
+    const before = time.value;
+    time.value = String(next);
+    if (before !== time.value) draw();
+    if (next >= horizon) stop();
+    else frame = requestAnimationFrame(animate);
+  }
+
+  play.addEventListener('click', () => {
+    if (frame !== null) {
+      stop();
+      return;
+    }
+    if (f.number('t') === horizon) time.value = '0';
+    start = 0;
+    origin = f.number('t');
+    play.textContent = '暫停';
+    play.setAttribute('aria-pressed','true');
+    frame = requestAnimationFrame(animate);
+  });
+  f.el('zero').addEventListener('click', () => {
+    stop();
+    time.value = '0';
+    draw();
+  });
+  time.addEventListener('input', () => { stop(); draw(); });
+  for (const key of ['m','k','x','initial']) f.control(key).addEventListener('input', () => { stop(); updateSettings(); });
+  updateSettings();
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.1(b) · Hamilton’s ODE</p><h1>為什麼物理學家要發明 Hamiltonian？</h1><p>把一顆球接上彈簧。放手後，只要給初始位置和初始速度，就能知道它接下來的運動。那麼，把速度換成動量，會讓哪件事變得容易？</p></header>
+<section class="nl-opening" id="oscillator"><div class="prose"><h2>先看同一顆球的速度、力和能量</h2><p>上一課的 Newton 方程取 <span class="math-inline" data-tex="\phi(x)=kx^2/2">\phi(x)=kx^2/2</span> 後，就是 <span class="math-inline" data-tex="m\ddot x=-kx">m\ddot x=-kx</span>。把球放在不同位置，或給它一個初速度。觀察它穿過平衡點時，哪一種能量最大？</p></div>
+<figure class="experiment nl-lab" id="osc-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>質量 m <output data-m></output></span><input id="osc-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="osc-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="osc-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始速度 <output data-initial></output></span><input id="osc-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="osc-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
+<figcaption><span data-formula></span>圖中橘色為粒子，箭頭方向指向恢復力。時間圖上的橘點與粒子同步。</figcaption></figure>
+<div class="prose"><p>取 <span class="math-inline" data-tex="m,k&gt;0,\ \omega=\sqrt{k/m}">m,k&gt;0,\ \omega=\sqrt{k/m}</span>。給 <span class="math-inline" data-tex="x(0)=x_0,\ \dot x(0)=v_0">x(0)=x_0,\ \dot x(0)=v_0</span>，解析解為</p>
+<div class="math-block" data-tex="\begin{aligned}
+x(s)&amp;=x_0\cos(\omega s)+\frac{v_0}{\omega}\sin(\omega s),\\
+v(s)&amp;=-\omega x_0\sin(\omega s)+v_0\cos(\omega s).
+\end{aligned}">\begin{aligned}
+x(s)&amp;=x_0\cos(\omega s)+\frac{v_0}{\omega}\sin(\omega s),\\
+v(s)&amp;=-\omega x_0\sin(\omega s)+v_0\cos(\omega s).
+\end{aligned}</div>
+<p>兩次微分得到 <span class="math-inline" data-tex="\ddot x=-\omega^2x">\ddot x=-\omega^2x</span>。讀數由此直接計算力 <span class="math-inline" data-tex="-kx">-kx</span>、動能 <span class="math-inline" data-tex="K=mv^2/2">K=mv^2/2</span>、位能 <span class="math-inline" data-tex="U=kx^2/2">U=kx^2/2</span>、<span class="math-inline" data-tex="L=K-U">L=K-U</span> 與 <span class="math-inline" data-tex="H=K+U">H=K+U</span>。Action 是隨時間累加 <span class="math-inline" data-tex="L">L</span>，單位是能量乘時間。</p></div></section>
+<section id="momentum"><div class="prose"><h2>用拉格朗日量的斜率記錄速度</h2>
+<p>對 <span class="math-inline" data-tex="C^2">C^2</span> 駐點 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span>，Evans 定義<strong>廣義動量</strong></p>
+<div class="math-block" data-tex="\mathbf p(s)=D_vL(\dot{\mathbf x}(s),\mathbf x(s)),\qquad 0\le s\le T.\tag{8}">\mathbf p(s)=D_vL(\dot{\mathbf x}(s),\mathbf x(s)),\qquad 0\le s\le T.\tag{8}</div>
+<p>固定位置時，動量就是 <span class="math-inline" data-tex="L">L</span> 對速度的斜率。原書 (9) 假定<strong>每一組</strong> <span class="math-inline" data-tex="p,x\in\mathbb R^n">p,x\in\mathbb R^n</span> 都能從 <span class="math-inline" data-tex="p=D_vL(v,x)">p=D_vL(v,x)</span> 唯一反解 <span class="math-inline" data-tex="v">v</span>，而 <span class="math-inline" data-tex="v=\mathbf v(p,x)">v=\mathbf v(p,x)</span> 對這兩個自變數光滑。試著在圖中改變速度，看看同一個橘色斜率會對到幾個速度。</p></div>
+<figure class="experiment nl-lab" id="momentum-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>選一個速度截面<select id="momentum-kind"><option value="quadratic">二次 · 中間有曲率</option><option value="quartic">四次 · 原點曲率為零</option><option value="flat">凸 · 中間有平台</option><option value="double">非凸 · 雙井</option></select></label><label><span>二次模型質量 <output data-m></output></span><input id="momentum-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>試一個速度 v <output data-v></output></span><input id="momentum-v" type="range" min="-1.5" max="1.5" step="0.001" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>檢查 v = 0</button></div>
+<figcaption><span data-formula></span>左圖橘線是所選速度的切線。右圖的橫向虛線把同一個動量對應到所有可能的速度。</figcaption></figure>
+<div class="prose">
+<p>二次 <span class="math-inline" data-tex="L(v)=mv^2/2">L(v)=mv^2/2</span> 有 <span class="math-inline" data-tex="p=mv,\ v=p/m">p=mv,\ v=p/m</span>。四次 <span class="math-inline" data-tex="L(v)=v^4/4">L(v)=v^4/4</span> 嚴格凸，<span class="math-inline" data-tex="p=v^3">p=v^3</span> 在整條實線可逆，但 <span class="math-inline" data-tex="\sqrt[3]{p}">\sqrt[3]{p}</span> 在零點不可微，且 <span class="math-inline" data-tex="L''(0)=0">L''(0)=0</span>。在平台例 <span class="math-inline" data-tex="L(v)=\tfrac12(\max\{|v|-\tfrac12,0\})^2">L(v)=\tfrac12(\max\{|v|-\tfrac12,0\})^2</span>，<span class="math-inline" data-tex="p=0">p=0</span> 的整段速度是 <span class="math-inline" data-tex="[-1/2,1/2]">[-1/2,1/2]</span>。非凸雙井例 <span class="math-inline" data-tex="L(v)=(v^2-1)^2">L(v)=(v^2-1)^2</span> 的 <span class="math-inline" data-tex="p=0">p=0</span> 對應 <span class="math-inline" data-tex="-1,0,1">-1,0,1</span>。</p>
+<p>若 <span class="math-inline" data-tex="D^2_{vv}L">D^2_{vv}L</span> 在某點非奇異，隱函數定理就給該點附近的光滑反解。正定還描述該處的正曲率。全域處處正定可給單射，但能否對每個 <span class="math-inline" data-tex="p">p</span> 求到解另有範圍問題，例如一維 <span class="math-inline" data-tex="L(v)=e^v">L(v)=e^v</span> 的導數始終為正。下一篇會看到超線性怎樣補上這一步。</p></div></section>
+<section class="prose" id="hamiltonian"><h2>換掉速度後，哪個函數會留下來？</h2>
+<p>在 (9) 的假設下，原書定義</p>
+<div class="math-block" data-tex="H(p,x)=p\cdot\mathbf v(p,x)-L(\mathbf v(p,x),x).">H(p,x)=p\cdot\mathbf v(p,x)-L(\mathbf v(p,x),x).</div>
+<p>為什麼剛好作這個差？對 <span class="math-inline" data-tex="x_i">x_i</span> 和 <span class="math-inline" data-tex="p_i">p_i</span> 求導會發現，速度反解所產生的鏈鎖律項都會相消。以下 <span class="math-inline" data-tex="L">L</span> 的導數在 <span class="math-inline" data-tex="(\mathbf v(p,x),x)">(\mathbf v(p,x),x)</span> 評估。</p>
+<div class="math-block" data-tex="\begin{aligned}
+H_{x_i}&amp;=\sum_j p_j\,\partial_{x_i}v_j
+ -\sum_j L_{v_j}\,\partial_{x_i}v_j-L_{x_i}\\
+ &amp;=-L_{x_i},\\
+H_{p_i}&amp;=v_i+\sum_j p_j\,\partial_{p_i}v_j
+ -\sum_j L_{v_j}\,\partial_{p_i}v_j\\
+ &amp;=v_i.
+\end{aligned}">\begin{aligned}
+H_{x_i}&amp;=\sum_j p_j\,\partial_{x_i}v_j
+ -\sum_j L_{v_j}\,\partial_{x_i}v_j-L_{x_i}\\
+ &amp;=-L_{x_i},\\
+H_{p_i}&amp;=v_i+\sum_j p_j\,\partial_{p_i}v_j
+ -\sum_j L_{v_j}\,\partial_{p_i}v_j\\
+ &amp;=v_i.
+\end{aligned}</div>
+<p>兩行都用了 <span class="math-inline" data-tex="p_j=L_{v_j}">p_j=L_{v_j}</span>。於是 <span class="math-inline" data-tex="D_pH=\mathbf v">D_pH=\mathbf v</span>，<span class="math-inline" data-tex="D_xH=-D_xL">D_xH=-D_xL</span>。這個相消也可從 <span class="math-inline" data-tex="f(v;p,x)=p\cdot v-L(v,x)">f(v;p,x)=p\cdot v-L(v,x)</span> 看出來。被代入的速度滿足 <span class="math-inline" data-tex="D_v f=0">D_v f=0</span>，所以鏈鎖律只留下 <span class="math-inline" data-tex="f">f</span> 的顯式偏導。<a href="./envelopes.html">V15 的包絡</a>也利用參數方向的導數為零來簡化鏈鎖律，當時求的是偏微分方程的包絡解，此處求的是換成動量座標後的導數。</p>
+<p>延續原書力學例子，<span class="math-inline" data-tex="p=mv">p=mv</span> 代入得 <span class="math-inline" data-tex="H(p,x)=|p|^2/(2m)+\phi(x)">H(p,x)=|p|^2/(2m)+\phi(x)</span>。動能加位能給總能量，拉格朗日量則是動能減位能。以彈簧為例，<span class="math-inline" data-tex="H(p,x)=p^2/(2m)+kx^2/2">H(p,x)=p^2/(2m)+kx^2/2</span>。</p></section>
+<section class="prose" id="hamilton"><h2>位置與動量，一起往前走</h2>
+<p><strong>定理 2（Derivation of Hamilton’s ODE）。</strong> 在 (9) 的假設下，對 <span class="math-inline" data-tex="C^2">C^2</span> 駐點 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span> 及 (8) 的 <span class="math-inline" data-tex="\mathbf p">\mathbf p</span>，有</p>
+<div class="math-block" data-tex="\begin{cases}
+\dot{\mathbf x}(s)=D_pH(\mathbf p(s),\mathbf x(s)),\\
+\dot{\mathbf p}(s)=-D_xH(\mathbf p(s),\mathbf x(s)),
+\end{cases}\qquad 0\le s\le T.\tag{10}">\begin{cases}
+\dot{\mathbf x}(s)=D_pH(\mathbf p(s),\mathbf x(s)),\\
+\dot{\mathbf p}(s)=-D_xH(\mathbf p(s),\mathbf x(s)),
+\end{cases}\qquad 0\le s\le T.\tag{10}</div>
+<p>證明的第一行來自反解式 <span class="math-inline" data-tex="\dot{\mathbf x}=\mathbf v(\mathbf p,\mathbf x)=D_pH">\dot{\mathbf x}=\mathbf v(\mathbf p,\mathbf x)=D_pH</span>。第二行，將 (8) 對 <span class="math-inline" data-tex="s">s</span> 微分並套 (4)，得到 <span class="math-inline" data-tex="\dot{\mathbf p}=D_xL(\dot{\mathbf x},\mathbf x)=-D_xH">\dot{\mathbf p}=D_xL(\dot{\mathbf x},\mathbf x)=-D_xH</span>。原先 <span class="math-inline" data-tex="n">n</span> 條二階方程，現在換成位置和動量的 <span class="math-inline" data-tex="2n">2n</span> 條一階方程。又由鏈鎖律，</p>
+<div class="math-block" data-tex="\begin{aligned}
+\frac{d}{ds}H(\mathbf p,\mathbf x)
+ &amp;=D_xH\cdot\dot{\mathbf x}+D_pH\cdot\dot{\mathbf p}\\
+ &amp;=D_xH\cdot D_pH-D_pH\cdot D_xH=0.
+\end{aligned}">\begin{aligned}
+\frac{d}{ds}H(\mathbf p,\mathbf x)
+ &amp;=D_xH\cdot\dot{\mathbf x}+D_pH\cdot\dot{\mathbf p}\\
+ &amp;=D_xH\cdot D_pH-D_pH\cdot D_xH=0.
+\end{aligned}</div>
+<p>所以定理 2 也給 <span class="math-inline" data-tex="s\mapsto H(\mathbf p(s),\mathbf x(s))">s\mapsto H(\mathbf p(s),\mathbf x(s))</span> 恆定。這裡 <span class="math-inline" data-tex="H">H</span> 不顯含時間。若改用 <span class="math-inline" data-tex="H(p,x,s)">H(p,x,s)</span> 及同形式的 Hamilton 方程，兩個互相抵消的項仍消失，剩下 <span class="math-inline" data-tex="\partial_s H">\partial_s H</span>。</p>
+<p>原書附註推薦 Arnold [Ar1, Chapter 9] 的古典力學討論。Evans 選擇適合 PDE 的變數和記號，其中 <span class="math-inline" data-tex="x">x</span> 是位置、<span class="math-inline" data-tex="v">v</span> 是速度、<span class="math-inline" data-tex="p">p</span> 是動量。</p></section>
+<section id="phase"><div class="prose"><h2>把每一刻的兩個數字，畫成一個點</h2>
+<p>彈簧的 (10) 給 <span class="math-inline" data-tex="\dot x=p/m,\ \dot p=-kx">\dot x=p/m,\ \dot p=-kx</span>。在相空間中，橫軸放位置，縱軸放動量。把初速度換成 <span class="math-inline" data-tex="p_0/m">p_0/m</span> 代入先前的解析解，就能看到整條相軌跡沿著 <span class="math-inline" data-tex="p^2/(2m)+kx^2/2=H(p_0,x_0)">p^2/(2m)+kx^2/2=H(p_0,x_0)</span> 的橢圓走。靜止在原點的軌道縮成一點。</p></div>
+<figure class="experiment nl-lab" id="phase-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>質量 m <output data-m></output></span><input id="phase-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="phase-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="phase-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始動量 <output data-initial></output></span><input id="phase-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="phase-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
+<figcaption><span data-formula></span>可同步比較橫向振動、位置與動量時間圖，以及相空間的能量等值線。橘點標出同一時刻。</figcaption></figure>
+<div class="prose"><p>算得 <span class="math-inline" data-tex="dH/ds=kx(p/m)+(p/m)(-kx)=0">dH/ds=kx(p/m)+(p/m)(-kx)=0</span>。<a href="./wave-energy.html#unique">V13 的波動能量</a>也來自微分後的相消，當時透過空間分部積分，兩項化成通量並在適當條件下沒有淨流失。彈簧的能量只依賴一個點的 <span class="math-inline" data-tex="x,p">x,p</span>，波的能量則把整個空間的密度積分起來。</p></div></section>
+<section class="prose" id="characteristics"><h2>為什麼這兩條 ODE 早就在 PDE 裡了？</h2>
+<p>回到 <a href="./characteristic-odes.html">V16 的特徵系統</a>與 <a href="./characteristic-local.html#fold">V17 的例 6</a>。設 <span class="math-inline" data-tex="u_t+H(D_xu,x)=0">u_t+H(D_xu,x)=0</span> 有局部 <span class="math-inline" data-tex="C^2">C^2</span> 解，令 <span class="math-inline" data-tex="\tau">\tau</span> 為 PDE 的時間座標、<span class="math-inline" data-tex="s">s</span> 是特徵參數。完整梯度分成空間的 <span class="math-inline" data-tex="p=D_xu">p=D_xu</span> 與時間的 <span class="math-inline" data-tex="r=u_t">r=u_t</span>。把方程寫成 <span class="math-inline" data-tex="F(p,r,z,x,\tau)=r+H(p,x)=0">F(p,r,z,x,\tau)=r+H(p,x)=0</span>。</p>
+<div class="math-block" data-tex="\begin{aligned}
+D_{(p,r)}F&amp;=(D_pH,1), &amp; D_{(x,\tau)}F&amp;=(D_xH,0),\\
+F_z&amp;=0, &amp; \dot\tau&amp;=1 .
+\end{aligned}">\begin{aligned}
+D_{(p,r)}F&amp;=(D_pH,1), &amp; D_{(x,\tau)}F&amp;=(D_xH,0),\\
+F_z&amp;=0, &amp; \dot\tau&amp;=1 .
+\end{aligned}</div>
+<p>所以 <span class="math-inline" data-tex="s=\tau-\tau(0)">s=\tau-\tau(0)</span>。沿線的梯度 ODE 給 <span class="math-inline" data-tex="\dot p=-D_xH(p,x),\ \dot r=0">\dot p=-D_xH(p,x),\ \dot r=0</span>，空間座標給 <span class="math-inline" data-tex="\dot x=D_pH(p,x)">\dot x=D_pH(p,x)</span>，這個 <span class="math-inline" data-tex="(x,p)">(x,p)</span> 子系統正是 Hamilton 方程。若從 <span class="math-inline" data-tex="x=a,\tau=0">x=a,\tau=0</span> 起跑，<span class="math-inline" data-tex="p(0)=Dg(a)">p(0)=Dg(a)</span>、<span class="math-inline" data-tex="r(0)=-H(Dg(a),a)">r(0)=-H(Dg(a),a)</span>。時間分量 <span class="math-inline" data-tex="r=-H">r=-H</span> 由 PDE 決定。允許位置依賴時 <span class="math-inline" data-tex="D_xH">D_xH</span> 仍在動量方程中。</p>
+<p>高度 <span class="math-inline" data-tex="z=u(x(s),\tau(s))">z=u(x(s),\tau(s))</span> 另外滿足 <span class="math-inline" data-tex="\dot z=p\cdot D_pH+r=p\cdot D_pH-H">\dot z=p\cdot D_pH+r=p\cdot D_pH-H</span>。在可作速度反解的情況，右邊恰是 <span class="math-inline" data-tex="L(\dot x,x)">L(\dot x,x)</span>。這個高度沿路的成本，下一輪會用來選擇解。先看一個問題：如果不方便反解速度，還能從 <span class="math-inline" data-tex="L">L</span> 得到 <span class="math-inline" data-tex="H">H</span> 嗎？</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#oscillator">彈簧與 Newton 定律</a><a href="#momentum">動量</a><a href="#hamiltonian">Hamiltonian</a><a href="#hamilton">定理 2</a><a href="#phase">相空間</a><a href="#characteristics">PDE 特徵</a></nav>
+<p><a href="./path-action.html">上一篇 · 大自然如何選擇自己的路？</a></p><p><a href="./legendre-transform.html">下一篇 · 一條曲線如何用無數條直線重新描述？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 113–115，§3.3.1(a) 力學例子的延伸、§3.3.1(b)、定理 2、式 (8)–(10) 及附註。</p></footer>
+</main></body></html>

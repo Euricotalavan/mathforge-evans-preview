@@ -21,7 +21,12 @@ const nonlinearModel = 'src/lessons/complete-integrals/model.js';
 const nonlinearStyles = 'src/lessons/complete-integrals/shared.css';
 const characteristicsModel = 'src/lessons/characteristic-collision/model.js';
 const characteristicsStyles = 'src/lessons/characteristic-collision/shared.css';
+const hamiltonModel = 'src/lessons/path-action/model.js';
+const hamiltonStyles = 'src/lessons/path-action/shared.css';
 const chapters = {
+  'path-action': {'./model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
+  'hamilton-ode': {'../path-action/model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
+  'legendre-transform': {'../path-action/model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
   'mean-value': {'./model.js': 'src/lessons/mean-value/model.js', '../figures.js': 'src/lessons/figures.js'},
@@ -50,6 +55,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'path-action': hamiltonStyles,
+  'hamilton-ode': hamiltonStyles,
+  'legendre-transform': hamiltonStyles,
   'wave-spheres': sphericalStyles,
   'wave-descent': sphericalStyles,
   'wave-dimensions': sphericalStyles,

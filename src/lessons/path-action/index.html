@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大自然如何選擇自己的路？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3、§3.3.1(a) · Calculus of variations</p><h1>大自然如何選擇自己的路？</h1><p>假設你要從一座城市到另一座城市。可以走直線，也可以繞過山脈，甚至先走一小段看起來完全相反的方向。每條路的地形、速度、移動成本都不同，最短的路還會是最好的路嗎？</p>
+<p>把問題交給大自然。一個粒子從起點抵達終點時，能不能用某種最佳化原理描述它的路？接下來會看到，這個想法可以一路接回前面遇到的非線性 PDE 特徵方程。</p></header>
+<section class="nl-opening" id="route"><div class="prose"><h2>同一段路，換個走法就要付另一個價錢</h2>
+<p>兩座城市相距 1，出發到抵達共有 3 個時間單位。假定瞬時成本是速度的平方的一半。先比較等速直線和先快後慢。再試著停留一段時間，看看相同的距離會變成多少成本。</p></div>
+<figure class="experiment nl-lab" id="route-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>比較行程<select id="route-preset"><option value="steady">等速直線</option><option value="fast">先快後慢</option><option value="detour">繞路</option><option value="pause">先停留再加速</option><option value="custom">自選控制點</option></select></label><label><span>第一個點 · 水平 <output data-x1></output></span><input id="route-x1" type="range" min="0" max="1" step="0.01" value="0.3333333333333333"></label><label><span>第一個點 · 垂直 <output data-y1></output></span><input id="route-y1" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label><label><span>第二個點 · 水平 <output data-x2></output></span><input id="route-x2" type="range" min="0" max="1" step="0.01" value="0.6666666666666666"></label><label><span>第二個點 · 垂直 <output data-y2></output></span><input id="route-y2" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label></div>
+<figcaption><span data-formula></span>左邊拖兩個圓點，或用滑桿設定位置。每段分到同樣長的時間。右邊階梯越高，表示那一段走得越快。直線預設使用精確的等分位置。</figcaption></figure>
+<div class="prose"><p>補充模型取 \(L(v)=\tfrac12|v|^2\)。在每段時間 \(\Delta s\) 上，位移 \(\Delta w\) 對應的速度大小為 \(|\Delta w|/\Delta s\)，路長加 \(|\Delta w|\)，成本加 \(|\Delta w|^2/(2\Delta s)\)。拖曳採用分段線性路徑，折點允許速度跳躍。</p>
+<p>任何絕對連續且速度平方可積的路徑都滿足 \(w(T)-w(0)=\int_0^T\dot w(s)\,ds\)。用 \(\bar v=(w(T)-w(0))/T\) 展開平方：</p>
+\[\begin{aligned}
+\int_0^T\tfrac12|\dot w|^2\,ds
+ &=\frac{|w(T)-w(0)|^2}{2T}\\
+ &\quad+\int_0^T\tfrac12|\dot w-\bar v|^2\,ds .
+\end{aligned}\]
+<p>交叉項為零，因為 \(\int_0^T(\dot w-\bar v)\,ds=0\)。最後一項非負，等號等價於 \(\dot w=\bar v\) 幾乎處處。由絕對連續性，這就是等速直線。兩條幾何長度相同的直線行程可以有不同成本，原因就在多出來的這項速度變動。</p></div></section>
+<section class="prose" id="pde"><h2>為什麼 PDE 也需要選路？</h2>
+<p>Evans 在第 110 頁提出全空間的初值問題，其中 \(u(x,t)\) 是未知函數，\(D_xu\) 是空間梯度，給定 \(H,g:\mathbb R^n\to\mathbb R\)。</p>
+\[\begin{cases}
+u_t+H(D_xu)=0 & (x\in\mathbb R^n,\ t>0),\\
+u(x,0)=g(x) & (x\in\mathbb R^n).
+\end{cases}\tag{1}\]
+<p><a href="@lesson:characteristic-collision@">特徵線可以相撞</a>。原書的目標是在古典特徵法失效後，仍能建造適當的廣義解。為了接上 <a href="@lesson:characteristic-local@#fold">§3.2.5 的例 6</a> 和力學，§3.3.1 先讓 \(H\) 也依賴位置 \(x\)，下一節才回到式 (1) 的 \(H=H(p)\)。</p></section>
+<section class="prose" id="action"><h2>從數線上選一點，走向選一整條路</h2>
+<div class="hj-compare"><div><strong>選一個數字 \(a\)</strong><div class="hj-number-line" aria-hidden="true"><span></span></div><p>每個數字送進 \(f\)，得到一個值。</p></div><div><strong>選一個函數 \(w\)</strong><div class="hj-route-sample" aria-hidden="true"><span>起點</span><span>· · ·</span><span>終點</span></div><p>每條路送進 \(I\)，也得到一個值。上方可移動兩個點的實驗只截取有限參數的一小族。</p></div></div>
+<p>原書給光滑的 <strong>Lagrangian（拉格朗日量）</strong> \(L:\mathbb R^n\times\mathbb R^n\to\mathbb R\)，寫 \(L(v,x)=L(v^1,\ldots,v^n,x_1,\ldots,x_n)\)。\(D_vL=(L_{v_1},\ldots,L_{v_n})\) 比較同一地點的速度變化，\(D_xL=(L_{x_1},\ldots,L_{x_n})\) 比較同一速度下的位置變化。</p>
+<p>給定 \(y,x\in\mathbb R^n\) 和 \(T>0\)。原書用 \(t\) 表示總時間，此處寫 \(T\)，用 \(s\) 表示途中時刻。<strong>可容許路徑</strong>與<strong>作用量泛函（action functional）</strong>是</p>
+\[\mathcal A=\{w\in C^2([0,T];\mathbb R^n): w(0)=y,\ w(T)=x\},\]
+\[ I[w]=\int_0^T L(\dot w(s),w(s))\,ds.\tag{2}\]
+<p>原書的問題是找一條 \(\mathbf x\in\mathcal A\) 使</p>
+\[I[\mathbf x]=\min_{w\in\mathcal A}I[w].\tag{3}\]
+<p>這個選擇有無限多個方向。光是取一個座標加上 \(\sin(k\pi s/T)\) 的任意有限線性組合，就能把可動的維數推到任意大。下面先假定極小路徑存在，再找它必須服從的方程。</p></section>
+<section id="variation"><div class="prose"><h2>怎麼替整條路求導？一次只推一個方向</h2>
+<p>固定一條路 \(\mathbf x\)，挑一個光滑方向 \(\eta\) 且 \(\eta(0)=\eta(T)=0\)（5），再令 \(w_\varepsilon=\mathbf x+\varepsilon\eta\)（6）。兩端必須是零，因為比較時所有路都要從同一處出發、到同一處抵達。於是 \(\varepsilon\mapsto\Phi(\varepsilon)=I[w_\varepsilon]\) 變成普通的一元函數。如果 \(\mathbf x\) 為局部極小點，則 \(\Phi'(0)=0\)（7）。</p></div>
+<figure class="experiment nl-lab" id="variation-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>擾動方向<select id="variation-mode"><option value="1">第一個波峰</option><option value="2">一上一下</option></select></label><label><span>原路徑高度 <output data-amp></output></span><input id="variation-amp" type="range" min="0" max="0.65" step="0.01" value="0.32"></label><label><span>擾動大小 ε <output data-eps></output></span><input id="variation-eps" type="range" min="-0.7" max="0.7" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>回到 ε = 0</button></div>
+<figcaption><span data-formula></span>左圖虛線是原路徑，藍色點線指示擾動方向，實線是改動後的路徑。右圖的虛線是 ε = 0 處的切線，橘點是目前的 Action。</figcaption></figure>
+<div class="prose"><p>補充模型取 \(T=1\)、\(\mathbf x(s)=(s,a\sin(\pi s))\) 及 \(\eta(s)=(0,\sin(j\pi s))\)。二次動能給</p>
+\[\Phi(\varepsilon)=\tfrac12+\pi^2\big(a^2+2a\varepsilon\,\mathbf 1_{\{j=1\}}+j^2\varepsilon^2\big)/4.\]
+<p>這裡用到不同頻率的餘弦正交。將 \(j\) 從 1 換成 2，斜率會變成零。在一個方向走不下坡，還要檢查其他方向才知道能不能駐足。把 \(a\) 調成零，就回到第一個實驗的等速直線。</p></div></section>
+<section class="prose" id="euler"><h2>一階變分如何變成每一刻的方程？</h2>
+<p><strong>定理 1（Euler–Lagrange equations）。</strong> 假設光滑 \(L\) 的問題 (2)–(3) 有 \(C^2\) 極小路徑 \(\mathbf x\)，則</p>
+\[-\frac{d}{ds}D_vL(\dot{\mathbf x},\mathbf x)+D_xL(\dot{\mathbf x},\mathbf x)=0,\tag{4}\]
+<p>這是 \(n\) 個耦合的二階方程。也可寫成 \(\frac d{ds}D_vL=D_xL\)，區間為 \(0\le s\le T\)。可先在開區間推導，連續性再把式子延伸到端點。取 (5)–(6) 的任意方向。對 \(\varepsilon\) 微分時，\((\dot{\mathbf x}+\varepsilon\dot\eta,\mathbf x+\varepsilon\eta)\) 在有界的 \(\varepsilon\) 小區間與 \(s\in[0,T]\) 掃過一個緊集。\(L\) 的偏導在該緊集連續且有界，\(\eta,\dot\eta\) 也有界。鏈鎖律給連續且一致有界的導數，因此可用差商的支配收斂把微分移入積分。</p>
+\[\begin{aligned}
+0=\Phi'(0)
+ &=\int_0^T \big[D_vL(\dot{\mathbf x},\mathbf x)\cdot\dot\eta\\
+ &\hspace{3.6em}+D_xL(\dot{\mathbf x},\mathbf x)\cdot\eta\big]\,ds .
+\end{aligned}\]
+<p>逐分量對第一項在 \(s\) 上分部積分。邊界項 \([D_vL(\dot{\mathbf x},\mathbf x)\cdot\eta]_0^T\) 因 (5) 為零。留下</p>
+\[0=\int_0^T\left[D_xL-\frac d{ds}D_vL\right]\cdot\eta\,ds.\]
+<p><strong>變分法基本引理。</strong> 若連續向量 \(f\) 對所有光滑、緊支撐在 \((0,T)\) 的試驗函數都有 \(\int f\cdot\eta=0\)，則 \(f=0\)。若某個分量在一點為正，連續性給一個小區間讓該分量保持正。取非負、非零且支撐在這個區間的光滑鼓包函數，例如平移縮放 \(e^{-1/(1-r^2)}\)（\(|r|\lt1\)，外部補零），只放在該分量，積分嚴格為正，矛盾。負值可對 \(-f\) 做同一步。將引理套到括號便得到 (4)。這裡 \(L\in C^2\) 已足以支持上述計算。</p>
+<p>原書將滿足 (4) 的可容許路徑稱為 <strong>critical point（駐點）</strong>。反向分部積分可見它的一階變分在各方向都為零。極小點必為駐點。駐點到底是谷底、山頂，還是不同方向有不同高低，需要另外檢查。</p></section>
+<section class="prose" id="newton"><h2>敦促粒子改變路線的力量</h2><p>原書例子取 \(L(v,x)=\tfrac12m|v|^2-\phi(x)\)，其中 \(m>0\) 與光滑的位能 \(\phi\)。逐項微分得 \(D_vL=mv\) 和 \(D_xL=-D\phi(x)\)。所以 (4) 給 \(m\ddot{\mathbf x}=-D\phi(\mathbf x)\)，就是質量乘加速度等於保守力。原書參見 Feynman–Leighton–Sands，第 19 章。<a href="@lesson:hamilton-ode@#oscillator">下一篇的彈簧實驗</a>可以直接操作此方程。</p></section>
+<section id="critical"><div class="prose"><h2>自然界每次都選作用量最低的路嗎？</h2><p>額外例子取 \(L(v,x)=mv^2/2-kx^2/2\)。零路徑解 \(m\ddot w=-kw\)，但固定兩端為零後，還能和 \(w_\varepsilon(s)=\varepsilon\sin(\pi s/T)\) 比。兩個平方的積分 \(\int_0^T\cos^2(\pi s/T)\,ds=\int_0^T\sin^2(\pi s/T)\,ds=T/2\)，因此</p>
+\[I[w_\varepsilon]=\frac{\varepsilon^2}{4}\left(\frac{m\pi^2}{T}-kT\right).\]
+</div><figure class="experiment nl-lab" id="critical-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>時間與臨界時間的比 <output data-ratio></output></span><input id="critical-ratio" type="range" min="0.45" max="1.6" step="0.01" value="0.8"></label><label><span>擾動大小 ε <output data-eps></output></span><input id="critical-eps" type="range" min="-1" max="1" step="0.01" value="0.65"></label></div><div class="nl-actions"><button type="button" data-threshold>移到臨界時間</button></div>
+<figcaption><span data-formula></span>取質量和彈簧常數皆為 1。左圖畫固定零端點的路徑，右圖顯示同一族路徑的 Action。</figcaption></figure>
+<div class="prose"><p>令 \(T_c=\pi\sqrt{m/k}\)。\(T\lt T_c\) 時，這族的非零擾動增加作用量。\(T=T_c\) 時，這整族的作用量都相同。\(T>T_c\) 時，任意小的非零 \(\varepsilon\) 都使作用量下降。因為 \(w_\varepsilon\) 在 \(C^2\) 也趨於零，最後一種情況已足以排除局部極小。這正好分開「駐點」和「極小點」兩個問題。</p><p>到這裡，我們能從比較路徑得到運動方程。接下來，換一個變數讀出最靠近特徵線的形式。</p></div></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#route">路徑成本</a><a href="#pde">PDE 的問題</a><a href="#action">作用量</a><a href="#variation">一階變分</a><a href="#euler">定理 1</a><a href="#newton">Newton 定律</a><a href="#critical">駐點與極小</a></nav>
+<p><a href="@lesson:characteristic-local@">上一篇 · 如何從一條曲線建造整個解？</a></p><p><a href="@lesson:hamilton-ode@">下一篇 · 為什麼物理學家要發明 Hamiltonian？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 110–113，§3.3 導入、§3.3.1(a)、定理 1、式 (1)–(7) 與力學例子。</p></footer>
+</main></body></html>

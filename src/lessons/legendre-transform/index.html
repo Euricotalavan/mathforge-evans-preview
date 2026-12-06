@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線如何用無數條直線重新描述？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.2(a) · Legendre transform</p><h1>一條曲線如何用無數條直線重新描述？</h1><p>把尺放在碗底下面。先固定尺的斜率，然後慢慢把它往上推。只要尺還沒穿過碗底，能推到多高？改變斜率再做一次。這些剛好貼住碗底的直線，足以把整個碗底重新畫出來。</p></header>
+<section class="nl-opening" id="support"><div class="prose"><h2>把一把尺往上推</h2><p>先看 \(L(v)=v^2/2\)。同斜率的直線寫成 \(y=pv+b\)。只要有某個 \(v\) 的直線高度超過 \(L(v)\)，尺就穿過了曲線。移動左圖橘線，觀察它在哪個高度剛好碰到曲線。</p></div>
+<figure class="experiment nl-lab" id="support-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>直線的斜率 p <output data-p></output></span><input id="support-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>與支撐位置的垂直位移 <output data-gap></output></span><input id="support-gap" type="range" min="-2" max="1.2" step="0.01" value="-0.7"></label></div><div class="nl-actions"><button type="button" data-touch>移到剛好接觸</button></div>
+<figcaption><span data-formula></span>左圖實線可上下移，虛線是剛好撐住曲線的位置。右圖的最高點決定支撐線的截距。</figcaption></figure>
+<div class="prose"><p>要在每個 \(v\) 都有 \(pv+b\le L(v)\)，必須 \(b\le L(v)-pv\) 對每個 \(v\) 成立。最大的允許截距是 \(b_*=\inf_v(L(v)-pv)\)。換一個符號就是 \(H(p)=-b_*=\sup_v(pv-L(v))\)。在此 \(pv-v^2/2=p^2/2-(v-p)^2/2\)。最高點 \(v^*=p\)，支撐線為 \(y=pv-p^2/2\)。</p></div></section>
+<section class="prose" id="transform"><h2>每個斜率，都找得到一條支撐線嗎？</h2>
+<p>Evans 回到 (1)，移除位置依賴，以下 \(H=H(p)\)、\(L=L(v)\)。假設 \(L:\mathbb R^n\to\mathbb R\) 處處取有限值，滿足</p>
+\[v\longmapsto L(v)\quad\text{是凸函數},\tag{11}\]
+\[\lim_{|v|\to\infty}\frac{L(v)}{|v|}=+\infty.\tag{12}\]
+<p>有限凸函數在全空間連續。可以在任一基準點 \(v_0\) 周圍取一個立方體。由凸性，函數值在立方體被頂點的最大值 \(M\) 控制。取半徑 \(\rho>0\) 的球在立方體內。對 \(h\ne0\)、\(|h|\le\rho\)，從 \(v_0\) 向 \(v_0\pm\rho h/|h|\) 內插得 \(L(v_0\pm h)\le L(v_0)+(M-L(v_0))|h|/\rho\)。用對稱兩點的中點不等式可反推 \(L(v_0+h)\ge L(v_0)-(M-L(v_0))|h|/\rho\)，故連續。</p>
+<p><strong>Legendre transform（凸共軛，也稱 Fenchel transform）</strong>定義為</p>
+\[L^*(p)=\sup_{v\in\mathbb R^n}\{p\cdot v-L(v)\},\qquad p\in\mathbb R^n.\tag{13}\]
+<p>固定 \(p\)，由 \(p\cdot v\le |p||v|\) 與 (12)，目標函數 \(p\cdot v-L(v)\to-\infty\)。外面夠遠時低於在 \(v=0\) 的值，故只需到某個閉球內找。連續性和緊性使這個 supremum 確實是有限且可取得的最大值。若 \(L\) 在最大化點 \(v^*\) 可微，就有 \(p=DL(v^*)\)。凸性給反向，因為 \(L(v)\ge L(v^*)+DL(v^*)\cdot(v-v^*)\)。嚴格凸時，目標函數嚴格凹，最大化點唯一。不可微處也可以貼住支撐超平面，條件是 \(p\in\partial L(v^*)\)。</p>
+<p>寫 \(v^*=\mathbf v(p)\) 為任一最大化點，則 \(L^*(p)=p\cdot\mathbf v(p)-L(\mathbf v(p))\)。若上一節的光滑反解假設也成立，這個值正是其 Hamiltonian。原書自此使用</p>
+\[H=L^*.\tag{14}\]
+<p>凸性給連續性與支撐超平面。超線性讓最大值能取得。嚴格凸性給唯一性。光滑反解則另需檢查，例如 \(v^4/4\) 的反解在零點的表現。</p></section>
+<section class="prose" id="duality"><h2>換個座標，還能完整換回去</h2>
+<p><strong>定理 3（Convex duality of Hamiltonian and Lagrangian）。</strong> 若有限的 \(L\) 滿足 (11)–(12)，且 \(H\) 由 (13)–(14) 定義，則 \(H\) 也凸且超線性，並且</p>
+\[L=H^*.\tag{15}\]
+<p><strong>第一步。</strong> 對固定 \(v\)，\(p\mapsto p\cdot v-L(v)\) 為仿射函數。若 \(0\le\lambda\le 1\)，將 \(\lambda p+(1-\lambda)q\) 代入 (13)，再把每項各自用上確界控制。</p>
+\[\begin{aligned}
+H(\lambda p+(1-\lambda)q)
+ &=\sup_v\{\lambda(p\cdot v-L(v))\\
+ &\qquad +(1-\lambda)(q\cdot v-L(v))\}\\
+ &\le\lambda H(p)+(1-\lambda)H(q).
+\end{aligned}\]
+<p>所以 \(H\) 的凸性來自仿射函數族的上確界。</p>
+<p><strong>第二步。</strong> 任取 \(R>0\) 且 \(p\ne0\)，在 (13) 試代 \(v=Rp/|p|\)。令 \(C_R=\max_{\overline B(0,R)} L\)，得到 \(H(p)\ge R|p|-C_R\)。取 \(|p|\to\infty\)，比值下極限至少為 \(R\)。因 \(R\) 可任意大，\(H\) 超線性。</p>
+<p><strong>第三步。</strong> \(H(p)\ge p\cdot v-L(v)\) 對所有 \(p,v\) 成立，故取 supremum 得 \(H^*(v)\le L(v)\)。反向依 Evans 附錄 §B.1，有限凸函數每點都有支撐超平面。固定 \(v\)，取它的支撐斜率 \(q\)，使 \(L(w)\ge L(v)+q\cdot(w-v)\) 對所有 \(w\) 成立。若 \(L\) 可微，取 \(q=DL(v)\)。原書將雙重共軛重寫為</p>
+\[H^*(v)=\sup_p\inf_w\{p\cdot(v-w)+L(w)\}.\]
+<p>這只把減去 supremum 改寫成 infimum。取 \(p=q\)，內部表達式始終至少為 \(L(v)\)，而 \(w=v\) 等號成立。故 \(H^*(v)\ge L(v)\)，證畢。</p>
+<h3>兩個函數，各自讀出對方的斜率</h3>
+<p>從定義直接得到 <strong>Fenchel–Young 不等式</strong> \(H(p)+L(v)\ge p\cdot v\)。差恰為零，等價於 \(v\) 是 (13) 的最大化點，也等價於 \(p\) 是 \(L\) 在 \(v\) 的支撐斜率。由 (15) 交換兩者，可知同一等號也等價於 \(v\) 是 \(H\) 在 \(p\) 的支撐斜率。於是原書式 (16) 的三句，在 \(L\) 於 \(v\) 可微、\(H\) 於 \(p\) 可微的條件下彼此等價（原書另見本章第 11 題）：</p>
+\[p\cdot v=H(p)+L(v),\qquad p=DL(v),\qquad v=DH(p).\tag{16}\]
+<p>在不可微的點，可以用 \(p\in\partial L(v)\) 與 \(v\in\partial H(p)\) 的等價敘述。因此定理 3 和雙重共軛本身都不需要可微性。</p></section>
+<section id="pairs"><div class="prose"><h2>翻譯一次，再翻譯回來</h2><p>教學補充。改變斜率，橘點會在兩個函數上一起移動。再把試算點 \(v\) 拖離橘色接觸點，看看 Fenchel–Young 的差值。</p></div>
+<figure class="experiment nl-lab" id="dual-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>函數家族<select id="dual-kind"><option value="unit">二次</option><option value="mass">含質量的二次</option><option value="power">冪次</option></select></label><label>主圖<select id="dual-view"><option value="primal">原函數 L</option><option value="dual">凸共軛 H</option></select></label><label><span>斜率 p <output data-p></output></span><input id="dual-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>試算等號差值的 v <output data-v></output></span><input id="dual-v" type="range" min="-4" max="4" step="any" value="0.2"></label><label><span>二次項質量 m <output data-m></output></span><input id="dual-m" type="range" min="0.5" max="3" step="0.05" value="1.5"></label><label><span>冪次 q <output data-q></output></span><input id="dual-q" type="range" min="1.5" max="4" step="0.05" value="2.5"></label></div><div class="nl-actions"><button type="button" data-equal>讓 v 達到等號</button></div>
+<figcaption><span data-formula></span>左右兩圖同步。切換主圖可以交換觀看順序。橘點是共軛配對，藍點是差值試算的速度。</figcaption></figure>
+<div class="prose"><p>二次族 \(L(v)=mv^2/2\) 可配方成 \(pv-mv^2/2=p^2/(2m)-(m/2)(v-p/m)^2\)，故 \(v^*=p/m\)、\(H(p)=p^2/(2m)\)。取 \(m=1\) 得 \(L=H\)。將相同配方用在 \(vp-p^2/(2m)\)，最大化點 \(p=mv\) 給 \(H^*(v)=mv^2/2\)。</p>
+<p>令 \(q>1,\ r=q/(q-1)\)。對 \(L(v)=|v|^q/q\)，駐點條件是 \(p=\operatorname{sgn}(v)|v|^{q-1}\)，唯一反解 \(v^*=\operatorname{sgn}(p)|p|^{r-1}\)（\(p=0\) 時取零）。所以 \(pv^*=|p|^r\)，且 \(|v^*|^q=|p|^r\)，給 \(H(p)=|p|^r(1-1/q)=|p|^r/r\)。交換 \(q,r\) 便翻譯回 \(H^*(v)=|v|^q/q\)。兩種運算都由凸性及超線性保證比較的是全域最大值。</p></div></section>
+<section id="nonconvex"><div class="prose"><h2>一把尺摸不到雙井中間的隆起</h2><p>教學延伸取 \(L(v)=(v^2-1)^2\)。在 \(p=0\)，\(-L(v)\) 於 \(v=\pm1\) 同達最大值。\(v=0\) 也讓導數為零，卻是 \(-L\) 的局部極小點。稍微改變 \(p\)，其中一個井會成為嚴格的全域最佳點。</p></div>
+<figure class="experiment nl-lab" id="well-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>選支撐線的斜率 p <output data-p></output></span><input id="well-p" type="range" min="-3" max="3" step="0.001" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>看兩個接觸點</button></div>
+<figcaption><span data-formula></span>實線畫原函數或凸共軛，虛線標出雙重凸共軛與支撐線。橘點標出所有全域最大化點。第三圖用藍點標局部但非全域最大值，灰點標其他駐點。</figcaption></figure>
+<div class="prose"><p>每個 \(p\) 的目標 \(pv-(v^2-1)^2\) 在無窮遠趨於負無窮，因此全域最大值必在 \(4v(v^2-1)=p\) 的實根。圖將三次式按導數符號分成三段，枚舉全部實根，計算並比較目標值。對 \(p>0\)，把負速度反射到正側會嚴格提高目標值，且正側的最大點必在 \(v>1\) 的嚴格單調支。\(p<0\) 由對稱性得到另一側。橘色全域最大與藍色非全域局部最大分開顯示。</p>
+<p>雙重共軛仍是仿射下界的上確界。對 \(|v|\le1\) 而言，任意仿射下界在 \(v=\pm1\) 都不超過零，內插也不超過零。常數零可達此界。若 \(|v|>1\)，取 \(p=4v(v^2-1)\)，由剛才的全域最大化判別知道該斜率的支撐線在 \(v\) 達到 \(L(v)\)。因此</p>
+\[L^{**}(v)=\begin{cases}0& |v|\le1,\\ (v^2-1)^2& |v|>1.\end{cases}\]
+<p>這是此例的凸包絡。一般有限維的 Fenchel–Moreau 定理對真（proper）、下半連續、凸的函數給 \(L=L^{**}\)。這一節的原書定理只用上面已證明的有限、凸且超線性的版本。雙井正好顯示凸性在翻譯回來時所扮演的角色。</p></div></section>
+<section class="prose" id="map"><h2>兩條路，下一篇會接在一起</h2>
+<nav class="hj-dependency" aria-label="V18 數學依賴圖">
+<p><a href="@lesson:path-action@#route">路徑最佳化</a> → <a href="@lesson:path-action@#action">作用量</a> → <a href="@lesson:path-action@#variation">一階變分</a> → <a href="@lesson:path-action@#euler">Euler–Lagrange</a> → <a href="@lesson:hamilton-ode@#momentum">動量</a> → <a href="@lesson:hamilton-ode@#hamiltonian">Hamiltonian</a> → <a href="@lesson:hamilton-ode@#hamilton">Hamilton’s ODE</a> → <a href="@lesson:hamilton-ode@#characteristics">Hamilton–Jacobi 特徵</a> → <a href="#next">Hopf–Lax</a></p>
+<p><a href="#transform">凸性</a> → <a href="#support">支撐線</a> → <a href="#transform">Legendre transform</a> → <a href="#duality">Lagrangian ↔ Hamiltonian</a> → <a href="#next">Hopf–Lax</a></p></nav>
+<h3 id="next">V19 · 如何從無數條路中選出答案？</h3>
+<p>把現在的位置 \(x\) 固定，允許粒子從任意 \(y\) 出發。每個起點各有一筆初始成本 \(g(y)\)，每條移動路徑也會另外收費。當幾條特徵線在同一個地方碰頭，我們能不能用總成本來選出合理的解？</p>
+<p>下一篇從原書第 118 頁 §3.3.2(b)「Hopf–Lax formula」的第一段開始，先接回 §3.2.5 的特徵式 (64)，再處理最優路徑、Jensen 不等式與最小值存在性。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#support">支撐線</a><a href="#transform">凸共軛</a><a href="#duality">定理 3 與證明</a><a href="#pairs">共軛例子</a><a href="#nonconvex">雙井</a><a href="#map">數學依賴圖與下篇</a></nav>
+<p><a href="@lesson:hamilton-ode@">上一篇 · 為什麼物理學家要發明 Hamiltonian？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 115–118，§3.3.2 開頭及 (a)、定理 3、式 (11)–(16)，止於 (b) 前。</p></footer>
+</main></body></html>

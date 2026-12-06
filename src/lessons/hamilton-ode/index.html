@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼物理學家要發明 Hamiltonian？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.1(b) · Hamilton’s ODE</p><h1>為什麼物理學家要發明 Hamiltonian？</h1><p>把一顆球接上彈簧。放手後，只要給初始位置和初始速度，就能知道它接下來的運動。那麼，把速度換成動量，會讓哪件事變得容易？</p></header>
+<section class="nl-opening" id="oscillator"><div class="prose"><h2>先看同一顆球的速度、力和能量</h2><p>上一課的 Newton 方程取 \(\phi(x)=kx^2/2\) 後，就是 \(m\ddot x=-kx\)。把球放在不同位置，或給它一個初速度。觀察它穿過平衡點時，哪一種能量最大？</p></div>
+<figure class="experiment nl-lab" id="osc-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>質量 m <output data-m></output></span><input id="osc-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="osc-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="osc-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始速度 <output data-initial></output></span><input id="osc-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="osc-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
+<figcaption><span data-formula></span>圖中橘色為粒子，箭頭方向指向恢復力。時間圖上的橘點與粒子同步。</figcaption></figure>
+<div class="prose"><p>取 \(m,k>0,\ \omega=\sqrt{k/m}\)。給 \(x(0)=x_0,\ \dot x(0)=v_0\)，解析解為</p>
+\[\begin{aligned}
+x(s)&=x_0\cos(\omega s)+\frac{v_0}{\omega}\sin(\omega s),\\
+v(s)&=-\omega x_0\sin(\omega s)+v_0\cos(\omega s).
+\end{aligned}\]
+<p>兩次微分得到 \(\ddot x=-\omega^2x\)。讀數由此直接計算力 \(-kx\)、動能 \(K=mv^2/2\)、位能 \(U=kx^2/2\)、\(L=K-U\) 與 \(H=K+U\)。Action 是隨時間累加 \(L\)，單位是能量乘時間。</p></div></section>
+<section id="momentum"><div class="prose"><h2>用拉格朗日量的斜率記錄速度</h2>
+<p>對 \(C^2\) 駐點 \(\mathbf x\)，Evans 定義<strong>廣義動量</strong></p>
+\[\mathbf p(s)=D_vL(\dot{\mathbf x}(s),\mathbf x(s)),\qquad 0\le s\le T.\tag{8}\]
+<p>固定位置時，動量就是 \(L\) 對速度的斜率。原書 (9) 假定<strong>每一組</strong> \(p,x\in\mathbb R^n\) 都能從 \(p=D_vL(v,x)\) 唯一反解 \(v\)，而 \(v=\mathbf v(p,x)\) 對這兩個自變數光滑。試著在圖中改變速度，看看同一個橘色斜率會對到幾個速度。</p></div>
+<figure class="experiment nl-lab" id="momentum-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label>選一個速度截面<select id="momentum-kind"><option value="quadratic">二次 · 中間有曲率</option><option value="quartic">四次 · 原點曲率為零</option><option value="flat">凸 · 中間有平台</option><option value="double">非凸 · 雙井</option></select></label><label><span>二次模型質量 <output data-m></output></span><input id="momentum-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>試一個速度 v <output data-v></output></span><input id="momentum-v" type="range" min="-1.5" max="1.5" step="0.001" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>檢查 v = 0</button></div>
+<figcaption><span data-formula></span>左圖橘線是所選速度的切線。右圖的橫向虛線把同一個動量對應到所有可能的速度。</figcaption></figure>
+<div class="prose">
+<p>二次 \(L(v)=mv^2/2\) 有 \(p=mv,\ v=p/m\)。四次 \(L(v)=v^4/4\) 嚴格凸，\(p=v^3\) 在整條實線可逆，但 \(\sqrt[3]{p}\) 在零點不可微，且 \(L''(0)=0\)。在平台例 \(L(v)=\tfrac12(\max\{|v|-\tfrac12,0\})^2\)，\(p=0\) 的整段速度是 \([-1/2,1/2]\)。非凸雙井例 \(L(v)=(v^2-1)^2\) 的 \(p=0\) 對應 \(-1,0,1\)。</p>
+<p>若 \(D^2_{vv}L\) 在某點非奇異，隱函數定理就給該點附近的光滑反解。正定還描述該處的正曲率。全域處處正定可給單射，但能否對每個 \(p\) 求到解另有範圍問題，例如一維 \(L(v)=e^v\) 的導數始終為正。下一篇會看到超線性怎樣補上這一步。</p></div></section>
+<section class="prose" id="hamiltonian"><h2>換掉速度後，哪個函數會留下來？</h2>
+<p>在 (9) 的假設下，原書定義</p>
+\[H(p,x)=p\cdot\mathbf v(p,x)-L(\mathbf v(p,x),x).\]
+<p>為什麼剛好作這個差？對 \(x_i\) 和 \(p_i\) 求導會發現，速度反解所產生的鏈鎖律項都會相消。以下 \(L\) 的導數在 \((\mathbf v(p,x),x)\) 評估。</p>
+\[\begin{aligned}
+H_{x_i}&=\sum_j p_j\,\partial_{x_i}v_j
+ -\sum_j L_{v_j}\,\partial_{x_i}v_j-L_{x_i}\\
+ &=-L_{x_i},\\
+H_{p_i}&=v_i+\sum_j p_j\,\partial_{p_i}v_j
+ -\sum_j L_{v_j}\,\partial_{p_i}v_j\\
+ &=v_i.
+\end{aligned}\]
+<p>兩行都用了 \(p_j=L_{v_j}\)。於是 \(D_pH=\mathbf v\)，\(D_xH=-D_xL\)。這個相消也可從 \(f(v;p,x)=p\cdot v-L(v,x)\) 看出來。被代入的速度滿足 \(D_v f=0\)，所以鏈鎖律只留下 \(f\) 的顯式偏導。<a href="@lesson:envelopes@">V15 的包絡</a>也利用參數方向的導數為零來簡化鏈鎖律，當時求的是偏微分方程的包絡解，此處求的是換成動量座標後的導數。</p>
+<p>延續原書力學例子，\(p=mv\) 代入得 \(H(p,x)=|p|^2/(2m)+\phi(x)\)。動能加位能給總能量，拉格朗日量則是動能減位能。以彈簧為例，\(H(p,x)=p^2/(2m)+kx^2/2\)。</p></section>
+<section class="prose" id="hamilton"><h2>位置與動量，一起往前走</h2>
+<p><strong>定理 2（Derivation of Hamilton’s ODE）。</strong> 在 (9) 的假設下，對 \(C^2\) 駐點 \(\mathbf x\) 及 (8) 的 \(\mathbf p\)，有</p>
+\[\begin{cases}
+\dot{\mathbf x}(s)=D_pH(\mathbf p(s),\mathbf x(s)),\\
+\dot{\mathbf p}(s)=-D_xH(\mathbf p(s),\mathbf x(s)),
+\end{cases}\qquad 0\le s\le T.\tag{10}\]
+<p>證明的第一行來自反解式 \(\dot{\mathbf x}=\mathbf v(\mathbf p,\mathbf x)=D_pH\)。第二行，將 (8) 對 \(s\) 微分並套 (4)，得到 \(\dot{\mathbf p}=D_xL(\dot{\mathbf x},\mathbf x)=-D_xH\)。原先 \(n\) 條二階方程，現在換成位置和動量的 \(2n\) 條一階方程。又由鏈鎖律，</p>
+\[\begin{aligned}
+\frac{d}{ds}H(\mathbf p,\mathbf x)
+ &=D_xH\cdot\dot{\mathbf x}+D_pH\cdot\dot{\mathbf p}\\
+ &=D_xH\cdot D_pH-D_pH\cdot D_xH=0.
+\end{aligned}\]
+<p>所以定理 2 也給 \(s\mapsto H(\mathbf p(s),\mathbf x(s))\) 恆定。這裡 \(H\) 不顯含時間。若改用 \(H(p,x,s)\) 及同形式的 Hamilton 方程，兩個互相抵消的項仍消失，剩下 \(\partial_s H\)。</p>
+<p>原書附註推薦 Arnold [Ar1, Chapter 9] 的古典力學討論。Evans 選擇適合 PDE 的變數和記號，其中 \(x\) 是位置、\(v\) 是速度、\(p\) 是動量。</p></section>
+<section id="phase"><div class="prose"><h2>把每一刻的兩個數字，畫成一個點</h2>
+<p>彈簧的 (10) 給 \(\dot x=p/m,\ \dot p=-kx\)。在相空間中，橫軸放位置，縱軸放動量。把初速度換成 \(p_0/m\) 代入先前的解析解，就能看到整條相軌跡沿著 \(p^2/(2m)+kx^2/2=H(p_0,x_0)\) 的橢圓走。靜止在原點的軌道縮成一點。</p></div>
+<figure class="experiment nl-lab" id="phase-lab"><div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls"><label><span>質量 m <output data-m></output></span><input id="phase-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="phase-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="phase-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始動量 <output data-initial></output></span><input id="phase-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="phase-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
+<figcaption><span data-formula></span>可同步比較橫向振動、位置與動量時間圖，以及相空間的能量等值線。橘點標出同一時刻。</figcaption></figure>
+<div class="prose"><p>算得 \(dH/ds=kx(p/m)+(p/m)(-kx)=0\)。<a href="@lesson:wave-energy@#unique">V13 的波動能量</a>也來自微分後的相消，當時透過空間分部積分，兩項化成通量並在適當條件下沒有淨流失。彈簧的能量只依賴一個點的 \(x,p\)，波的能量則把整個空間的密度積分起來。</p></div></section>
+<section class="prose" id="characteristics"><h2>為什麼這兩條 ODE 早就在 PDE 裡了？</h2>
+<p>回到 <a href="@lesson:characteristic-odes@">V16 的特徵系統</a>與 <a href="@lesson:characteristic-local@#fold">V17 的例 6</a>。設 \(u_t+H(D_xu,x)=0\) 有局部 \(C^2\) 解，令 \(\tau\) 為 PDE 的時間座標、\(s\) 是特徵參數。完整梯度分成空間的 \(p=D_xu\) 與時間的 \(r=u_t\)。把方程寫成 \(F(p,r,z,x,\tau)=r+H(p,x)=0\)。</p>
+\[\begin{aligned}
+D_{(p,r)}F&=(D_pH,1), & D_{(x,\tau)}F&=(D_xH,0),\\
+F_z&=0, & \dot\tau&=1 .
+\end{aligned}\]
+<p>所以 \(s=\tau-\tau(0)\)。沿線的梯度 ODE 給 \(\dot p=-D_xH(p,x),\ \dot r=0\)，空間座標給 \(\dot x=D_pH(p,x)\)，這個 \((x,p)\) 子系統正是 Hamilton 方程。若從 \(x=a,\tau=0\) 起跑，\(p(0)=Dg(a)\)、\(r(0)=-H(Dg(a),a)\)。時間分量 \(r=-H\) 由 PDE 決定。允許位置依賴時 \(D_xH\) 仍在動量方程中。</p>
+<p>高度 \(z=u(x(s),\tau(s))\) 另外滿足 \(\dot z=p\cdot D_pH+r=p\cdot D_pH-H\)。在可作速度反解的情況，右邊恰是 \(L(\dot x,x)\)。這個高度沿路的成本，下一輪會用來選擇解。先看一個問題：如果不方便反解速度，還能從 \(L\) 得到 \(H\) 嗎？</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#oscillator">彈簧與 Newton 定律</a><a href="#momentum">動量</a><a href="#hamiltonian">Hamiltonian</a><a href="#hamilton">定理 2</a><a href="#phase">相空間</a><a href="#characteristics">PDE 特徵</a></nav>
+<p><a href="@lesson:path-action@">上一篇 · 大自然如何選擇自己的路？</a></p><p><a href="@lesson:legendre-transform@">下一篇 · 一條曲線如何用無數條直線重新描述？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 113–115，§3.3.1(a) 力學例子的延伸、§3.3.1(b)、定理 2、式 (8)–(10) 及附註。</p></footer>
+</main></body></html>
