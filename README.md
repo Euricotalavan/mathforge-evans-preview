@@ -27,7 +27,9 @@ Evans 第二版 Chapter 2 正文 §2.1–§2.4 已逐節對照原書（第 17–
 
 本輪核對 §2.1 的特徵線與源項、§2.2 的定理 1–17、§2.3 的定理 1–11 及熱核引理，以及 §2.4 的定理 1–6 與球面平均引理 1–3。另補 §2.2 的橢圓算子符號、調和函數的跨領域連結，及解析性證明後的 §4.6.2 旁註。
 
-V14 核對 §2.5 第 81–86 頁的全部 24 題，其中 8 題列有共 22 個字母子題。四個習題入口為 problems-transport、problems-laplace、problems-heat、problems-wave。正文與習題的對照表列在 chapter-two。下一輪從 Chapter 3 §3.1 Complete Integrals, Envelopes 開始。
+V14 核對 §2.5 第 81–86 頁的全部 24 題，其中 8 題列有共 22 個字母子題。四個習題入口為 problems-transport、problems-laplace、problems-heat、problems-wave。正文與習題的對照表列在 chapter-two。V15 延續 Chapter 3 導入與 §3.1 Complete Integrals, Envelopes（第 89–93 頁）。complete-integrals 收錄式 (1)–(9) 與例 1–3。envelopes 收錄式 (10)–(14)、定理 1、例 4–5 與 Remark。
+
+下一輪從第 94 頁 §3.2 Characteristics 開始。
 
 ## 從哪裡開始讀程式
 

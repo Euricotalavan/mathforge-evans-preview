@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans Chapter 3 導入 · §3.1.1 完全積分</p>
+<h1>當疊加原理失效，我們還能組裝解嗎？</h1>
+<p>在河流那一篇，兩團各自遵守傳輸方程的染料疊在一起，總濃度也遵守同一條規則。如果世界改用另一種規則，連兩個正確的答案，都可能加出一個錯誤的答案。</p>
+<p>先把兩個係數都調成 1，再切換方程。注意圖上量的是形狀，還是方程實際檢查的數字。</p></header>
+
+<section class="nl-opening" id="superposition">
+<figure class="experiment nl-lab" id="mix-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>比較方程</span><select id="mix-kind"><option value="transport">線性傳輸</option><option value="eikonal">Eikonal</option></select></label>
+<label><span>第一個解的係數 <output data-a></output></span><input id="mix-a" type="range" min="-1.5" max="1.5" value="1" step="0.05"></label>
+<label><span>第二個解的係數 <output data-b></output></span><input id="mix-b" type="range" min="-1.5" max="1.5" value="1" step="0.05"></label>
+<label><span>傳輸時刻 <output data-t></output></span><input id="mix-t" type="range" min="0" max="5" value="0.6" step="0.05"></label></div>
+<figcaption><span data-formula></span> 橘色虛線是第一個解，藍色點線是第二個解，綠色實線是組合。Eikonal 左圖取兩座標相等的截面，右圖畫的是梯度空間。</figcaption>
+</figure>
+<div class="prose">
+<p>先看 \(q=x-t\)。兩個解 \(\sin q,\cos q\) 的組合 \(u=a\sin q+b\cos q\) 滿足 \(u_x=a\cos q-b\sin q\) 與 \(u_t=-u_x\)，因此 \(u_t+u_x=0\)。這正是<a href="@lesson:river@#trace">傳輸方程</a>的線性。</p>
+<p>用 \(|Du|^2=1\) 時，平面 \(u_1=x,\ u_2=y\) 都合法。但組合 \(u=ax+by\) 的梯度是 \((a,b)\)，方程左側減去右側的餘量為 \(a^2+b^2-1\)。\(a=b=1\) 時餘量是 1。沿著右圖的單位圓換係數，仍然能組合出合法的平面。失效的是「任意係數都可以」這條保證。</p>
+</div></section>
+
+<section class="prose" id="equation">
+<h2>方程在檢查哪一部分的形狀？</h2>
+<p>Evans 從開集 \(U\subset\mathbb R^n\) 出發，給定光滑函數 \(F:\mathbb R^n\times\mathbb R\times\overline U\to\mathbb R\)，求 \(u:\overline U\to\mathbb R\)，令</p>
+\[F(Du(x),u(x),x)=0\quad(x\in U).\tag{1}\]
+<p>把 \(F\) 的三個插槽寫成 \((p,z,x)\)。第一個放坡度 \(p=Du(x)\)，第二個放高度 \(z=u(x)\)，第三個放位置。\(D_pF=(F_{p_1},\ldots,F_{p_n})\)、\(D_xF=(F_{x_1},\ldots,F_{x_n})\) 是對各自插槽的偏微分，其他插槽固定。通常還給定 \(\Gamma\subseteq\partial U\) 與 \(g:\Gamma\to\mathbb R\)，要求 \(u=g\) 於 \(\Gamma\)。例如在時空區域 \(t>0\)，初始平面可以是這樣一塊邊界。下文先建造滿足 (1) 的解，若另有指定資料，仍須檢查其邊界跡。</p>
+<p>動力學用這類方程生成正則變換，連續介質力學用它記錄質量、動量或能量守恆，幾何光學則用它描述波前。§3.1–§3.2 主要用微分工具在局部建造解，後面才會為 Hamilton–Jacobi 方程與守恆律引入可處理全域問題的弱解及表示方法。</p>
+<p>在 Eikonal 方程裡，合法梯度是一整個單位圓。同一個坡度可以搭配任意高度，所以方程沒有直接指定你站在哪一層。可是，把每個位置的箭頭都調成長度 1，仍不足以讓它們拼成一張光滑曲面。比如 \(p=(\cos x,\sin x)\) 的長度恆為 1，但在 \(\cos x\ne0\) 處有 \(\partial_x p_2=\cos x\ne\partial_y p_1\)，不可能是某個 \(C^2\) 函數的梯度。這種相容性也是為什麼我們先從已知的平面下手。</p>
+</section>
+
+<section id="rank">
+<div class="prose"><h2>兩個旋鈕，真的控制兩件事嗎？</h2>
+<p>先旋轉坡向，再調整高度。切到「冗餘」後，把兩個參數往相反方向挪同樣多，看看讀取的高度與梯度會不會有任何變化。</p></div>
+<figure class="experiment nl-lab" id="family-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>參數族</span><select id="family-kind"><option value="free">坡向與高度獨立</option><option value="redundant">冗餘的兩個高度</option></select></label>
+<label><span data-first>方向 θ（度）</span> <output data-a></output><input aria-label="第一個參數" id="family-a" type="range" min="-180" max="180" step="5" value="35"></label>
+<label><span data-second>高度 c</span> <output data-b></output><input aria-label="第二個參數" id="family-b" type="range" min="-1.5" max="1.5" step="0.05" value="0.2"></label>
+</div><figcaption><span data-formula></span> 左圖是數值取樣的線框平面，原點上的箭頭標記坡向。右圖顯示坡向的變化方向及矩陣的秩。矩陣在觀察點 \((1/2,-1/4)\) 計算。</figcaption></figure>
+<div class="prose">
+<h3>Evans 的完全積分（complete integral）</h3>
+<p>令 \(A\subset\mathbb R^n\) 為開集。若 \(w(x;a)\) 在 \(U\times A\) 上聯合 \(C^2\)，且每個固定 \(a\) 的 \(w(\cdot;a)\) 解 (1)，我們還要核對以下矩陣在每個 \((x,a)\) 的秩為 \(n\)。</p>
+\[
+M=\begin{pmatrix}
+w_{a_1}&w_{x_1a_1}&\cdots&w_{x_na_1}\\
+\vdots&\vdots&\ddots&\vdots\\
+w_{a_n}&w_{x_1a_n}&\cdots&w_{x_na_n}
+\end{pmatrix}_{n\times(n+1)}.\tag{2}
+\]
+<p>每一列是轉動一個參數後，「高度與所有坡度」的一階變化。這是映射 \(a\mapsto(w,D_xw)\) 的 Jacobian 的轉置。滿秩表示這些變化相互獨立，且取出某 \(n\) 個座標後可局部反解參數。</p>
+<p>原書用減少一個參數來解釋此條件。若 \(B\subset\mathbb R^{n-1}\) 為開集，且有 \(C^1\) 參數映射 \(\psi:A\to B\)，使 \(w(x;a)=\widetilde w(x;\psi(a))\)（式 (3)），則鏈鎖律給</p>
+\[
+\begin{aligned}
+ w_{a_j}&=\sum_{k=1}^{n-1}\widetilde w_{b_k}\,\psi_{k,a_j},\\
+ w_{x_i a_j}&=\sum_{k=1}^{n-1}\widetilde w_{x_i b_k}\,\psi_{k,a_j}.
+\end{aligned}
+\]
+<p>所有欄都落在同一個最多 \(n-1\) 維的空間：\(M=(D\psi)^{\mathsf T}\widetilde M\)。若如原書按多重線性展開任一 \(n\) 階子式，\(n\) 欄必從這 \(n-1\) 個向量中重複選到同一個，該項行列式便為零。故其秩小於 \(n\)，與 (2) 矛盾。</p>
+<p>二維教學例 \(w=x\cos\theta+y\sin\theta+c\) 給 \(D_xw=(\cos\theta,\sin\theta)\) 與零方程餘量。角度列與高度列為</p>
+\[
+M=
+\begin{pmatrix}
+-x\sin\theta+y\cos\theta&-\sin\theta&\cos\theta\\
+1&0&0
+\end{pmatrix}.
+\]
+<p>第一列的末兩項長度為 1，第二列只改高度，所以秩為 2。反之 \(w=x+a+b\) 雖然也解方程，兩列卻同為 \((1,0,0)\)，秩只有 1。完全積分的「完全」說的是這族解的局部參數自由度。</p>
+</div></section>
+
+<section class="prose" id="examples">
+<h2>原書的三個完全積分</h2>
+<h3>例 1 · Clairaut 方程</h3>
+<p>給定光滑 \(f:\mathbb R^n\to\mathbb R\)。方程為 \(x\cdot Dw+f(Dw)=w\)（4）。取 \(a\in\mathbb R^n\)，構造</p>
+\[w(x;a)=a\cdot x+f(a).\tag{5}\]
+<p>固定 \(a\) 後 \(D_xw=a\)，所以左邊是 \(x\cdot a+f(a)\)，正好等於右邊。矩陣 (2) 的梯度欄組是 \(I_n\)，故滿秩，在原來的開集 \(U\) 上都成立。若另外想取全參數包絡，需解 \(x+Df(a)=0\)。例如 \(D^2f(a_0)\) 可逆時，能在 \(x_0=-Df(a_0)\) 附近選出平滑的 \(a(x)\)。消去後得到 \(v=a(x)\cdot x+f(a(x))\)；鏈鎖律的 \(Da\) 項乘 \(x+Df(a)\) 為零，故 \(Dv=a(x)\)，代回 (4) 即驗證。一般以這個隱式形式為止就足夠。</p>
+<h3>例 2 · 幾何光學的 Eikonal 方程</h3>
+<p>原書寫 \(|Dw|=1\)（6）。前面用的平方式與它等價，並方便在任意梯度處使用光滑的 \(F\)。Eikonal 的語源是希臘文的「像」。取 \(a\in\partial B(0,1)\)、\(b\in\mathbb R\)，</p>
+\[w(x;a,b)=a\cdot x+b.\tag{7}\]
+<p>每個 \(a\) 都是單位向量，所以固定參數直接滿足 (6)。以球面的任一局部座標 \(\eta\in\mathbb R^{n-1}\) 寫 \(a=a(\eta)\)，各 \(a_{\eta_j}\) 是獨立的切向量；它們出現在 (2) 的梯度欄中。再加上 \(b\) 的一列 \((1,0,\ldots,0)\)，得到 \(n\) 個獨立方向。球面的限制提供 \(n-1\) 個坡向參數，再加 1 個高度參數。\(n=1\) 時球面只有兩個方向，各方向上只需高度參數。下一篇會固定高度，從剩下的坡向中挑出相切的一支。</p>
+<h3>例 3 · Hamilton–Jacobi 方程</h3>
+<p>令 \(t=x_{n+1}\)，此例的 \(D_x\) 只對前 \(n\) 個座標求偏微分。給定光滑 \(H:\mathbb R^n\to\mathbb R\)，取 \(a\in\mathbb R^n,\ b\in\mathbb R\)。</p>
+\[
+\begin{aligned}
+ w_t+H(D_x w)&=0, &&\text{(8)}\\
+ w(x,t;a,b)&=a\cdot x-tH(a)+b. &&\text{(9)}
+\end{aligned}
+\]
+<p>固定參數後 \(w_t=-H(a)\)，\(D_xw=a\)，所以 (8) 成立。按時空維度計算，(2) 有 \(n+1\) 列及 \(n+2\) 欄，梯度中的空間欄在 \(a\) 的各列組成 \(I_n\)，\(b\) 列只在高度欄是 1，故秩為 \(n+1\)。這些平面解在整個時空都光滑，原書 (9) 列出 \(t\ge0\) 的情形。令 \(b=0,\ H(p)=|p|^2\) 再選包絡，將得到下一篇的例 5。</p>
+<a class="next-lesson" href="@lesson:envelopes@">接著讀 · 一群直線如何創造一條曲線？</a>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#superposition">疊加實驗</a><a href="#equation">一般形式</a><a href="#rank">參數與秩</a><a href="#examples">原書例 1–3</a></nav>
+<p><a href="@lesson:problems-wave@#beyond">回到第二章習題</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 89–91，Chapter 3 導入與 §3.1.1。互動和 Clairaut 包絡推導是教學補充。</p></footer>
+</main></body></html>

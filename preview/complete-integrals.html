@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-yKH7+BXpzi8OsgaemoDs0QJVeah1LHFqOA/ln5kfhag=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.nl-opening { margin-block-start:1.5rem; }
+.nl-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:center; }
+.nl-one svg { margin-inline:auto;max-width:34rem; }
+.nl-controls label { flex-basis:8.6rem; }
+.nl-controls select { display:block;width:100%;min-height:2rem;padding:.15rem .4rem;background:var(--paper);color:var(--ink);border:1px solid var(--track);border-radius:.25rem;font:inherit; }
+.nl-lab [data-formula] { display:block;margin:.35rem 0; }
+.mv-label { fill:var(--muted);font:14px var(--sans); }
+.mv-key { fill:var(--ink);font:600 16px var(--sans); }
+#cone-lab [data-drawing] svg:first-child { touch-action:none;cursor:crosshair; }
+@media(max-width:640px){
+  .nl-pair { grid-template-columns:1fr; }
+  .nl-pair svg { max-width:26rem;margin-inline:auto; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,arrow,plate,graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {gradientMix,transportMix,familyPlane} from 'data:text/javascript;base64,Y29uc3QgdHVybj0yKk1hdGguUEk7CmNvbnN0IHJvdW5kb2ZmPTY0Kk51bWJlci5FUFNJTE9OOwoKZXhwb3J0IGZ1bmN0aW9uIGdyYWRpZW50TWl4KGEsYil7CiAgcmV0dXJuIHtncmFkaWVudDpbYSxiXSxsZW5ndGg6TWF0aC5oeXBvdChhLGIpLHJlc2lkdWFsOmEqYStiKmItMX07Cn0KZXhwb3J0IGZ1bmN0aW9uIHRyYW5zcG9ydE1peCh4LHQsYSxiKXsKICBjb25zdCBwaGFzZT14LXQsIHNsb3BlPWEqTWF0aC5jb3MocGhhc2UpLWIqTWF0aC5zaW4ocGhhc2UpOwogIHJldHVybiB7dmFsdWU6YSpNYXRoLnNpbihwaGFzZSkrYipNYXRoLmNvcyhwaGFzZSksZHg6c2xvcGUsZHQ6LXNsb3BlLHJlc2lkdWFsOjB9Owp9CmV4cG9ydCBmdW5jdGlvbiBmYW1pbHlQbGFuZShhLGIscmVkdW5kYW50PWZhbHNlKXsKICBjb25zdCBjeD1NYXRoLmNvcyhhKSxjeT1NYXRoLnNpbihhKTsKICBpZihyZWR1bmRhbnQpcmV0dXJuIHsKICAgIGdyYWRpZW50OlsxLDBdLGhlaWdodDphK2IscmFuazoxLAogICAgbWF0cml4OltbMSwwLDBdLFsxLDAsMF1dLHZhbHVlOih4KT0+eCthK2IsCiAgfTsKICByZXR1cm4gewogICAgZ3JhZGllbnQ6W2N4LGN5XSxoZWlnaHQ6YixyYW5rOjIsCiAgICBtYXRyaXg6W1soLWN4LzQtY3kvMiksLWN5LGN4XSxbMSwwLDBdXSwKICAgIHZhbHVlOih4LHkpPT5jeCp4K2N5KnkrYiwKICB9Owp9CgpleHBvcnQgZnVuY3Rpb24gbGluZUVudmVsb3BlKGEsZGVsdGEpewogIHJldHVybiB7CiAgICBpbnRlcnNlY3Rpb246ZGVsdGE9PT0wP251bGw6W2ErZGVsdGEvMixhKmErYSpkZWx0YV0sCiAgICB0YW5nZW50OlthLGEqYV0sCiAgfTsKfQpleHBvcnQgZnVuY3Rpb24gY29uZUpldCh4LHksc2lnbil7CiAgY29uc3Qgcj1NYXRoLmh5cG90KHgseSk7CiAgaWYocj09PTApcmV0dXJuIHtyLHZhbHVlOjAsZ3JhZGllbnQ6bnVsbCxhbmdsZTpudWxsLGhlc3NpYW46MH07CiAgcmV0dXJuIHsKICAgIHIsdmFsdWU6c2lnbipyLGdyYWRpZW50OltzaWduKngvcixzaWduKnkvcl0sCiAgICBhbmdsZTpNYXRoLmF0YW4yKHNpZ24qeSxzaWduKngpLGhlc3NpYW46LXNpZ24qciwKICB9Owp9CgpleHBvcnQgZnVuY3Rpb24gb2Zmc2V0KGtpbmQsZSx0aGV0YSl7CiAgaWYoa2luZD09PSdjb25zdGFudCcpcmV0dXJuIFtlLDAsMF07CiAgaWYoa2luZD09PSdzaGlmdCcpewogICAgY29uc3QgYz1NYXRoLmNvcyh0aGV0YSkscz1NYXRoLnNpbih0aGV0YSk7CiAgICByZXR1cm4gW2UqKGMtcy8yKSxlKigtcy1jLzIpLGUqKC1jK3MvMildOwogIH0KICBpZihraW5kPT09J2ZvbGQnKXsKICAgIGNvbnN0IGM9TWF0aC5jb3MoMip0aGV0YSk7CiAgICByZXR1cm4gW2UqYywtMiplKk1hdGguc2luKDIqdGhldGEpLC00KmUqY107CiAgfQogIHJldHVybiBbMCwwLDBdOwp9CmV4cG9ydCBmdW5jdGlvbiBicmFuY2hKZXQoeCx5LHRoZXRhLGtpbmQsZSl7CiAgY29uc3QgYz1NYXRoLmNvcyh0aGV0YSkscz1NYXRoLnNpbih0aGV0YSk7CiAgY29uc3QgW2hlaWdodCxmaXJzdCxzZWNvbmRdPW9mZnNldChraW5kLGUsdGhldGEpOwogIHJldHVybiB7CiAgICBhbmdsZToodGhldGErdHVybikldHVybixncmFkaWVudDpbYyxzXSx2YWx1ZTp4KmMreSpzK2hlaWdodCwKICAgIHJlc2lkdWFsOi14KnMreSpjK2ZpcnN0LGhlc3NpYW46LXgqYy15KnMrc2Vjb25kLAogIH07Cn0KZnVuY3Rpb24gaW50ZXJ2YWxSb290cyhjb2VmZmljaWVudHMpewogIGNvbnN0IHNjYWxlPU1hdGgubWF4KC4uLmNvZWZmaWNpZW50cy5tYXAoTWF0aC5hYnMpKTsKICBpZighc2NhbGUpcmV0dXJuIFtdOwogIGNvbnN0IGE9Y29lZmZpY2llbnRzLm1hcChjPT5jL3NjYWxlKTsKICB3aGlsZShhLmxlbmd0aD4xJiZNYXRoLmFicyhhW2EubGVuZ3RoLTFdKTxyb3VuZG9mZilhLnBvcCgpOwogIGlmKGEubGVuZ3RoPT09MSlyZXR1cm4gW107CiAgY29uc3QgZj14PT5hLnJlZHVjZVJpZ2h0KCh2LGMpPT52KngrYywwKTsKICBjb25zdCBjcml0aWNhbD1pbnRlcnZhbFJvb3RzKGEuc2xpY2UoMSkubWFwKChjLGkpPT4oaSsxKSpjKSkuZmlsdGVyKHg9Png+LTEmJng8MSk7CiAgY29uc3Qga25vdHM9Wy0xLC4uLmNyaXRpY2FsLDFdOwogIGNvbnN0IG9uUm9vdD14PT5NYXRoLmFicyhmKHgpKTw9cm91bmRvZmY7CiAgY29uc3Qgcm9vdHM9a25vdHMuZmlsdGVyKG9uUm9vdCk7CiAgZm9yKGxldCBpPTE7aTxrbm90cy5sZW5ndGg7aSsrKXsKICAgIGxldCBsbz1rbm90c1tpLTFdLGhpPWtub3RzW2ldLGZsPWYobG8pOwogICAgaWYob25Sb290KGxvKXx8b25Sb290KGhpKXx8ZmwqZihoaSk+MCljb250aW51ZTsKICAgIC8vIFNwbGl0IGF0IGRlcml2YXRpdmUgcm9vdHMsIHNvIHRoaXMgb3BlbiBpbnRlcnZhbCBoYXMgYXQgbW9zdCBvbmUgcm9vdC4KICAgIGZvcihsZXQgaj0wO2o8NTQ7aisrKXsKICAgICAgY29uc3QgbWlkPShsbytoaSkvMixmbT1mKG1pZCk7CiAgICAgIGlmKGZtPT09MCl7bG89aGk9bWlkO2JyZWFrO30KICAgICAgaWYoTWF0aC5zaWduKGZtKT09PU1hdGguc2lnbihmbCkpe2xvPW1pZDtmbD1mbTt9CiAgICAgIGVsc2UgaGk9bWlkOwogICAgfQogICAgcm9vdHMucHVzaCgobG8raGkpLzIpOwogIH0KICByZXR1cm4gcm9vdHMuc29ydCgobCxyKT0+bC1yKTsKfQpleHBvcnQgZnVuY3Rpb24gYnJhbmNoZXMoeCx5LGtpbmQsZSl7CiAgY29uc3QgWD1raW5kPT09J3NoaWZ0Jz94K2U6eCxZPWtpbmQ9PT0nc2hpZnQnP3ktZS8yOnk7CiAgY29uc3QgZXBzaWxvbj1raW5kPT09J2ZvbGQnP2U6MDsKICBpZihYPT09MCYmWT09PTAmJmVwc2lsb249PT0wKXJldHVybiB7YWxsOnRydWUscm9vdHM6W119OwogIGxldCBjYW5kaWRhdGVzOwogIGlmKGVwc2lsb249PT0wKXsKICAgIGNvbnN0IHRoZXRhPU1hdGguYXRhbjIoWSxYKTsKICAgIGNhbmRpZGF0ZXM9W3RoZXRhLHRoZXRhK01hdGguUEldOwogIH1lbHNlewogICAgLy8gej10YW4oKHRoZXRhLXBoYXNlKS8yKSBpcyByZXN0cmljdGVkIHRvIFstMSwxXSBpbiBlYWNoIGNoYXJ0LgogICAgY2FuZGlkYXRlcz1bMCxNYXRoLlBJXS5mbGF0TWFwKChwaGFzZSxpbmRleCk9PnsKICAgICAgY29uc3Qgc2lnbj1pbmRleD8tMToxOwogICAgICByZXR1cm4gaW50ZXJ2YWxSb290cyhbc2lnbipZLC0yKnNpZ24qWC04KmVwc2lsb24sMCwtMipzaWduKlgrOCplcHNpbG9uLC1zaWduKlldKQogICAgICAgIC5tYXAoej0+cGhhc2UrMipNYXRoLmF0YW4oeikpOwogICAgfSk7CiAgfQogIGNvbnN0IGpldHM9Y2FuZGlkYXRlcy5tYXAodGhldGE9PmJyYW5jaEpldCh4LHksdGhldGEsa2luZCxlKSkuc29ydCgoYSxiKT0+YS5hbmdsZS1iLmFuZ2xlKTsKICBjb25zdCByb290cz1bXTsKICBjb25zdCBzY2FsZT1NYXRoLm1heCgxLE1hdGguYWJzKHgpLE1hdGguYWJzKHkpLE1hdGguYWJzKGUpKTsKICBmb3IoY29uc3QgamV0IG9mIGpldHMpewogICAgaWYoTWF0aC5hYnMoamV0LnJlc2lkdWFsKT4xZS0xMCpzY2FsZSljb250aW51ZTsKICAgIGlmKHJvb3RzLnNvbWUocHJpb3I9Pk1hdGguaHlwb3QoamV0LmdyYWRpZW50WzBdLXByaW9yLmdyYWRpZW50WzBdLGpldC5ncmFkaWVudFsxXS1wcmlvci5ncmFkaWVudFsxXSk8MWUtMTApKWNvbnRpbnVlOwogICAgcm9vdHMucHVzaCh7Li4uamV0LHJlZ3VsYXI6TWF0aC5hYnMoamV0Lmhlc3NpYW4pPjFlLTcqc2NhbGV9KTsKICB9CiAgcmV0dXJuIHthbGw6ZmFsc2Uscm9vdHN9Owp9CgpleHBvcnQgZnVuY3Rpb24gYnJhbmNoU2xpY2UoeCx5LGtpbmQsZSxyb290KXsKICBpZighcm9vdD8ucmVndWxhcilyZXR1cm4gbnVsbDsKICBjb25zdCB0aGV0YT1yb290LmFuZ2xlLEg9TWF0aC5hYnMocm9vdC5oZXNzaWFuKTsKICBjb25zdCB0aGlyZEJvdW5kPTErTWF0aC5hYnMoeCkrTWF0aC5hYnMoeSkrOCpNYXRoLmFicyhlKTsKICBjb25zdCBhbmd1bGFyV2lkdGg9TWF0aC5taW4oLjM1LEgvKDQqdGhpcmRCb3VuZCkpOwogIGNvbnN0IHdpZHRoPU1hdGgubWluKC4zNSxIKmFuZ3VsYXJXaWR0aC80KTsKICBpZih3aWR0aDwxZS02fHxNYXRoLmFicyhyb290LnJlc2lkdWFsKT53aWR0aC8yKXJldHVybiBudWxsOwogIC8vIFRoZSBIZXNzaWFuIGhhcyBjb25zdGFudCBzaWduIG9uIHRoaXMgYnJhY2tldCBhbmQgdGhlIGVuZHMga2VlcCBvcHBvc2l0ZQogIC8vIHJlc2lkdWFsIHNpZ25zIGZvciB8ZHh8IDw9IHdpZHRoLiBPbmx5IHNhbXBsZSB0aGF0IHNpbmdsZSBpbXBsaWNpdCBicmFuY2guCiAgY29uc3QgYXQ9ZHg9PnsKICAgIGxldCBsZWZ0PXRoZXRhLWFuZ3VsYXJXaWR0aCxyaWdodD10aGV0YSthbmd1bGFyV2lkdGg7CiAgICBmb3IobGV0IGk9MDtpPDQ4O2krKyl7CiAgICAgIGNvbnN0IG1pZGRsZT0obGVmdCtyaWdodCkvMjsKICAgICAgY29uc3QgZj1icmFuY2hKZXQoeCtkeCx5LG1pZGRsZSxraW5kLGUpLnJlc2lkdWFsOwogICAgICBpZigoZj4wKT09PShyb290Lmhlc3NpYW4+MCkpcmlnaHQ9bWlkZGxlOwogICAgICBlbHNlIGxlZnQ9bWlkZGxlOwogICAgfQogICAgcmV0dXJuIGJyYW5jaEpldCh4K2R4LHksKGxlZnQrcmlnaHQpLzIsa2luZCxlKTsKICB9OwogIHJldHVybiB7d2lkdGgsYXR9Owp9Cg==';
+
+renderDocumentMath();
+const ticks=(...numbers)=>numbers.map(n=>[n,show(n)]);
+const m=(key,value)=>[key+'='+texNumber(value,4)];
+const vec=(key,[a,b])=>[key+'=('+texNumber(a,3)+','+texNumber(b,3)+')'];
+const ring=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+const mark=(x,y,c,r=4)=>dot(x,y,r,'fill="'+c+'" stroke="var(--chart)" stroke-width="1"');
+function unitDiagram(heading,v,{basis=false,tangent=false}={}){
+  const cx=181,cy=134,r=51;
+  const P=(x,y)=>[cx+x*r,cy-y*r];
+  let art=title(31,heading)+line(...P(-1.6,0),...P(1.65,0),'class="axis"')+
+    line(...P(0,-1.55),...P(0,1.55),'class="axis"')+
+    ring(cx,cy,r,'fill="var(--fill-blue)" fill-opacity=".32" '+dashed(blue))+
+    text(265,152,'p₁')+text(190,59,'p₂')+text(32,227,'虛線圓表示合法的單位梯度');
+  if(basis)art+=arrow([cx,cy],P(1,0),warm)+arrow([cx,cy],P(0,1),blue);
+  const q=P(...v);
+  if(tangent)art+=arrow(q,P(v[0]-.42*v[1],v[1]+.42*v[0]),warm);
+  return svg(360,244,heading,art+arrow([cx,cy],q,teal)+mark(...q,teal));
+}
+{
+  const f=plate('mix',renderSegments), track=[-4,4];
+  f.watch(()=>{
+    const a=f.number('a'),b=f.number('b'),t=f.number('t'),isTransport=f.control('kind').value==='transport';
+    f.control('t').disabled=!isTransport;
+    if(isTransport){
+      const y=Math.max(1.19,1.08*Math.hypot(a,b));
+      const state=transportMix(0,t,a,b);
+      f.draw(graph({heading:'同一個傳輸方程的三條曲線',xDomain:track,yDomain:[-y,y],xticks:ticks(-4,-2,0,2,4),yticks:[-1,0,1],
+        curves:[[x=>Math.sin(x-t),warm,true],[x=>Math.cos(x-t),blue,true],[x=>transportMix(x,t,a,b).value,teal]]}),
+      graph({heading:'原點一帶，兩項變化率相抵',xDomain:track,yDomain:[-y,y],xticks:ticks(-4,-2,0,2,4),yticks:[-1,0,1],
+        curves:[[x=>transportMix(x,t,a,b).dx,warm],[x=>transportMix(x,t,a,b).dt,blue,true]],marks:[[0,state.dx,warm],[0,state.dt,blue]]}));
+      f.math('原點 ',m('u_x',state.dx),'，',m('u_t',state.dt),'，',['u_t+u_x=0'],'。右圖實線為空間變化率、虛線為時間變化率。');
+    }else{
+      const state=gradientMix(a,b);
+      const d=[-1.35,1.35],lim=Math.max(1.6,1.45*Math.abs(a+b));
+      f.draw(graph({heading:'對角線剖面 x = y',xDomain:d,yDomain:[-lim,lim],xticks:ticks(-1,0,1),yticks:[-1,0,1],
+        curves:[[x=>(a+b)*x,teal],[x=>x,warm,true]],extras:(X,Y)=>path(seq(...d,20).map(x=>[X(x),Y(x)]),stroke(blue,2)+' stroke-dasharray="1 5"')}),
+        unitDiagram('三個梯度與合法坡度的圓',state.gradient,{basis:true}));
+      f.math('在左圖剖面上，兩個原平面恰好重合。右圖 ',vec('Du',state.gradient),'，',m('|Du|',state.length),'，',m('|Du|^2-1',state.residual),'。');
+    }
+    f.values({a:show(a),b:show(b),t:isTransport?show(t):'—'});
+  });
+}
+
+{
+  const f=plate('family',renderSegments), rad=Math.PI/180;
+  f.watch(()=>{
+    const deg=f.number('a'),b=f.number('b'),redundant=f.control('kind').value==='redundant';
+    const param=redundant?deg/120:deg*rad,state=familyPlane(param,b,redundant);
+    f.el('first').textContent=redundant?'第一個高度 a':'坡向 θ（度）';
+    f.el('second').textContent=redundant?'第二個高度 b':'高度 c';
+    const P=(x,y,z)=>[176+54*x-46*y,142+23*x+17*y-16*z];
+    const surface=(x,y)=>P(x,y,state.value(x,y));
+    let art=title(29,'平面的坡向與截距');
+    for(const a of seq(-1,1,8)){
+      art+=line(...surface(a,-1),...surface(a,1),stroke(teal,1.15));
+      art+=line(...surface(-1,a),...surface(1,a),stroke(teal,1.15));
+    }
+    art+=arrow(P(0,0,0),P(1.36,0,0),gray)+arrow(P(0,0,0),P(0,1.36,0),gray)+line(...P(0,0,0),...P(0,0,state.height),dashed(warm));
+    const g=state.gradient;
+    art+=arrow(P(0,0,0),P(.74*g[0],.74*g[1],0),warm);
+    art+=mark(...P(0,0,state.height),warm)+mark(...surface(.5,-.25),ink,3);
+    const [xx,xy]=P(1.45,0,0),[yx,yy]=P(0,1.45,0);
+    art+=text(xx,xy+6,'x')+text(yx,yy+8,'y')+text(29,224,'橘點是截距，黑點是矩陣取樣位置');
+    f.draw(svg(360,244,'平面線框、座標軸及高度截距',art),
+      unitDiagram(redundant?'改兩個參數，坡向都相同':'坡向在圓上轉動',g,{tangent:!redundant}));
+    const mat=state.matrix.map(row=>row.map(v=>texNumber(v,3)).join('&')).join('\\\\');
+    f.math(vec('Dw',g),'，',['|Dw|=1'],'，',['|Dw|^2-1=0'],'。',['M=\\begin{pmatrix}'+mat+'\\end{pmatrix}'],'，',m('\\operatorname{rank}M',state.rank),'。',redundant?'同一個高度可由多組參數取得。':'角度改坡向，高度只抬高平面。');
+    f.values({a:show(redundant?param:deg,3),b:show(b)});
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans Chapter 3 導入 · §3.1.1 完全積分</p>
+<h1>當疊加原理失效，我們還能組裝解嗎？</h1>
+<p>在河流那一篇，兩團各自遵守傳輸方程的染料疊在一起，總濃度也遵守同一條規則。如果世界改用另一種規則，連兩個正確的答案，都可能加出一個錯誤的答案。</p>
+<p>先把兩個係數都調成 1，再切換方程。注意圖上量的是形狀，還是方程實際檢查的數字。</p></header>
+
+<section class="nl-opening" id="superposition">
+<figure class="experiment nl-lab" id="mix-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>比較方程</span><select id="mix-kind"><option value="transport">線性傳輸</option><option value="eikonal">Eikonal</option></select></label>
+<label><span>第一個解的係數 <output data-a></output></span><input id="mix-a" type="range" min="-1.5" max="1.5" value="1" step="0.05"></label>
+<label><span>第二個解的係數 <output data-b></output></span><input id="mix-b" type="range" min="-1.5" max="1.5" value="1" step="0.05"></label>
+<label><span>傳輸時刻 <output data-t></output></span><input id="mix-t" type="range" min="0" max="5" value="0.6" step="0.05"></label></div>
+<figcaption><span data-formula></span> 橘色虛線是第一個解，藍色點線是第二個解，綠色實線是組合。Eikonal 左圖取兩座標相等的截面，右圖畫的是梯度空間。</figcaption>
+</figure>
+<div class="prose">
+<p>先看 <span class="math-inline" data-tex="q=x-t">q=x-t</span>。兩個解 <span class="math-inline" data-tex="\sin q,\cos q">\sin q,\cos q</span> 的組合 <span class="math-inline" data-tex="u=a\sin q+b\cos q">u=a\sin q+b\cos q</span> 滿足 <span class="math-inline" data-tex="u_x=a\cos q-b\sin q">u_x=a\cos q-b\sin q</span> 與 <span class="math-inline" data-tex="u_t=-u_x">u_t=-u_x</span>，因此 <span class="math-inline" data-tex="u_t+u_x=0">u_t+u_x=0</span>。這正是<a href="./river.html#trace">傳輸方程</a>的線性。</p>
+<p>用 <span class="math-inline" data-tex="|Du|^2=1">|Du|^2=1</span> 時，平面 <span class="math-inline" data-tex="u_1=x,\ u_2=y">u_1=x,\ u_2=y</span> 都合法。但組合 <span class="math-inline" data-tex="u=ax+by">u=ax+by</span> 的梯度是 <span class="math-inline" data-tex="(a,b)">(a,b)</span>，方程左側減去右側的餘量為 <span class="math-inline" data-tex="a^2+b^2-1">a^2+b^2-1</span>。<span class="math-inline" data-tex="a=b=1">a=b=1</span> 時餘量是 1。沿著右圖的單位圓換係數，仍然能組合出合法的平面。失效的是「任意係數都可以」這條保證。</p>
+</div></section>
+
+<section class="prose" id="equation">
+<h2>方程在檢查哪一部分的形狀？</h2>
+<p>Evans 從開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 出發，給定光滑函數 <span class="math-inline" data-tex="F:\mathbb R^n\times\mathbb R\times\overline U\to\mathbb R">F:\mathbb R^n\times\mathbb R\times\overline U\to\mathbb R</span>，求 <span class="math-inline" data-tex="u:\overline U\to\mathbb R">u:\overline U\to\mathbb R</span>，令</p>
+<div class="math-block" data-tex="F(Du(x),u(x),x)=0\quad(x\in U).\tag{1}">F(Du(x),u(x),x)=0\quad(x\in U).\tag{1}</div>
+<p>把 <span class="math-inline" data-tex="F">F</span> 的三個插槽寫成 <span class="math-inline" data-tex="(p,z,x)">(p,z,x)</span>。第一個放坡度 <span class="math-inline" data-tex="p=Du(x)">p=Du(x)</span>，第二個放高度 <span class="math-inline" data-tex="z=u(x)">z=u(x)</span>，第三個放位置。<span class="math-inline" data-tex="D_pF=(F_{p_1},\ldots,F_{p_n})">D_pF=(F_{p_1},\ldots,F_{p_n})</span>、<span class="math-inline" data-tex="D_xF=(F_{x_1},\ldots,F_{x_n})">D_xF=(F_{x_1},\ldots,F_{x_n})</span> 是對各自插槽的偏微分，其他插槽固定。通常還給定 <span class="math-inline" data-tex="\Gamma\subseteq\partial U">\Gamma\subseteq\partial U</span> 與 <span class="math-inline" data-tex="g:\Gamma\to\mathbb R">g:\Gamma\to\mathbb R</span>，要求 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\Gamma">\Gamma</span>。例如在時空區域 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>，初始平面可以是這樣一塊邊界。下文先建造滿足 (1) 的解，若另有指定資料，仍須檢查其邊界跡。</p>
+<p>動力學用這類方程生成正則變換，連續介質力學用它記錄質量、動量或能量守恆，幾何光學則用它描述波前。§3.1–§3.2 主要用微分工具在局部建造解，後面才會為 Hamilton–Jacobi 方程與守恆律引入可處理全域問題的弱解及表示方法。</p>
+<p>在 Eikonal 方程裡，合法梯度是一整個單位圓。同一個坡度可以搭配任意高度，所以方程沒有直接指定你站在哪一層。可是，把每個位置的箭頭都調成長度 1，仍不足以讓它們拼成一張光滑曲面。比如 <span class="math-inline" data-tex="p=(\cos x,\sin x)">p=(\cos x,\sin x)</span> 的長度恆為 1，但在 <span class="math-inline" data-tex="\cos x\ne0">\cos x\ne0</span> 處有 <span class="math-inline" data-tex="\partial_x p_2=\cos x\ne\partial_y p_1">\partial_x p_2=\cos x\ne\partial_y p_1</span>，不可能是某個 <span class="math-inline" data-tex="C^2">C^2</span> 函數的梯度。這種相容性也是為什麼我們先從已知的平面下手。</p>
+</section>
+
+<section id="rank">
+<div class="prose"><h2>兩個旋鈕，真的控制兩件事嗎？</h2>
+<p>先旋轉坡向，再調整高度。切到「冗餘」後，把兩個參數往相反方向挪同樣多，看看讀取的高度與梯度會不會有任何變化。</p></div>
+<figure class="experiment nl-lab" id="family-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>參數族</span><select id="family-kind"><option value="free">坡向與高度獨立</option><option value="redundant">冗餘的兩個高度</option></select></label>
+<label><span data-first>方向 θ（度）</span> <output data-a></output><input aria-label="第一個參數" id="family-a" type="range" min="-180" max="180" step="5" value="35"></label>
+<label><span data-second>高度 c</span> <output data-b></output><input aria-label="第二個參數" id="family-b" type="range" min="-1.5" max="1.5" step="0.05" value="0.2"></label>
+</div><figcaption><span data-formula></span> 左圖是數值取樣的線框平面，原點上的箭頭標記坡向。右圖顯示坡向的變化方向及矩陣的秩。矩陣在觀察點 <span class="math-inline" data-tex="(1/2,-1/4)">(1/2,-1/4)</span> 計算。</figcaption></figure>
+<div class="prose">
+<h3>Evans 的完全積分（complete integral）</h3>
+<p>令 <span class="math-inline" data-tex="A\subset\mathbb R^n">A\subset\mathbb R^n</span> 為開集。若 <span class="math-inline" data-tex="w(x;a)">w(x;a)</span> 在 <span class="math-inline" data-tex="U\times A">U\times A</span> 上聯合 <span class="math-inline" data-tex="C^2">C^2</span>，且每個固定 <span class="math-inline" data-tex="a">a</span> 的 <span class="math-inline" data-tex="w(\cdot;a)">w(\cdot;a)</span> 解 (1)，我們還要核對以下矩陣在每個 <span class="math-inline" data-tex="(x,a)">(x,a)</span> 的秩為 <span class="math-inline" data-tex="n">n</span>。</p>
+<div class="math-block" data-tex="M=\begin{pmatrix}
+w_{a_1}&amp;w_{x_1a_1}&amp;\cdots&amp;w_{x_na_1}\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
+w_{a_n}&amp;w_{x_1a_n}&amp;\cdots&amp;w_{x_na_n}
+\end{pmatrix}_{n\times(n+1)}.\tag{2}">M=\begin{pmatrix}
+w_{a_1}&amp;w_{x_1a_1}&amp;\cdots&amp;w_{x_na_1}\\
+\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
+w_{a_n}&amp;w_{x_1a_n}&amp;\cdots&amp;w_{x_na_n}
+\end{pmatrix}_{n\times(n+1)}.\tag{2}</div>
+<p>每一列是轉動一個參數後，「高度與所有坡度」的一階變化。這是映射 <span class="math-inline" data-tex="a\mapsto(w,D_xw)">a\mapsto(w,D_xw)</span> 的 Jacobian 的轉置。滿秩表示這些變化相互獨立，且取出某 <span class="math-inline" data-tex="n">n</span> 個座標後可局部反解參數。</p>
+<p>原書用減少一個參數來解釋此條件。若 <span class="math-inline" data-tex="B\subset\mathbb R^{n-1}">B\subset\mathbb R^{n-1}</span> 為開集，且有 <span class="math-inline" data-tex="C^1">C^1</span> 參數映射 <span class="math-inline" data-tex="\psi:A\to B">\psi:A\to B</span>，使 <span class="math-inline" data-tex="w(x;a)=\widetilde w(x;\psi(a))">w(x;a)=\widetilde w(x;\psi(a))</span>（式 (3)），則鏈鎖律給</p>
+<div class="math-block" data-tex="\begin{aligned}
+ w_{a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{b_k}\,\psi_{k,a_j},\\
+ w_{x_i a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{x_i b_k}\,\psi_{k,a_j}.
+\end{aligned}">\begin{aligned}
+ w_{a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{b_k}\,\psi_{k,a_j},\\
+ w_{x_i a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{x_i b_k}\,\psi_{k,a_j}.
+\end{aligned}</div>
+<p>所有欄都落在同一個最多 <span class="math-inline" data-tex="n-1">n-1</span> 維的空間：<span class="math-inline" data-tex="M=(D\psi)^{\mathsf T}\widetilde M">M=(D\psi)^{\mathsf T}\widetilde M</span>。若如原書按多重線性展開任一 <span class="math-inline" data-tex="n">n</span> 階子式，<span class="math-inline" data-tex="n">n</span> 欄必從這 <span class="math-inline" data-tex="n-1">n-1</span> 個向量中重複選到同一個，該項行列式便為零。故其秩小於 <span class="math-inline" data-tex="n">n</span>，與 (2) 矛盾。</p>
+<p>二維教學例 <span class="math-inline" data-tex="w=x\cos\theta+y\sin\theta+c">w=x\cos\theta+y\sin\theta+c</span> 給 <span class="math-inline" data-tex="D_xw=(\cos\theta,\sin\theta)">D_xw=(\cos\theta,\sin\theta)</span> 與零方程餘量。角度列與高度列為</p>
+<div class="math-block" data-tex="M=
+\begin{pmatrix}
+-x\sin\theta+y\cos\theta&amp;-\sin\theta&amp;\cos\theta\\
+1&amp;0&amp;0
+\end{pmatrix}.">M=
+\begin{pmatrix}
+-x\sin\theta+y\cos\theta&amp;-\sin\theta&amp;\cos\theta\\
+1&amp;0&amp;0
+\end{pmatrix}.</div>
+<p>第一列的末兩項長度為 1，第二列只改高度，所以秩為 2。反之 <span class="math-inline" data-tex="w=x+a+b">w=x+a+b</span> 雖然也解方程，兩列卻同為 <span class="math-inline" data-tex="(1,0,0)">(1,0,0)</span>，秩只有 1。完全積分的「完全」說的是這族解的局部參數自由度。</p>
+</div></section>
+
+<section class="prose" id="examples">
+<h2>原書的三個完全積分</h2>
+<h3>例 1 · Clairaut 方程</h3>
+<p>給定光滑 <span class="math-inline" data-tex="f:\mathbb R^n\to\mathbb R">f:\mathbb R^n\to\mathbb R</span>。方程為 <span class="math-inline" data-tex="x\cdot Dw+f(Dw)=w">x\cdot Dw+f(Dw)=w</span>（4）。取 <span class="math-inline" data-tex="a\in\mathbb R^n">a\in\mathbb R^n</span>，構造</p>
+<div class="math-block" data-tex="w(x;a)=a\cdot x+f(a).\tag{5}">w(x;a)=a\cdot x+f(a).\tag{5}</div>
+<p>固定 <span class="math-inline" data-tex="a">a</span> 後 <span class="math-inline" data-tex="D_xw=a">D_xw=a</span>，所以左邊是 <span class="math-inline" data-tex="x\cdot a+f(a)">x\cdot a+f(a)</span>，正好等於右邊。矩陣 (2) 的梯度欄組是 <span class="math-inline" data-tex="I_n">I_n</span>，故滿秩，在原來的開集 <span class="math-inline" data-tex="U">U</span> 上都成立。若另外想取全參數包絡，需解 <span class="math-inline" data-tex="x+Df(a)=0">x+Df(a)=0</span>。例如 <span class="math-inline" data-tex="D^2f(a_0)">D^2f(a_0)</span> 可逆時，能在 <span class="math-inline" data-tex="x_0=-Df(a_0)">x_0=-Df(a_0)</span> 附近選出平滑的 <span class="math-inline" data-tex="a(x)">a(x)</span>。消去後得到 <span class="math-inline" data-tex="v=a(x)\cdot x+f(a(x))">v=a(x)\cdot x+f(a(x))</span>；鏈鎖律的 <span class="math-inline" data-tex="Da">Da</span> 項乘 <span class="math-inline" data-tex="x+Df(a)">x+Df(a)</span> 為零，故 <span class="math-inline" data-tex="Dv=a(x)">Dv=a(x)</span>，代回 (4) 即驗證。一般以這個隱式形式為止就足夠。</p>
+<h3>例 2 · 幾何光學的 Eikonal 方程</h3>
+<p>原書寫 <span class="math-inline" data-tex="|Dw|=1">|Dw|=1</span>（6）。前面用的平方式與它等價，並方便在任意梯度處使用光滑的 <span class="math-inline" data-tex="F">F</span>。Eikonal 的語源是希臘文的「像」。取 <span class="math-inline" data-tex="a\in\partial B(0,1)">a\in\partial B(0,1)</span>、<span class="math-inline" data-tex="b\in\mathbb R">b\in\mathbb R</span>，</p>
+<div class="math-block" data-tex="w(x;a,b)=a\cdot x+b.\tag{7}">w(x;a,b)=a\cdot x+b.\tag{7}</div>
+<p>每個 <span class="math-inline" data-tex="a">a</span> 都是單位向量，所以固定參數直接滿足 (6)。以球面的任一局部座標 <span class="math-inline" data-tex="\eta\in\mathbb R^{n-1}">\eta\in\mathbb R^{n-1}</span> 寫 <span class="math-inline" data-tex="a=a(\eta)">a=a(\eta)</span>，各 <span class="math-inline" data-tex="a_{\eta_j}">a_{\eta_j}</span> 是獨立的切向量；它們出現在 (2) 的梯度欄中。再加上 <span class="math-inline" data-tex="b">b</span> 的一列 <span class="math-inline" data-tex="(1,0,\ldots,0)">(1,0,\ldots,0)</span>，得到 <span class="math-inline" data-tex="n">n</span> 個獨立方向。球面的限制提供 <span class="math-inline" data-tex="n-1">n-1</span> 個坡向參數，再加 1 個高度參數。<span class="math-inline" data-tex="n=1">n=1</span> 時球面只有兩個方向，各方向上只需高度參數。下一篇會固定高度，從剩下的坡向中挑出相切的一支。</p>
+<h3>例 3 · Hamilton–Jacobi 方程</h3>
+<p>令 <span class="math-inline" data-tex="t=x_{n+1}">t=x_{n+1}</span>，此例的 <span class="math-inline" data-tex="D_x">D_x</span> 只對前 <span class="math-inline" data-tex="n">n</span> 個座標求偏微分。給定光滑 <span class="math-inline" data-tex="H:\mathbb R^n\to\mathbb R">H:\mathbb R^n\to\mathbb R</span>，取 <span class="math-inline" data-tex="a\in\mathbb R^n,\ b\in\mathbb R">a\in\mathbb R^n,\ b\in\mathbb R</span>。</p>
+<div class="math-block" data-tex="\begin{aligned}
+ w_t+H(D_x w)&amp;=0, &amp;&amp;\text{(8)}\\
+ w(x,t;a,b)&amp;=a\cdot x-tH(a)+b. &amp;&amp;\text{(9)}
+\end{aligned}">\begin{aligned}
+ w_t+H(D_x w)&amp;=0, &amp;&amp;\text{(8)}\\
+ w(x,t;a,b)&amp;=a\cdot x-tH(a)+b. &amp;&amp;\text{(9)}
+\end{aligned}</div>
+<p>固定參數後 <span class="math-inline" data-tex="w_t=-H(a)">w_t=-H(a)</span>，<span class="math-inline" data-tex="D_xw=a">D_xw=a</span>，所以 (8) 成立。按時空維度計算，(2) 有 <span class="math-inline" data-tex="n+1">n+1</span> 列及 <span class="math-inline" data-tex="n+2">n+2</span> 欄，梯度中的空間欄在 <span class="math-inline" data-tex="a">a</span> 的各列組成 <span class="math-inline" data-tex="I_n">I_n</span>，<span class="math-inline" data-tex="b">b</span> 列只在高度欄是 1，故秩為 <span class="math-inline" data-tex="n+1">n+1</span>。這些平面解在整個時空都光滑，原書 (9) 列出 <span class="math-inline" data-tex="t\ge0">t\ge0</span> 的情形。令 <span class="math-inline" data-tex="b=0,\ H(p)=|p|^2">b=0,\ H(p)=|p|^2</span> 再選包絡，將得到下一篇的例 5。</p>
+<a class="next-lesson" href="./envelopes.html">接著讀 · 一群直線如何創造一條曲線？</a>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#superposition">疊加實驗</a><a href="#equation">一般形式</a><a href="#rank">參數與秩</a><a href="#examples">原書例 1–3</a></nav>
+<p><a href="./problems-wave.html#beyond">回到第二章習題</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 89–91，Chapter 3 導入與 §3.1.1。互動和 Clairaut 包絡推導是教學補充。</p></footer>
+</main></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.1.2 從包絡面建造新解</p>
+<h1>一群直線如何創造一條曲線？</h1>
+<p>桌上只有直尺。你一條一條畫直線，紙上卻慢慢浮出一條彎曲的邊界。把其中兩條線靠得更近，看看它們的交點往哪裡跑。這份「快要重合」的資訊，會給我們一種新的組裝方法。</p></header>
+
+<section class="nl-opening" id="lines">
+<figure class="experiment nl-lab" id="lines-lab">
+<div class="nl-one" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>顯示條數 <output data-n></output></span><input id="lines-n" type="range" min="3" max="41" step="2" value="9"></label>
+<label><span>當前參數 <output data-a></output></span><input id="lines-a" type="range" min="-1.5" max="1.5" step="0.05" value="0.6"></label>
+<label><span>兩參數差 <output data-d></output></span><input id="lines-d" type="range" min="0" max="1" step="0.01" value="0.65"></label>
+<label><span>拋物線</span><select id="lines-show"><option value="hide">先隱藏</option><option value="show">疊上包絡線</option></select></label>
+</div><figcaption><span data-formula></span> 橘色實線是 \(a\)，藍色虛線是 \(a+h\)。圓點標出交點，菱形標出極限切點。</figcaption>
+</figure>
+<div class="prose">
+<p>這族直線是 \(\ell_a(x)=2ax-a^2\)。當 \(h\ne0\)，解 \(\ell_a(x)=\ell_{a+h}(x)\) 得交點 \((a+h/2,a^2+ah)\)；當 \(h\to0\)，它趨到 \((a,a^2)\)。在 \(h=0\) 時兩線重合，並無單一交點，但極限切點仍清楚。</p>
+<p>同一件事可以由微分看見：\(\partial_a\ell_a(x)=2(x-a)=0\) 選出 \(a=x\)，回代得 \(y=x^2\)。此時直線的斜率 \(2a\) 正好等於拋物線在 \(x=a\) 的斜率。對每個位置，各挑一條和新曲線相切的線，就能把曲線拼起來。</p>
+</div></section>
+
+<section id="cone">
+<div class="prose"><h2>換成平面，尖尖的圓錐也能拼出來</h2>
+<p>把許多坡度相同、坡向各異的平面穿過原點。把觀察點繞著原點拖曳，右圖會切出一張穿過該點與尖端的垂直剖面。先看凸起的分支，再翻到下方的分支。</p></div>
+<figure class="experiment nl-lab" id="cone-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>離原點距離 <output data-r></output></span><input id="cone-r" type="range" min="0" max="1.5" step="0.01" value="1.1"></label>
+<label><span>接近方向（度） <output data-angle></output></span><input id="cone-angle" type="range" min="0" max="359" step="1" value="36"></label>
+<label><span>示範平面數 <output data-n></output></span><input id="cone-n" type="range" min="3" max="19" step="1" value="7"></label>
+<label><span>駐點分支</span><select id="cone-sign"><option value="1">上方 +r</option><option value="-1">下方 −r</option></select></label></div>
+<figcaption><span data-formula></span> 左圖可用滑鼠或觸控移動觀察點，圓形上方的綠色線框來自精確的 \(\pm r\) 曲面。右圖的灰虛線是有限個平面在剖面上的直線；橘線是選出的平面截線。</figcaption>
+</figure>
+<div class="prose">
+<p>固定 \(\theta\) 時 \(w(x,y;\theta)=x\cos\theta+y\sin\theta\) 解 Eikonal 方程。若 \((x,y)=r(\cos\alpha,\sin\alpha)\) 且 \(r>0\)，駐點方程 \(w_\theta=-x\sin\theta+y\cos\theta=0\) 選出兩個方向 \(\alpha\) 與 \(\alpha+\pi\)。回代得到 \(v_+=r,\ v_-=-r\)。直接求導有 \(Dv_\pm=\pm(x,y)/r\)，故 \(|Dv_\pm|=1\)。兩支在去心平面上光滑，角度本身只需用局部座標選取。</p>
+<p>由 Cauchy–Schwarz，不超過 \(r\) 的坡面高度在 \(\theta=\alpha\) 取得 \(r\)，故本例的上方包絡也可以寫成所有平面的最大值；下方對應最小值。一般的包絡條件只要求參數駐點和適當的可微分支，還可能有局部極值或其他類型的駐點。</p>
+</div></section>
+
+<section class="prose" id="theorem">
+<h2>一階方程只檢查相切點的高度與坡度</h2>
+<p>Evans §3.1.2 的標題是「New solutions from envelopes」。為了對照原書，這節用 \(u(x;a)\) 表示原來的一族，用 \(v(x)\) 表示新解。取開集 \(U\subset\mathbb R^n\)、\(A\subset\mathbb R^m\)，並令 \(u\in C^1(U\times A)\)。先解參數駐點方程</p>
+\[D_a u(x;a)=0.\tag{10}\]
+<p>若可以在所討論的區域選擇 \(C^1\) 映射 \(a=\phi(x)\)（11），使 \(D_a u(x;\phi(x))=0\)（12），則把</p>
+\[v(x)=u(x;\phi(x))\tag{13}\]
+<p>稱為這一族的包絡面。參數數量 \(m\) 在這個定義中不必等於空間維度。若每個固定參數都是 (1) 的解，且上面定義的 \(C^1\) 包絡面存在，Evans 的定理 1 斷言 \(v\) 也解 (1)。這樣的包絡有時稱為奇異積分（singular integral）。</p>
+<p>證明就在微分式裡。計算 \(v\) 的第 \(i\) 個偏導時，既直接改動 \(x_i\)，也會換到新的參數：</p>
+\[
+\begin{aligned}
+\partial_i v
+ &=u_{x_i}(x;\phi(x))\\
+ &\quad+\sum_{j=1}^m u_{a_j}(x;\phi(x))\,\partial_i\phi_j(x)\\
+ &=u_{x_i}(x;\phi(x)).
+\end{aligned}
+\]
+<p>最後一行來自 (12)，所以 \(v\) 與所選成員在同一點高度、坡度都相等。把 \((D_xu(x;\phi(x)),u(x;\phi(x)),x)\) 代入 \(F\) 得零，這也就是 \(F(Dv(x),v(x),x)\)。證畢。</p>
+<p><strong>什麼時候選得出光滑參數？</strong> 若 \(u\) 聯合 \(C^2\)，在 \((x_0,a_0)\) 有 \(D_a u=0\) 且 \(D^2_{aa}u(x_0;a_0)\) 可逆，對映射 \((x,a)\mapsto D_a u(x;a)\) 用隱函數定理，就能在附近取唯一的局部 \(C^1\) 分支，合成得到 \(C^1\) 的 \(v\)。這是充分條件。可逆性不成立時，這個保證消失，仍可另行檢查是否存在光滑分支。不同駐點各有自己的鄰域，也可能選出不同的解。</p>
+<p><strong>教學對照。</strong> 傳輸方程能用線性組合整個解。包絡則是逐點保留一個解的一階資料。即使已用掉參數駐點條件，再次微分 \(D_xu(x;\phi(x))\) 時，仍會多出 \(u_{x_i a_j}\partial_k\phi_j\) 等項。所以同一段論證不能直接證明任意二階方程的包絡也成立。</p>
+</section>
+
+<section class="prose" id="spheres">
+<h2>原書例 4 · 疊出一張水平面</h2>
+<p>考慮 \(w^2(1+|Dw|^2)=1\)（14）。對每個符號 \(s\in\{-1,1\}\) 分別取</p>
+\[w(x;a)=s\sqrt{1-|x-a|^2}.\]
+<p>這裡 \(|x-a|<1\)。記 \(q=x-a\)、\(d=\sqrt{1-|q|^2}>0\)。則 \(D_xw=-sq/d,\ D_aw=sq/d\)。因此 \(w^2(1+|D_xw|^2)=d^2+|q|^2=1\)。二版第 93 頁將 \(D_a w\) 的符號印成與選定 \(w\) 相反。直接微分可見 \(D_aw=-D_xw\)，而這個符號差不影響下列駐點。</p>
+<p>矩陣 (2) 的梯度欄組為 \(-s(d^{-1}I_n+d^{-3}qq^{\mathsf T})\)，其括號是正定矩陣，故滿秩。這族解的自然定義域是 \(|x-a|<1\)，可在任何含 \((x_0,x_0)\) 且落在此域的小乘積鄰域使用完全積分定義。取全參數的駐點 \(a=x\)，在該點 \(D^2_{aa}w=-sI_n\) 可逆。代回得到 \(v\equiv s\)，即原書的兩個奇異積分。它們可延伸成全空間上的常數古典解，代入 (14) 得 \(1^2(1+0)=1\)。單一球帽在 \(|x-a|=1\) 則有導數奇異。</p>
+</section>
+
+<section id="subfamilies">
+<div class="prose"><h2>先從大族中挑一條路，再沿那條路找駐點</h2>
+<p>回到近平面的模型。原有兩個自由度，現在要求每個角度只能搭配一個指定高度 \(c=h(\theta)\)。拖動觀察點，看看現場有幾個可選的駐點，是否能在附近延續同一支。</p></div>
+<figure class="experiment nl-lab" id="branches-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>選擇高度函數</span><select id="branches-kind"><option value="zero">零高度</option><option value="constant">固定高度</option><option value="shift">線性正弦、餘弦</option><option value="fold">二倍角</option></select></label>
+<label><span>觀察位置 x <output data-x></output></span><input id="branches-x" type="range" min="-1.6" max="1.6" step="0.01" value="0.34"></label>
+<label><span>觀察位置 y <output data-y></output></span><input id="branches-y" type="range" min="-1.6" max="1.6" step="0.01" value="0.22"></label>
+<label><span>高度或振幅 <output data-e></output></span><input id="branches-e" type="range" min="-0.5" max="0.5" step="0.01" value="0.3"></label>
+<label><span>查看駐點</span><select id="branches-pick"></select></label>
+<label><span>右圖</span><select id="branches-view"><option value="parameters">參數高度曲線</option><option value="slice">局部包絡剖面</option></select></label>
+</div>
+<figcaption><span data-formula></span> 左圖藍色高度線是從原先任意高度的平面族挑出的子族，右圖預設畫各角度的高度；切換到剖面，可以比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
+</figure>
+<div class="prose">
+<h3>原書的一般積分（general integral）</h3>
+<p>從 \(n\) 參數的完全積分 \(u(x;a)\) 出發。取開集 \(A'\subset\mathbb R^{n-1}\) 與 \(h\in C^1(A')\)，使得 \((a',h(a'))\in A\)。限制在這張參數圖上，得到</p>
+\[u'(x;a')=u(x;a',h(a')).\]
+<p>若這個 \(n-1\) 參數子族存在 \(C^1\) 包絡 \(v'\)，就稱它為對應 \(h\) 的一般積分。駐點條件是沿子族各座標方向求導，並非要求大族所有偏導同時為零：</p>
+\[
+\partial_{a_j'}u'=u_{a_j}+u_{a_n}\,\partial_{a_j'}h=0.
+\]
+<p>上式對 \(j=1,\ldots,n-1\) 都成立。因為固定 \(a'\) 仍是原族的一員，定理 1 適用。若想用前面的隱函數定理檢查，可要求 \(u'\) 聯合 \(C^2\)（例如 \(h\in C^2\)），再檢查 \(D^2_{a'a'}u'\) 可逆。原書的一般積分定義只要求 \(h\in C^1\) 與包絡存在及可微。這留下了選擇 \(n-1\) 個變數的函數 \(h\) 的自由。</p>
+<p>在圖中的 Eikonal 子族，駐點式是 \(-x\sin\theta+y\cos\theta+h'(\theta)=0\)。圖比較 \(h=0,\ h=e,\ h=e\cos\theta-(e/2)\sin\theta,\ h=e\cos(2\theta)\)。常數只把 \(\pm r\) 抬高 \(e\)。第三種令 \(X=x+e,\ Y=y-e/2\)，恰成 \(X\cos\theta+Y\sin\theta\)，故精確包絡為 \(\pm\sqrt{X^2+Y^2}\)，尖端移到 \((-e,e/2)\)。二倍角則可能同時有四個駐點。程式把角度換成半角正切的多項式，用兩張角度座標避免在無窮大的半角參數上找根。每個候選點都顯示殘差及二階導數，可分辨通過隱函數檢查的局部枝、近重根與全角度退化。例如 \(x=4e,\ y=0,\ e\ne0\) 時，\(\theta=\pi\) 的參數二階導數恰為零。建造全域解需要再交代各局部分支如何相接。</p>
+<h3>原書例 5 · 平面族選出移動的拋物面</h3>
+<p>用<a href="@lesson:complete-integrals@#examples">例 3</a>的 \(H(p)=|p|^2\)，並取一般積分的 \(h\equiv0\)（即把 \(b\) 固定在 0）。求 \(u'(x,t;a)=x\cdot a-t|a|^2\) 的包絡。對 \(a\) 微分得 \(x-2ta=0\)。在 \(t>0\)，參數 Hessian \(-2tI_n\) 可逆，解為 \(a=x/(2t)\)，代回得到</p>
+\[v'(x,t)=\frac{|x|^2}{4t}.\]
+<p>在所有 \(x\in\mathbb R^n,t>0\) 光滑。直接驗算 \(v'_t=-|x|^2/(4t^2)\)、\(D_x v'=x/(2t)\)，所以 \(v'_t+|D_xv'|^2=0\)。在 \(t=0\) 要求駐點就得 \(x=0\)，並且在該點所有 \(a\) 都是駐點。此公式無法成為包含初始面的光滑解。</p>
+<h3>原書的 Remark · 自由度很多，仍可能漏掉另一支</h3>
+<p>如果 \(F=F_1F_2\)，從 \(F_1=0\) 的完全積分做包絡，定理仍保留 \(F_1=0\)。因此 \(F_2=0\) 且不屬於第一支的解根本不在這個構造裡。一維例是 \((u_x-1)(u_x+1)=0\)：從每個 \(x+b\) 出發，只能在第一支內工作，\(-x\) 則屬於另一支。原書的「一般積分」這個名字，並沒有給出所有解的分類。</p>
+</div></section>
+
+<section class="prose" id="singularity">
+<h2>當一個點有太多方向可選</h2>
+<p>回到<a href="#cone">圓錐實驗</a>，將距離拖到 0，保持不同的接近方向，就會看到同一個原點帶來不同的梯度極限。原點的所有 \(\theta\) 都滿足駐點式，且 \(w_{\theta\theta}=0\)。在原點外 \(\theta=\alpha\) 的二階參數導數則是 \(-r\)，其大小恰是到尖端的距離。角度分支的 \(D\alpha=(-y,x)/r^2\) 長度為 \(1/r\)。接近尖端時，哪怕只移動一小段路，所選平面也可能大幅旋轉。\(v_\pm\) 在原點沒有單一梯度，因此只在去心平面是古典解。</p>
+<p>另一個直觀例子是 \(\max(x,y)\)。離開 \(x=y\) 時，它附近由其中一個平面給出，滿足 Eikonal；沿對角線兩側梯度分別是 \((1,0)\) 和 \((0,1)\)，所以接縫一般不可微。這是兩個平面的上方折面示例，古典包絡定理的光滑分支假設無法跨過這條接縫。</p>
+<p>現在我們會從一整族解裡挑出相切的表面。如果手上只有邊界資料，連第一個解都還沒有呢？<a href="@lesson:river@#trace">傳輸方程</a>曾讓我們沿固定方向的直線前進。非線性時，路的方向可能跟著解改變。下一篇〈兩條命運線相撞的那一刻〉，從 §3.2 Characteristics 開始追蹤這些路。</p>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#lines">直線與拋物線</a><a href="#cone">平面與圓錐</a><a href="#theorem">定理 1</a><a href="#spheres">例 4</a><a href="#subfamilies">一般積分與例 5</a><a href="#singularity">奇異點</a></nav>
+<p><a href="@lesson:complete-integrals@">上一篇 · 完全積分</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 92–93，§3.1.2、定理 1、例 4–5 與 Remark。第 94 頁開始 §3.2。</p></footer>
+</main></body></html>

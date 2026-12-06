@@ -17,6 +17,8 @@ const problems = Object.fromEntries(problemTopics.map(topic => [topic, {
   './model.js': 'src/lessons/problems/model.js',
   '../figures.js': 'src/lessons/figures.js',
 }]));
+const nonlinearModel = 'src/lessons/complete-integrals/model.js';
+const nonlinearStyles = 'src/lessons/complete-integrals/shared.css';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
@@ -38,6 +40,8 @@ const chapters = {
   'wave-energy': {'./model.js': waveEnergyModel, './ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
   'chapter-two': {'../wave-energy/model.js': waveEnergyModel, '../wave/model.js': 'src/lessons/wave/model.js', '../figures.js': 'src/lessons/figures.js'},
   ...problems,
+  'complete-integrals': {'./model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
+  envelopes: {'../complete-integrals/model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
   'wave-spheres': sphericalStyles,
@@ -46,6 +50,8 @@ const sharedStyles = {
   'wave-duhamel': waveEnergyStyles,
   'wave-energy': waveEnergyStyles,
   'chapter-two': waveEnergyStyles,
+  'complete-integrals': nonlinearStyles,
+  envelopes: nonlinearStyles,
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
