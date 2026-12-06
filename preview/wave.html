@@ -833,16 +833,16 @@ SOFTWARE.
           u=0 &amp; x=0,\ t&gt;0 .
         \end{cases}\tag{9}</div>
         <p>把 <span class="math-inline" data-tex="g,h">g,h</span> 奇延拓到整條線。對 <span class="math-inline" data-tex="x\ge0">x\ge0</span> 保留原值，對 <span class="math-inline" data-tex="x&lt;0">x&lt;0</span> 取 <span class="math-inline" data-tex="\tilde g(x)=-g(-x)">\tilde g(x)=-g(-x)</span>、<span class="math-inline" data-tex="\tilde h(x)=-h(-x)">\tilde h(x)=-h(-x)</span>。同樣把位移寫成 <span class="math-inline" data-tex="\tilde u(x,t)=u(x,t)">\tilde u(x,t)=u(x,t)</span>（<span class="math-inline" data-tex="x\ge0">x\ge0</span>）與 <span class="math-inline" data-tex="-u(-x,t)">-u(-x,t)</span>（<span class="math-inline" data-tex="x&lt;0">x&lt;0</span>）。全線公式用 <span class="math-inline" data-tex="\tilde g,\tilde h">\tilde g,\tilde h</span> 得到奇函數，因為把 <span class="math-inline" data-tex="x">x</span> 換成 <span class="math-inline" data-tex="-x">-x</span> 時，兩個位移端點交換並變號，初速的有向換元也令積分變號。所以 <span class="math-inline" data-tex="\tilde u(0,t)=0">\tilde u(0,t)=0</span>。</p>
-        <p>如果 <span class="math-inline" data-tex="x\ge t">x\ge t</span>，兩個端點都在右側，公式直接套用 <span class="math-inline" data-tex="g,h">g,h</span>。如果 <span class="math-inline" data-tex="0\le x\le t">0\le x\le t</span>，負端點寫成 <span class="math-inline" data-tex="-(t-x)">-(t-x)</span>。積分中從 <span class="math-inline" data-tex="-(t-x)">-(t-x)</span> 到 <span class="math-inline" data-tex="t-x">t-x</span> 的對稱部分相消，只留右側超出的那一段。把 <span class="math-inline" data-tex="p=x+t">p=x+t</span>、<span class="math-inline" data-tex="q=|x-t|">q=|x-t|</span> 代入，Evans 的 (10) 就是：</p>
+        <p>如果 <span class="math-inline" data-tex="x\ge t">x\ge t</span>，兩個端點都在右側，公式直接套用 <span class="math-inline" data-tex="g,h">g,h</span>。如果 <span class="math-inline" data-tex="0\le x\le t">0\le x\le t</span>，負端點寫成 <span class="math-inline" data-tex="-(t-x)">-(t-x)</span>。積分中從 <span class="math-inline" data-tex="-(t-x)">-(t-x)</span> 到 <span class="math-inline" data-tex="t-x">t-x</span> 的對稱部分相消，只留右側超出的那一段。記 <span class="math-inline" data-tex="p=x+t">p=x+t</span>、<span class="math-inline" data-tex="q=|x-t|">q=|x-t|</span>，以及 <span class="math-inline" data-tex="J=\int_q^p h(y)\,dy">J=\int_q^p h(y)\,dy</span>。Evans 的 (10) 是兩種取法：</p>
         <div class="math-block" data-tex="\begin{aligned}
-          2u&amp;=g(p)+g(q)+\int_q^p h(y)\,dy
+          2u&amp;=g(p)+g(q)+J
              &amp;&amp;(x\ge t),\\
-          2u&amp;=g(p)-g(q)+\int_q^p h(y)\,dy
+          2u&amp;=g(p)-g(q)+J
              &amp;&amp;(0\le x\le t).
         \end{aligned}\tag{10}">\begin{aligned}
-          2u&amp;=g(p)+g(q)+\int_q^p h(y)\,dy
+          2u&amp;=g(p)+g(q)+J
              &amp;&amp;(x\ge t),\\
-          2u&amp;=g(p)-g(q)+\int_q^p h(y)\,dy
+          2u&amp;=g(p)-g(q)+J
              &amp;&amp;(0\le x\le t).
         \end{aligned}\tag{10}</div>
         <p>兩式在 <span class="math-inline" data-tex="x=t">x=t</span> 接上，因為 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span>。當 <span class="math-inline" data-tex="h=0">h=0</span>，原形分成左右行的兩半。左行波到 <span class="math-inline" data-tex="x=0">x=0</span> 之後，回到右半線的是反號的右行波。固定端的反射與前面全線上的碰撞，可分別由奇延拓和線性疊加解釋。</p>
