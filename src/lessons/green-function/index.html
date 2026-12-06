@@ -53,12 +53,13 @@
       <div class="prose">
         <p>這個一維教學例子的橘線是 \(qx(1-x)/2\)，由 \(G\) 把各點的熱源加起來。藍線是 \(L(1-x)+Rx\)，是兩端溫度的線性插值。到了高維，牆上每個位置的權重，會由 Green 函數碰到牆時的斜率決定。</p>
         <h3>Theorem 12 · Green 函數的表示公式</h3>
-        <p>設 \(U\subset\mathbb R^n\) 為有界開集，\(\partial U\) 為 \(C^1\)。沿用上述 Dirichlet Green 函數。若 \(u\in C^2(\overline U)\) 滿足 \(-\Delta u=f\) 於 \(U\)，且 \(u=g\) 於 \(\partial U\)，則對 \(x\in U\)，</p>
+        <p><strong>原書的陳述（§2.2.4，p. 34）。</strong> Evans 在本節假設 \(U\subset\mathbb R^n\) 有界且 \(\partial U\) 為 \(C^1\)。若 \(u\in C^2(\overline U)\) 在 \(U\) 滿足 \(-\Delta u=f\)，在 \(\partial U\) 滿足 \(u=g\)，原書的式 (30) 對每個 \(x\in U\) 寫成</p>
         \[\begin{aligned}
         u(x)={}&\int_U f(y)G(x,y)\,dy\\
               &-\int_{\partial U}g(y)\partial_{\nu_y}G(x,y)\,dS(y).
         \end{aligned}\]
-        <p>這裡的 \(\nu_y\) 是牆面的外法向量。以下沿用原書對 Green 函數的 Green 恆等式與邊界通量；法向導數取自區域內側。本篇兩個解析模型在牆面附近都可直接微分。</p>
+        <p><strong>下方經典證明的條件。</strong> 令 \(\partial U\) 為 \(C^{2,\alpha}\)，其中 \(0<\alpha<1\)。固定 \(x\in U\)，將 \(\Phi(\cdot-x)\) 乘上一個在 \(x\) 附近為零、在邊界附近為一的光滑截斷，得到 \(C^{2,\alpha}(\overline U)\) 的邊界資料延拓。由全域 Schauder–Dirichlet 定理（Gilbarg–Trudinger，<cite>Elliptic Partial Differential Equations of Second Order</cite>，§6.3，Theorem 6.14），取算子 \(L=\Delta\)、右邊為零、零階係數為零，得到唯一的 \(\phi^x\in C^{2,\alpha}(\overline U)\)。這一步使用外部的橢圓正則性結果。於是 \(G(x,\cdot)\) 遠離極點時可在邊界取有限的經典法向導數，\(\nu_y\) 是外法向量。</p>
+        <p>球的反演公式和半空間的鏡像公式直接給出光滑的邊界通量。下方球的 Poisson 公式可套用有界域的經典證明。半空間無界，對整個半空間積分時還需控制無窮遠項，本篇的半空間論證由明式出發。</p>
         <p>固定 \(x\)。對光滑函數 \(u,v\)，把向量場 \(vDu-uDv\) 套進散度定理，就得到 Green 第二恆等式。</p>
         \[\int_D(v\Delta u-u\Delta v)=\int_{\partial D}(v\partial_\nu u-u\partial_\nu v).\]
         <p>用<a href="@lesson:laplace@#theorem">前篇挖掉奇異點的辦法</a>，取 \(D=U\setminus\overline B(x,\varepsilon)\)、\(v=\Phi(y-x)\)。在 \(D\) 上 \(\Delta v=0\)。小球面是這塊剩餘區域的內壁，外法向量 \(\nu=-(y-x)/\varepsilon\) 指向球心。記 \(\sigma=n\alpha(n)\) 為單位球面面積，則 \(\partial_\nu\Phi=1/(\sigma\varepsilon^{n-1})\)，所以小球面上的第二項是 \(-u\) 的球面平均，趨近 \(-u(x)\)。第一項 \(\int_{\partial B}\Phi\partial_\nu u\) 的大小，在 \(n=2\) 為 \(O(\varepsilon|\log\varepsilon|)\)，在 \(n\ge3\) 為 \(O(\varepsilon)\)，都趨近零。基本解局部可積，所以體積積分也有極限。</p>
@@ -67,6 +68,26 @@
                &-\int_U\Phi\,\Delta u .
         \end{aligned}\]
         <p>牆上的 \(u=g\) 已知，但 \(\partial_\nu u\) 未知。把同一條恆等式用在整個 \(U\) 和 \(v=\phi^x\)；右式的同樣組合這次等於零，因為 \(\Delta\phi^x=0\)，內部也沒有奇異點。將兩式相減即把 \(\Phi\) 換成 \(G\)。由牆上 \(G=0\)，未知的 \(\partial_\nu u\) 項消失；再代入 \(\Delta u=-f\)，就得到表示公式和邊界積分前的負號。</p>
+        <h3 id="c1-boundary">只有 \(C^1\) 邊界時，法向導數可能發散</h3>
+        <p>邊界有連續的法向量，仍可能沒有有限的逐點 Green 法向導數。在單位圓盤 \(\mathbb D\) 取</p>
+        \[F(z)=\int_0^z\frac{dw}{\log(4/(1-w))}.\]
+        <p>圓盤內 \(\operatorname{Re}(1-w)>0\)、\(|1-w|<2\)，故使用對數主支，分母實部大於 \(\log 2\)，且 \(\operatorname{Re} F'(w)>0\)。\(F'\) 延至閉圓盤連續，在 \(1\) 的值為零。兩相異閉圓盤點的差商等於沿弦平均的 \(F'\)，開弦在圓盤內，平均實部為正，故延拓的 \(F\) 仍單射。域 \(U=F(\mathbb D)\) 的邊界就是影像圓周。</p>
+        <p>令 \(c(\theta)=F(e^{i\theta})\)。除了 \(\theta=0\) 附近的特別點，\(c\) 是光滑正則曲線。在 \(\theta\to0\) 時，對數的虛部有界、實部趨無窮，所以 \(F'/|F'|\to1\)，導致 \(c'/|c'|\to i\)。因此 \(\operatorname{Im}c\) 在零點兩側嚴格遞增，可以用虛部當座標。實部對虛部的斜率 \(\operatorname{Re}c'/\operatorname{Im}c'\to0\)，由中值定理得到圖形在中央點的導數也是零。邊界為 \(C^1\)，在 \(F(1)\) 的切線鉛直。</p>
+        <p>以 \(F(0)\) 為極點，共形變換得到 \(G(F(0),F(z))=-\log|z|/(2\pi)\)。它在域內除極點外調和，在邊界連續取零，且因 \(F'(0)\ne0\)，極點與平面基本解的差有可移奇點，這三點用最大值原理確定了 Green 函數。實數 \(r\uparrow1\) 時，\(F(r)\) 沿內法線接近 \(F(1)\)，而</p>
+        \[0<F(1)-F(r)\le\frac{1-r}{\log(4/(1-r))},\qquad
+        \frac{G(F(0),F(r))}{F(1)-F(r)}\ge\frac{\log(4/(1-r))}{2\pi}\longrightarrow+\infty.\]
+        <p>這是內法向差商。換成外法向符號時趨於 \(-\infty\)。這個例子說明，僅憑原書的 \(C^1\) 條件，不能把邊界積分理解成每個邊界點都有有限的經典法向導數。</p>
+        <h3 id="weak-green-trace">同一表示式的弱法向跡</h3>
+        <details><summary>展開 \(C^1\) 版本的弱邊界證明</summary>
+          <p>設 \(U\) 為有界 \(C^1\) 區域。使用有界 Lipschitz 區域的 Sobolev 跡定理（\(H^1\) 的跡在 \(H^{1/2}(\partial U)\)，核為 \(H^1_0\)，且有有界右逆）與 Dirichlet 能量的存在唯一性。用上面的光滑延拓 \(h\) 作初始邊界資料，令 \(\phi^x-h\in H^1_0(U)\)，由 Lax–Milgram 解 \(\int_U\nabla\phi^x\cdot\nabla\zeta=0\)，其中 \(\zeta\in H^1_0(U)\)。有界域的 Poincaré 不等式給出強制性，內部的 Weyl 引理給出調和代表。這些是補充段落使用的標準 Sobolev 工具。</p>
+          <p>這個弱修正函數也與連續邊界值的修正函數一致。\(C^1\) 邊界有外錐，Perron 的 Dirichlet 定理給出連續至邊界的調和解 \(P\)，取邊界值 \(h\)（Gilbarg–Trudinger，§2.8）。取光滑內域 \(U_j\Subset U\) 耗盡 \(U\)，使 \(\partial U_j\) 一致靠近 \(\partial U\)。在各 \(U_j\) 以 \(h\) 為邊界值求調和解並在外部以 \(h\) 延拓，得到 \(P_j\)。最大值原理與 \(P-h\) 的連續零邊界值給出 \(P_j\to P\) 一致收斂。各 \(P_j\) 在 \(U_j\) 的能量不超過 \(h\) 的能量，且 \(P_j-h\in H^1_0(U)\)。取 \(H^1\) 弱極限，得到 \(P-h\in H^1_0(U)\)。由調和性與弱問題的唯一性，\(P=\phi^x\)。</p>
+          <p>取質量為一的徑向光滑核 \(\eta_\varepsilon^x\)，支撐於 \(B(x,\varepsilon)\Subset U\)。記 \(G_\varepsilon^x=\Phi*\eta_\varepsilon^x-\phi^x\)。球平均值性質使 \(G_\varepsilon^x=G(x,\cdot)\) 於小球外。\(G_\varepsilon^x\) 屬 \(H^1_0(U)\)，且 \(-\Delta G_\varepsilon^x=\eta_\varepsilon^x\)。對 \(g\in H^{1/2}(\partial U)\)，以任一 \(H^1\) 延拓 \(W\) 定義外法向跡</p>
+          \[\langle \Lambda_x,g\rangle=\int_U\nabla G_\varepsilon^x\cdot\nabla W-\int_U\eta_\varepsilon^x W.\]
+          <p>兩個延拓相差零跡函數，弱方程使差值為零。改換兩個半徑時，兩個 \(G_\varepsilon^x\) 的差支撐在較大的小球內。以在該球附近等於一的截斷乘 \(W\)，便能把弱方程用於此差，證明泛函與半徑無關。有界右逆給出 \(\Lambda_x\in H^{-1/2}(\partial U)\)。</p>
+          <p>取 \(W=u\)。以 \(G_\varepsilon^x\) 測試 \(-\Delta u=f\) 得 \(\int_U\nabla G_\varepsilon^x\cdot\nabla u=\int_U G_\varepsilon^x f\)。當 \(\varepsilon\downarrow0\)，核平均的 \(u\) 趨於 \(u(x)\)，局部可積的 \(\Phi\) 經卷積在 \(U\) 上依 \(L^1\) 收斂，且 \(f\) 有界。因此</p>
+          \[u(x)=\int_U G(x,y)f(y)\,dy-\langle\Lambda_x,g\rangle.\]
+          <p>光滑邊界上，用散度定理算 \(\Lambda_x\) 就回到式 (30)，因為小球外的 \(G_\varepsilon^x\) 與 \(G\) 相同。一般 \(C^1\) 情況下，上式使用弱跡配對。若要把配對再寫成以某個幾乎處處定義的核作表面積分，需另外建立該核的邊界理論。</p>
+        </details>
       </div>
     </section>
     <section id="symmetry">
@@ -84,12 +105,13 @@
       </figure>
       <div class="prose">
         <h3>Theorem 13 · Green 函數的對稱性</h3>
-        <p>對相異的 \(x,y\in U\)，有 \(G(x,y)=G(y,x)\)。證明時用 \(z\) 當積分變數，令 \(v(z)=G(x,z)\)、\(w(z)=G(y,z)\)。取 \(\varepsilon\) 夠小，使兩個閉球都在 \(U\) 裡而且互不相交。挖掉它們，\(v,w\) 在剩下的區域都調和。Green 第二恆等式左邊等於零，外牆上 \(v,w\) 都等於零，於是</p>
+        <p>原書 p. 34–35 的 Theorem 13 斷言，對相異的 \(x,y\in U\)，有 \(G(x,y)=G(y,x)\)。先在與上方相同的 \(C^{2,\alpha}\) 邊界條件下證明經典版本。用 \(z\) 當積分變數，令 \(v(z)=G(x,z)\)、\(w(z)=G(y,z)\)。取 \(\varepsilon\) 夠小，使兩個閉球都在 \(U\) 裡而且互不相交。挖掉它們，\(v,w\) 在剩下的區域都調和。Green 第二恆等式左邊等於零，外牆有零值且法向導數存在，外牆積分消失，於是</p>
         \[\begin{aligned}
         &\int_{\partial B(x,\varepsilon)}(w\partial_\nu v-v\partial_\nu w)\,dS\\
         &\quad=\int_{\partial B(y,\varepsilon)}(v\partial_\nu w-w\partial_\nu v)\,dS .
         \end{aligned}\]
         <p>在 \(x\) 的小球旁，\(w\) 光滑，而 \(v=\Phi(\cdot-x)-\phi^x\)。法向量指向球心，所以 \(\partial_\nu\Phi\) 的總通量是 \(1\)。修正項的法向導數有界，積分趨近零。帶 \(v\partial_\nu w\) 的項也以剛才的 \(O(\varepsilon|\log\varepsilon|)\) 或 \(O(\varepsilon)\) 消失，左邊留下 \(w(x)\)。右邊同理留下 \(v(y)\)。因而 \(G(y,x)=G(x,y)\)。這段論證只用了牆上零值和兩處的通量，牆可以完全沒有鏡像對稱。</p>
+        <p>在 \(C^1\) 區域也能用<a href="#weak-green-trace">弱版本</a>證明對稱。取互不相交的小球，令 \(G_\varepsilon^x,G_\varepsilon^y\) 互相作 \(H^1_0\) 測試函數。兩個 Dirichlet 能量配對相同，故 \(\int\eta_\varepsilon^x G_\varepsilon^y=\int\eta_\varepsilon^y G_\varepsilon^x\)。兩個核支撐內的被積函數分別調和。徑向平均給出左邊為 \(G(y,x)\)、右邊為 \(G(x,y)\)，不需逐點法向導數。</p>
       </div>
     </section>
     <section id="mirror">

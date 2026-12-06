@@ -1,7 +1,7 @@
 import {renderDocumentMath,renderSegments,texNumber} from '../math.js';
 import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,graph} from '../figures.js';
 import {installStudy} from './study.js';
-import {characteristic,linearDensity,distanceProbe,cosineMinimum,waveState,waveCandidates,unboundedShock,unboundedState,collision,interactionTimes} from './model.js';
+import {characteristic,characteristicProbe,linearDensity,distanceProbe,cosineMinimum,waveState,waveCandidates,unboundedShock,unboundedState,collision,interactionTimes} from './model.js';
 
 renderDocumentMath();
 const parts={3:'ab',4:'ab',5:'abc',6:'ab',9:'abc',10:'ab'};
@@ -23,16 +23,19 @@ const plot=(heading,xDomain,yDomain,curves=[],opts={})=>graph({
   xticks:seq(...xDomain,4).map(v=>[v,show(v,2)]),
   yticks:[yDomain[0],(yDomain[0]+yDomain[1])/2,yDomain[1]],...opts,
 });
-const segments=(domain,edges,state)=>{
-  const cuts=[domain[0],...edges.filter(x=>domain[0]<x&&x<domain[1]),domain[1]];
+const segments=(domain,{edges,state,fronts})=>{
+  const cuts=[domain[0],...new Set(edges.filter(x=>domain[0]<x&&x<domain[1])),domain[1]];
+  const fromRight=[...fronts].reverse();
   return cuts.slice(1).map((right,i)=>{
     const left=cuts[i];
-    const d=Math.min((right-left)/4,Math.max(1e-9,Math.abs(left)*Number.EPSILON*16,Math.abs(right)*Number.EPSILON*16));
-    return [[left,state(left+d)],[right,state(right-d)]];
+    const leftFront=fromRight.find(front=>front.x===left);
+    const rightFront=fronts.find(front=>front.x===right);
+    return [[left,leftFront?.r??state(left)],[right,rightFront?.l??state(right)]];
   });
 };
 const drawSegments=(pieces,X,Y,color=teal)=>pieces.map(p=>path(p.map(([x,u])=>[X(x),Y(u)]),stroke(color,2.5))).join('');
 const waveLabels=['震波尚未入扇','右震波在扇內','兩道震波都在扇內','合併後只剩一道震波'];
+const waveEventLabels=['扇頂碰到右震波','扇底碰到左震波','兩道震波合併'];
 const waveFormula=[
   ['A=-1+t/2,\\quad B=1+t'],
   ['A=-1+t/2,\\quad B=2\\sqrt t'],
@@ -72,23 +75,52 @@ const labs={
   },
   5({n,pick,draw,math}){
     const kind=pick('case'),a=n('a'),s=n('s'),sample=characteristic(kind,a,s);
+    const folding=kind==='c';
+    const probePanel=document.querySelector('#q5-lab [data-characteristic-probe]');
+    probePanel.hidden=!folding;
+    const probeX=n('probe-x'),probeY=n('probe-y');
     const tags=seq(-1,3,10), times=seq(-1.4,2,40);
-    const chart=kind==='c'?[-3,10]:[-9,23],yr=kind==='a'?[0,8]:kind==='b'?[0,58]:[-2.5,5.2];
+    const chart=folding?[-3,10]:[-9,23],yr=kind==='a'?[0,8]:kind==='b'?[0,58]:[-2.5,5.2];
     const project=(X,Y,a,s)=>{const p=characteristic(kind,a,s);return [X(p.x),Y(p.y)];};
-    draw(plot('資料線的投影與特徵線',chart,yr,[],{extras:(X,Y)=>{
-      const art=tags.map(a=>path(times.map(s=>project(X,Y,a,s)),stroke(blue,1))).join('');
+    draw(plot('資料線與特徵線的 (x₁, x₂) 投影',chart,yr,[],{extras:(X,Y)=>{
+      const art=tags.map(a=>{
+        const hit=2-a;
+        const samples=folding&&hit>times[0]&&hit<times.at(-1)?[...times,hit].sort((a,b)=>a-b):times;
+        return path(samples.map(s=>project(X,Y,a,s)),stroke(blue,1));
+      }).join('');
       const initial=path(tags.map(a=>project(X,Y,a,0)),stroke(teal,2.4));
-      const fold=kind==='c'?line(X(chart[0]),Y(2),X(chart[1]),Y(2),dashed(warm)):'';
-      return art+initial+fold+point(X(sample.x),Y(sample.y));
+      const samplePoint=point(X(sample.x),Y(sample.y));
+      if(!folding)return art+initial+samplePoint;
+      const x=X(2),y=Y(2);
+      const missing=line(X(chart[0]),y,x-8,y,dashed(gray))+
+        line(x+8,y,X(chart[1]),y,dashed(gray));
+      const singular='<polygon data-singular-image points="'+
+        [[x,y-6],[x+6,y],[x,y+6],[x-6,y]].map(pair=>pair.join(',')).join(' ')+'" fill="'+ink+'"/>';
+      const probe=dot(X(probeX),Y(probeY),8,'data-probe-point fill="none" '+stroke(warm,2));
+      return art+initial+missing+samplePoint+singular+probe;
     }}));
     math(m('X_1',sample.x),' · ',m('X_2',sample.y),' · ',m('J',sample.jacobian),
       kind==='b'?'。畫的是 x₂ 初始標籤固定為 1 的投影，全三維另有 x₃=s。':
-      kind==='c'?'。橘虛線上投影失去可逆性。':'。資料線只覆蓋 x₂>0。');
+      folding?'。這是橘實點這組特徵參數的投影。':'。資料線只覆蓋 x₂>0。');
+    if(folding){
+      const probe=characteristicProbe(probeX,probeY);
+      const result=probePanel.querySelector('[data-preimage-result]');
+      if(probe.preimages===Infinity)renderSegments(result,'無限多個前像。任意初始標籤都會到達此點。');
+      else if(probe.preimages===0)renderSegments(result,'0 個前像。沒有特徵投影會到達此點。');
+      else{
+        const domain={
+          regular:'起點與所選點在退化線同側，可沿不退化的特徵由資料得到解。',
+          crosses:'路徑穿過退化像，只給出代數延伸。',
+          'singular-start':'起點本身是特徵資料點，只給出代數延伸。',
+        };
+        renderSegments(result,'1 個代數前像。',m('a',probe.a),' · ',m('s',probe.s),'。'+domain[probe.domain]);
+      }
+    }
   },
   6({n,draw,math}){
     const a=n('a'),b=n('b'),t=n('t'),p=linearDensity(a,b,t);
     const width=1.3*Math.max(1,p.x,p.y);
-    draw(plot('藍框體積隨時間改變',[-width,width],[-width,width],[],{extras:(X,Y)=>{
+    draw(plot('正向流搬運初始單位面積',[-width,width],[-width,width],[],{extras:(X,Y)=>{
       let art='';
       for(const k of seq(-1,1,8)){
         art+=line(X(-p.x),Y(k*p.y),X(p.x),Y(k*p.y),stroke(gray));
@@ -98,7 +130,10 @@ const labs={
       art+=path([[0,0],[1,0],[1,1],[0,1],[0,0]].map(([x,y])=>[X(x),Y(y)]),dashed(warm));
       return art;
     }}));
-    math(m('\\operatorname{div}b',p.divergence),' · ',m('J',p.area),' · ',m('u',p.density),' · ',m('uJ',p.area*p.density));
+    math('散度 ',m('\\operatorname{div}b',p.divergence),
+      ' ｜ 正向倍率 ',m('K_t',p.area),' ｜ 反向倍率 ',m('J(0,X(t,a,0),t)',p.backward),
+      ' ｜ 初始密度 ',m('g(a)',p.initialDensity),' ｜ 當前密度 ',m('u',p.density),
+      ' ｜ 守恆乘積 ',m('uK_t',p.area*p.density));
   },
   9({n,draw,math}){
     const t=n('t'),k=n('k'),fixed=n('y'),preferred=-1,free=(1+k*t*preferred)/(1+k*t);
@@ -167,18 +202,23 @@ const labs={
     math(m('y_1',x),' · ',m('y_2',p.y),' · ',m('\\|g_2-g_1\\|_\\infty',d),' · ',m('\\|u_2-u_1\\|_\\infty',d));
   },
   17({n,draw,math}){
-    const t=n('t'),s=unboundedShock(t),domain=[-7.5,7.5];
-    const pieces=[[ [domain[0],0],[s,0] ],
-     seq(s,domain[1],110).map(x=>[x,x===s?-t:unboundedState(x,t)])];
-    draw(plot('向下跳躍的精確剖面',domain,[-7,1],[],{extras:(X,Y)=>drawSegments(pieces,X,Y)}),
-      plot('震波 x = −t²/4 的時空投影',[-6.5,0],[0,5],[],{
-        extras:(X,Y)=>path(seq(0,5,120).map(s=>[X(unboundedShock(s)),Y(s)]),stroke(blue,2.5)),
+    const t=n('t'),s=unboundedShock(t),domain=[-7.5,7.5],maxTime=5;
+    // The right endpoint has the lowest state in this spatial window, decreasing with time.
+    const lower=Math.floor(unboundedState(domain[1],maxTime))-.5;
+    const pieces=[[[domain[0],0],[s,0]],
+      [[s,-t],...seq(s,domain[1],110).slice(1).map(x=>[x,unboundedState(x,t)])]];
+    draw(plot('向下跳躍的精確剖面',domain,[lower,1],[],{
+      extras:(X,Y)=>drawSegments(pieces,X,Y),marks:[[s,0,warm],[s,-t,blue]],
+    }),
+      plot('震波 x = −t²/4 的時空投影',[-6.5,0],[0,maxTime],[],{
+        extras:(X,Y)=>path(seq(0,maxTime,120).map(time=>[X(unboundedShock(time)),Y(time)]),stroke(blue,2.5)),
         marks:[[s,t,warm]],
       }));
     math(m('x_s',s),' · ',m('u_-',0),' · ',m('u_+',-t),' · ',m('s^\\prime',-t/2));
   },
   20({n,pick,draw,math,exact}){
     const t=exact??n('t'),model=waveState(t),chosen=pick('focus');
+    const eventIndex=interactionTimes.indexOf(t);
     const front=model.fronts.find(f=>f.id===chosen);
     const end=Math.max(15,t*1.08),xDomain=[-3,Math.max(8,1+end/2+2)];
     const history=plot('時空圖 · 三次交互作用',xDomain,[0,end],[],{extras:(X,Y)=>{
@@ -198,15 +238,16 @@ const labs={
         (front?point(X(front.x),Y(t)):'');
     }});
     const area=[Math.min(-2,model.edges[0]-1),model.edges.at(-1)+2.0];
-    const slices=segments(area,model.edges,model.state);
+    const slices=segments(area,model);
     draw(history,plot('當前時間的分段剖面',area,[0,2.25],[],{
       extras:(X,Y)=>drawSegments(slices,X,Y),
       marks:front?[[front.x,front.l,warm],[front.x,front.r,blue]]:[],
     }));
     const candidates=front?waveCandidates(front.x,t).active:[];
-    math(waveLabels[model.stage-1]+' · ',m('t',t),' ｜ ',waveFormula[model.stage-1],
+    const phase=eventIndex<0?waveLabels[model.stage-1]:'事件當刻 · '+waveEventLabels[eventIndex];
+    math(phase+' · ',m('t',t),' ｜ ',waveFormula[model.stage-1],
       ...(front?[' ｜ ',m('u_-',front.l),' · ',m('u_+',front.r),' · ',m('\\dot s',(front.l+front.r)/2),
-        ' ｜ 同價出發點 ',[candidates.map(o=>texNumber(o.y,7)).join(',\\;')]]:['。所選震波在此時間不存在。']));
+        eventIndex===2?' ｜ 三個同價出發點 ':' ｜ 同價出發點 ',[candidates.map(o=>texNumber(o.y,7)).join(',\\;')]]:['。所選震波在此時間不存在。']));
   },
 };
 

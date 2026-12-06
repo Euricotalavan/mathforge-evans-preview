@@ -159,7 +159,7 @@
 <article class="prose exercise" id="q13" data-question="13" data-keywords="Hopf–Lax finite propagation search radius">
 <p class="reference">Evans 第 157 頁 · 第 13 題</p>
 <h2>13. 最佳的出發點最遠能在哪裡？</h2>
-<p>證明 Hopf–Lax 式 \(u(x,t)=\min_{y\in\mathbb R^n}\{t L((x-y)/t)+g(y)\}\) 可將搜尋限制在 \(B(x,Rt)\)，其中 \(H=L^*\)、\(R=\sup_{\mathbb R^n}|DH(Dg)|\)。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設、題首的光滑慣例，並檢查球的邊界。</p>
+<p>證明 Hopf–Lax 式 \(u(x,t)=\min_{y\in\mathbb R^n}\{t L((x-y)/t)+g(y)\}\) 可將搜尋限制在原書所寫的 \(B(x,Rt)\)，其中 \(H=L^*\)、\(R=\sup_{\mathbb R^n}|DH(Dg)|\)。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設，並依 §3.5 題首的慣例取 \(g\) 光滑。請檢查球的邊界，以及題末提到 Lipschitz 初值所涉及的可微性。</p>
 
 <div class="ex-row"><a class="ex-reference" href="@lesson:hopf-lax@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 13 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
 <details class="exercise-lab"><summary>互動 · 框出最遠的出發點</summary>
@@ -173,20 +173,35 @@
 <p>如果最佳出發點在很遠處，沿一直線挪動它時，兩種成本是否能互相平衡？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>在全空間極小點用一階條件，藉 Legendre 對偶將 DL 換成 DH。 <a href="@lesson:hopf-lax@">回到相關正文</a>。</p>
+<p>把最優速度往任意候選速度挪一小段。初值的變化可用導數，移動成本可用凸函數的弦不等式。參考<a href="#q11">第 11 題的次微分對偶</a>。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>控制的其實是最優速度。乘上經過時間後，便能控制最遠可能的出發點。</p>
+<p>想像移動成本的圖有尖角。從最小化條件得到的支撐斜率一樣能經由對偶辨認最優速度。乘上經過時間，就能控制出發點的距離。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證最小點存在，推導距離界，再說清楚何時用閉球的 min 或開球的 inf。</p>
+<p>先證最小點存在。對速度做沿線擾動，以弦不等式消去移動成本的差商，再辨認留下的次微分條件。最後檢查閉球的 min 和開球的 inf。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
-<p>在光滑凸共軛的設定，\(L\) 超線性而 \(g\) Lipschitz，成本連續且強制，在 \(\mathbb R^n\) 取到最小點 \(y_*\)。以 \(v_*=(x-y_*)/t\)，對 \(y\) 的一階條件是 \(DL(v_*)=Dg(y_*)\)。凸共軛等號給 \(v_*\in\partial H(Dg(y_*))\)，由 \(H\) 可微便有 \(v_*=DH(Dg(y_*))\)，故 \(|x-y_*|\le Rt\)。\(Dg\) 有界且 \(DH\) 連續，所以 \(R\) 有限。閉球 \(\overline B(x,Rt)\) 的最小值恰等於全空間極小值，且當 \(R=0\) 時仍可用退化閉球 \(\{x\}\)。若照 §A.2 採開球，\(R>0\) 時可藉連續性用內點逼近球面，結論應寫成 inf。開球未必取到 min，例如 \(H(p)=p^2/2,\ g(y)=ay\)（\(a\ne0\)）時唯一最小點 \(x-ta\) 就在球面。這裡用到極小點上的 \(Dg(y_*)\)，單有 a.e. 可微性不足以在這一步代用。</p>
+<p>固定 \(x\) 與 \(t>0\)。沿用 <a href="@lesson:hopf-lax@">§3.3.2</a> 的假設，\(H\) 光滑、凸、超線性，\(L=H^*\) 有限、連續、凸而且超線性。全域 Lipschitz 的 \(g\) 至多以線性速度下降，故成本 \(tL((x-y)/t)+g(y)\) 在 \(|y|\to\infty\) 時趨向 \(+\infty\)。連續性與緊性給出最小點 \(y_*\)。</p>
+<p><strong>只微分初值。</strong> 記 \(v_*=(x-y_*)/t\)。任取 \(w\in\mathbb R^n\)，對 \(0<\lambda<1\) 取 \(y_\lambda=y_*-\lambda t(w-v_*)\)，其速度正是 \((1-\lambda)v_*+\lambda w\)。由最小化性和 \(L\) 的凸性，</p>
+\[
+\begin{aligned}
+0 &\le t\big[L((1-\lambda)v_*+\lambda w)-L(v_*)\big]+g(y_\lambda)-g(y_*)\\
+  &\le \lambda t\big[L(w)-L(v_*)\big]+g(y_\lambda)-g(y_*).
+\end{aligned}
+\]
+<p>除以 \(\lambda t\)，在 \(y_*\) 用 \(g\) 的可微性令 \(\lambda\downarrow0\)。得到對每個 \(w\) 都成立的支撐不等式</p>
+\[
+L(w)\ge L(v_*)+Dg(y_*)\cdot(w-v_*).
+\]
+<p>這就是 \(Dg(y_*)\in\partial L(v_*)\)。由<a href="#q11">第 11 題</a>的次微分對偶及 \(H=L^*\)，有 \(v_*\in\partial H(Dg(y_*))\)。\(H\) 可微，故 \(v_*=DH(Dg(y_*))\)，從而 \(|x-y_*|\le Rt\)。\(Dg\) 受 \(\operatorname{Lip}(g)\) 控制，\(DH\) 在該有界閉球上連續，所以 \(R\) 有限。上述比較可對任取的最小點進行。</p>
+<p><strong>為什麼需要次微分？</strong> 在一維令 \(\vartheta(r)=e^{-1/r^2}\)（\(r>0\)）且在 \(r\le0\) 為零。它在零點的各階導數都為零。定義 \(H''(p)=\vartheta(p-1)+\vartheta(-p-1)\)，並取 \(H(0)=H'(0)=0\)。\(H''\ge0\)，且 \(|p|\ge2\) 時 \(H''\ge e^{-1}\)，所以 \(H\) 光滑、凸、超線性。它在 \([-1,1]\) 恆為零，在區間外嚴格為正，故 \(\operatorname{argmin}H=[-1,1]\)。由共軛等號，\(\partial L(0)=[-1,1]\)，所以 \(L\) 在零點不可微。取光滑初值 \(g\equiv0\)，由 \(L(0)=0\)、\(L(v)\ge|v|\)，最佳出發點為 \(y_*=x\)。本題正好會用到 \(L\) 的尖角，而支撐不等式仍然成立。</p>
+<p><strong>球面和退化半徑。</strong> 閉球 \(\overline B(x,Rt)=\{y:|y-x|\le Rt\}\) 上的 min 等於全空間的 min。\(R=0\) 時此集合為 \(\{x\}\)。按 §A.2 的開球記法，\(R>0\) 時可在球內沿半徑趨近球面，由成本的連續性得到相同的 inf。開球未必有 min。例如 \(H(p)=p^2/2\)、\(g(y)=ay\)、\(a\ne0\) 時，唯一最小點 \(x-ta\) 恰在球面。\(R=0\) 時開球為空，公式應用閉球。</p>
+<p><strong>只有 Lipschitz 時。</strong> 題末以 Lipschitz 初值說明有限傳播的意義，§3.5 題首另給了光滑慣例。上述精確半徑證明需要在每個所用的 \(y_*\) 微分 \(g\)，而最小點可能剛好是不可微點。例如 \(H(p)=p^2/2\)、\(g(y)=|y|\)、\(x=0\) 時，最小點 \(y_*=0\) 正是尖角。單靠幾乎處處可微性，無法把 \(Dg(y_*)\) 代入證明。對一般 Lipschitz \(g\)，§3.3.2 的超線性論證仍給出有限的搜尋半徑。若要把這裡由 \(DH(Dg)\) 給出的精確半徑推廣到該情況，須另證。</p>
 <p>因此固定 \((x,t)\) 的變分值只需半徑 \(Rt\) 內的資料，前提是速度界已適用。§2.4 的波動有限傳播則由特徵錐或局部能量控制，速度是方程指定的波速。</p>
 </div></details>
 <details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
-<p>先控制最佳化的變數，再縮小搜尋範圍。遇到等號可達時，檢查集合的邊界是否被包含。</p>
+<p>在最小點，比較附近候選值常能找出一條支撐線。移動成本有尖角時，這條線的斜率就是能接上對偶關係的資訊。求出距離界後，再檢查等號發生時搜尋集合有沒有包含邊界。</p>
 </div></details></div>
 </article>
 <article class="prose exercise" id="q14" data-question="14" data-keywords="Distance field extended real initial data">

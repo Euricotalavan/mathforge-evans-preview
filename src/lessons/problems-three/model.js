@@ -52,9 +52,19 @@ export function characteristic(kind,a,s){
   }
 }
 
-export function linearDensity(a,b,t){
-  const x=Math.exp(a*t),y=Math.exp(b*t),area=x*y;
-  return {x,y,area,density:1/area,divergence:a+b};
+export function characteristicProbe(x,y){
+  if(y===2)return {preimages:x===2?Infinity:0};
+  const boundary=1.5+(y-1)**2/2;
+  const a=2+(x-boundary)/(1-y/2);
+  const domain=x<boundary?'regular':x>boundary?'crosses':'singular-start';
+  return {preimages:1,a,s:y-a,domain};
+}
+
+export function linearDensity(alpha,beta,t){
+  const x=Math.exp(alpha*t),y=Math.exp(beta*t),area=x*y;
+  const divergence=alpha+beta,backward=Math.exp(-divergence*t),initialDensity=1;
+  const density=initialDensity*backward;
+  return {x,y,area,backward,initialDensity,density,divergence};
 }
 
 const sets={

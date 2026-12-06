@@ -1,0 +1,67 @@
+id,origin,severity,slug,anchor,status,resolved_version,review_status,result_or_scope,evidence,planned_version
+V26-001,V26,P1,green-function,representation,fixed,V27,verified,獨立重建保角反例。完成經典正則性條件及 C¹ 弱跡、對稱證明。,green-function/v27-regularity.test.js,
+V26-002,V26,P1,envelopes,spheres,fixed,V27,verified,分開混合塊及參數 Hessian。中心差分、偏心及秩驗算。,envelopes/v27-derivatives.test.js,
+V26-003,V26,P1,riemann-problem,theorem4,fixed,V27,verified,測試逼近、C¹ 流、總變差與有序極限，另以速度場再卷積複核。,riemann-problem/c2-flux.test.js,
+V26-004,V26,P1,n-wave,example3,fixed,V27,verified,t≥2 的每個切片 a.e. 相等。t=4 兩個出發點及跡值。,problems-three/wave-boundaries.test.js,
+V26-005,V26,P1,problems-characteristics,q5-lab,fixed,V27,verified,分出退化像、無前像、正規初始資料的直接可達與形式延伸。,problems-three/flow.test.js; V27-BROWSER-OBSERVATIONS.json,
+V26-006,V26,P1,problems-characteristics,q6-lab,fixed,V27,verified,膨脹、收縮及零散度，各核對正反倍率與質量。,problems-three/flow.test.js; V27-BROWSER-OBSERVATIONS.json,
+V26-007,V26,P1,problems-variational,q13,fixed,V27,verified,用次微分處理共軛不可微。保留光滑 g 的假設及閉球端點。,problems-variational/v27-q13.test.js,
+V26-008,V26,P2,river,jump,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-009,V26,P2,laplace,singular-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-010,V26,P2,mean-value,shape-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-011,V26,P2,rigidity,estimate-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-012,V26,P2,rigidity,remainder-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-013,V26,P2,green-function,half-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-014,V26,P2,green-function,half-poisson,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-015,V26,P2,energy-methods,dirichlet,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-016,V26,P2,heat,duhamel,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-017,V26,P2,heat-ball,proof,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-018,V26,P2,heat-ball,weight-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-019,V26,P2,heat-maximum,past-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-020,V26,P2,heat-cauchy,limits,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-021,V26,P2,heat-regularity,scale-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-022,V26,P2,wave,string-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-023,V26,P2,wave-dimensions,machine,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-024,V26,P2,wave-energy,depend-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-025,V26,P2,wave-energy,shrinking,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-026,V26,P2,problems-laplace,q11,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-027,V26,P2,problems-laplace,q5,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-028,V26,P2,problems-heat,q15,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-029,V26,P2,problems-heat,q17,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-030,V26,P2,problems-heat,q17,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-031,V26,P2,envelopes,branches-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-032,V26,P2,envelopes,lines-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-033,V26,P2,characteristic-odes,book-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-034,V26,P2,characteristic-local,fold-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-035,V26,P2,path-action,route-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-036,V26,P2,hamilton-ode,phase-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-037,V26,P2,legendre-transform,support-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-038,V26,P2,hopf-lax,variational,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-039,V26,P2,hopf-lax-solution,short-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-040,V26,P2,hj-weak-solutions,routes-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-041,V26,P2,hj-uniqueness,cutoff-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-042,V26,P2,hj-uniqueness,guide,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-043,V26,P2,conservation-integral,traffic,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-044,V26,P2,shock-entropy,alternatives,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-045,V26,P2,lax-oleinik,differentiate,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-046,V26,P2,lax-oleinik-integral,test-functions,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-047,V26,P2,lax-oleinik-integral,test-proof-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-048,V26,P2,entropy-duality,deform-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-049,V26,P2,entropy-duality,terminal,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-050,V26,P2,entropy-uniqueness,split-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-051,V26,P2,n-wave,bands-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-052,V26,P2,n-wave,outer,fixed,V27,verified,標記外區和內區成本比較先用充分大的 t，小時間另以有限傳播處理。,n-wave#outer; V27-MATHEMATICAL-VERIFICATION.md,
+V26-053,V26,P2,n-wave,rescale-lab,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V26-054,V26,P2,problems-conservation,q17,fixed,V27,verified,改為有上界 0 而無下界，保留局部熵的證明。,problems-conservation#q17; wave-boundaries.test.js,
+V26-055,V26,P2,problems-conservation,q17-lab,fixed,V27,verified,畫框包含解析最低值及全部滑桿時間。,problems-three/wave-boundaries.test.js; V27-BROWSER-OBSERVATIONS.json,
+V26-056,V26,P2,problems-conservation,q20-lab,open,,deferred,V27 驗證事件與震波邊界，猜想先於答案的教學流程留給 V28。,AUDIT/ISSUES.csv,V28
+V26-057,V26,P3,river,sources,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-058,V26,P3,laplace,limit,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-059,V26,P3,green-function,half-poisson,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V29
+V26-060,V26,P3,wave-descent,transform,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-061,V26,P3,wave-dimensions,next,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-062,V26,P3,problems-wave,q18,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-063,V26,P3,complete-integrals,rank,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V27
+V26-064,V26,P3,problems-characteristics,q5-c,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V30
+V26-065,V26,P3,problems-variational,q11,open,,deferred,保留在 V26 缺陷清單，留待後續處理。,AUDIT/ISSUES.csv,V28
+V27-001,V27,P2,hopf-lax-solution,collision,fixed,V27,verified,"把正駐點唯一性的敘述限於折回區間 (0,π)。At=10 的符號序列重現區間外多根。",V27-MATHEMATICAL-VERIFICATION.md; EVIDENCE/V27-CROSS-REVIEW.md,

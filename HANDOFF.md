@@ -1,5 +1,18 @@
 # MathForge Evans 交接
 
+## V27 數學修復交接
+
+目前發布分支為 `mathematical-repairs-v27`，父提交為 V26 `d81745b4bd0189b7543e61386320f37d899161d9`，修復前正式教材基準為 V25 `0bf2c6a09f58bc85ad9ca11836f21c29f05fe035`。在該分支的 checkout 以 `git rev-parse HEAD` 取得發布 SHA，代入下方的全書預覽網址模板。仍以 Chapter 2–3 的 53 篇、44 題與 36 個明列小題為工作範圍。
+
+| 後續工作 | 入口 |
+| --- | --- |
+| 核對七項 P1 的修復及原本反例 | [修復報告](AUDIT/V27-REPAIR-REPORT.md) · [數學證據](AUDIT/V27-MATHEMATICAL-VERIFICATION.md) |
+| 查詢延後或新增的缺陷 | [修復狀態](AUDIT/V27-ISSUE-STATUS.csv) · [V26 原始缺陷](AUDIT/ISSUES.csv) |
+| 重跑建置、模型及瀏覽器 | [V27 工程回歸](AUDIT/V27-REGRESSION.md) |
+| 核對原書及下一輪教材改造 | [覆蓋審計](AUDIT/COVERAGE.md) · [V28 路線](AUDIT/ROADMAP.md) · [改造原型](AUDIT/PROTOTYPES/) |
+
+Green 一般區域的經典邊界證明採 \(C^{2,\alpha}\)，另有 \(C^1\) 弱法向跡。守恆律 Riemann 唯一性採 \(C^1\) 流證明並保留 \(C^2\) 凸通量。第 13 題的有限速度推導以最小點處的可微初始資料為條件。V28 由波方程維度提升、熵解對偶的證明動機及習題的猜想流程開始。
+
 ## V26 品質審查交接
 
 本分支 `independent-quality-audit-v26` 以 V25 `0bf2c6a09f58bc85ad9ca11836f21c29f05fe035` 為父提交，收錄獨立審查及改造原型。以 `git rev-parse HEAD` 記錄當前分支精確版本，教材與瀏覽器比較固定用 V25 SHA。以下 V25 架構、教材和建置資訊可繼續使用。

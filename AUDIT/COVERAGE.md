@@ -1,5 +1,24 @@
 # Chapter 2–3 獨立覆蓋審計
 
+## V27 正文與習題修訂
+
+本段更新 V26 的獨立覆蓋結論。後面的原書逐項表保留當時證據與 V25 固定連結。正式 V27 的版本定位與入口見 [HANDOFF](../HANDOFF.md)。
+
+| 原書位置 | 受影響的原結論 | V27 正式教材與覆蓋判定 |
+| --- | --- | --- |
+| §2.2.4，pp. 32–35，定理 12–13 | 一般域的逐點邊界正則性有缺口。 | [Green](../src/lessons/green-function/index.html)，經典公式證到 $C^{2,\alpha}$。補 $C^1$ 反例、弱跡與弱對稱。一般 $C^1$ 的表面積分核需要額外理論。球、半空間明式完整保留。 |
+| §3.1.2，p. 93，例 4 | 例 4 符號查核有誤。 | [包絡](../src/lessons/envelopes/index.html)，完整。第一階印刷校勘和第二階教材錯誤分開，重新證秩與包絡。 |
+| §3.3.3，特徵碰撞教學例 | 原書以外的教學補充。 | [Hopf–Lax 碰撞](../src/lessons/hopf-lax-solution/index.html)，唯一正駐點的範圍限於折回區間。 |
+| §3.4.3–§3.4.4，pp. 142–149，定理 3–4 | $C^2$ 通量的定理 4 唯一性部分覆蓋。 | [熵解對偶](../src/lessons/entropy-duality/index.html)、[總變差](../src/lessons/entropy-uniqueness/index.html)、[Riemann](../src/lessons/riemann-problem/index.html)，完整。兩個極限、初時測試函數與非 $C^3$ 例驗算均收錄。 |
+| §3.4.5，pp. 149–154，例 3 及定理 6 | 方形脈衝的代表值、外區時間資格需說明。 | [衰減](../src/lessons/decay-sup/index.html)、[N-wave](../src/lessons/n-wave/index.html)，以每個時間的空間 a.e. 意義及充分大時間證明表述，保留 $L^1$ 結論。 |
+| §3.5，第 5(c)、6 題 | 完整詳解，兩個實驗的圖文證據需修。 | [特徵習題](../src/lessons/problems-characteristics/index.html)，完整。初值可達域、多重前像、無前像及兩個流行列式分開。 |
+| §3.5，第 13 題 | 有限速度證明部分覆蓋。 | [變分習題](../src/lessons/problems-variational/index.html)，原書開場光滑約定下的證明完整。純 Lipschitz 需另證且已說明。 |
+| §3.5，第 17、20 題 | 解析詳解已覆蓋，邊界呈現需修。 | [守恆習題](../src/lessons/problems-conservation/index.html)，核對局部熵、全時段圖框、三次事件及合併後的波。 |
+
+原書 44 題、36 個明列小題的涵蓋數量維持。全站另有 [正式正文和習題對照表](../src/lessons/n-wave/index.html)。
+
+## V26 的獨立正文與習題比對
+
 對照 Lawrence C. Evans, *Partial Differential Equations*, 2nd ed., Chapter 2–3。頁碼使用印刷書頁，查核時的 PDF 頁碼為表中數字加 17。教材基準為 `0bf2c6a09f58bc85ad9ca11836f21c29f05fe035`。先從書頁列出編號定理、引理、例題及非編號核心論證，再在 V25 教材定位。既有稽核表作為路徑索引，涵蓋結論以原書與教材內容為依據。
 
 「完整」指列出的數學項目有正式陳述及原書提供的證明層次，含已交由原書習題補出的論證。「部分」指已涵蓋一部分，表內註明差異。「僅引用」指提供指向。「缺漏」指查得原書項目在課程中沒有對應。「不適用」指超出 Chapter 2–3 的證明範圍。形式覆蓋與正確性、證明清晰度、教學品質分開評估。習題表按原書題面逐題列出，後續數學審核須以缺陷表或審查記錄定位。

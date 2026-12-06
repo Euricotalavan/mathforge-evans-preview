@@ -12,7 +12,7 @@
 </nav>
 <article class="prose exercise" id="q17" data-question="17" data-keywords="Unbounded entropy shock Burgers">
 <p class="reference">Evans 第 157 頁 · 第 17 題</p>
-<h2>17. 沒有全域上界的震波</h2>
+<h2>17. 一道沒有全域下界的震波</h2>
 <p>驗證下式是 \(u_t+(u^2/2)_x=0\) 的一個非有界熵解：</p>
 \[u(x,t)=\begin{cases}-\frac23(t+\sqrt{3x+t^2}),&4x+t^2>0,\\0,&4x+t^2<0.\end{cases}\]
 
@@ -21,7 +21,7 @@
 <figure class="experiment" id="q17-lab" data-lab="17">
 <div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.1" max="5" step="0.02" value="1.1" data-knob="t"></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>
-<figcaption><span data-formula></span>圖窗有限。解析解在右側遠處仍持續下降。</figcaption>
+<figcaption><span data-formula></span>橘點是左跡，藍點是右跡。剖面使用固定尺度，涵蓋整個時間滑桿所對應的有限圖窗。解析解有全域上界 0，且在右側遠處持續下降，沒有全域下界。</figcaption>
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
@@ -115,7 +115,7 @@
 <figure class="experiment" id="q20-lab" data-lab="20">
 <div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.02" max="18" step="0.01" value="0.9" data-knob="t"></label><label>鎖定震波<select data-knob="focus"><option value="left">左震波</option><option value="right">右震波</option><option value="joined">合併後震波</option></select></label><button type="button" class="ex-button" data-jump="1">右波入扇</button><button type="button" class="ex-button" data-jump="2">左波入扇</button><button type="button" class="ex-button" data-jump="11.65685424949238">兩道震波合併</button><label>前往任意正時間 <input aria-label="任意正時間" type="number" min="0" step="any" value="1" data-exact-time></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>
-<figcaption><span data-formula></span>選擇一條震波後可讀取兩側狀態、RH 速度和同價候選出發點。播放與滑桿用於觀看三次相遇，也可輸入 \(10^{-8}\) 到 \(10^{9}\) 的時間查看其他截面。</figcaption>
+<figcaption><span data-formula></span>三個事件按鈕停在精確相遇時刻。選擇一條震波可讀取兩側狀態、RH 速度和同價候選出發點。也可在 \(10^{-8}\) 到 \(10^{9}\) 之間自訂正時間，比較事件前後的剖面。</figcaption>
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>

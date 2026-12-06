@@ -67,8 +67,16 @@
 <details class="exercise-lab"><summary>互動 · 特徵網格與失去可逆性的地方</summary>
 <figure class="experiment" id="q5-lab" data-lab="5">
 <div class="ex-diagram" data-drawing></div>
-<div class="controls ex-controls"><label>選擇特徵問題<select data-knob="case"><option value="a">(a) 射線</option><option value="b">(b) 伸長率不同的三維流</option><option value="c">(c) 退化於 x₂ = 2</option></select></label><label><span>初始標籤 <output data-a></output></span><input type="range" min="-1" max="3" step="0.05" value="1" data-knob="a"></label><label><span>行走參數 <output data-s></output></span><input type="range" min="-1.4" max="2" step="0.05" value="1" data-knob="s"></label></div>
-<figcaption><span data-formula></span>選擇模型，觀察參數線如何投到資料域。第二題顯示固定標籤截面的投影。</figcaption>
+<div class="controls ex-controls"><label>選擇特徵問題<select data-knob="case"><option value="a">(a) 射線</option><option value="b">(b) 伸長率不同的三維流</option><option value="c">(c) 特徵投影退化</option></select></label><label><span>初始標籤 <output data-a></output></span><input type="range" min="-1" max="3" step="0.05" value="1" data-knob="a"></label><label><span>行走參數 <output data-s></output></span><input type="range" min="-1.4" max="2" step="0.05" value="1" data-knob="s"></label></div>
+<div data-characteristic-probe hidden>
+<div class="controls ex-controls">
+<label><span>探測點 x₁ <output data-probe-x></output></span><input type="range" min="-3" max="10" step="0.05" value="2" data-knob="probe-x"></label>
+<label><span>探測點 x₂ <output data-probe-y></output></span><input type="range" min="-2.5" max="5.2" step="0.05" value="2" data-knob="probe-y"></label>
+</div>
+<p data-preimage-result role="status"></p>
+<p>實心菱形是唯一的退化像，灰色虛線是同一水平線上沒有前像的部分，空心圓是你選的探測點。試把 x₂ 固定為 2，再改動 x₁。</p>
+</div>
+<figcaption><span data-formula></span>藍線表示特徵，綠線表示初始資料所在的位置。圖上只畫出有限組特徵。</figcaption>
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
@@ -88,7 +96,9 @@
 <section class="ex-part-answer"><h3>(b)</h3><p>從 \((a,b,0)\) 出發，\(\dot X_1=X_1,\ \dot X_2=2X_2,\ \dot X_3=1,\ \dot U=3U\)，所以 \(X=(ae^s,be^{2s},s)\)、\(U=e^{3s}g(a,b)\)。投影 Jacobian 是 \(e^{3s}\)，反解 \(s=x_3,\ a=x_1e^{-x_3},\ b=x_2e^{-2x_3}\) 對所有 \(\mathbb R^3\) 成立。令 \(L=x_1\partial_{x_1}+2x_2\partial_{x_2}+\partial_{x_3}\)，有 \(La=Lb=0,\ L(e^{3x_3})=3e^{3x_3}\)，故 \(Lu=3u\)，且 \(x_3=0\) 恢復 \(g\)。</p></section>
 <section class="ex-part-answer"><h3>(c)</h3><p>從 \((a,a)\) 出發，速度依次為 \((U,1,1)\)，初態 \(U=a/2\)。故 \(X_1=a+as/2+s^2/2,\ X_2=a+s,\ U=a/2+s\)。沿初始線，切向 \((1,1)\) 與特徵方向 \((a/2,1)\) 的行列式為 \(1-a/2\)，在 \(a=2\) 退化。令 \(y=X_2\)，則 \(X_1=y^2/2+(1-y/2)a\)，\((a,s)\mapsto(a,y)\) 的 Jacobian 為 1，投影的 Jacobian 因此為 \(1-y/2\)。在 \(y\ne2\)，代數反解唯一：</p>
 \[a=\frac{x_1-y^2/2}{1-y/2},\qquad u=y-a/2.\]
-<p>由 \(a_{x_1}=1/(1-y/2)\)、\(a_y=-u/(1-y/2)\)，直接得到 \(uu_{x_1}+u_y=1\)。在 \(x_1=y\ne2\) 時 \(a=y\)，恢復資料。從非特徵初值出發且保持可逆的兩個連通片是 \(a,y<2\) 和 \(a,y>2\)，等價於 \(y\ne2,\ x_1<3/2+(y-1)^2/2\)。同一公式在整個 \(y\ne2\) 仍為古典解，但有些反查路徑跨過退化線，不能宣稱可由局部特徵定理一路延拓。當 \(y=2\)，所有標籤投到 \((2,2)\)，而候選值 \(2-a/2\) 各異。在資料點 \((2,2)\)，初值沿切向要求 \(u_{x_1}+u_{x_2}=1/2\)，PDE 在 \(u=1\) 卻要求等於 1，所以不存在包含該點的 \(C^1\) 解。</p></section>
+<p>由 \(a_{x_1}=1/(1-y/2)\)、\(a_y=-u/(1-y/2)\)，直接得到 \(uu_{x_1}+u_y=1\)。在 \(x_1=y\ne2\) 時 \(a=y\)，恢復資料。從非特徵初值出發且保持可逆的兩個連通片是 \(a,y<2\) 和 \(a,y>2\)。因為 \(x_1-[3/2+(y-1)^2/2]=(1-y/2)(a-2)\)，這兩片的像由 \(y\ne2,\ x_1<3/2+(y-1)^2/2\) 描述。</p>
+<p>同一代數公式在兩個半平面 \(y\ne2\) 內都給出古典解。在上述區域之外，等號對應 \(a=2\) 的特徵初始點，嚴格大於則表示從 \(a\) 到 \(y\) 的路徑穿過 \(y=2\)。兩種情況都無法沿著一路可逆的特徵從初值取得該點的解。</p>
+<p>投影的退化參數集合是 \(a+s=2\)。代入後 \(X_1=2\)，所以這整個集合的像只有 \((2,2)\)。這個點有無限多個前像 \((a,2-a)\)，而候選值 \(2-a/2\) 隨 \(a\) 改變。同一水平線上像 \((3,2)\) 的點則完全沒有前像。在資料點 \((2,2)\)，初值沿切向要求 \(u_{x_1}+u_{x_2}=1/2\)，PDE 在 \(u=1\) 卻要求等於 1，所以不存在包含該資料點的 \(C^1\) 解。</p></section>
 </div></details>
 <details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
 <p>先畫出資料面，再算投影的像與行列式。這一步會直接告訴你反解公式可以在哪裡使用。</p>
@@ -111,7 +121,7 @@
 <figure class="experiment" id="q6-lab" data-lab="6">
 <div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>x 方向伸長率 <output data-a></output></span><input type="range" min="-1" max="1" step="0.05" value="0.5" data-knob="a"></label><label><span>y 方向伸長率 <output data-b></output></span><input type="range" min="-1" max="1" step="0.05" value="-0.2" data-knob="b"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="t"></label></div>
-<figcaption><span data-formula></span>取二維線性向量場。圖中的藍色單位小格沿正向流伸縮。</figcaption>
+<figcaption><span data-formula></span>二維速度場為 \(b(x_1,x_2)=(\alpha x_1,\beta x_2)\)，取初始密度 \(g=1\)。橘虛線框是初始單位面積，藍實線框是正向搬運後的面積。反向倍率把藍框的面積還原成橘框的面積。</figcaption>
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
@@ -128,10 +138,13 @@
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <section class="ex-part-answer"><h3>(a)</h3><p>平滑 ODE 的解對初值可微。令 \(A=D_xX(s,x,t)\)，則 \(A_s=Db(X)A,\ A(t)=I\)。在共同存在域，ODE 唯一性給 \(X(t,X(s,x,t),s)=x\)，兩流互逆，所以 \(A\) 可逆。Jacobi 公式給 \(J_s=J\operatorname{tr}(A^{-1}Db(X)A)=J\,\operatorname{div} b(X)\)，且 \(J(t)=1\)。積分得 \(J=\exp\!\int_t^s\operatorname{div} b(X(\tau,x,t))\,d\tau>0\)。光滑本身不保證全域流，例如 \(b(x)=x^2\) 可有限時間爆破。結論在流存在且包含所用時間的開域成立。全域 Lipschitz 或至多線性增長可保證全域存在。</p></section>
-<section class="ex-part-answer"><h3>(b)</h3><p>記 \(Y(s)=X(s,y,0)\)、\(K(s)=\det D_yY(s)>0\)。後向流給 \(X(0,Y(s),s)=y\) 且 \(J(0,Y(s),s)=1/K(s)\)，所以 \(u(Y(s),s)K(s)=g(y)\)。微分並用 (a)，得到 \(K(s)(u_t+b\cdot Du+u\,\operatorname{div}b)=0\)，除以正值 \(K(s)\) 即得 PDE。此公式在從時間 \(t\) 能回到 0 的區域成立。在 \(t=0\)，\(X(0,x,0)=x,\ J(0,x,0)=1\)，故初值正確。相同乘積定律也給出流域中的唯一性。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>從初始點 \(a\) 沿流走到 \(Y(t)=X(t,a,0)\)，記正向體積倍率 \(K_t=J(t,a,0)>0\)。對 \(X(0,Y(t),t)=a\) 的初始位置 \(a\) 做微分。兩個流映射的導數矩陣相乘是 \(I\)，所以反向倍率 \(J(0,Y(t),t)=1/K_t\)。題目的公式因此等價於</p>
+\[u(Y(t),t)K_t=g(a).\]
+<p>對 \(t\) 微分並用 (a)，得到 \(K_t(u_t+b\cdot Du+u\,\operatorname{div}b)=0\)，除以正值 \(K_t\) 即得 PDE。也可以從任一古典解出發，沿 \(Y(t)\) 解純量 ODE \(\frac{d}{dt}u(Y(t),t)=-\operatorname{div}b(Y(t))\,u(Y(t),t)\)。其指數因子正好是 (a) 中正向體積倍率的倒數，所以初始密度唯一決定流域內的值。公式在從時間 \(t\) 能回到 0 的區域成立。當 \(t=0\)，\(X(0,x,0)=x,\ J(0,x,0)=1\)，即得初值。</p>
+<p>互動的線性流把正向初值映為 \((a_1e^{\alpha t},a_2e^{\beta t})\)，故 \(K_t=e^{(\alpha+\beta)t}\)，反向倍率為 \(e^{-(\alpha+\beta)t}\)。例如 \(\alpha=0.5,\ \beta=-0.2,\ t=1\)，兩個倍率約為 \(1.3498588\) 和 \(0.7408182\)。取 \(g=1\)，當前密度乘正向倍率仍為 1。</p></section>
 </div></details>
 <details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
-<p>同一個 Jacobian，正向與後向互為倒數。用哪一個取決於你正在追蹤體積還是把密度拉回初值。</p>
+<p>同一對位置之間的正向與反向 Jacobian 互為倒數。體積乘上正向倍率，密度乘上反向倍率，兩者相乘的總質量保持原值。</p>
 </div></details></div>
 </article>
 <article class="prose exercise" id="q7" data-question="7" data-keywords="Noncharacteristic normal">
