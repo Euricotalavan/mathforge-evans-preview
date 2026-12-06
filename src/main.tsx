@@ -55,6 +55,7 @@ function River() {
     <p><a href="./wave-duhamel/index.html">閱讀非齊次波動方程〈如果宇宙中不斷有人拍手？〉</a></p>
     <p><a href="./wave-energy/index.html">閱讀波動能量法〈聲音的能量究竟去了哪裡？〉</a></p>
     <p><a href="./chapter-two/index.html">閱讀第二章回顧〈四個方程，四種傳遞資訊的方式〉</a></p>
+    <p><a href="./problems-transport/index.html">開始第二章習題〈你真的掌握了這個世界的規則嗎？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

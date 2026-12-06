@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章習題 · 熱方程｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.5 · 第二章習題</p><h1>你真的掌握了這個世界的規則嗎？</h1>
+<p>用縮放、比較與熱核組裝正時間的解。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。</p>
+</header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-transport@">傳輸與微分</a><a href="@lesson:problems-laplace@">調和與邊界</a><span aria-current="page">熱方程</span><a href="@lesson:problems-wave@">波動與能量</a></div>
+<div class="ex-jump"><a href="#q12" aria-label="第 12 題">12</a><a href="#q13" aria-label="第 13 題">13</a><a href="#q14" aria-label="第 14 題">14</a><a href="#q15" aria-label="第 15 題">15</a><a href="#q16" aria-label="第 16 題">16</a><a href="#q17" aria-label="第 17 題">17</a></div>
+<div class="ex-row"><a href="@lesson:chapter-two@#audit">回到第二章覆蓋表</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q12" data-question="12" data-parts="a,b">
+<p class="reference">Evans 第 83 頁 · 12（a、b）</p>
+<h2>12. 把時間放大成空間尺度的平方</h2>
+<p>設 \(u\) 光滑，在 \(\mathbb R^n\times(0,\infty)\) 解 \(u_t-\Delta u=0\)。</p>
+<ol type="a"><li>證明 \(u_\lambda(x,t)=u(\lambda x,\lambda^2t)\) 也解熱方程，並處理原題寫的 \(\lambda\in\mathbb R\) 在零的情形。</li><li>用 (a) 證明 \(v=x\cdot Du+2tu_t\) 也是解。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat@#scaling">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 12 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>空間微兩次、時間微一次，兩者會各乘上哪個係數？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>既然每個非零尺度都給一個解，可不可以考慮尺度從 \(1\) 稍微挪開的變化率？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>在 \(\lambda\) 近 \(1\) 微分方程，再辨認 \(\partial_\lambda u_\lambda|_{\lambda=1}\)。零尺度另外檢查資料的定義域。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 若 \(\lambda\ne0\)，鏈鎖律給 \((u_\lambda)_t=\lambda^2u_t(\lambda x,\lambda^2t)\)、\(\Delta u_\lambda=\lambda^2\Delta u(\lambda x,\lambda^2t)\)，所以差為零。原題把尺度寫成全體實數，但若 \(u\) 僅定義於 \(t>0\)，\(\lambda=0\) 時計算會需要 \(u(0,0)\)，原假設沒有給這個值。若原點有連續初始跡，補成 \(u_0(x,t)=u(0,0)\) 即為常數解；也可以任取常數解，但那不一定是尺度族的極限。</p>
+<p><strong>(b)</strong> 在 \(\lambda=1\) 附近，所有涉及點都在正時間，且光滑性允許 \(\partial_\lambda\) 與熱算子交換。因此</p>
+\[\begin{aligned}
+\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&=x\cdot Du+2tu_t,\\
+(\partial_t-\Delta)\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&=0.
+\end{aligned}\]
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>把一族對稱變換在原處微分，會產生新的解。<a href="#q13">第 13 題</a>則反過來尋找縮放後形狀完全相同的解。
+</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-laplace@#q11">上一題</a></nav>
+</article>
+<article class="prose exercise" id="q13" data-question="13" data-parts="a,b">
+<p class="reference">Evans 第 83–84 頁 · 13（a、b）</p>
+<h2>13. 階梯的斜率，為什麼變成鐘形？</h2>
+<p>在一維設 \(u(x,t)=v(x/\sqrt t)\)。</p>
+<ol type="a"><li>證明熱方程等價於 \(v''(z)+zv'(z)/2=0\)，並求得通解 \(v(z)=c\int_0^z e^{-s^2/4}\,ds+d\)。</li><li>對 \(x\) 微分，選適當 \(c\) 得到一維熱核 \(\Phi\)，並解釋它與 \(u\) 的初始資料有何關係。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat@#kernel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 13 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="gaussian"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>時間的十進對數 <output data-p></output></span><input type="range" min="-2" max="0.65" step="0.05" value="-0.5" data-knob="p"></label></div><figcaption><span data-formula></span>使用誤差函數的等價積分繪圖，曲線標為數值近似。橘點的熱核值由 Gaussian 公式直接計算。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>把 \(z=x/\sqrt t\) 當中介變數，\(z_x\) 和 \(z_t\) 是什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>把二階 ODE 視作對 \(v'\) 的一階方程。再觀察 \(t\downarrow0\) 時，固定正、負 \(x\) 各會看到哪端。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>令 \(v(-\infty)=0\)、\(v(+\infty)=1\)。此時 \(u_x\) 的全空間積分恰等於高度差。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> \(z_t=-z/(2t)\)、\(z_x=t^{-1/2}\)，故 \(u_t=-zv'(z)/(2t)\)、\(u_{xx}=v''(z)/t\)。所以熱方程正是題給 ODE。\((e^{z^2/4}v')'=0\)，積分得到題式，常數 \(c,d\) 可任取。</p>
+<p><strong>(b)</strong> \(u_x=c\,t^{-1/2}e^{-x^2/(4t)}\)。由 \(\int_{\mathbb R}e^{-z^2/4}\,dz=2\sqrt\pi\)，取 \(c=(4\pi)^{-1/2}\)，並令 \(d=1/2\)。這時 \(u\) 是從零到一的平滑階梯，\(t\downarrow0\) 時，\(x>0\) 趨一、\(x<0\) 趨零，原點恆為 \(1/2\)。\(u_x\) 解熱方程，質量一且對每個有界連續測試函數 \(\psi\)，有</p>
+\[\begin{aligned}
+\int u_x(x,t)\psi(x)\,dx
+&=\int \frac{e^{-z^2/4}}{\sqrt{4\pi}}\psi(\sqrt t\,z)\,dz\\
+&\longrightarrow \psi(0).
+\end{aligned}\]
+<p>因此其初始資料是單位點質量，正是熱核的角色。也就是說，階梯分布導數為 Dirac 質量；熱方程在 \(t>0\) 允許對 \(x\) 微分，將這份資料帶入演化。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>熱核不只是在模仿鐘形。它記錄一整個單位高度的跳躍在正時間如何攤開。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q14" data-question="14" data-parts="">
+<p class="reference">Evans 第 84 頁 · 14</p>
+<h2>14. 熱會擴散，也可能一路被拿走</h2>
+<p>給定 \(c\in\mathbb R\)，寫出初值問題 \(u_t-\Delta u+cu=f\)（全空間、\(t>0\)），\(u(x,0)=g(x)\) 的顯式解。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat@#duhamel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 14 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若沒有空間微分，哪個因子可以吸收 \(cu\)？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>只依賴時間的因子能移出 \(\Delta\)。令 \(v=e^{ct}u\)，新方程的源項是多少？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>對 \(v\) 使用熱核卷積及 Duhamel，再把因子移回去，注意源發生在 \(s\) 而非零時刻。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>設 \(v=e^{ct}u\)，則 \(v_t-\Delta v=e^{ct}f\)，\(v(\cdot,0)=g\)。用 <a href="@lesson:heat@#duhamel">熱核與 Duhamel 的構造</a>後令 \(u=e^{-ct}v\)，得</p>
+\[ \begin{aligned}
+u(x,t)&=e^{-ct}S_tg(x)\\
+&\quad+\int_0^t e^{-c(t-s)}S_{t-s}f_s(x)\,ds .
+\end{aligned}\]
+<p>記 \(f_s=f(\cdot,s)\)，而 \(S_\tau\) 表示用年齡 \(\tau\) 的熱核作空間卷積，</p>
+\[S_\tau b(x)=\int_{\mathbb R^n}\Phi(x-y,\tau)b(y)\,dy.\]
+<p>在全空間熱表示公式的適用條件下（例如 \(g\) 有界連續，\(f\) 及需要的空間導數在有限時間帶有界連續），熱表示定理給 \(v_t-\Delta v=e^{ct}f\) 且 \(v(\cdot,t)\to g\) 局部連續。乘回 \(e^{-ct}\) 驗證原方程與初值。可用 Gaussian 型成長條件給予適當的局部時間版本，且各次使用都要核對可積性。原題只說給定函數光滑；此條件本身不保證上述全空間卷積收斂，例如 \(g(y)=e^{|y|^4}\) 便足以讓初值項發散。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>係數 \(e^{-c(t-s)}\) 只計算從那一份熱量生成之後經過的時間，與 <a href="@lesson:problems-transport@#q1">第 1 題</a>的沿線變化同源。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q15" data-question="15" data-parts="">
+<p class="reference">Evans 第 84 頁 · 15</p>
+<h2>15. 牆壁的哪個時刻，熱傳到這裡？</h2>
+<p>\(g:[0,\infty)\to\mathbb R\) 且 \(g(0)=0\)。依變數替換、奇反射及熱核推導半直線上 \(u_t-u_{xx}=0\)、\(u(x,0)=0\)（\(x>0\)）、\(u(0,t)=g(t)\) 的下列解。</p>
+\[u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat@#duhamel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 15 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="wall"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>邊界歷史</span><select data-knob="kind"><option value="pulse">先升後降</option><option value="step">持續加熱</option></select></label><label><span>開始加熱時刻 <output data-s></output></span><input type="range" min="0.2" max="2" step="0.05" value="0.7" data-knob="s"></label><label><span>加熱長度 <output data-w></output></span><input type="range" min="0.2" max="1.5" step="0.05" value="0.9" data-knob="w"></label><label><span>牆面溫度 <output data-a></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="a"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0" max="4" step="0.05" value="2" data-knob="t"></label><label><span>觀察深度 <output data-x></output></span><input type="range" min="0.05" max="3" step="0.05" value="0.65" data-knob="x"></label></div><figcaption><span data-formula></span>可用牆面的一次跳升或先升後降做教學示例。室內曲線與每段的貢獻用 erfc 的解析表示計算，顯示數值為近似。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>奇反射最適合邊界值為零的函數。先減去什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>減去 \(g(t)\) 後，右半線的源為 \(-g'(t)\)。整線上的奇延拓是 \(-g'(t)\operatorname{sgn}x\)。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先算熱核與 \(\operatorname{sgn}\) 的卷積，再對時間分部積分。用核的質量與遠離端點的衰減查邊界。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>令 \(v=u-g(t)\)，則 \(v\) 的初值與牆面值皆零，右半線源是 \(-g'(t)\)。在整線用奇源 \(-g'(s)\operatorname{sgn}y\) 及零初值作熱勢</p>
+\[V(x,t)=-\int_0^t g'(s)E_{t-s}(x)\,ds,
+\]
+<p>這裡 \(E_\tau=\Phi(\cdot,\tau)*\operatorname{sgn}\)。由熱核偶性，\(V\) 是奇函數。將 \(y>0\) 與 \(y<0\) 的 Gaussian 積分相減，括號是 \(\operatorname{erf}(x/(2\sqrt{t-s}))\)，其中 \(\operatorname{erf}(z)=2\pi^{-1/2}\int_0^z e^{-q^2}\,dq\)。對固定 \(x>0\)，括號趨向 1 於 \(s\uparrow t\)，其任意正階 \(x\) 導數及年齡導數在離牆正距離的緊集上由 Gaussian 的快速衰減控制。可依 Leibniz 法則微分，括號內部解齊次熱方程，端點給 \((\partial_t-\partial_{xx})V=-g'(t)\)。這個構造只要求在開半線滿足古典方程，無須假定奇延拓跨牆具有二階導數。</p>
+<p>設 \(\operatorname{erfc}=1-\operatorname{erf}\)。利用 \(g(0)=0\)，\(u=V+g(t)=\int_0^t g'(s)\operatorname{erfc}(x/(2\sqrt{t-s}))\,ds\)。固定 \(x>0\) 後，右端因 \(\operatorname{erfc}(\infty)=0\)，左端因 \(g(0)=0\) 都沒有邊界項。對 \(s\) 分部積分，並用</p>
+\[-\partial_s\operatorname{erfc}(z)=K_x(t-s),\]
+<p>其中 \(z=x/(2\sqrt{t-s})\)，</p>
+\[K_x(\tau)=\frac{x}{\sqrt{4\pi}\,\tau^{3/2}}e^{-x^2/(4\tau)}.\]
+<p>於是得到題給公式。這個正核在 \(0<\tau<t\) 的總質量為 \(\operatorname{erfc}(x/(2\sqrt t))\le1\)。所以 \(t\downarrow0\) 時 \(|u(x,t)|\le\sup_{s\le t}|g(s)|\to0\)，角落也相容。固定 \(t>0\) 且 \(x\downarrow0\)，總質量趨 1，而每個 \(\tau\ge\delta>0\) 的積分質量由 \(C_\delta x\) 控制。寫 \(u-g(t)\) 為核乘 \(g(t-\tau)-g(t)\) 加上質量差項，拆近遠並用 \(g\) 連續性，即得邊界值。這個估計在 \(t\) 的正時間緊區間一致，故也給聯合的邊界連續性。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>奇反射消掉牆上未知量，時間分部積分再把邊界的變化率換回邊界值。圖中的階梯歷史是可積分的示例，證明依原題採用光滑資料。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q16" data-question="16" data-parts="">
+<p class="reference">Evans 第 84 頁 · 16</p>
+<h2>16. 把時間方向稍微往下壓</h2>
+<p>\(U\) 有界。若 \(u\in C^2_1(U_T)\cap C(\overline{U_T})\) 解熱方程，用 \(u_\varepsilon=u-\varepsilon t\) 直接證明 \(\max_{\overline{U_T}}u=\max_{\Gamma_T}u\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat-maximum@#maximum">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 16 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<p class="ex-reference"><a href="@lesson:problems-laplace@#q4">回到第 4 題同一組擾動實驗</a></p>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若最大值在時間頂面，雖然不能往未來看，從過去往這一點看得到什麼時間導數資訊？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>最大點空間 Hessian 半負定。不論時間在內部或頂面，都有足夠的符號資訊檢查 \((\partial_t-\Delta)u_\varepsilon\)。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>找出算子的矛盾符號，再用 \(0\le t\le T\) 讓擾動一致消失。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>\(U_T=U\times(0,T]\)，\(\Gamma_T=\overline{U_T}\setminus U_T\)。\((\partial_t-\Delta)u_\varepsilon=-\varepsilon<0\)。若 \(u_\varepsilon\) 在 \(U_T\) 取得全域最大值，空間有 \(\Delta u_\varepsilon\le0\)。在 \(0<t<T\) 有 \((u_\varepsilon)_t=0\)，在 \(t=T\) 由 \([u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0\) 得左導數非負。因此在兩種情形熱算子都非負，矛盾。連續性與緊性讓最大值落在 \(\Gamma_T\)，於是 \(u(x,t)\le\max_{\Gamma_T}u+\varepsilon T\)，送 \(\varepsilon\downarrow0\) 得等號。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>時間只微分一次，所以沿時間加入直線就能製造嚴格不等式。<a href="@lesson:problems-laplace@#q4">第 4 題</a>則需要空間二次項改變曲率。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q17" data-question="17" data-parts="a,b,c,d">
+<p class="reference">Evans 第 84 頁 · 17（a、b、c、d）</p>
+<h2>17. 熱的次解：平均只能往哪一邊偏？</h2>
+<p>稱 \(v\in C^2_1(U_T)\) 為熱方程次解，若 \(v_t-\Delta v\le0\)。</p>
+<ol type="a"><li>證明對每個 \(E(x,t;r)\subset U_T\)，有 \(v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds\)。</li><li>由此證明 \(\max_{\overline{U_T}}v=\max_{\Gamma_T}v\)。</li><li>若 \(u\) 解熱方程且 \(\phi\) 光滑凸，證明 \(\phi(u)\) 是次解。</li><li>對熱方程解 \(u\)，證明 \(|Du|^2+u_t^2\) 是次解。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:heat-ball@#proof">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 17 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>回看熱球證明，在哪個地方會用到 \(v_s=\Delta v\)？那時它乘著正還是負的權重？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>尺度導數剩下的項含 \(-\log(r^n\Phi)\,(v_s-\Delta v)\)。在熱球內，對數係數有固定符號。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>得到加權平均對半徑單調後，可對擾動 \(v-\varepsilon t\) 用嚴格的平均不等式趕走內部最大值。末兩小題直接微分。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 平移中心到 \((0,0)\)，用過去的時間 \(s<0\)。記 \(Q(r)=r^{-n}\iint_{E_r}v(y,s)|y|^2/s^2\)、\(F=y\cdot Dv\)、\(\psi=\log(r^n\Phi(y,-s))\)。取拋物尺度 \(y=rY,\ s=r^2 S\)，固定積分區後微分，得</p>
+\[r^{n+1}Q'(r)=\iint_{E_r}\left(F\frac{|y|^2}{s^2}+2v_s\frac{|y|^2}{s}\right).\]
+<p>第二項寫成 \(4v_s\,y\cdot D\psi\)，對空間分部積分得到 \(-4(nv_s+F_s)\psi\)。再對時間分部積分，把 \(-4F_s\psi\) 換成 \(4F\psi_s\)。曲邊上 \(\psi=0\)；先截去 \(s\ge-\delta\)，頂部截面半徑 \(O(\sqrt{\delta|\log\delta|})\)，其時間邊界項至多 \(C\delta^{(n+1)/2}(1+|\log\delta|)^{(n+3)/2}\to0\)。體積積分靠相同截面半徑估計可積，例如 \(F|y|^2/s^2\) 的絕對截面積分為 \(O(|s|^{(n-1)/2}(1+|\log|s||)^{(n+3)/2})\)。</p>
+<p>代入 \(D\psi=y/(2s)\)、\(\psi_s=-n/(2s)-|y|^2/(4s^2)\)，先消去第一項，再對 \(F/s=2Dv\cdot D\psi\) 作空間分部積分，得</p>
+\[r^{n+1}Q'(r)=-4n\iint_{E_r}\psi\,(v_s-\Delta v)\ge0.\]
+<p>這就是等式證明變成不等式的地方。對 \(C^2_1\) 資料可先在緊含的熱球附近用非負時空平滑核近似，讓時間平移只取過去，保留頂面與次解符號，再用有界導數、可積權重及一致收斂送回 \(v\)。<a href="@lesson:heat-ball@#proof">熱球公式的正規化</a>給權重總量 4，故 \(Q(0+)=4v(0,0)\)。若熱球恰碰到柱體邊界，先用更小半徑，最後取半徑上極限；當 \(v\) 連續到閉柱體可直接用有界支配，僅有內部正則性時則需右側帶權積分有定義（例如絕對可積）。</p>
+<p><strong>(b)</strong> 為使兩個最大值有意義，這小題需和正文一樣假設 \(U\) 有界且 \(v\in C(\overline{U_T})\)。令 \(w=v-\varepsilon t\)。若 \(w\) 在 \(U_T\) 取得最大值，取中心在此點的小熱球。由 \(Lw\le-\varepsilon\)，上式的尺度導數嚴格為正（\(\psi>0\) 於內部）。故平均嚴格大於中心值，與最大值矛盾。最大值落在 \(\Gamma_T\)，與 <a href="#q16">第 16 題</a>一樣送 \(\varepsilon\downarrow0\)。</p>
+<p><strong>(c)</strong> \(L\phi(u)=\phi'(u)Lu-\phi''(u)|Du|^2\le0\)，由 \(Lu=0\) 及凸性。</p>
+<p><strong>(d)</strong> 在內部，空間及時間微分與 \(L\) 交換，\(Lu_{x_i}=Lu_t=0\)。對每一項使用 \(L(w^2)=2wLw-2|Dw|^2\)，相加得 \(L(|Du|^2+u_t^2)=-2|D^2u|^2-2|Du_t|^2\le0\)。這裡可依題首光滑約定，也可先用熱解的內部正則性。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>與 <a href="@lesson:problems-laplace@#q5">第 5 題</a>共用兩種機制：平均控制極值，凸性產生一個帶固定符號的平方。</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-wave@#q18">下一題</a></nav>
+</article>
+<footer class="prose foot"><nav aria-label="依主題瀏覽"><a href="@lesson:problems-transport@">傳輸與微分</a><a href="@lesson:problems-laplace@">調和與邊界</a><span aria-current="page">熱方程</span><a href="@lesson:problems-wave@">波動與能量</a></nav>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.5，pp. 81–86。各題以繁體中文重述數學條件，提示、解答與互動為本專案撰寫。</p></footer>
+</main></body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章習題 · 傳輸與微分｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.5 · 第二章習題</p><h1>你真的掌握了這個世界的規則嗎？</h1>
+<p>沿著特徵線走，看看數學在換座標之後保留了什麼。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。</p>
+</header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><span aria-current="page">傳輸與微分</span><a href="@lesson:problems-laplace@">調和與邊界</a><a href="@lesson:problems-heat@">熱方程</a><a href="@lesson:problems-wave@">波動與能量</a></div>
+<div class="ex-jump"><a href="#q1" aria-label="第 1 題">1</a><a href="#q2" aria-label="第 2 題">2</a></div>
+<div class="ex-row"><a href="@lesson:chapter-two@#audit">回到第二章覆蓋表</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q1" data-question="1" data-parts="">
+<p class="reference">Evans 第 81 頁 · 1</p>
+<h2>1. 跟著水走，顏色還會變嗎？</h2>
+<p>常數 \(c\in\mathbb R\)、\(b\in\mathbb R^n\)。給定 \(g\)，寫出全空間初值問題的顯式解。</p>
+\[\begin{cases}u_t+b\cdot Du+cu=0 & (t>0),\\u(x,0)=g(x). \end{cases}\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:river@#trace">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 1 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="reaction"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>流速 <output data-b></output></span><input type="range" min="-2" max="2" step="0.1" value="1" data-knob="b"></label><label><span>零階係數 <output data-c></output></span><input type="range" min="-1" max="1" step="0.05" value="0.35" data-knob="c"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="3" step="0.05" value="1" data-knob="t"></label></div><figcaption><span data-formula></span>橘點沿單一特徵線移動，綠線追蹤這個漂流者的濃度。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>跟著水流走時，哪兩個微分會合成同一個導數？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>令 \(X(s)=x+(s-t)b\)。沿這條線，函數值的變化率與它自己成正比，比例是多少？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>為沿線的一階方程找一個乘上去後導數為零的因子，再從 \(s=0\) 回到 \(s=t\)。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>設 \(q(s)=u(X(s),s)\)。鏈鎖律給 \(q'(s)=(\partial_t+b\cdot D)u(X(s),s)=-cq(s)\)，所以 \((e^{cs}q(s))'=0\)。由 \(q(0)=g(x-tb)\) 得</p>
+\[u(x,t)=e^{-ct}g(x-tb).\]
+<p>令 \(y=x-tb\)，直接微分得 \(u_t=-cu-e^{-ct}b\cdot Dg(y)\)、\(Du=e^{-ct}Dg(y)\)，代回方程恰為零。在 \(t=0\) 則回到 \(g(x)\)。沿線推導也表明任何古典解都必須有這個形式。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>特徵線找出資料從哪裡來，積分因子記錄途中增減。<a href="@lesson:problems-heat@#q14">第 14 題</a>會用同一個因子，改由熱核搬運資料。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q2" data-question="2" data-parts="">
+<p class="reference">Evans 第 81 頁 · 2</p>
+<h2>2. 轉一下座標，Laplacian 會變嗎？</h2>
+<p>設 \(O\) 為 \(n\times n\) 正交矩陣，且 \(u\) 在 \(\mathbb R^n\) 調和。證明 \(v(x)=u(Ox)\) 也調和。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:laplace@#curvature">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 2 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>旋轉之後，沿單一座標方向的二階導數可能變化。Laplacian 把哪些量加在一起？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>矩陣 \(O\) 的第 \(j\) 欄，是 \(x_j\) 方向在舊座標中的像。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先寫出 \(v_{x_jx_j}\) 的雙重和，再對 \(j\) 求和，找出兩列的內積。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>令 \(y=Ox\)。因為 \(\partial_{x_j}y_i=O_{ij}\) 是常數，鏈鎖律兩次給</p>
+\[\begin{aligned}
+\partial_{x_j}v&=\sum_i u_{y_i}(y)O_{ij},\\
+\partial_{x_jx_j}v&=\sum_{i,k}u_{y_iy_k}(y)O_{ij}O_{kj}.
+\end{aligned}\]
+<p>相加後 \(\sum_j O_{ij}O_{kj}=(OO^\top)_{ik}=\delta_{ik}\)。因此 \(\Delta v(x)=\sum_i u_{y_iy_i}(Ox)=\Delta u(Ox)=0\)。等價地，Hessian 變成 \(O^\top D^2u(Ox)O\)，其 trace 不變。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>正交變換保留的是所有正交方向的曲率總和。若改用反演，尺度會隨位置變，見 <a href="@lesson:problems-laplace@#q11">第 11 題</a>。
+</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-laplace@#q3">下一題</a></nav>
+</article>
+<footer class="prose foot"><nav aria-label="依主題瀏覽"><span aria-current="page">傳輸與微分</span><a href="@lesson:problems-laplace@">調和與邊界</a><a href="@lesson:problems-heat@">熱方程</a><a href="@lesson:problems-wave@">波動與能量</a></nav>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.5，pp. 81–86。各題以繁體中文重述數學條件，提示、解答與互動為本專案撰寫。</p></footer>
+</main></body></html>

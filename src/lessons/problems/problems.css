@@ -1,0 +1,30 @@
+.ex-nav { display:grid;gap:.55rem;margin-block:1rem 1.8rem; }
+.ex-tabs,.ex-jump,.ex-row { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem; }
+.ex-tabs a,.ex-tabs span { padding:.16rem .35rem; }
+.ex-tabs span { border-bottom:2px solid var(--boat);color:var(--ink); }
+.ex-jump a { min-width:2rem;padding:.15rem .35rem;border:1px solid var(--line);border-radius:.25rem;text-align:center; }
+article.exercise { border-top:1px solid var(--line);padding-top:1.2rem;margin-block:2.5rem;scroll-margin-top:5rem; }
+.exercise h2 { margin-top:.25rem; }
+.exercise li { margin-block:.35rem; }
+.exercise .ex-row { justify-content:space-between;margin-block:.7rem; }
+.ex-status { display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.88rem; }
+.ex-status select,.ex-controls select { color:var(--ink);background:var(--paper);border:1px solid var(--track);border-radius:.25rem;font:inherit;min-height:2rem;padding:.1rem .35rem; }
+.ex-button { color:var(--boat);background:var(--paper);border:1px solid var(--track);border-radius:.3rem;padding:.25rem .65rem;min-height:2.2rem;cursor:pointer; }
+.ex-reference,.ex-nav [data-announcement] { font-size:.9rem;color:var(--muted); }
+.ex-stage { margin:.65rem 0;border-left:2px solid var(--line);padding:.3rem 0 .3rem .85rem; }
+.ex-stage summary,.exercise-lab summary { cursor:pointer;color:var(--boat); }
+.ex-stage .math-block { max-width:100%;overflow-x:auto; }
+.ex-stage[open] { border-color:var(--boat); }
+.ex-stage p:first-child { margin-top:.55rem; }
+.exercise-lab { margin:.65rem 0 .85rem; }
+.exercise-lab .experiment { margin:.55rem 0;padding:.7rem; }
+.ex-diagram { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:.5rem; }
+.ex-diagram svg { max-width:31rem;margin-inline:auto; }
+.ex-controls label { flex-basis:7.5rem; }
+.ex-controls select { width:100%; }
+.ex-controls figcaption { color:var(--muted); }
+.exercise [data-formula] { display:block;margin:.25rem 0; }
+.exercise nav { margin-top:1rem;display:flex;gap:1rem; }
+.mv-label { fill:var(--muted);font:14px var(--sans); }
+.mv-key { fill:var(--ink);font:600 17px var(--sans); }
+@media(max-width:480px){ .mv-label { font-size:16px; } .mv-key { font-size:18px; } }

@@ -12,6 +12,11 @@ const sphericalModels = 'src/lessons/wave-spheres/model.js';
 const waveEnergyStyles = 'src/lessons/wave-energy/shared.css';
 const waveEnergyModel = 'src/lessons/wave-energy/model.js';
 const waveEnergyUI = 'src/lessons/wave-energy/ui.js';
+const problemTopics = ['problems-transport', 'problems-laplace', 'problems-heat', 'problems-wave'];
+const problems = Object.fromEntries(problemTopics.map(topic => [topic, {
+  './model.js': 'src/lessons/problems/model.js',
+  '../figures.js': 'src/lessons/figures.js',
+}]));
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
@@ -32,6 +37,7 @@ const chapters = {
   'wave-duhamel': {'../wave-energy/model.js': waveEnergyModel, '../wave-energy/ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
   'wave-energy': {'./model.js': waveEnergyModel, './ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
   'chapter-two': {'../wave-energy/model.js': waveEnergyModel, '../wave/model.js': 'src/lessons/wave/model.js', '../figures.js': 'src/lessons/figures.js'},
+  ...problems,
 };
 const sharedStyles = {
   'wave-spheres': sphericalStyles,
@@ -76,9 +82,12 @@ function tagMath(page, katex, chapter) {
 async function buildChapter(chapter, context) {
   const dir = `src/lessons/${chapter}/`;
   const {katex, css, license, engine, theme, preview} = context;
+  const interactiveProblems = Object.hasOwn(problems, chapter);
+  const entryPath = interactiveProblems ? 'src/lessons/problems/problems.js' : dir + chapter + '.js';
+  const stylePath = interactiveProblems ? 'src/lessons/problems/problems.css' : sharedStyles[chapter] ?? dir + chapter + '.css';
   const [source, entry, extraCss] = await Promise.all([
-    read(dir + 'index.html'), read(dir + chapter + '.js'),
-    chapter === 'river' ? '' : read(sharedStyles[chapter] ?? dir + chapter + '.css'),
+    read(dir + 'index.html'), read(entryPath),
+    chapter === 'river' ? '' : read(stylePath),
   ]);
   const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
   const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {

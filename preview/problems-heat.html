@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章習題 · 熱方程｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Sll6VnSXl7noLx/wMoXpEd+sbCIeH8pdkD+5o1sRAv4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.ex-nav { display:grid;gap:.55rem;margin-block:1rem 1.8rem; }
+.ex-tabs,.ex-jump,.ex-row { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem; }
+.ex-tabs a,.ex-tabs span { padding:.16rem .35rem; }
+.ex-tabs span { border-bottom:2px solid var(--boat);color:var(--ink); }
+.ex-jump a { min-width:2rem;padding:.15rem .35rem;border:1px solid var(--line);border-radius:.25rem;text-align:center; }
+article.exercise { border-top:1px solid var(--line);padding-top:1.2rem;margin-block:2.5rem;scroll-margin-top:5rem; }
+.exercise h2 { margin-top:.25rem; }
+.exercise li { margin-block:.35rem; }
+.exercise .ex-row { justify-content:space-between;margin-block:.7rem; }
+.ex-status { display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.88rem; }
+.ex-status select,.ex-controls select { color:var(--ink);background:var(--paper);border:1px solid var(--track);border-radius:.25rem;font:inherit;min-height:2rem;padding:.1rem .35rem; }
+.ex-button { color:var(--boat);background:var(--paper);border:1px solid var(--track);border-radius:.3rem;padding:.25rem .65rem;min-height:2.2rem;cursor:pointer; }
+.ex-reference,.ex-nav [data-announcement] { font-size:.9rem;color:var(--muted); }
+.ex-stage { margin:.65rem 0;border-left:2px solid var(--line);padding:.3rem 0 .3rem .85rem; }
+.ex-stage summary,.exercise-lab summary { cursor:pointer;color:var(--boat); }
+.ex-stage .math-block { max-width:100%;overflow-x:auto; }
+.ex-stage[open] { border-color:var(--boat); }
+.ex-stage p:first-child { margin-top:.55rem; }
+.exercise-lab { margin:.65rem 0 .85rem; }
+.exercise-lab .experiment { margin:.55rem 0;padding:.7rem; }
+.ex-diagram { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:.5rem; }
+.ex-diagram svg { max-width:31rem;margin-inline:auto; }
+.ex-controls label { flex-basis:7.5rem; }
+.ex-controls select { width:100%; }
+.ex-controls figcaption { color:var(--muted); }
+.exercise [data-formula] { display:block;margin:.25rem 0; }
+.exercise nav { margin-top:1rem;display:flex;gap:1rem; }
+.mv-label { fill:var(--muted);font:14px var(--sans); }
+.mv-key { fill:var(--ink);font:600 17px var(--sans); }
+@media(max-width:480px){ .mv-label { font-size:16px; } .mv-key { font-size:18px; } }
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,arrow,graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {rightAngleProbe,stepHeat,wallTemperature,diamond,telegraphTrails,energyPacket,energySplit} from 'data:text/javascript;base64,Y29uc3QgY2xhbXA9KHgsbG8saGkpPT5NYXRoLm1heChsbyxNYXRoLm1pbih4LGhpKSk7CgpleHBvcnQgZnVuY3Rpb24gcmlnaHRBbmdsZVByb2JlKGhlaWdodCkgewogIGNvbnN0IHF1b3RpZW50PShNYXRoLmxvZzFwKDEvKGhlaWdodCpoZWlnaHQpKSsyKk1hdGguYXRhbihoZWlnaHQpL2hlaWdodCkvTWF0aC5QSTsKICByZXR1cm4ge3F1b3RpZW50LHZhbHVlOmhlaWdodCpxdW90aWVudH07Cn0KCi8vIENvbXBvc2l0ZSBTaW1wc29uIG9uIFt6LHorOV0uIFRoZSBHYXVzc2lhbiBmb3VydGggZGVyaXZhdGl2ZSBpcyBib3VuZGVkCi8vIGJ5IDQwLCBnaXZpbmcgZXJyb3IgYmVsb3cgMS45ZS02IG9uIFswLDldOyB0aGUgZGlzY2FyZGVkIHRhaWwgaXMgc21hbGxlciB0aGFuIDVlLTM3LgpleHBvcnQgZnVuY3Rpb24gZXJmYyh6KSB7CiAgaWYoejwwKXJldHVybiAyLWVyZmMoLXopOwogIGlmKHo9PT0wKXJldHVybiAxOwogIGlmKHo+PTkpcmV0dXJuIDA7CiAgY29uc3QgcGFuZWxzPTMwMCwgc3RlcD05L3BhbmVsczsKICBjb25zdCBzYW1wbGU9aT0+TWF0aC5leHAoLSgoeitpKnN0ZXApKioyKSk7CiAgbGV0IHN1bT1zYW1wbGUoMCkrc2FtcGxlKHBhbmVscyk7CiAgZm9yKGxldCBpPTE7aTxwYW5lbHM7aSsrKXN1bSs9KGklMj80OjIpKnNhbXBsZShpKTsKICByZXR1cm4gTWF0aC5taW4oMSxzdW0qMipzdGVwLygzKk1hdGguc3FydChNYXRoLlBJKSkpOwp9CmV4cG9ydCBmdW5jdGlvbiBzdGVwSGVhdCh4LHQpIHsKICBpZih0PT09MClyZXR1cm4geD09PTA/LjU6TnVtYmVyKHg+MCk7CiAgcmV0dXJuIGVyZmMoLXgvKDIqTWF0aC5zcXJ0KHQpKSkvMjsKfQpleHBvcnQgZnVuY3Rpb24gd2FsbFRlbXBlcmF0dXJlKHgsdCxvbixvZmYsYW1wbGl0dWRlKSB7CiAgY29uc3QgcmVzcG9uc2U9cz0+eD09PTA/TnVtYmVyKHQ+PXMpOnQ+cz9lcmZjKHgvKDIqTWF0aC5zcXJ0KHQtcykpKTowOwogIGNvbnN0IHBvd2VyPWFtcGxpdHVkZSpyZXNwb25zZShvbiksIHJlbW92ZT1hbXBsaXR1ZGUqcmVzcG9uc2Uob2ZmKTsKICByZXR1cm4ge3Bvd2VyLHJlbW92ZSx2YWx1ZTpNYXRoLm1heCgwLHBvd2VyLXJlbW92ZSl9Owp9CgpleHBvcnQgZnVuY3Rpb24gZGlhbW9uZCh4LHQpIHsKICBjb25zdCByaWdodD1jbGFtcCh4K3QsMSwzKSwgdXBwZXI9Y2xhbXAodC14LDEsMyk7CiAgY29uc3QgbGVuZ3RoPXJpZ2h0LTEsIHBvcz1jbGFtcCh1cHBlci0xLDAsMSksbmVnPWNsYW1wKHVwcGVyLTIsMCwxKTsKICByZXR1cm4ge3JpZ2h0LHVwcGVyLHBvc2l0aXZlOmxlbmd0aCpwb3MvMixuZWdhdGl2ZTpsZW5ndGgqbmVnLzIsdmFsdWU6bGVuZ3RoKihwb3MtbmVnKS80fTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHRlbGVncmFwaFRyYWlscyhyYXRlLCBzZWVkLCBjb3VudD0xNCwgZmluYWw9NSkgewogIGxldCBzdGF0ZT0oTWF0aC5pbXVsKHNlZWQsNDgyNzEpKzEyODIwMTYzKT4+PjA7CiAgY29uc3QgcmFuZG9tPSgpPT57CiAgICBzdGF0ZT0oTWF0aC5pbXVsKHN0YXRlLDE2NjQ1MjUpKzEwMTM5MDQyMjMpPj4+MDsKICAgIHJldHVybiAoc3RhdGUrLjUpLzQyOTQ5NjcyOTY7CiAgfTsKICByZXR1cm4gQXJyYXkuZnJvbSh7bGVuZ3RoOmNvdW50fSwoKT0+ewogICAgbGV0IHNpZ249cmFuZG9tKCk8LjU/LTE6MSwgdD0wLHg9MDsKICAgIGNvbnN0IHBvaW50cz1bW3QseF1dOwogICAgd2hpbGUodDxmaW5hbCkgewogICAgICBjb25zdCBuZXh0PU1hdGgubWluKGZpbmFsLHQtTWF0aC5sb2cocmFuZG9tKCkpL3JhdGUpOwogICAgICB4Kz1zaWduKihuZXh0LXQpOwogICAgICB0PW5leHQ7CiAgICAgIHBvaW50cy5wdXNoKFt0LHhdKTsKICAgICAgc2lnbj0tc2lnbjsKICAgIH0KICAgIHJldHVybiBwb2ludHM7CiAgfSk7Cn0KCmV4cG9ydCBjb25zdCBlbmVyZ3lQYWNrZXQ9ej0+TWF0aC5hYnMoeik8MT8oMS16KnopKioyOjA7CmNvbnN0IG5vZGVzPVstLjkwNjE3OTg0NTkzODY2NCwtLjUzODQ2OTMxMDEwNTY4MzEsMCwuNTM4NDY5MzEwMTA1NjgzMSwuOTA2MTc5ODQ1OTM4NjY0XTsKY29uc3Qgd2VpZ2h0cz1bLjIzNjkyNjg4NTA1NjE4OTEsLjQ3ODYyODY3MDQ5OTM2NjUsLjU2ODg4ODg4ODg4ODg4ODksLjQ3ODYyODY3MDQ5OTM2NjUsLjIzNjkyNjg4NTA1NjE4OTFdOwpleHBvcnQgZnVuY3Rpb24gZW5lcmd5U3BsaXQodCxhbXBsaXR1ZGUpIHsKICBjb25zdCBvdmVybGFwPU1hdGgubWF4KDAsMS10KTsKICBjb25zdCB0b3RhbD0oMSthbXBsaXR1ZGUqKjIpKjI1Ni8zMTU7CiAgLy8gVGhlIG92ZXJsYXAgcHJvZHVjdCBpcyBhIHBvbHlub21pYWwgb2YgZGVncmVlIGVpZ2h0IG9uIHRoaXMgaW50ZXJ2YWwuCiAgY29uc3QgY3Jvc3M9b3ZlcmxhcCphbXBsaXR1ZGUqd2VpZ2h0cy5yZWR1Y2UoKHN1bSx3LGkpPT57CiAgICBjb25zdCB4PW92ZXJsYXAqbm9kZXNbaV07CiAgICByZXR1cm4gc3VtK3cqZW5lcmd5UGFja2V0KHgrdCkqZW5lcmd5UGFja2V0KHgtdCk7CiAgfSwwKTsKICByZXR1cm4ge3RvdGFsLGNyb3NzLGtpbmV0aWM6TWF0aC5tYXgoMCx0b3RhbC8yLWNyb3NzKSxwb3RlbnRpYWw6TWF0aC5tYXgoMCx0b3RhbC8yK2Nyb3NzKX07Cn0K';
+
+renderDocumentMath();
+
+const storageKey='mathforge:evans:chapter-two:study';
+let study={status:{},steps:{},last:null};
+function syncStudy(){
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+    if(saved)study={status:saved.status??{},steps:saved.steps??{},last:saved.last??null};
+  } catch {}
+}
+function saveStudy(){
+  try {localStorage.setItem(storageKey,JSON.stringify(study));} catch {}
+}
+syncStudy();
+const advance=['看方向提示','看關鍵觀察','看證明骨架','看完整解答','看解題後回顧'];
+const questions=[...document.querySelectorAll('[data-question]')];
+const resume=document.querySelector('[data-resume]');
+const savedLast=study.last;
+if(savedLast&&/^problems-(transport|laplace|heat|wave)$/.test(savedLast.topic)&&/^q([1-9]|1[0-9]|2[0-4])$/.test(savedLast.id)){
+  const here=new URL(location.href);
+  const prev=here.pathname.endsWith('.html')&&!here.pathname.endsWith('/index.html')
+    ? './'+savedLast.topic+'.html' : '../'+savedLast.topic+'/index.html';
+  resume.href=prev+'#'+savedLast.id;
+  resume.textContent='回到上次閱讀 · 第 '+savedLast.id.slice(1)+' 題';
+  resume.hidden=false;
+}
+function updateSteps(article,amount,openLatest=false){
+  const stages=[...article.querySelectorAll('[data-stage]')];
+  for(const [i,stage] of stages.entries()){
+    stage.hidden=i>=amount;
+    if(stage.hidden)stage.open=false;
+  }
+  if(openLatest&&amount>0)stages[amount-1].open=true;
+  const next=article.querySelector('[data-next]');
+  next.hidden=amount===stages.length;
+  if(!next.hidden)next.textContent=advance[amount];
+  return stages[amount-1];
+}
+for(const q of questions){
+  const n=q.dataset.question, status=q.querySelector('[data-status]');
+  status.value=study.status[n]??'';
+  updateSteps(q,Number(study.steps[n])||0,true);
+  status.addEventListener('change',()=>{
+    syncStudy();
+    study.status[n]=status.value;saveStudy();
+  });
+  q.querySelector('[data-next]').addEventListener('click',()=>{
+    syncStudy();
+    const reached=Math.min(5,(Number(study.steps[n])||0)+1);
+    study.steps[n]=reached;
+    const stage=updateSteps(q,reached,true);
+    if(stage)stage.querySelector('summary').focus({preventScroll:true});
+    saveStudy();
+  });
+}
+document.querySelector('[data-hide]').addEventListener('click',()=>{
+  syncStudy();
+  for(const n of Object.keys(study.steps))study.steps[n]=Math.min(3,study.steps[n]);
+  for(const q of questions)updateSteps(q,Number(study.steps[q.dataset.question])||0);
+  const spoiler=document.querySelector('[data-lab="diamond"] [data-knob="show"]');
+  if(spoiler&&spoiler.value!=='hide'){
+    spoiler.value='hide';
+    spoiler.dispatchEvent(new Event('input'));
+  }
+  saveStudy();
+  document.querySelector('[data-announcement]').textContent='完整解答與回顧已收起。';
+});
+const topic=(location.pathname.match(/problems-(transport|laplace|heat|wave)/)??[])[0];
+let pageTimer;
+function rememberQuestion(){
+  const y=Math.min(270,innerHeight*.38);
+  const current=questions.findLast(q=>q.getBoundingClientRect().top<=y);
+  if(!current||!topic)return;
+  syncStudy();
+  if(study.last?.id!==current.id){
+    study.last={topic,id:current.id};
+    saveStudy();
+  }
+}
+addEventListener('scroll',()=>{
+  clearTimeout(pageTimer);
+  pageTimer=setTimeout(rememberQuestion,170);
+},{passive:true});
+addEventListener('pagehide',rememberQuestion);
+
+const tk=(...numbers)=>numbers.map(v=>[v,show(v)]);
+const m=(formula,value,digits=4)=>[formula+'='+texNumber(value,digits)];
+const rect=(x,y,w,h,attrs)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" '+attrs+'/>';
+const polygon=(points,attrs)=>'<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" '+attrs+'/>';
+const circle=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+const marker=(x,y,c,size=4)=>dot(x,y,size,'fill="'+c+'" stroke="var(--chart)" stroke-width="1"');
+const bump=x=>Math.abs(x)<1?(1-x*x)**3:0;
+const plot=(heading,xDomain,yDomain,curves,others={})=>graph({
+  heading,xDomain,yDomain,curves,width:450,xticks:tk(...xDomain),yticks:[yDomain[0],(yDomain[0]+yDomain[1])/2,yDomain[1]],...others,
+});
+
+const labs={
+  reaction({n,draw,math}){
+    const b=n('b'),c=n('c'),t=n('t'),center=b*t, factor=Math.exp(-c*t);
+    draw(plot('現在的形狀與漂流者',[-7.5,7.5],[0,Math.max(1.1,1.08*factor)],[[bump,gray,true],[x=>factor*bump(x-center),teal]],
+      {marks:[[center,factor,warm]],xticks:tk(-6,-3,0,3,6),yticks:[0,factor]}),
+      plot('漂流者沿路看到的濃度',[0,3],[0,1.08*Math.max(1,Math.exp(-3*c))],[[s=>Math.exp(-c*s),teal]],
+      {marks:[[t,factor,warm]],xticks:tk(0,1,2,3)}));
+    math(m('x(t)',center),'，',m('u(x(t),t)',factor),'。',c===0?'沿線濃度不變。':c>0?'沿線濃度下降。':'沿線濃度上升。');
+  },
+  perturb({n,pick,draw,math}){
+    const e=n('e'),heat=pick('kind')==='time', range=heat?[0,1]:[-1,1];
+    const base=heat?()=>.23:x=>.35*x;
+    const fn=heat?t=>base(t)-e*t:x=>base(x)+e*x*x;
+    draw(plot(heat?'固定位置看時間變化':'固定時間看空間曲率',range,[-1,1.22],[[base,teal],[fn,warm,true]],
+      {xticks:heat?tk(0,.5,1):tk(-1,0,1),yticks:[-.5,0,.5,1]}));
+    math(heat?m('(\\partial_t-\\Delta)u_\\varepsilon',-e):m('\\Delta u_\\varepsilon',2*e),'。',e===0?'沒有嚴格符號。':'移到內部最大點時，該符號會和導數檢查衝突。');
+  },
+  distance({n,draw,math}){
+    const d=n('r'),cx=225,cy=119,r=82,x=cx+r*d;
+    const art=title(32,'Poisson 核從哪邊分到更多？')+
+      circle(cx,cy,r,'fill="var(--fill-blue)" '+stroke(blue))+
+      line(x,cy,cx-r,cy,dashed(blue))+line(x,cy,cx+r,cy,stroke(warm,2.5))+
+      marker(x,cy,ink)+text(cx-r-29,cy-14,'遠端')+text(cx+r+8,cy-14,'近端');
+    draw(svg(450,225,'單位圓、觀察者、最短及最長距離',art));
+    math(m('d_{\\min}',1-d),'，',m('d_{\\max}',1+d),'。');
+  },
+  boundary({n,draw,math}){
+    const p=n('p'),height=10**p,z=rightAngleProbe(height);
+    draw(plot('趨近牆壁時的函數值',[-12,0],[0,1],[[a=>rightAngleProbe(10**a).value,teal]],
+      {xticks:tk(-12,-8,-4,0),yticks:[0,.5,1],marks:[[p,z.value,warm]]}),
+      plot('同一位置的垂直差商',[-12,0],[0,20],[[a=>rightAngleProbe(10**a).quotient,blue]],
+      {xticks:tk(-12,-8,-4,0),yticks:[0,5,10,15,20],marks:[[p,z.quotient,warm]]}));
+    math(['h=10^{'+texNumber(p,2)+'}'],'，',m('u(he_n)',z.value,6),'，',m('u(he_n)/h',z.quotient),'。橫軸是高度的十進對數。');
+  },
+  kelvin({n,pick,draw,math}){
+    const p=n('p'), a=n('a')*Math.PI/180,dim=Number(pick('n')),r=10**p, S=lin(-3,3,48,400);
+    const cx=225,cy=122,R=63, at=q=>[cx+q*Math.cos(a),cy-q*Math.sin(a)];
+    const old=at(R+15*p), after=at(R-15*p);
+    draw(svg(450,250,'反演方向與對數半徑尺',title(29,'同方向，跨過單位圓')+
+      circle(cx,cy,R,'fill="var(--fill-green)" '+stroke(teal))+
+      arrow([cx,cy],at(112),gray)+marker(...old,warm,5)+marker(...after,blue,3)+
+      line(S(-3),220,S(3),220,'class="axis"')+marker(S(p),220,warm,5)+marker(S(-p),220,blue,3)+
+      text(S(-3),242,'−3')+text(S(0),242,'0')+text(S(3)-16,242,'3')));
+    math('橘點 ',m('r',r),'，藍點 ',m('1/r',1/r),'；乘積為 1。',m('\\log_{10}(r^{2-n})',(2-dim)*p),'。圖上半徑經對數壓縮。');
+  },
+  gaussian({n,draw,math}){
+    const t=10**n('p'), peak=1/Math.sqrt(4*Math.PI*t), gauss=x=>peak*Math.exp(-x*x/(4*t));
+    const stairs=x=>x<0?0:1;
+    draw(plot('原始階梯逐漸平滑',[-5,5],[-.02,1.05],[[stairs,gray,true],[x=>stepHeat(x,t),teal]],
+      {xticks:tk(-4,0,4),yticks:[0,.5,1]}),
+      plot('對空間微分後的斜率',[-5,5],[0,1.1*peak],[[gauss,warm]],{xticks:tk(-4,0,4),yticks:[0,peak/2,peak],marks:[[0,peak,warm]]}));
+    math(m('t',t), '，',m('u_x(0,t)',peak),'。鐘形的全空間積分恆為 1。');
+  },
+  wall({n,pick,draw,math}){
+    const s=n('s'), t=n('t'), a=n('a'), x=n('x'), off=pick('kind')==='step'?Infinity:s+n('w');
+    const had=y=>y>=s&&y<off?a:0;
+    const at=y=>wallTemperature(y,t,s,off,a), sample=at(x);
+    const values=[...new Set([0,s,Math.min(4,off),4])].sort((a,b)=>a-b);
+    const points=values.flatMap((v,i)=>i?[[v,had(v-1e-7)],[v,had(v)]]:[[0,had(0)]]);
+    draw(plot('這面牆的溫度歷史',[0,4],[-.08,2.2],[],{xticks:tk(0,1,2,3,4),yticks:[0,1,2],
+      extras:(X,Y,T,B)=>path(points.map(([v,h])=>[X(v),Y(h)]),stroke(warm,2.5))+line(X(t),T,X(t),B,dashed(blue)),
+      marks:[[t,had(t),warm]]}),
+      plot('當前室內溫度與觀察位置',[0,3],[-.08,2.2],[[y=>at(y).value,teal]],{
+      xticks:tk(0,1,2,3),yticks:[0,1,2],marks:[[x,sample.value,warm]]}));
+    math('從加熱取得 ',[texNumber(sample.power,6)] ,'，停止加熱所扣掉的量 ',[texNumber(sample.remove,6)],
+      '，室內讀值 ',m('u',sample.value,6),'。');
+  },
+  elastic({n,draw,math}){
+    const m0=n('m'),l=n('l'),t=n('t'),long=Math.sqrt(l+2*m0),short=Math.sqrt(m0);
+    function waveArrows(c,isLong){
+      const X=lin(0,6,37,420);
+      const heading=isLong?'縱波｜位移沿傳播方向':'橫波｜位移垂直於傳播方向';
+      let art=title(32,heading)+arrow([35,132],[424,132],gray);
+      for(const x of seq(.18,5.8,16)){
+        const v=18*Math.sin(2*(x-c*t));
+        art+=marker(X(x),132,gray,2.5);
+        if(Math.abs(v)>1)art+=arrow([X(x),132],isLong?[X(x)+v,132]:[X(x),132-v],isLong?warm:blue);
+      }
+      return svg(450,190,heading,art);
+    }
+    draw(waveArrows(long,true),waveArrows(short,false));
+    math(m('c_{\\mathrm L}',long),'，',m('c_{\\mathrm T}',short),'。');
+  },
+  telegraph({n,draw,math}){
+    const d=n('d'),t=n('t'),trails=telegraphTrails(d,n('seed')),X=lin(-5,5,49,427),Y=lin(0,5,195,42);
+    let art=title(28,'向前跑一段時間，再隨機轉身')+line(49,Y(0),427,Y(0),'class="axis"')+line(X(0),42,X(0),195,dashed(gray));
+    for(const trail of trails){
+      const i=trail.findIndex(a=>a[0]>=t),[end,xEnd]=trail[i],[start,xStart]=trail[Math.max(i-1,0)];
+      const x=i===0?0:xStart+(xEnd-xStart)*(t-start)/(end-start);
+      const color=xEnd>=xStart?teal:blue;
+      art+=path([...trail.slice(0,i),[t,x]].map(([s,y])=>[X(y),Y(s)]),stroke(color,1.15)+' opacity=".63"')+marker(X(x),Y(t),color,2.8);
+    }
+    art+=line(49,Y(t),427,Y(t),dashed(warm))+text(18,206,'初始');
+    draw(svg(450,232,'粒子軌跡與當前截面',art));
+    math('每單位時間翻向率 ',m('d',d),'；平均等待 ',m('1/d',1/d,3),'。');
+  },
+  diamond({n,pick,draw,math}){
+    const x=n('x'),t=n('t'),model=diamond(x,t),chars=pick('frame')==='chars',showValue=pick('show')==='show';
+    const X=chars?lin(-3,13,44,425):lin(-8,8,44,425),Y=chars?lin(-6,10,231,44):lin(0,6,231,44);
+    const inverse=(a,b)=>[(a-b)/2,(a+b)/2];
+    const place=(a,b)=>{const [u,v]=chars?[a,b]:inverse(a,b);return [X(u),Y(v)];};
+    const box=(a,b,l,h,fill,outline)=>polygon([place(a,l),place(b,l),place(b,h),place(a,h)],
+      'fill="'+fill+'" '+(outline??''));
+    const cone=chars?box(-3,t+x,-6,t-x,'var(--fill-blue)',dashed(blue)):
+      polygon([[X(x-t),Y(0)],[X(x+t),Y(0)],[X(x),Y(t)]],'fill="var(--fill-blue)" '+dashed(blue));
+    let art=title(28,chars?'把兩條斜邊拉成座標軸':'觀察點的過去，包含哪些正負面積？')+
+      '<defs><clipPath id="exercise-cone-window">'+rect(44,44,381,187,'')+'</clipPath></defs>'+
+      '<g clip-path="url(#exercise-cone-window)">'+cone+
+      box(1,3,1,2,'var(--fill-warm)',stroke(warm))+
+      box(1,3,2,3,'var(--fill-green)',stroke(teal));
+    if(model.positive>0)art+=box(1,model.right,1,Math.min(2,model.upper),'var(--shore)');
+    if(model.negative>0)art+=box(1,model.right,2,model.upper,'var(--boat)');
+    art+='</g>'+line(44,231,425,231,'class="axis"')+line(44,44,44,231,'class="axis"')+
+      marker(...place(t+x,t-x),ink,4)+text(54,255,'橘：正源　綠：負源')+
+      text(256,255,chars?'橫軸 ξ，縱軸 η':'橫軸 y，縱軸 s');
+    const diagram=svg(450,272,'正負源區及反向特徵錐交集',art);
+    if(showValue)draw(diagram,plot('當前時刻的波形',[-5,7],[-.06,.58],[[y=>diamond(y,t).value,teal]],
+      {xticks:tk(-4,0,4,6),yticks:[0,.25,.5],marks:[[x,model.value,warm]]}));
+    else draw(diagram);
+    math(m('A_+',model.positive),'，',m('A_-',model.negative),'。',...(showValue?[m('u',model.value),'。']:['先用正負面積猜猜，這一刻會留下什麼形狀。']));
+  },
+  split({n,draw,math}){
+    const t=n('t'),a=n('a'),v=energySplit(t,a),p=Math.max(1,Math.abs(a));
+    draw(plot('兩個左右移動的導數波包',[-4,4],[-1.2*p,1.25*p],[[x=>energyPacket(x+t),blue],[x=>a*energyPacket(x-t),warm,true]],
+      {xticks:tk(-3,0,3),yticks:[-p,0,p]}),
+      plot('動能與位能隨時間的變化',[0,2.5],[0,v.total*1.12],
+        [[s=>energySplit(s,a).kinetic,warm,true],[s=>energySplit(s,a).potential,blue],[()=>v.total,teal]],
+        {xticks:tk(0,1,2),yticks:[0,v.total/2,v.total],marks:[[t,v.kinetic,warm],[t,v.potential,blue]]}));
+    math(m('k(t)',v.kinetic),'，',m('p(t)',v.potential),'，',m('k+p',v.total),'。',t>=1?'兩個支撐已無重疊。':'支撐仍有重疊，可調整右行權重觀察交叉項。');
+  },
+};
+
+for(const panel of document.querySelectorAll('[data-lab]')){
+  const controls=[...panel.querySelectorAll('[data-knob]')];
+  const knobs=new Map(controls.map(input=>[input.dataset.knob,input]));
+  const figure=panel.querySelector('[data-drawing]');
+  const readout=panel.querySelector('[data-formula]');
+  const draw=(...pieces)=>{figure.innerHTML=pieces.join('');};
+  const args={n:key=>knobs.get(key).valueAsNumber,pick:key=>knobs.get(key).value,draw,math:(...s)=>renderSegments(readout,...s)};
+  const update=()=>{
+    for(const input of controls){
+      if(input.type==='range')panel.querySelector('[data-'+input.dataset.knob+']').value=show(input.valueAsNumber,4);
+    }
+    labs[panel.dataset.lab](args);
+  };
+  for(const input of controls)input.addEventListener('input',update);
+  const wrapper=panel.closest('details');
+  wrapper.addEventListener('toggle',()=>{if(wrapper.open&&!figure.firstChild)update();});
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.5 · 第二章習題</p><h1>你真的掌握了這個世界的規則嗎？</h1>
+<p>用縮放、比較與熱核組裝正時間的解。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。</p>
+</header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="./problems-transport.html">傳輸與微分</a><a href="./problems-laplace.html">調和與邊界</a><span aria-current="page">熱方程</span><a href="./problems-wave.html">波動與能量</a></div>
+<div class="ex-jump"><a href="#q12" aria-label="第 12 題">12</a><a href="#q13" aria-label="第 13 題">13</a><a href="#q14" aria-label="第 14 題">14</a><a href="#q15" aria-label="第 15 題">15</a><a href="#q16" aria-label="第 16 題">16</a><a href="#q17" aria-label="第 17 題">17</a></div>
+<div class="ex-row"><a href="./chapter-two.html#audit">回到第二章覆蓋表</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q12" data-question="12" data-parts="a,b">
+<p class="reference">Evans 第 83 頁 · 12（a、b）</p>
+<h2>12. 把時間放大成空間尺度的平方</h2>
+<p>設 <span class="math-inline" data-tex="u">u</span> 光滑，在 <span class="math-inline" data-tex="\mathbb R^n\times(0,\infty)">\mathbb R^n\times(0,\infty)</span> 解 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>。</p>
+<ol type="a"><li>證明 <span class="math-inline" data-tex="u_\lambda(x,t)=u(\lambda x,\lambda^2t)">u_\lambda(x,t)=u(\lambda x,\lambda^2t)</span> 也解熱方程，並處理原題寫的 <span class="math-inline" data-tex="\lambda\in\mathbb R">\lambda\in\mathbb R</span> 在零的情形。</li><li>用 (a) 證明 <span class="math-inline" data-tex="v=x\cdot Du+2tu_t">v=x\cdot Du+2tu_t</span> 也是解。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="./heat.html#scaling">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 12 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>空間微兩次、時間微一次，兩者會各乘上哪個係數？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>既然每個非零尺度都給一個解，可不可以考慮尺度從 <span class="math-inline" data-tex="1">1</span> 稍微挪開的變化率？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>在 <span class="math-inline" data-tex="\lambda">\lambda</span> 近 <span class="math-inline" data-tex="1">1</span> 微分方程，再辨認 <span class="math-inline" data-tex="\partial_\lambda u_\lambda|_{\lambda=1}">\partial_\lambda u_\lambda|_{\lambda=1}</span>。零尺度另外檢查資料的定義域。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 若 <span class="math-inline" data-tex="\lambda\ne0">\lambda\ne0</span>，鏈鎖律給 <span class="math-inline" data-tex="(u_\lambda)_t=\lambda^2u_t(\lambda x,\lambda^2t)">(u_\lambda)_t=\lambda^2u_t(\lambda x,\lambda^2t)</span>、<span class="math-inline" data-tex="\Delta u_\lambda=\lambda^2\Delta u(\lambda x,\lambda^2t)">\Delta u_\lambda=\lambda^2\Delta u(\lambda x,\lambda^2t)</span>，所以差為零。原題把尺度寫成全體實數，但若 <span class="math-inline" data-tex="u">u</span> 僅定義於 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>，<span class="math-inline" data-tex="\lambda=0">\lambda=0</span> 時計算會需要 <span class="math-inline" data-tex="u(0,0)">u(0,0)</span>，原假設沒有給這個值。若原點有連續初始跡，補成 <span class="math-inline" data-tex="u_0(x,t)=u(0,0)">u_0(x,t)=u(0,0)</span> 即為常數解；也可以任取常數解，但那不一定是尺度族的極限。</p>
+<p><strong>(b)</strong> 在 <span class="math-inline" data-tex="\lambda=1">\lambda=1</span> 附近，所有涉及點都在正時間，且光滑性允許 <span class="math-inline" data-tex="\partial_\lambda">\partial_\lambda</span> 與熱算子交換。因此</p>
+<div class="math-block" data-tex="\begin{aligned}
+\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&amp;=x\cdot Du+2tu_t,\\
+(\partial_t-\Delta)\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&amp;=0.
+\end{aligned}">\begin{aligned}
+\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&amp;=x\cdot Du+2tu_t,\\
+(\partial_t-\Delta)\left.\partial_\lambda u_\lambda\right|_{\lambda=1}&amp;=0.
+\end{aligned}</div>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>把一族對稱變換在原處微分，會產生新的解。<a href="#q13">第 13 題</a>則反過來尋找縮放後形狀完全相同的解。
+</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="./problems-laplace.html#q11">上一題</a></nav>
+</article>
+<article class="prose exercise" id="q13" data-question="13" data-parts="a,b">
+<p class="reference">Evans 第 83–84 頁 · 13（a、b）</p>
+<h2>13. 階梯的斜率，為什麼變成鐘形？</h2>
+<p>在一維設 <span class="math-inline" data-tex="u(x,t)=v(x/\sqrt t)">u(x,t)=v(x/\sqrt t)</span>。</p>
+<ol type="a"><li>證明熱方程等價於 <span class="math-inline" data-tex="v''(z)+zv'(z)/2=0">v''(z)+zv'(z)/2=0</span>，並求得通解 <span class="math-inline" data-tex="v(z)=c\int_0^z e^{-s^2/4}\,ds+d">v(z)=c\int_0^z e^{-s^2/4}\,ds+d</span>。</li><li>對 <span class="math-inline" data-tex="x">x</span> 微分，選適當 <span class="math-inline" data-tex="c">c</span> 得到一維熱核 <span class="math-inline" data-tex="\Phi">\Phi</span>，並解釋它與 <span class="math-inline" data-tex="u">u</span> 的初始資料有何關係。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="./heat.html#kernel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 13 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="gaussian"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>時間的十進對數 <output data-p></output></span><input type="range" min="-2" max="0.65" step="0.05" value="-0.5" data-knob="p"></label></div><figcaption><span data-formula></span>使用誤差函數的等價積分繪圖，曲線標為數值近似。橘點的熱核值由 Gaussian 公式直接計算。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>把 <span class="math-inline" data-tex="z=x/\sqrt t">z=x/\sqrt t</span> 當中介變數，<span class="math-inline" data-tex="z_x">z_x</span> 和 <span class="math-inline" data-tex="z_t">z_t</span> 是什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>把二階 ODE 視作對 <span class="math-inline" data-tex="v'">v'</span> 的一階方程。再觀察 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 時，固定正、負 <span class="math-inline" data-tex="x">x</span> 各會看到哪端。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>令 <span class="math-inline" data-tex="v(-\infty)=0">v(-\infty)=0</span>、<span class="math-inline" data-tex="v(+\infty)=1">v(+\infty)=1</span>。此時 <span class="math-inline" data-tex="u_x">u_x</span> 的全空間積分恰等於高度差。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> <span class="math-inline" data-tex="z_t=-z/(2t)">z_t=-z/(2t)</span>、<span class="math-inline" data-tex="z_x=t^{-1/2}">z_x=t^{-1/2}</span>，故 <span class="math-inline" data-tex="u_t=-zv'(z)/(2t)">u_t=-zv'(z)/(2t)</span>、<span class="math-inline" data-tex="u_{xx}=v''(z)/t">u_{xx}=v''(z)/t</span>。所以熱方程正是題給 ODE。<span class="math-inline" data-tex="(e^{z^2/4}v')'=0">(e^{z^2/4}v')'=0</span>，積分得到題式，常數 <span class="math-inline" data-tex="c,d">c,d</span> 可任取。</p>
+<p><strong>(b)</strong> <span class="math-inline" data-tex="u_x=c\,t^{-1/2}e^{-x^2/(4t)}">u_x=c\,t^{-1/2}e^{-x^2/(4t)}</span>。由 <span class="math-inline" data-tex="\int_{\mathbb R}e^{-z^2/4}\,dz=2\sqrt\pi">\int_{\mathbb R}e^{-z^2/4}\,dz=2\sqrt\pi</span>，取 <span class="math-inline" data-tex="c=(4\pi)^{-1/2}">c=(4\pi)^{-1/2}</span>，並令 <span class="math-inline" data-tex="d=1/2">d=1/2</span>。這時 <span class="math-inline" data-tex="u">u</span> 是從零到一的平滑階梯，<span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 時，<span class="math-inline" data-tex="x&gt;0">x&gt;0</span> 趨一、<span class="math-inline" data-tex="x&lt;0">x&lt;0</span> 趨零，原點恆為 <span class="math-inline" data-tex="1/2">1/2</span>。<span class="math-inline" data-tex="u_x">u_x</span> 解熱方程，質量一且對每個有界連續測試函數 <span class="math-inline" data-tex="\psi">\psi</span>，有</p>
+<div class="math-block" data-tex="\begin{aligned}
+\int u_x(x,t)\psi(x)\,dx
+&amp;=\int \frac{e^{-z^2/4}}{\sqrt{4\pi}}\psi(\sqrt t\,z)\,dz\\
+&amp;\longrightarrow \psi(0).
+\end{aligned}">\begin{aligned}
+\int u_x(x,t)\psi(x)\,dx
+&amp;=\int \frac{e^{-z^2/4}}{\sqrt{4\pi}}\psi(\sqrt t\,z)\,dz\\
+&amp;\longrightarrow \psi(0).
+\end{aligned}</div>
+<p>因此其初始資料是單位點質量，正是熱核的角色。也就是說，階梯分布導數為 Dirac 質量；熱方程在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 允許對 <span class="math-inline" data-tex="x">x</span> 微分，將這份資料帶入演化。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>熱核不只是在模仿鐘形。它記錄一整個單位高度的跳躍在正時間如何攤開。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q14" data-question="14" data-parts="">
+<p class="reference">Evans 第 84 頁 · 14</p>
+<h2>14. 熱會擴散，也可能一路被拿走</h2>
+<p>給定 <span class="math-inline" data-tex="c\in\mathbb R">c\in\mathbb R</span>，寫出初值問題 <span class="math-inline" data-tex="u_t-\Delta u+cu=f">u_t-\Delta u+cu=f</span>（全空間、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span>），<span class="math-inline" data-tex="u(x,0)=g(x)">u(x,0)=g(x)</span> 的顯式解。</p>
+
+<div class="ex-row"><a class="ex-reference" href="./heat.html#duhamel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 14 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若沒有空間微分，哪個因子可以吸收 <span class="math-inline" data-tex="cu">cu</span>？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>只依賴時間的因子能移出 <span class="math-inline" data-tex="\Delta">\Delta</span>。令 <span class="math-inline" data-tex="v=e^{ct}u">v=e^{ct}u</span>，新方程的源項是多少？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>對 <span class="math-inline" data-tex="v">v</span> 使用熱核卷積及 Duhamel，再把因子移回去，注意源發生在 <span class="math-inline" data-tex="s">s</span> 而非零時刻。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>設 <span class="math-inline" data-tex="v=e^{ct}u">v=e^{ct}u</span>，則 <span class="math-inline" data-tex="v_t-\Delta v=e^{ct}f">v_t-\Delta v=e^{ct}f</span>，<span class="math-inline" data-tex="v(\cdot,0)=g">v(\cdot,0)=g</span>。用 <a href="./heat.html#duhamel">熱核與 Duhamel 的構造</a>後令 <span class="math-inline" data-tex="u=e^{-ct}v">u=e^{-ct}v</span>，得</p>
+<div class="math-block" data-tex="\begin{aligned}
+u(x,t)&amp;=e^{-ct}S_tg(x)\\
+&amp;\quad+\int_0^t e^{-c(t-s)}S_{t-s}f_s(x)\,ds .
+\end{aligned}">\begin{aligned}
+u(x,t)&amp;=e^{-ct}S_tg(x)\\
+&amp;\quad+\int_0^t e^{-c(t-s)}S_{t-s}f_s(x)\,ds .
+\end{aligned}</div>
+<p>記 <span class="math-inline" data-tex="f_s=f(\cdot,s)">f_s=f(\cdot,s)</span>，而 <span class="math-inline" data-tex="S_\tau">S_\tau</span> 表示用年齡 <span class="math-inline" data-tex="\tau">\tau</span> 的熱核作空間卷積，</p>
+<div class="math-block" data-tex="S_\tau b(x)=\int_{\mathbb R^n}\Phi(x-y,\tau)b(y)\,dy.">S_\tau b(x)=\int_{\mathbb R^n}\Phi(x-y,\tau)b(y)\,dy.</div>
+<p>在全空間熱表示公式的適用條件下（例如 <span class="math-inline" data-tex="g">g</span> 有界連續，<span class="math-inline" data-tex="f">f</span> 及需要的空間導數在有限時間帶有界連續），熱表示定理給 <span class="math-inline" data-tex="v_t-\Delta v=e^{ct}f">v_t-\Delta v=e^{ct}f</span> 且 <span class="math-inline" data-tex="v(\cdot,t)\to g">v(\cdot,t)\to g</span> 局部連續。乘回 <span class="math-inline" data-tex="e^{-ct}">e^{-ct}</span> 驗證原方程與初值。可用 Gaussian 型成長條件給予適當的局部時間版本，且各次使用都要核對可積性。原題只說給定函數光滑；此條件本身不保證上述全空間卷積收斂，例如 <span class="math-inline" data-tex="g(y)=e^{|y|^4}">g(y)=e^{|y|^4}</span> 便足以讓初值項發散。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>係數 <span class="math-inline" data-tex="e^{-c(t-s)}">e^{-c(t-s)}</span> 只計算從那一份熱量生成之後經過的時間，與 <a href="./problems-transport.html#q1">第 1 題</a>的沿線變化同源。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q15" data-question="15" data-parts="">
+<p class="reference">Evans 第 84 頁 · 15</p>
+<h2>15. 牆壁的哪個時刻，熱傳到這裡？</h2>
+<p><span class="math-inline" data-tex="g:[0,\infty)\to\mathbb R">g:[0,\infty)\to\mathbb R</span> 且 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span>。依變數替換、奇反射及熱核推導半直線上 <span class="math-inline" data-tex="u_t-u_{xx}=0">u_t-u_{xx}=0</span>、<span class="math-inline" data-tex="u(x,0)=0">u(x,0)=0</span>（<span class="math-inline" data-tex="x&gt;0">x&gt;0</span>）、<span class="math-inline" data-tex="u(0,t)=g(t)">u(0,t)=g(t)</span> 的下列解。</p>
+<div class="math-block" data-tex="u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.">u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.</div>
+
+<div class="ex-row"><a class="ex-reference" href="./heat.html#duhamel">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 15 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="wall"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>邊界歷史</span><select data-knob="kind"><option value="pulse">先升後降</option><option value="step">持續加熱</option></select></label><label><span>開始加熱時刻 <output data-s></output></span><input type="range" min="0.2" max="2" step="0.05" value="0.7" data-knob="s"></label><label><span>加熱長度 <output data-w></output></span><input type="range" min="0.2" max="1.5" step="0.05" value="0.9" data-knob="w"></label><label><span>牆面溫度 <output data-a></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="a"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0" max="4" step="0.05" value="2" data-knob="t"></label><label><span>觀察深度 <output data-x></output></span><input type="range" min="0.05" max="3" step="0.05" value="0.65" data-knob="x"></label></div><figcaption><span data-formula></span>可用牆面的一次跳升或先升後降做教學示例。室內曲線與每段的貢獻用 erfc 的解析表示計算，顯示數值為近似。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>奇反射最適合邊界值為零的函數。先減去什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>減去 <span class="math-inline" data-tex="g(t)">g(t)</span> 後，右半線的源為 <span class="math-inline" data-tex="-g'(t)">-g'(t)</span>。整線上的奇延拓是 <span class="math-inline" data-tex="-g'(t)\operatorname{sgn}x">-g'(t)\operatorname{sgn}x</span>。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先算熱核與 <span class="math-inline" data-tex="\operatorname{sgn}">\operatorname{sgn}</span> 的卷積，再對時間分部積分。用核的質量與遠離端點的衰減查邊界。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>令 <span class="math-inline" data-tex="v=u-g(t)">v=u-g(t)</span>，則 <span class="math-inline" data-tex="v">v</span> 的初值與牆面值皆零，右半線源是 <span class="math-inline" data-tex="-g'(t)">-g'(t)</span>。在整線用奇源 <span class="math-inline" data-tex="-g'(s)\operatorname{sgn}y">-g'(s)\operatorname{sgn}y</span> 及零初值作熱勢</p>
+<div class="math-block" data-tex="V(x,t)=-\int_0^t g'(s)E_{t-s}(x)\,ds,">V(x,t)=-\int_0^t g'(s)E_{t-s}(x)\,ds,</div>
+<p>這裡 <span class="math-inline" data-tex="E_\tau=\Phi(\cdot,\tau)*\operatorname{sgn}">E_\tau=\Phi(\cdot,\tau)*\operatorname{sgn}</span>。由熱核偶性，<span class="math-inline" data-tex="V">V</span> 是奇函數。將 <span class="math-inline" data-tex="y&gt;0">y&gt;0</span> 與 <span class="math-inline" data-tex="y&lt;0">y&lt;0</span> 的 Gaussian 積分相減，括號是 <span class="math-inline" data-tex="\operatorname{erf}(x/(2\sqrt{t-s}))">\operatorname{erf}(x/(2\sqrt{t-s}))</span>，其中 <span class="math-inline" data-tex="\operatorname{erf}(z)=2\pi^{-1/2}\int_0^z e^{-q^2}\,dq">\operatorname{erf}(z)=2\pi^{-1/2}\int_0^z e^{-q^2}\,dq</span>。對固定 <span class="math-inline" data-tex="x&gt;0">x&gt;0</span>，括號趨向 1 於 <span class="math-inline" data-tex="s\uparrow t">s\uparrow t</span>，其任意正階 <span class="math-inline" data-tex="x">x</span> 導數及年齡導數在離牆正距離的緊集上由 Gaussian 的快速衰減控制。可依 Leibniz 法則微分，括號內部解齊次熱方程，端點給 <span class="math-inline" data-tex="(\partial_t-\partial_{xx})V=-g'(t)">(\partial_t-\partial_{xx})V=-g'(t)</span>。這個構造只要求在開半線滿足古典方程，無須假定奇延拓跨牆具有二階導數。</p>
+<p>設 <span class="math-inline" data-tex="\operatorname{erfc}=1-\operatorname{erf}">\operatorname{erfc}=1-\operatorname{erf}</span>。利用 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span>，<span class="math-inline" data-tex="u=V+g(t)=\int_0^t g'(s)\operatorname{erfc}(x/(2\sqrt{t-s}))\,ds">u=V+g(t)=\int_0^t g'(s)\operatorname{erfc}(x/(2\sqrt{t-s}))\,ds</span>。固定 <span class="math-inline" data-tex="x&gt;0">x&gt;0</span> 後，右端因 <span class="math-inline" data-tex="\operatorname{erfc}(\infty)=0">\operatorname{erfc}(\infty)=0</span>，左端因 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span> 都沒有邊界項。對 <span class="math-inline" data-tex="s">s</span> 分部積分，並用</p>
+<div class="math-block" data-tex="-\partial_s\operatorname{erfc}(z)=K_x(t-s),">-\partial_s\operatorname{erfc}(z)=K_x(t-s),</div>
+<p>其中 <span class="math-inline" data-tex="z=x/(2\sqrt{t-s})">z=x/(2\sqrt{t-s})</span>，</p>
+<div class="math-block" data-tex="K_x(\tau)=\frac{x}{\sqrt{4\pi}\,\tau^{3/2}}e^{-x^2/(4\tau)}.">K_x(\tau)=\frac{x}{\sqrt{4\pi}\,\tau^{3/2}}e^{-x^2/(4\tau)}.</div>
+<p>於是得到題給公式。這個正核在 <span class="math-inline" data-tex="0&lt;\tau&lt;t">0&lt;\tau&lt;t</span> 的總質量為 <span class="math-inline" data-tex="\operatorname{erfc}(x/(2\sqrt t))\le1">\operatorname{erfc}(x/(2\sqrt t))\le1</span>。所以 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 時 <span class="math-inline" data-tex="|u(x,t)|\le\sup_{s\le t}|g(s)|\to0">|u(x,t)|\le\sup_{s\le t}|g(s)|\to0</span>，角落也相容。固定 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 且 <span class="math-inline" data-tex="x\downarrow0">x\downarrow0</span>，總質量趨 1，而每個 <span class="math-inline" data-tex="\tau\ge\delta&gt;0">\tau\ge\delta&gt;0</span> 的積分質量由 <span class="math-inline" data-tex="C_\delta x">C_\delta x</span> 控制。寫 <span class="math-inline" data-tex="u-g(t)">u-g(t)</span> 為核乘 <span class="math-inline" data-tex="g(t-\tau)-g(t)">g(t-\tau)-g(t)</span> 加上質量差項，拆近遠並用 <span class="math-inline" data-tex="g">g</span> 連續性，即得邊界值。這個估計在 <span class="math-inline" data-tex="t">t</span> 的正時間緊區間一致，故也給聯合的邊界連續性。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>奇反射消掉牆上未知量，時間分部積分再把邊界的變化率換回邊界值。圖中的階梯歷史是可積分的示例，證明依原題採用光滑資料。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q16" data-question="16" data-parts="">
+<p class="reference">Evans 第 84 頁 · 16</p>
+<h2>16. 把時間方向稍微往下壓</h2>
+<p><span class="math-inline" data-tex="U">U</span> 有界。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)\cap C(\overline{U_T})">u\in C^2_1(U_T)\cap C(\overline{U_T})</span> 解熱方程，用 <span class="math-inline" data-tex="u_\varepsilon=u-\varepsilon t">u_\varepsilon=u-\varepsilon t</span> 直接證明 <span class="math-inline" data-tex="\max_{\overline{U_T}}u=\max_{\Gamma_T}u">\max_{\overline{U_T}}u=\max_{\Gamma_T}u</span>。</p>
+
+<div class="ex-row"><a class="ex-reference" href="./heat-maximum.html#maximum">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 16 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<p class="ex-reference"><a href="./problems-laplace.html#q4">回到第 4 題同一組擾動實驗</a></p>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若最大值在時間頂面，雖然不能往未來看，從過去往這一點看得到什麼時間導數資訊？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>最大點空間 Hessian 半負定。不論時間在內部或頂面，都有足夠的符號資訊檢查 <span class="math-inline" data-tex="(\partial_t-\Delta)u_\varepsilon">(\partial_t-\Delta)u_\varepsilon</span>。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>找出算子的矛盾符號，再用 <span class="math-inline" data-tex="0\le t\le T">0\le t\le T</span> 讓擾動一致消失。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>，<span class="math-inline" data-tex="\Gamma_T=\overline{U_T}\setminus U_T">\Gamma_T=\overline{U_T}\setminus U_T</span>。<span class="math-inline" data-tex="(\partial_t-\Delta)u_\varepsilon=-\varepsilon&lt;0">(\partial_t-\Delta)u_\varepsilon=-\varepsilon&lt;0</span>。若 <span class="math-inline" data-tex="u_\varepsilon">u_\varepsilon</span> 在 <span class="math-inline" data-tex="U_T">U_T</span> 取得全域最大值，空間有 <span class="math-inline" data-tex="\Delta u_\varepsilon\le0">\Delta u_\varepsilon\le0</span>。在 <span class="math-inline" data-tex="0&lt;t&lt;T">0&lt;t&lt;T</span> 有 <span class="math-inline" data-tex="(u_\varepsilon)_t=0">(u_\varepsilon)_t=0</span>，在 <span class="math-inline" data-tex="t=T">t=T</span> 由 <span class="math-inline" data-tex="[u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0">[u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0</span> 得左導數非負。因此在兩種情形熱算子都非負，矛盾。連續性與緊性讓最大值落在 <span class="math-inline" data-tex="\Gamma_T">\Gamma_T</span>，於是 <span class="math-inline" data-tex="u(x,t)\le\max_{\Gamma_T}u+\varepsilon T">u(x,t)\le\max_{\Gamma_T}u+\varepsilon T</span>，送 <span class="math-inline" data-tex="\varepsilon\downarrow0">\varepsilon\downarrow0</span> 得等號。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>時間只微分一次，所以沿時間加入直線就能製造嚴格不等式。<a href="./problems-laplace.html#q4">第 4 題</a>則需要空間二次項改變曲率。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q17" data-question="17" data-parts="a,b,c,d">
+<p class="reference">Evans 第 84 頁 · 17（a、b、c、d）</p>
+<h2>17. 熱的次解：平均只能往哪一邊偏？</h2>
+<p>稱 <span class="math-inline" data-tex="v\in C^2_1(U_T)">v\in C^2_1(U_T)</span> 為熱方程次解，若 <span class="math-inline" data-tex="v_t-\Delta v\le0">v_t-\Delta v\le0</span>。</p>
+<ol type="a"><li>證明對每個 <span class="math-inline" data-tex="E(x,t;r)\subset U_T">E(x,t;r)\subset U_T</span>，有 <span class="math-inline" data-tex="v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds">v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds</span>。</li><li>由此證明 <span class="math-inline" data-tex="\max_{\overline{U_T}}v=\max_{\Gamma_T}v">\max_{\overline{U_T}}v=\max_{\Gamma_T}v</span>。</li><li>若 <span class="math-inline" data-tex="u">u</span> 解熱方程且 <span class="math-inline" data-tex="\phi">\phi</span> 光滑凸，證明 <span class="math-inline" data-tex="\phi(u)">\phi(u)</span> 是次解。</li><li>對熱方程解 <span class="math-inline" data-tex="u">u</span>，證明 <span class="math-inline" data-tex="|Du|^2+u_t^2">|Du|^2+u_t^2</span> 是次解。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="./heat-ball.html#proof">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 17 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>回看熱球證明，在哪個地方會用到 <span class="math-inline" data-tex="v_s=\Delta v">v_s=\Delta v</span>？那時它乘著正還是負的權重？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>尺度導數剩下的項含 <span class="math-inline" data-tex="-\log(r^n\Phi)\,(v_s-\Delta v)">-\log(r^n\Phi)\,(v_s-\Delta v)</span>。在熱球內，對數係數有固定符號。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>得到加權平均對半徑單調後，可對擾動 <span class="math-inline" data-tex="v-\varepsilon t">v-\varepsilon t</span> 用嚴格的平均不等式趕走內部最大值。末兩小題直接微分。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 平移中心到 <span class="math-inline" data-tex="(0,0)">(0,0)</span>，用過去的時間 <span class="math-inline" data-tex="s&lt;0">s&lt;0</span>。記 <span class="math-inline" data-tex="Q(r)=r^{-n}\iint_{E_r}v(y,s)|y|^2/s^2">Q(r)=r^{-n}\iint_{E_r}v(y,s)|y|^2/s^2</span>、<span class="math-inline" data-tex="F=y\cdot Dv">F=y\cdot Dv</span>、<span class="math-inline" data-tex="\psi=\log(r^n\Phi(y,-s))">\psi=\log(r^n\Phi(y,-s))</span>。取拋物尺度 <span class="math-inline" data-tex="y=rY,\ s=r^2 S">y=rY,\ s=r^2 S</span>，固定積分區後微分，得</p>
+<div class="math-block" data-tex="r^{n+1}Q'(r)=\iint_{E_r}\left(F\frac{|y|^2}{s^2}+2v_s\frac{|y|^2}{s}\right).">r^{n+1}Q'(r)=\iint_{E_r}\left(F\frac{|y|^2}{s^2}+2v_s\frac{|y|^2}{s}\right).</div>
+<p>第二項寫成 <span class="math-inline" data-tex="4v_s\,y\cdot D\psi">4v_s\,y\cdot D\psi</span>，對空間分部積分得到 <span class="math-inline" data-tex="-4(nv_s+F_s)\psi">-4(nv_s+F_s)\psi</span>。再對時間分部積分，把 <span class="math-inline" data-tex="-4F_s\psi">-4F_s\psi</span> 換成 <span class="math-inline" data-tex="4F\psi_s">4F\psi_s</span>。曲邊上 <span class="math-inline" data-tex="\psi=0">\psi=0</span>；先截去 <span class="math-inline" data-tex="s\ge-\delta">s\ge-\delta</span>，頂部截面半徑 <span class="math-inline" data-tex="O(\sqrt{\delta|\log\delta|})">O(\sqrt{\delta|\log\delta|})</span>，其時間邊界項至多 <span class="math-inline" data-tex="C\delta^{(n+1)/2}(1+|\log\delta|)^{(n+3)/2}\to0">C\delta^{(n+1)/2}(1+|\log\delta|)^{(n+3)/2}\to0</span>。體積積分靠相同截面半徑估計可積，例如 <span class="math-inline" data-tex="F|y|^2/s^2">F|y|^2/s^2</span> 的絕對截面積分為 <span class="math-inline" data-tex="O(|s|^{(n-1)/2}(1+|\log|s||)^{(n+3)/2})">O(|s|^{(n-1)/2}(1+|\log|s||)^{(n+3)/2})</span>。</p>
+<p>代入 <span class="math-inline" data-tex="D\psi=y/(2s)">D\psi=y/(2s)</span>、<span class="math-inline" data-tex="\psi_s=-n/(2s)-|y|^2/(4s^2)">\psi_s=-n/(2s)-|y|^2/(4s^2)</span>，先消去第一項，再對 <span class="math-inline" data-tex="F/s=2Dv\cdot D\psi">F/s=2Dv\cdot D\psi</span> 作空間分部積分，得</p>
+<div class="math-block" data-tex="r^{n+1}Q'(r)=-4n\iint_{E_r}\psi\,(v_s-\Delta v)\ge0.">r^{n+1}Q'(r)=-4n\iint_{E_r}\psi\,(v_s-\Delta v)\ge0.</div>
+<p>這就是等式證明變成不等式的地方。對 <span class="math-inline" data-tex="C^2_1">C^2_1</span> 資料可先在緊含的熱球附近用非負時空平滑核近似，讓時間平移只取過去，保留頂面與次解符號，再用有界導數、可積權重及一致收斂送回 <span class="math-inline" data-tex="v">v</span>。<a href="./heat-ball.html#proof">熱球公式的正規化</a>給權重總量 4，故 <span class="math-inline" data-tex="Q(0+)=4v(0,0)">Q(0+)=4v(0,0)</span>。若熱球恰碰到柱體邊界，先用更小半徑，最後取半徑上極限；當 <span class="math-inline" data-tex="v">v</span> 連續到閉柱體可直接用有界支配，僅有內部正則性時則需右側帶權積分有定義（例如絕對可積）。</p>
+<p><strong>(b)</strong> 為使兩個最大值有意義，這小題需和正文一樣假設 <span class="math-inline" data-tex="U">U</span> 有界且 <span class="math-inline" data-tex="v\in C(\overline{U_T})">v\in C(\overline{U_T})</span>。令 <span class="math-inline" data-tex="w=v-\varepsilon t">w=v-\varepsilon t</span>。若 <span class="math-inline" data-tex="w">w</span> 在 <span class="math-inline" data-tex="U_T">U_T</span> 取得最大值，取中心在此點的小熱球。由 <span class="math-inline" data-tex="Lw\le-\varepsilon">Lw\le-\varepsilon</span>，上式的尺度導數嚴格為正（<span class="math-inline" data-tex="\psi&gt;0">\psi&gt;0</span> 於內部）。故平均嚴格大於中心值，與最大值矛盾。最大值落在 <span class="math-inline" data-tex="\Gamma_T">\Gamma_T</span>，與 <a href="#q16">第 16 題</a>一樣送 <span class="math-inline" data-tex="\varepsilon\downarrow0">\varepsilon\downarrow0</span>。</p>
+<p><strong>(c)</strong> <span class="math-inline" data-tex="L\phi(u)=\phi'(u)Lu-\phi''(u)|Du|^2\le0">L\phi(u)=\phi'(u)Lu-\phi''(u)|Du|^2\le0</span>，由 <span class="math-inline" data-tex="Lu=0">Lu=0</span> 及凸性。</p>
+<p><strong>(d)</strong> 在內部，空間及時間微分與 <span class="math-inline" data-tex="L">L</span> 交換，<span class="math-inline" data-tex="Lu_{x_i}=Lu_t=0">Lu_{x_i}=Lu_t=0</span>。對每一項使用 <span class="math-inline" data-tex="L(w^2)=2wLw-2|Dw|^2">L(w^2)=2wLw-2|Dw|^2</span>，相加得 <span class="math-inline" data-tex="L(|Du|^2+u_t^2)=-2|D^2u|^2-2|Du_t|^2\le0">L(|Du|^2+u_t^2)=-2|D^2u|^2-2|Du_t|^2\le0</span>。這裡可依題首光滑約定，也可先用熱解的內部正則性。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>與 <a href="./problems-laplace.html#q5">第 5 題</a>共用兩種機制：平均控制極值，凸性產生一個帶固定符號的平方。</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="./problems-wave.html#q18">下一題</a></nav>
+</article>
+<footer class="prose foot"><nav aria-label="依主題瀏覽"><a href="./problems-transport.html">傳輸與微分</a><a href="./problems-laplace.html">調和與邊界</a><span aria-current="page">熱方程</span><a href="./problems-wave.html">波動與能量</a></nav>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.5，pp. 81–86。各題以繁體中文重述數學條件，提示、解答與互動為本專案撰寫。</p></footer>
+</main></body></html>

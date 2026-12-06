@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章習題 · 調和與邊界｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.5 · 第二章習題</p><h1>你真的掌握了這個世界的規則嗎？</h1>
+<p>從球心平均走到邊界、反射與反演。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。</p>
+</header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-transport@">傳輸與微分</a><span aria-current="page">調和與邊界</span><a href="@lesson:problems-heat@">熱方程</a><a href="@lesson:problems-wave@">波動與能量</a></div>
+<div class="ex-jump"><a href="#q3" aria-label="第 3 題">3</a><a href="#q4" aria-label="第 4 題">4</a><a href="#q5" aria-label="第 5 題">5</a><a href="#q6" aria-label="第 6 題">6</a><a href="#q7" aria-label="第 7 題">7</a><a href="#q8" aria-label="第 8 題">8</a><a href="#q9" aria-label="第 9 題">9</a><a href="#q10" aria-label="第 10 題">10</a><a href="#q11" aria-label="第 11 題">11</a></div>
+<div class="ex-row"><a href="@lesson:chapter-two@#audit">回到第二章覆蓋表</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q3" data-question="3" data-parts="">
+<p class="reference">Evans 第 81–82 頁 · 3</p>
+<h2>3. 球心除了聽牆壁，也聽球內的源</h2>
+<p>令 \(n\ge3\)，在 \(B(0,r)\) 解 \(-\Delta u=f\)，球面上 \(u=g\)。修改平均值公式的證明，推出下式。 \(\alpha(n)=|B(0,1)|\)。</p>
+\[u(0)=\overline g+\int_{B(0,r)}K_r(x)f(x)\,dx.\]
+<p>這裡 \(\overline g\) 代表 \(g\) 在 \(\partial B(0,r)\) 上的平均值，</p>
+\[K_r(x)=\frac{|x|^{2-n}-r^{2-n}}{n(n-2)\alpha(n)}.\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:mean-value@#why">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 3 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>像證明調和函數的平均值性質一樣，先問球面平均隨半徑如何變化。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>用散度定理後，球面上的法向導數積分等於球內的 \(\Delta u\) 積分。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>對半徑積分，再把「某個點被多少半徑的球涵蓋」改寫成從 \(|x|\) 到 \(r\) 的積分。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>寫 \(\sigma=n\alpha(n)\)，令 \(M(\rho)=\sigma^{-1}\int_{\mathbb S^{n-1}}u(\rho\omega)\,dS_\omega\)。在 \(0<\rho<r\) 微分並用散度定理得</p>
+\[M'(\rho)=\frac{\int_{B(0,\rho)}\Delta u\,dx}{\sigma\rho^{n-1}}=-\frac{\int_{B(0,\rho)}f\,dx}{\sigma\rho^{n-1}}.\]
+<p>\(M(\rho)\to u(0)\) 於 \(\rho\downarrow0\)，且 \(M'\) 在零附近為 \(O(\rho)\)。先對 \(0<\rho<R<r\) 積分。交換次序合法，因為絕對值積分由 \(\|f\|_\infty\alpha(n)\int_0^R\rho\,d\rho\) 控制。對每個 \(x\in B(0,R)\) 的內積分是</p>
+\[\int_{|x|}^R\rho^{1-n}\,d\rho=\frac{|x|^{2-n}-R^{2-n}}{n-2}.\]
+<p>因此 \(u(0)=M(R)+[\sigma(n-2)]^{-1}\int_{B(0,R)}(|x|^{2-n}-R^{2-n})f(x)\,dx\)。令 \(R\uparrow r\)，由邊界連續性及 \(|x|^{2-n}|f(x)|\) 可積，得到題式。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>基本解的冪次從徑向積分自然出現，減掉球面處的值是因為半徑積分在 \(r\) 停止。
+</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-transport@#q2">上一題</a></nav>
+</article>
+<article class="prose exercise" id="q4" data-question="4" data-parts="">
+<p class="reference">Evans 第 82 頁 · 4</p>
+<h2>4. 一點點上彎，就能趕走內部最大值</h2>
+<p>\(U\subset\mathbb R^n\) 為有界開集，\(u\in C^2(U)\cap C(\overline U)\) 且 \(\Delta u=0\)。用 \(u_\varepsilon=u+\varepsilon|x|^2\) 直接證明 \(\max_{\overline U}u=\max_{\partial U}u\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:mean-value@#maximum">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 4 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="perturb"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>方程</span><select data-knob="kind"><option value="space">橢圓擾動</option><option value="time">拋物擾動</option></select></label><label><span>擾動幅度 <output data-e></output></span><input type="range" min="0" max="0.8" step="0.025" value="0.3" data-knob="e"></label></div><figcaption><span data-formula></span>綠線是 \(u\)，橘虛線是 \(u_\varepsilon\)。空間圖採一維示例；在熱模式中，畫的是固定位置隨時間的截面。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>光滑函數若在內部取得最大值，沿任一直線看過去，二階導數的符號是什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>擾動後的 Laplacian 是一個固定的嚴格正數。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先對每個 \(\varepsilon>0\) 定位最大值，最後用有界性把擾動一致消掉。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>在內點若 \(u_\varepsilon\) 取得最大值，Hessian 半負定，所以 \(\Delta u_\varepsilon\le0\)。可是 \(\Delta u_\varepsilon=2n\varepsilon>0\)。因 \(\overline U\) 緊，最大值存在且落在 \(\partial U\)。設 \(R=\max_{\overline U}|x|\)。對每個 \(x\in\overline U\)，有 \(u(x)\le u_\varepsilon(x)\le \max_{\partial U}u+\varepsilon R^2\)。令 \(\varepsilon\downarrow0\) 即得上界，由集合包含關係得等號。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>同一個證明對 \(\Delta u\ge0\) 也成立。把空間擾動換成沿時間的斜率，就是 <a href="@lesson:problems-heat@#q16">第 16 題</a>。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q5" data-question="5" data-parts="a,b,c,d">
+<p class="reference">Evans 第 82 頁 · 5（a、b、c、d）</p>
+<h2>5. 哪些函數總是低於自己的平均？</h2>
+<p>稱 \(v\in C^2(\overline U)\) 在 \(U\) 次調和，若 \(-\Delta v\le0\)。</p>
+<ol type="a"><li>證明每個 \(B(x,r)\subset U\) 都有 \(v(x)\le\frac{1}{|B(x,r)|}\int_{B(x,r)}v\)。</li><li>由此證明 \(U\) 有界時 \(\max_{\overline U}v=\max_{\partial U}v\)。</li><li>若 \(\phi:\mathbb R\to\mathbb R\) 光滑且凸、\(u\) 調和，證明 \(\phi(u)\) 次調和。</li><li>若 \(u\) 調和，證明 \(|Du|^2\) 次調和。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:mean-value@#why">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 5 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>先分開想兩件事。平均值證明裡哪個等號曾用調和性？對複合函數求兩次導數時，會多哪一種項？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>內部若達到全域最大值，球內平均還能容許哪一小塊區域的值更小？另外，每個 \(u_{x_i}\) 仍調和。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先使球面平均單調，再沿半徑積成球內平均。最大點集合用相對開閉性推到分支邊界。最後分別用鏈鎖律與平方的乘積律。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 沿用 <a href="#q3">第 3 題</a>的平均導數計算 \(M'(\rho)=\int_{B(x,\rho)}\Delta v/(\sigma\rho^{n-1})\ge0\)，在 \(\rho=0\) 的極限為 \(v(x)\)。極座標將球內平均寫成 \(\tfrac n{r^n}\int_0^r M(\rho)\rho^{n-1}\,d\rho\ge v(x)\)。</p>
+<p><strong>(b)</strong> 若全域最大值 \(M\) 在某個內點取得，(a) 迫使該點附近小球整球都等於 \(M\)，否則連續性會讓平均嚴格較小。於是 \(\{v=M\}\cap U\) 在 \(U\) 相對開且相對閉，含該點的連通分支整個取值 \(M\)。分支的邊界非空且包含於 \(\partial U\)：若分支邊界落在 \(U\)，附近的小連通球會和分支相交而整球屬於該分支，矛盾。連續性把 \(M\) 帶到邊界。若最大值原先已在邊界，也得結論。</p>
+<p><strong>(c)</strong> 逐方向微分得 \(\Delta\phi(u)=\phi''(u)|Du|^2+\phi'(u)\Delta u\ge0\)。凸性給 \(\phi''\ge0\)，調和性消去第二項。</p>
+<p><strong>(d)</strong> 調和函數在內部光滑，故 \(\Delta u_{x_i}=(\Delta u)_{x_i}=0\)。所以 \(\Delta |Du|^2=2\sum_{i,j}u_{x_ix_j}^2+2\sum_i u_{x_i}\Delta u_{x_i}=2|D^2u|^2\ge0\)。末兩項的閉區域正則性按題首光滑約定理解。結論的微分不等式本身只在 \(U\) 內。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>凸性讓兩次微分多出一個平方，而微分與方程交換。到 <a href="@lesson:problems-heat@#q17">第 17 題</a>時，可先猜清楚 \(\partial_t-\Delta\) 的負號會做什麼。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q6" data-question="6" data-parts="">
+<p class="reference">Evans 第 82 頁 · 6</p>
+<h2>6. 給定牆壁與源，解最多能有多大？</h2>
+<p>\(U\) 為有界開集。證明任何光滑解 \(-\Delta u=f\)、\(u|_{\partial U}=g\) 均滿足 \(\max_{\overline U}|u|\le C(\max_{\partial U}|g|+\max_{\overline U}|f|)\)，其中 \(C\) 只依賴 \(U\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:mean-value@#maximum">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 6 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>想找一個固定形狀的函數，替所有可能的源項買下足夠的餘裕。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>設 \(F=\max_{\overline U}|f|\)。選擇適當倍數的 \(|x|^2\) 加到 \(u\) 或 \(-u\)，令兩者都次調和。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>用同一個最大值原理分別控制 \(u\) 和 \(-u\)，比較函數的大小用包住 \(U\) 的球估計。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>令 \(G=\max_{\partial U}|g|\)、\(R=\max_{\overline U}|x|\)。\(v_\pm=\pm u+F|x|^2/(2n)\) 滿足 \(\Delta v_\pm=\mp f+F\ge0\)。由 <a href="#q5">第 5 題 (b) 的證明</a>，每個 \(x\in\overline U\) 都有 \(\pm u(x)\le v_\pm(x)\le G+FR^2/(2n)\)。所以可取 \(C=\max(1,R^2/(2n))\)；固定 \(U\) 後它與資料無關。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>把源項吸收到一個已知曲率的比較函數中，就能重新使用齊次問題的極值工具。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q7" data-question="7" data-parts="">
+<p class="reference">Evans 第 82 頁 · 7</p>
+<h2>7. 牆壁離你最近、最遠，各差多少？</h2>
+<p>設 \(u>0\) 在 \(B(0,r)\) 調和。用球的 Poisson 公式證明顯式 Harnack 界</p>
+\[ \begin{aligned}
+u(x)&\ge \frac{r^{n-2}(r-|x|)}{(r+|x|)^{n-1}}u(0),\\
+u(x)&\le \frac{r^{n-2}(r+|x|)}{(r-|x|)^{n-1}}u(0).
+\end{aligned}\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#ball-poisson">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 7 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="distance"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>觀察點距中心 <output data-r></output></span><input type="range" min="0" max="0.95" step="0.025" value="0.45" data-knob="r"></label></div><figcaption><span data-formula></span>橘線是到圓周最近位置的距離，藍線是最遠距離。這是二維截面。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>給定 \(x\)，先量它到球面最近和最遠各有多遠。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>要從分母得到不等式，為什麼積分裡的 \(u\) 必須非負？原球面上的值一定存在嗎？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>在 \(|x|<\rho<r\) 用 Poisson 表示，將核除以球心的常數核。最後只需對兩側係數令 \(\rho\uparrow r\)。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>固定 \(x\)，取 \(|x|<\rho<r\)，則 \(u\) 在閉小球上光滑，可以使用 <a href="#q8">第 8 題所證公式</a>。在 \(|y|=\rho\) 有 \(\rho-|x|\le |x-y|\le\rho+|x|\)。Poisson 核與球心的核之比是 \(\rho^{n-2}(\rho^2-|x|^2)/|x-y|^n\)。替分母放進最長、最短距離，分解分子的平方差，得到</p>
+\[\begin{aligned}
+\frac{P_\rho(x,y)}{P_\rho(0,y)}&\ge\frac{\rho^{n-2}(\rho-|x|)}{(\rho+|x|)^{n-1}},\\
+\frac{P_\rho(x,y)}{P_\rho(0,y)}&\le\frac{\rho^{n-2}(\rho+|x|)}{(\rho-|x|)^{n-1}}.
+\end{aligned}\]
+<p>乘上非負的 \(u(y)P_\rho(0,y)\) 積分；其總量是 \(u(0)\)。兩側令 \(\rho\uparrow r\) 即得結論，無須替 \(u\) 補定義原球面的值。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>一般 <a href="@lesson:rigidity@#harnack">Harnack 不等式</a>用球鏈傳遞比較。球形區域能直接用核，把抽象常數換成距離。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q8" data-question="8" data-parts="">
+<p class="reference">Evans 第 82 頁 · 8</p>
+<h2>8. Poisson 核能把牆上的資料送回去嗎？</h2>
+<p>證明 §2.2.4 的 Theorem 15。對 \(g\in C(\partial B(0,r))\)，下式在球內光滑、調和，且從球內趨近每一個球面點時回到 \(g\)。</p>
+\[u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS_y.\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#ball-poisson">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 8 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>先用常數邊界資料 \(g=1\) 想像一個正確的核需要滿足什麼。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>固定球面點 \(y\)，分別對分子、分母做乘積微分，利用 \(|y|=r\)。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先證核調和且總質量一。再用 \(g\) 的連續性控制近區，遠區以分母有正下界、分子趨零控制。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>用 \(P_r\) 表示積分核。對任意緊含於開球的集合，\(x\) 與 \(y\) 的距離有正下界；各階 \(x\) 導數一致有界，可移入積分。令 \(z=x-y\)，\(A=r^2-|x|^2\)，\(F=|z|^{-n}\)。由 \(\Delta F=2n|z|^{-n-2}\)、\(DF=-nz|z|^{-n-2}\) 得</p>
+\[\begin{aligned}
+\Delta(AF)&=2n|z|^{-n-2}(A-|z|^2+2x\cdot z)\\
+&=2n|z|^{-n-2}(r^2-|y|^2)=0.
+\end{aligned}\]
+<p>因此核及其積分調和。令 \(m(x)=\int_{\partial B}P_r(x,y)\,dS_y\)。由旋轉對稱 \(m\) 徑向，且 \(m\) 在整球調和，故球面平均值定理給 \(m(x)=m(0)\)（取以零為中心、半徑 \(|x|\) 的球面）。球心積分為 \(1\)。也可如題目提示，對常數解 \(1\) 使用 Green 表示得到同一正規化。</p>
+<p>給定 \(y_0\in\partial B\)，\(u(x)-g(y_0)=\int P_r(x,y)(g(y)-g(y_0))\,dS_y\)。對任意 \(\eta>0\)，可取 \(\delta>0\) 令 \(|y-y_0|<\delta\) 的資料差小於 \(\eta\)，近區由核的正性與質量一知貢獻不逾 \(\eta\)。當 \(|x-y_0|<\delta/2\)，遠區有 \(|x-y|\ge\delta/2\)，其絕對值至多 \(C(r^2-|x|^2)\to0\)。令 \(\eta\downarrow0\)，得到邊界連續延拓。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>逼近恆等核的兩個要件是「總質量一」與「遠處權重消失」。同樣的拆法會在 <a href="@lesson:problems-heat@#q15">第 15 題</a>出現。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q9" data-question="9" data-parts="">
+<p class="reference">Evans 第 83 頁 · 9</p>
+<h2>9. 溫度連續，斜率還是可能爆掉</h2>
+<p>\(u\) 是上半空間中由 Poisson 公式給定的調和解，邊界函數 \(g\) 有界，且在邊界的 \(|y|\le1\) 內 \(g(y)=|y|\)。證明 \(Du\) 在原點附近無界。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#half-poisson">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 9 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="boundary"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>高度的十進對數 <output data-p></output></span><input type="range" min="-12" max="0" step="0.25" value="-4" data-knob="p"></label></div><figcaption><span data-formula></span>使用原函數計算二維示例。左圖兩條曲線共用高度的對數刻度，右圖顯示差商。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>不必直接對核求導。假設梯度有界，比較高度 \(h\) 與邊界值，差商應不應有界？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>把 \(u(he_n)/h\) 的積分拆在 \(|y|=1\)。外側缺少確切資料，能否用有界性一次控制？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>內側用 \(\mathbb R^{n-1}\) 的極座標，再挑 \(h\le |y|\le1\)，與 \(1/|y|\) 的積分比較。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>取 \(n\ge2\)，\(y\in\mathbb R^{n-1}\)，\(\sigma=n\alpha(n)\)。\(u\) 沿垂直方向連續趨於 \(g(0)=0\)（資料在零附近連續，外部有界，足以用近遠拆分）。Poisson 公式給</p>
+\[\frac{u(he_n)}h=\frac2{\sigma}\int_{\mathbb R^{n-1}}\frac{g(y)}{(|y|^2+h^2)^{n/2}}\,dy.\]
+<p>外部 \(|y|>1\) 的絕對值由 \(C\|g\|_\infty\int_1^\infty \rho^{-2}\,d\rho\) 控制。內部用極座標，成為正常數乘以 \(\int_0^1 \rho^{n-1}(\rho^2+h^2)^{-n/2}\,d\rho\)。在 \([h,1]\) 被積式至少 \(2^{-n/2}/\rho\)，所以差商趨於正無限。更精確地，\([0,h]\) 的貢獻有界，而在 \([h,1]\) 與 \(1/\rho\) 的差以 \(C h^2/\rho^3\) 控制，積分為 \(O(1)\)。因此發散主項正比於 \(\log(1/h)\)。若梯度近零有界，在垂直線從 \(\delta\) 積分到 \(h\) 後令 \(\delta\downarrow0\)，差商就有界，矛盾。</p>
+<p>原題的半空間 Poisson 核在 \(n\ge2\) 使用；一維半直線的調和方程只有仿射解，沒有這個發散現象。圖只取二維例 \(g(y)=\min(|y|,1)\)，其內外積分都可用初等原函數求值。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>資料的尖角留下的是差商的對數發散，即使 \(u(he_n)\) 本身仍連續趨零。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q10" data-question="10" data-parts="a,b">
+<p class="reference">Evans 第 83 頁 · 10（a、b）</p>
+<h2>10. 零值的牆，可以把它翻過去嗎？</h2>
+<p>令 \(U^+=\{|x|<1,\ x_n>0\}\)，\(U=B(0,1)\)。設 \(u\) 在 \(U^+\) 調和，在平坦邊界取零。定義 \(v(x',x_n)=u(x',x_n)\) 於 \(x_n\ge0\)，\(v(x',x_n)=-u(x',-x_n)\) 於 \(x_n<0\)。</p>
+<ol type="a"><li>若 \(u\in C^2(\overline{U^+})\)，證明 \(v\in C^2(U)\)，因而調和。</li><li>若只有 \(u\in C^2(U^+)\cap C(\overline{U^+})\)，利用球的 Poisson 公式證明 \(v\) 仍調和。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#mirror">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 10 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>上下兩側的值本來就接得上。在哪些二階導數中，翻轉會改變符號？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>平面上 \(u\) 恆零，所以純切向二階導數為零。調和方程對純法向二階導數又提供什麼？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>第一小題對照跨面的導數跡。第二小題在平面中心的小球，用球面資料解一個光滑調和函數，再用唯一性比較上半球。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 切向指標 \(i,j<n\)。上下兩邊的 \(v_i,v_{ij},v_{nn}\) 在反射後帶負號，\(v_n,v_{in}\) 帶正號。\(u=0\) 的平面跡使 \(u_i=u_{ij}=0\)；調和方程連續延伸至平面給 \(u_{nn}=-\sum_{i<n}u_{ii}=0\)。所以所有至多二階的跡都對上。逐次沿跨面的線段用微積分基本定理（切向則在面上微分），這些拼接函數正是 \(v\) 的連續導數。由兩側調和與 \(\Delta v\) 連續，整球調和。</p>
+<p><strong>(b)</strong> 在平坦面任一點 \(a\) 取閉球 \(\overline{B(a,\rho)}\subset U\)。\(v\) 連續，因此由 <a href="#q8">第 8 題球的 Poisson 證明</a>可取以 \(v|_{\partial B(a,\rho)}\) 為邊值的調和函數 \(H\)，連續到閉球。記反射 \(R(x',x_n)=(x',-x_n)\)，則 \(-H\circ R\) 具有相同球面資料；由 <a href="#q4">第 4 題的最大值證明</a>對差與負差使用，兩者相同。所以 \(H\) 奇對稱且在平面為零。在上半小球 \(H\) 與 \(u\) 的球帽及平面邊值一致，最大值原理給 \(H=u\)；奇對稱讓下半也相同。在每個這樣的小球內 \(v=H\)，所以跨面調和。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>如果沒有足夠導數檢查接縫，就在接縫四周重建一個有同樣邊值的光滑解，再靠唯一性接回去。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q11" data-question="11" data-parts="">
+<p class="reference">Evans 第 83 頁 · 11</p>
+<h2>11. 把無窮遠翻回原點</h2>
+<p>對 \(x\ne0\) 設 \(y=I(x)=x/|x|^2\)。Kelvin 變換是 \(\mathcal Ku(x)=|x|^{2-n}u(I(x))\)。證明調和函數經此變換後，在反演所對應的去心區域仍調和。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#inversion">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 11 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="kelvin"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>原半徑的十進對數 <output data-p></output></span><input type="range" min="-3" max="3" step="0.1" value="-0.5" data-knob="p"></label><label><span>角度 <output data-a></output></span><input type="range" min="0" max="360" step="5" value="35" data-knob="a"></label><label><span>維度</span><select data-knob="n"><option value="2">二維</option><option value="3">三維</option><option value="5">五維</option></select></label></div><figcaption><span data-formula></span>左圖顯示單位圓上的方位，右圖使用對數半徑尺。權因子讀數以十進對數表示。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>先分開沿徑向與切向的微小位移。反演讓兩者都縮放了多少？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>只看二階鏈鎖律會得到一階的剩餘項。比較 \(\Delta I\) 與 \(D|x|^{2-n}\) 所帶來的項。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>寫 \(DI=r^{-2}(I_n-2ee^\top)\)。先把 Hessian 那一項化成 \(r^{-4}\Delta u\)，再逐項算乘積公式中的一階項。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>寫 \(r=|x|\)、\(e=x/r\)、\(J=DI(x)=r^{-2}(I_n-2ee^\top)\)。括號內是徑向反射矩陣，平方為 \(I_n\)。因此 \(JJ^\top=r^{-4}I_n=|y|^4 I_n\)，夾角保持，且 \(\det J=-r^{-2n}\)（徑向特徵值負、其餘正）。</p>
+<p>在 \(r>0\)，用 \(\Delta r^a=a(a+n-2)r^{a-2}\) 及 \(\Delta(x_i r^{-2})=x_i\Delta r^{-2}+2\partial_i r^{-2}\) 得 \(\Delta y=2(2-n)r^{-4}x\)。令 \(m=r^{2-n}\)，則 \(\Delta m=0\)、\(Dm=(2-n)r^{-n}x\)。鏈鎖律給</p>
+\[\begin{aligned}
+\Delta(u\circ I)&=r^{-4}(\Delta u)(y)\\
+&\quad+2(2-n)r^{-4}x\cdot Du(y).
+\end{aligned}\]
+<p>乘積律另外帶來 \(2Dm\cdot J^\top Du= -2(2-n)r^{-n-2}x\cdot Du(y)\)，因為 \(Jx=-r^{-2}x\)。它與 \(m\Delta(u\circ I)\) 裡的一階項相消。因此</p>
+\[\Delta(\mathcal Ku)(x)=r^{-n-2}(\Delta u)(I(x)).\]
+<p>若 \(\Delta u=0\) 即得結論。\(n=2\) 的權因子恆為一，一階剩項也恰為零。反演後是否能跨越原點延拓，是另外的問題。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>保角只交代最高階項。高維的冪次因子是用來消除變尺度引起的一階項。</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-heat@#q12">下一題</a></nav>
+</article>
+<footer class="prose foot"><nav aria-label="依主題瀏覽"><a href="@lesson:problems-transport@">傳輸與微分</a><span aria-current="page">調和與邊界</span><a href="@lesson:problems-heat@">熱方程</a><a href="@lesson:problems-wave@">波動與能量</a></nav>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.5，pp. 81–86。各題以繁體中文重述數學條件，提示、解答與互動為本專案撰寫。</p></footer>
+</main></body></html>

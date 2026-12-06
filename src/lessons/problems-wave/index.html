@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章習題 · 波動與能量｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.5 · 第二章習題</p><h1>你真的掌握了這個世界的規則嗎？</h1>
+<p>追蹤行波、正負源項與波包行經時留下的能量。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。</p>
+</header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-transport@">傳輸與微分</a><a href="@lesson:problems-laplace@">調和與邊界</a><a href="@lesson:problems-heat@">熱方程</a><span aria-current="page">波動與能量</span></div>
+<div class="ex-jump"><a href="#q18" aria-label="第 18 題">18</a><a href="#q19" aria-label="第 19 題">19</a><a href="#q20" aria-label="第 20 題">20</a><a href="#q21" aria-label="第 21 題">21</a><a href="#q22" aria-label="第 22 題">22</a><a href="#q23" aria-label="第 23 題">23</a><a href="#q24" aria-label="第 24 題">24</a></div>
+<div class="ex-row"><a href="@lesson:chapter-two@#audit">回到第二章覆蓋表</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q18" data-question="18" data-parts="">
+<p class="reference">Evans 第 85 頁 · 18</p>
+<h2>18. 微分一次，就把初速度變成初位移</h2>
+<p>\(u\) 解 \(u_{tt}-\Delta u=0\)（全空間、\(t>0\)），\(u(x,0)=0\)、\(u_t(x,0)=h(x)\)。證明 \(v=u_t\) 解相同方程，且 \(v(x,0)=h(x)\)、\(v_t(x,0)=0\)。這稱為 Stokes’ rule。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave@#proof">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 18 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>把方程對時間微分一次，看看波算子是否會變。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>新的初速度是舊的 \(u_{tt}\)。原方程提供了哪個空間量來計算它？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先交換微分，再把 PDE 延伸到 \(t=0\)，利用初位移在整個空間為零。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>依全節光滑約定，偏導可交換，故 \((\partial_t^2-\Delta)v=\partial_t[(\partial_t^2-\Delta)u]=0\)。初值 \(v(x,0)=h(x)\)。因為所用導數連續到初始面，\(v_t(x,0)=u_{tt}(x,0)=\Delta u(x,0)=0\)，最後一步用初位移作為 \(x\) 的函數恆等於零。因而 \(v\) 解指定初值問題。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>波算子與時間微分交換。若先知道「只給初速」的解，求其時間導數即可得到「只給初位移」的解。
+</p></div></details>
+</div>
+<nav aria-label="相鄰題目"><a href="@lesson:problems-heat@#q17">上一題</a></nav>
+</article>
+<article class="prose exercise" id="q19" data-question="19" data-parts="a,b,c,d">
+<p class="reference">Evans 第 85 頁 · 19（a、b、c、d）</p>
+<h2>19. 兩個方向，可以各自走</h2>
+<p>用特徵座標研究一維波動方程。</p>
+<ol type="a"><li>證明 \(u_{xy}=0\) 的一般解是 \(u(x,y)=F(x)+G(y)\)。</li><li>令 \(\xi=x+t,\eta=x-t\)，證明 \(u_{tt}-u_{xx}=0\) 等價於新座標中的 \(u_{\xi\eta}=0\)。</li><li>用 (a)、(b) 重推 d’Alembert 公式。</li><li>指出初資料 \(g,h\) 何時只產生右行波，何時只產生左行波。</li></ol>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave@#characteristics">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 19 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>如果 \(u_x\) 對 \(y\) 的導數為零，\(u_x\) 能依賴哪些變數？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>在新座標中，\(\partial_x=\partial_\xi+\partial_\eta\)，而 \(\partial_t\) 只把第二項換成負號。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先寫 \(F+G=g\)、\(F'-G'=h\)。若只剩單一方向，另一個函數的導數必須恆零。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 在整個平面，對每個 \(x\)，\(u_{xy}=0\) 令 \(u_x(x,y)=u_x(x,0)\)。沿 \(x\) 積分，得 \(u(x,y)=u(x,0)+u(0,y)-u(0,0)\)。反之任意此形式都滿足方程。</p>
+<p><strong>(b)</strong> 寫 \(V(\xi,\eta)=u((\xi+\eta)/2,(\xi-\eta)/2)\)。鏈鎖律給 \(\partial_x=\partial_\xi+\partial_\eta\)、\(\partial_t=\partial_\xi-\partial_\eta\)。展開平方後 \(u_{tt}-u_{xx}=-4V_{\xi\eta}\)，所以等價。</p>
+<p><strong>(c)</strong> \(t>0\) 對應 \(\xi>\eta\)。在這個半平面，固定 \(\xi\) 的 \(\eta\) 截線連通，所以 \(V_\xi\) 只依 \(\xi\)。取它的原函數 \(F\) 並減掉後，固定 \(\eta\) 的截線也連通，餘項只依 \(\eta\)，得到 \(u=F(x+t)+G(x-t)\)。取初始值得 \(F+G=g\)、\(F'-G'=h\)，並有 \(F'+G'=g'\)。於是 \(F'=(g'+h)/2\)、\(G'=(g'-h)/2\)，相加後積分常數由 \(F+G=g\) 決定，得到</p>
+\[\begin{aligned}
+u(x,t)&=\tfrac12[g(x+t)+g(x-t)]\\
+&\quad+\tfrac12\int_{x-t}^{x+t}h(s)\,ds.
+\end{aligned}\]
+<p>若直接查公式，Leibniz 法則給 \(u(x,0)=g(x)\)、\(u_t(x,0)=h(x)\)，且各行波滿足 PDE。前面的分離也證明所有古典解都受此式決定。</p>
+<p><strong>(d)</strong> 純右行的 \(x-t\) 分量允許把常數併入，故恰當且僅當 \(F'\equiv0\)，即 \(h=-g'\)。純左行同理 \(G'\equiv0\)，即 \(h=g'\)。常數解同時符合兩種條件。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>變數替換把波算子拆成混合偏導。正負速度的初始條件來自「同一形狀往哪邊平移」的鏈鎖律。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q20" data-question="20" data-parts="">
+<p class="reference">Evans 第 85 頁 · 20</p>
+<h2>20. 可以原封不動搬走任意波形的維度</h2>
+<p>對任意光滑波形 \(\phi\)，假設在 \((\mathbb R^n\setminus\{0\})\times\mathbb R\) 有徑向波解 \(u(x,t)=\alpha(r)\phi(t-\beta(r))\)，其中 \(r=|x|\)、\(\beta\ge0\)、\(\beta(0)=0\)。找出非平凡情況下可能的維度以及 \(\alpha,\beta\)。原題引 T. Morley（1985）。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave-dimensions@#huygens">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 20 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>在同一個相位，可以獨立指定波形的值、斜率和曲率嗎？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>先取常數 \(\phi\)。這時 \(\alpha\) 受哪個徑向方程限制？若 \(\alpha\) 非零，它能在某個開區間突然變成零嗎？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>分別消去 \(\phi,\phi',\phi''\) 的係數；先由曲率項決定傳遞時間，再讓振幅滿足剩下兩式。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>在 \(r>0\) 設 \(z=t-\beta(r)\)，採用 \(\Delta u=u_{rr}+(n-1)u_r/r\)。展開 \(u_{tt}-\Delta u\) 得三組係數</p>
+\[\begin{aligned}
+\phi:&\ -\alpha''-(n-1)\alpha'/r,\\
+\phi':&\ 2\alpha'\beta'+\alpha\beta''+(n-1)\alpha\beta'/r,\\
+\phi'':&\ \alpha[1-(\beta')^2].
+\end{aligned}\]
+<p>在任一相位能以二次多項式獨立指定三個 jet，所以三項必須各為零。假設 \(\alpha,\beta\) 在 \(r>0\) 為 \(C^2\)，且 \(\beta\) 連續到 0 並取值零。第一式是 \((r^{n-1}\alpha')'=0\)：若 \(\alpha\) 在開區間為零，積分常數全為零，故恆零。排除 \(\alpha\equiv0\) 後，\(\alpha\ne0\) 的點稠密。第三式及連續性給 \(|\beta'|=1\) 處處，連通性令符號一致。因 \(\beta(0)=0\) 且非負，只能 \(\beta(r)=r\)。若僅在 \(0\) 隨意指定值但不要求連續，這一步無法排除加上非負常數的延遲。</p>
+<p>第二式變成 \(2\alpha'+(n-1)\alpha/r=0\)，所以 \(\alpha=A\,r^{-(n-1)/2}\) 且 \(A\ne0\)。代回徑向 Laplacian，令 \(p=-(n-1)/2\)，得 \(A p(p+n-2)r^{p-2}=0\)，而 \(p(p+n-2)=-(n-1)(n-3)/4\)。故 \(n=1\) 時 \(\alpha=A\)，\(n=3\) 時 \(\alpha=A/r\)。兩種形式直接使三係數同時為零，對所有光滑 \(\phi\) 都成立。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>任意波形讓係數分離成三條必要方程。這種單一徑向形狀的精確搬運與 <a href="@lesson:wave-dimensions@#huygens">Huygens 原理</a>有關，但互不等價，例如五維也有 Huygens 性質。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q21" data-question="21" data-parts="a,b">
+<p class="reference">Evans 第 85 頁 · 21（a、b）</p>
+<h2>21. 同一種物質，兩種傳播速度</h2>
+<p><strong>(a)</strong> 若三維向量場滿足 \(E_t=\operatorname{curl}B\)、\(B_t=-\operatorname{curl}E\)、\(\operatorname{div}E=\operatorname{div}B=0\)，證明 \(E_{tt}-\Delta E=B_{tt}-\Delta B=0\)。</p>
+<p><strong>(b)</strong> 若彈性位移 \(u\) 解 \(u_{tt}-\mu\Delta u-(\lambda+\mu)D(\operatorname{div}u)=0\)，證明 \(\operatorname{div}u\) 與 \(\operatorname{curl}u\) 分別滿足波動方程，並求傳播速度。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave-spheres@#epd">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 21 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="elastic"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>剪切係數 μ <output data-m></output></span><input type="range" min="0.4" max="2" step="0.05" value="1" data-knob="m"></label><label><span>Lamé 係數 λ <output data-l></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="l"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2" step="0.025" value="0.5" data-knob="t"></label></div><figcaption><span data-formula></span>兩張圖是平面波的位移方向示意。箭頭沿傳播方向表示縱波，垂直於傳播方向表示橫波。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>先找哪個向量運算可以消去梯度，哪個會把梯度變成 Laplacian。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>對 Maxwell 系統微分時間後會得到兩次 curl。用分量公式比較它和 \(\nabla\operatorname{div}\)、\(\Delta\)。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>對彈性方程分別施加 div、curl，讓它們穿過時間微分與 \(\Delta\)，最後讀出波速平方。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 以交替張量展開兩個 curl 的第 \(i\) 分量得到 \(\sum_j\partial_i\partial_j E_j-\sum_j\partial_j^2E_i\)；故 \(\operatorname{curl}\operatorname{curl}E=D\operatorname{div}E-\Delta E\)，對 \(B\) 同理。\(E_{tt}=\operatorname{curl}B_t=-\operatorname{curl}\operatorname{curl}E=\Delta E\)，而 \(B_{tt}=-\operatorname{curl}E_t=\Delta B\)。</p>
+<p><strong>(b)</strong> 設 \(w=\operatorname{div}u,\ W=\operatorname{curl}u\)。由混合偏導交換，\(\operatorname{div}Dw=\Delta w\)、\(\operatorname{curl}Dw=0\)，兩個運算皆和 \(\Delta\) 交換。故</p>
+\[\begin{aligned}
+w_{tt}-(\lambda+2\mu)\Delta w&=0,\\
+W_{tt}-\mu\Delta W&=0.
+\end{aligned}\]
+<p>在物理參數 \(\mu>0,\ \lambda+2\mu>0\) 下，縱波與橫波速度為 \(\sqrt{\lambda+2\mu}\)、\(\sqrt\mu\)。當 \(\lambda+\mu\ne0\) 它們不同；若允許 \(\lambda+\mu=0\) 就退化成同速。圖取平面波：位移方向與傳播方向平行時 curl 零，垂直時 div 零。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>散度挑出壓縮，旋度挑出剪切，兩者讓同一組向量方程分解成各自可辨認的波速。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q22" data-question="22" data-parts="">
+<p class="reference">Evans 第 86 頁 · 22</p>
+<h2>22. 方向會隨機翻轉，密度遵守什麼方程？</h2>
+<p>在實線上，\(u,v\) 分別為速度 \(+1,-1\) 的粒子密度，並以相同速率 \(d>0\) 隨機反向。若 \(u_t+u_x=d(v-u)\)、\(v_t-v_x=d(u-v)\)，證明 \(w=u\) 與 \(w=v\) 都解 \(w_{tt}+2dw_t-w_{xx}=0\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:river@#trace">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 22 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="telegraph"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>翻向率 <output data-d></output></span><input type="range" min="0.05" max="3" step="0.05" value="0.7" data-knob="d"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0" max="5" step="0.05" value="3" data-knob="t"></label><label><span>隨機樣本組 <output data-seed></output></span><input type="range" min="1" max="9" step="1" value="1" data-knob="seed"></label></div><figcaption><span data-formula></span>每條線是一顆粒子的隨機路徑，以指數等待時間抽樣。固定種子使滑桿前後可比較；右圖是樣本位置，並未求解密度 PDE。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>哪個組合數的是粒子總量？哪個數的是流向右邊的淨量？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>將兩條式子相加或相減。交換方向會改變總量，還是只改變淨流量？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>令 \(m=u+v\)、\(j=u-v\)，先證兩者各自滿足同一個方程，再做線性組合。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>相加得 \(m_t+j_x=0\)，相減得 \(j_t+m_x=-2dj\)。對第一式微分 \(t\)，以第二式代入 \(j_{xt}=-m_{xx}-2dj_x\)，用 \(j_x=-m_t\)，得 \(m_{tt}-m_{xx}+2dm_t=0\)。對第二式微分 \(t\)，並用 \(m_{xt}=-j_{xx}\)，則 \(j_{tt}-j_{xx}+2dj_t=0\)。由線性，\(u=(m+j)/2\)、\(v=(m-j)/2\) 都解同一式。圖中粒子的每條軌跡是 Poisson 翻向的隨機樣本，PDE 描述的是位置與方向的密度演化。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>翻向守住總粒子數，但會抹平向左與向右的不平衡。阻尼正是從這個不平衡的式子進入二階方程。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q23" data-question="23" data-parts="">
+<p class="reference">Evans 第 86 頁 · 23</p>
+<h2>23. 正負外力能不能在錐內抵消？</h2>
+<p>令 \(S\) 為頂點依序在 \((0,1),(1,2),(0,3),(-1,2)\) 的正方形。定義</p>
+\[ f(x,t)=\begin{cases}-1 &(x,t)\in S,\ t>x+2,\\1 &(x,t)\in S,\ t<x+2,\\0 &\text{otherwise}.\end{cases}\]
+<p>考慮 \(u_{tt}-u_{xx}=f\)，初位移、初速度皆零。描述 \(t>3\) 時 \(u\) 的形狀。原題引 J. G. Kingston（1988）。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave-duhamel@#source-cone">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 23 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="diamond"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>觀察位置 <output data-x></output></span><input type="range" min="-4" max="6" step="0.05" value="1.8" data-knob="x"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0.2" max="6" step="0.05" value="3.8" data-knob="t"></label><label><span>座標</span><select data-knob="frame"><option value="physical">空間－時間</option><option value="chars">特徵座標</option></select></label><label><span>波形</span><select data-knob="show"><option value="hide">先隱藏</option><option value="show">顯示波形與讀數</option></select></label></div><figcaption><span data-formula></span>藍線是反向錐，深色正負部分是精確交集。試著改用特徵座標；正、負面積皆用原時空單位。要先自己猜波形，可把「波形」維持在隱藏。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>從一個未來觀察點往回畫錐，先猜正負兩半會在哪些位置一起被收進去。
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>把所有斜線都轉成水平與垂直。哪一組特徵座標能讓 \(t=x+2\) 看起來像常數？
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>在源的座標 \(\xi=s+y,\ \eta=s-y\) 裡，\(S\) 是 \([1,3]^2\)，反向錐給兩個上界。先算兩段帶符號的長度，再乘上另一方向的長度及 Jacobian。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>由 <a href="@lesson:wave-duhamel@#source-cone">一維 Duhamel</a>，\(u(x,t)=\tfrac12\iint_{\text{反向錐內},\,s\ge0} f(y,s)\,dy\,ds\)。這裡源是分段常數；積分給零初值的分布解，在光滑片內是古典解。可用光滑源逼近並在分布意義通過極限（局部有界、幾乎處處收斂）；也可直接對雙原函數作分布微分。</p>
+<p>換成 \((\xi,\eta)=(s+y,s-y)\)，\(dy\,ds=\tfrac12\,d\xi\,d\eta\)。菱形正好變成 \([1,3]^2\)，源在 \(1<\eta<2\) 為正、在 \(2<\eta<3\) 為負。錐內條件變成 \(\xi\le t+x\)、\(\eta\le t-x\)。\(s\ge0\) 對這個正方形自動成立。記 \(C(z)=\min(2,\max(0,z-1))\)，\(H(z)=(1-|z-2|)_+\)。第一方向的截長是 \(C(t+x)\)，第二方向的帶符號截長可寫成</p>
+\[H(z)=\begin{cases}0&z\le1,\\z-1&1<z\le2,\\3-z&2<z<3,\\0&z\ge3.\end{cases}\]
+<p>所以 \(u(x,t)=C(t+x)H(t-x)/4\)。在特徵座標中，波算子是 \(4\partial_\xi\partial_\eta\)，分布微分這個乘積即給 \(C'(\xi)H'(\eta)=f\)。由於 \(t<1\) 時 \(\xi+\eta=2t<2\)，兩個截長不可能同時非零，因此兩個初值都為零。若 \(t>3\) 且 \(t-x\in(1,3)\)，必有 \(t+x=2t-(t-x)>3\)，故 \(C=2\)。其餘位置 \(H=0\)。因此每個 \(t>3\) 的波形為</p>
+\[u=\begin{cases}
+0 & x\le t-3,\\
+(x-t+3)/2 & t-3<x\le t-2,\\
+(t-1-x)/2 & t-2<x<t-1,\\
+0 & x\ge t-1 .
+\end{cases}\]
+<p>這是一座向右以速度一平移的三角形，高 \(1/2\)，寬 \(2\)。當 \(\eta\) 已收到正負兩半的完整截長時，兩份恰好抵消，所以另一側不留下第二座三角形。圖中的正負面積以原時空單位計算，Duhamel 貢獻再各乘 \(1/2\)。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>把 PDE 改寫成有方向的面積記帳，才能看出哪塊擾動會消去，哪塊會留下。
+</p></div></details>
+</div>
+
+</article>
+<article class="prose exercise" id="q24" data-question="24" data-parts="a,b">
+<p class="reference">Evans 第 86 頁 · 24（a、b）</p>
+<h2>24. 兩個波包分開之後，能量如何均分？</h2>
+<p>\(u\) 是一維整線波方程解，初位移為 \(g\)、初速為 \(h\)，兩者皆緊支撐。令 \(k(t)=\tfrac12\int_{\mathbb R}u_t^2\,dx\)、\(p(t)=\tfrac12\int_{\mathbb R}u_x^2\,dx\)。證明 (a) \(k(t)+p(t)\) 恆定，(b) \(k(t)=p(t)\) 在所有充分大的時間成立。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:wave-energy@#unique">回到相關正文</a>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 24 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="split"><div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>右行波包權重 <output data-a></output></span><input type="range" min="-1" max="1.6" step="0.05" value="1" data-knob="a"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2.5" step="0.025" value="0.3" data-knob="t"></label></div><figcaption><span data-formula></span>單位速度、緊支撐的左右導數波包。右圖以分段多項式精確積分能量；兩包分開後交叉積分為零。</figcaption></figure></details>
+<div class="ex-steps">
+<button class="ex-button" data-next type="button">看方向提示</button>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>一維解可拆左右行波。能量依賴位移的導數，還是非零的位移平台也會有貢獻？
+</p></div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>總和相加會讓交叉項消掉；相減時，恰好只剩交叉項。
+</p></div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>用導數波包的緊支撐找出它們分開的時間。在那之後讓交叉項逐點為零。</p></div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>由 <a href="#q19">第 19 題的推導</a>，\(u=F(x+t)+G(x-t)\)，\(F'=(g'+h)/2\)，\(G'=(g'-h)/2\)。令 \(A=F'(x+t)\)、\(B=G'(x-t)\)，則 \(u_t=A-B\)、\(u_x=A+B\)。取 \(R\) 使兩個導數的支撐都在 \([-R,R]\)。原函數可能在遠方有常值平台；能量只計入導數。</p>
+<p><strong>(a)</strong> \(k+p=\int(A^2+B^2)\,dx=\int((F')^2+(G')^2)\,dx\)，由平移不變恆定，有限性來自緊支撐。</p>
+<p><strong>(b)</strong> \(k-p=-2\int AB\,dx\)。當 \(t>R\)，\(A,B\) 的支撐分別落在 \([-R-t,R-t]\)、\([-R+t,R+t]\)，兩者不相交，故 \(AB=0\) 處處。因此 \(k=p\) 從有限時間起恆成立。初期有重疊時可不相等，例如 \(h=0\) 且 \(g\) 非常數，\(k(0)=0<p(0)\)。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>守恆來自平方交叉項在加法中消去，均分則來自波包分離。兩個結論靠的是不同的計算。</p></div></details>
+</div>
+
+</article><section class="prose" id="beyond"><h2>當疊加原理失效，我們還能組裝解嗎？</h2>
+<p>第二章的傳輸、Laplace、熱與波動方程允許我們疊加解。回到<a href="@lesson:river@#collision">河流上相撞的 Burgers 特徵線</a>，當速度由解自己決定，兩條路線可以到同一位置卻攜帶不同的值。下一輪 V15 從 Evans 第三章 §3.1 Complete Integrals, Envelopes 出發，看在這種非線性世界還能如何建造解。</p></section>
+<footer class="prose foot"><nav aria-label="依主題瀏覽"><a href="@lesson:problems-transport@">傳輸與微分</a><a href="@lesson:problems-laplace@">調和與邊界</a><a href="@lesson:problems-heat@">熱方程</a><span aria-current="page">波動與能量</span></nav>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.5，pp. 81–86。各題以繁體中文重述數學條件，提示、解答與互動為本專案撰寫。</p></footer>
+</main></body></html>
