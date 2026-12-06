@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三章習題 · 幾何與包絡｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.5 · 第三章習題 1–3</p><h1>幾何如何變成微分方程？</h1>
+<p>除非另有說明，給定函數依原書視為光滑。展開提示前，可以先在紙上留下一個猜想。各個提示都是為了練習發現證明而設計的。</p></header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><span aria-current="page">幾何與包絡</span><a href="@lesson:problems-characteristics@">特徵線</a><a href="@lesson:problems-variational@">變分與凸對偶</a><a href="@lesson:problems-conservation@">震波與守恆</a></div>
+<div class="ex-jump"><a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a></div>
+<div class="ex-row"><a href="@lesson:n-wave@#exercise-audit">習題覆蓋表</a><a href="@lesson:n-wave@#references">延伸閱讀</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button></div>
+<div class="ex-row"><span data-progress aria-live="polite"></span><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q1" data-question="1" data-keywords="Complete integral">
+<p class="reference">Evans 第 154 頁 · 第 1 題</p>
+<h2>1. 一族解何時算完整？</h2>
+<p>證明 \(u(x,t,a,b)=a\cdot x-tH(a)+b\)，其中 \(x,a\in\mathbb R^n,\ b\in\mathbb R\)，是 \(u_t+H(D_xu)=0\) 的完整積分。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:complete-integrals@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 1 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>改變各個參數時，哪些改變斜率，哪些只抬高圖形？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>用完整積分的定義，把 (x,t) 合看成 n+1 個自變數。 <a href="@lesson:complete-integrals@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>參數 b 雖然不改變梯度，卻會出現在包含函數值的秩矩陣。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先驗代入 PDE，再從參數微分矩陣找出一個滿秩子矩陣。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>對每個固定的 \((a,b)\)，有 \(D_xu=a\)、\(u_t=-H(a)\)，故滿足方程。自變數 \(X=(x_1,\ldots,x_n,t)\) 有 \(n+1\) 個，參數 \(A=(a_1,\ldots,a_n,b)\) 也有 \(n+1\) 個。§3.1 的條件是把 \(D_Au\) 加在混合微分 \(D_XD_Au\) 上，得到列秩（等價地，轉置後行秩）為 \(n+1\) 的矩陣。取其中 \(D_{x_i}D_Au\) 的 \(n\) 行與 \(D_Au\) 一行，得到</p>
+\[\begin{pmatrix} I_n & 0\\ x^\top-t\,DH(a)^\top & 1\end{pmatrix}.\]
+<p>此子矩陣的行列式為 \(1\)，故秩處處為 \(n+1\)。單看混合微分，最後一欄全為零，恰好說明為何定義還要檢查函數值的參數微分。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>用滿秩檢查各個參數能否提供彼此獨立的局部自由度。這同樣適用於 §3.2 的特徵座標。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q2" data-question="2" data-keywords="Envelopes 包絡">
+<p class="reference">Evans 第 154 頁 · 第 2 題</p>
+<h2>2. 一族直線和平面會摸到哪裡？</h2>
+<p>求 \(\mathbb R^2\) 中直線族 \(x_1+a^2x_2-2a=0\)（\(a\in\mathbb R\)）及 \(\mathbb R^3\) 中平面族 \(2a_1x_1+2a_2x_2-x_3+a_1^2+a_2^2=0\)（\(a_1,a_2\in\mathbb R\)）的包絡，並作圖解釋其幾何意義。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:envelopes@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 2 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 兩種包絡的精確接點</summary>
+<figure class="experiment" id="q2-lab" data-lab="2">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>直線參數 a <output data-a></output></span><input type="range" min="-2" max="2" step="0.05" value="1" data-knob="a"></label><label><span>平面參數 a₁ <output data-b></output></span><input type="range" min="-1.4" max="1.4" step="0.05" value="0.5" data-knob="b"></label><label><span>平面參數 a₂ <output data-c></output></span><input type="range" min="-1.4" max="1.4" step="0.05" value="-0.4" data-knob="c"></label><label><span>投影角度 <output data-angle></output></span><input type="range" min="0" max="180" step="2" value="38" data-knob="angle"></label></div>
+<figcaption><span data-formula></span>拖動族員。圖中的線、曲面及切平面都由原式計算。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>把參數輕輕推一下，什麼點會同時留在原來的物件和鄰近物件上？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>對定義函數 G 做參數微分，再用 G=0。 <a href="@lesson:envelopes@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>平面族的參數駐點是唯一的。直線族則須先檢查駐點方程能否解出 a。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>逐族聯立並消元，再比較求得圖形和指定直線、平面的法向量。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>直線族的駐點方程是 \(ax_2=1\)，故 \(a,x_2\) 都非零。代回得 \(x_1=a\)、\(x_2=1/a\)，包絡為 \(x_1x_2=1\) 的兩個分支。反過來取 \(a=x_1\) 即滿足兩條方程。\(a=0\) 的直線 \(x_1=0\) 沒有有限接點，\(x_2=0\) 也不滿足駐點條件。曲線 \(x_1x_2=1\) 在 \((a,1/a)\) 的法向 \((1/a,a)\) 乘 \(a\) 即為直線的法向 \((1,a^2)\)，所以確實相切。</p>
+<p>平面族兩個駐點條件給 \(a_i=-x_i\)，沒有除法或漏掉零參數。代回得 \(x_3=-x_1^2-x_2^2\)。對任意參數，接點是 \((-a_1,-a_2,-a_1^2-a_2^2)\)。平面與曲面在同一水平位置的高差為 \((x_1+a_1)^2+(x_2+a_2)^2\)，只在接點為零，且一階導數也為零。任一曲面點都由相應參數給出。互動中的投影直接使用這些方程。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>先把相鄰族員的共同點寫成方程，再用駐點條件找極限接觸。消元後回代，可分辨真正的包絡與多出的代數分支。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q3" data-question="3" data-keywords="Implicit PDE 參數消去">
+<p class="reference">Evans 第 155 頁 · 第 3 題</p>
+<h2>3. 消去看不見的幾何參數</h2>
+<p>設 \(G(x,z,a)=0\) 隱式定義 \(z=u(x,a)\)，其中 \(x,a\in\mathbb R^n\)。假設能從 \(G(x,u,a)=0\) 與 \(G_{x_i}(x,u,a)+G_z(x,u,a)u_{x_i}=0\)（\(1\le i\le n\)）消去 \(a\)，求 \(u=u(x)\) 滿足的 PDE。</p>
+<section class="ex-part" id="q3-a" data-part="a">
+<p>\((a)\) 取 \(G=\sum_i a_i x_i^2+z^3\)，求 PDE。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 3(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q3-b" data-part="b">
+<p>\((b)\) 求刻畫 \(\mathbb R^{n+1}\) 中半徑 1、中心位於 \(\mathbb R^n\times\{z=0\}\) 的球面族的 PDE。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 3(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:complete-integrals@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 3 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果某個座標等於零，你還能從每條微分式回收到同一個加總嗎？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>用隱函數的微分關係。球面寫成水平方向的平方距離加上高度平方。 <a href="@lesson:complete-integrals@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>在 (a) 逐條乘座標後相加會重建原方程的參數和。在 (b) 微分後，中心的位移可以一次用向量表示。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先消元得到必要條件，再檢查哪裡能解成光滑圖形，以及 PDE 是否足以反推原來的幾何物件。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>固定 \(a\) 時有 \(2a_ix_i+3u^2u_{x_i}=0\)。乘 \(x_i\) 後加總，代入 \(\sum a_ix_i^2=-u^3\)，得 \(u^2(3x\cdot Du-2u)=0\)。過程沒有除以任何 \(x_i\) 或 \(u\)。在 \(u\ne0\) 處，\(G_z=3u^2\ne0\) 保證局部光滑圖形，結論是 \(3x\cdot Du=2u\)。若已有 \(C^1\) 圖形穿越零集，等式在非零集的閉包由連續性延伸，在零集內部則 \(u=Du=0\)。一般的立方根經過零點時未必可微，不能憑形式公式保證這種延伸。這個 Euler 型 PDE 單獨只限制徑向尺度，並不迫使任意解回到給定二次型族。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>對固定球心 \((a,0)\)，有 \(|x-a|^2+u^2=1\)。微分給 \(x-a=-uDu\)，代回得 \(u^2(1+|Du|^2)=1\)。可寫成光滑圖形的兩個分支是 \(u=\pm\sqrt{1-|x-a|^2}\)（\(|x-a|<1\)）。在赤道 \(u=0\)，\(G_z=0\) 且方程 \(x-a=-uDu\) 與 \(|x-a|=1\) 矛盾，所以沒有有限梯度的圖形。反推時，PDE 只告訴我們候選球心 \(a(x)=x+uDu\) 在每個點都給出相切球，還要它局部為常數才能得到固定球心的球面片。例如 \(u\equiv1\) 滿足 PDE 卻是平面。結論保留上、下兩支，任取單一平方根符號會漏掉另一半。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>消元會留下必要的微分關係，也可能放大解集合。從 PDE 反推幾何時，要檢查消掉的參數能否還原成常數。</p>
+</div></details></div>
+</article>
+<footer class="prose foot"><p><a href="@lesson:n-wave@">回到第三章正文 · N-wave</a></p>
+<p><a href="@lesson:problems-characteristics@">下一篇習題 · 特徵線</a></p>
+<p>題意依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §3.5 重述。</p></footer>
+</main></body></html>

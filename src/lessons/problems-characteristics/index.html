@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三章習題 · 特徵線｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.5 · 第三章習題 4–8</p><h1>沿著正確的路，方程式會變簡單</h1>
+<p>除非另有說明，給定函數依原書視為光滑。展開提示前，可以先在紙上留下一個猜想。各個提示都是為了練習發現證明而設計的。</p></header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-geometry@">幾何與包絡</a><span aria-current="page">特徵線</span><a href="@lesson:problems-variational@">變分與凸對偶</a><a href="@lesson:problems-conservation@">震波與守恆</a></div>
+<div class="ex-jump"><a href="#q4">4</a><a href="#q5">5</a><a href="#q6">6</a><a href="#q7">7</a><a href="#q8">8</a></div>
+<div class="ex-row"><a href="@lesson:n-wave@#exercise-audit">習題覆蓋表</a><a href="@lesson:n-wave@#references">延伸閱讀</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button></div>
+<div class="ex-row"><span data-progress aria-live="polite"></span><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q4" data-question="4" data-keywords="Transport characteristics">
+<p class="reference">Evans 第 155 頁 · 第 4 題</p>
+<h2>4. 沿著河流回到初值</h2>
+<p>給定 \(b\in\mathbb R^n\)、\(f=f(x,t)\)，在 \(\mathbb R^n\times(0,\infty)\) 考慮 \(u_t+b\cdot Du=f\)。</p>
+<section class="ex-part" id="q4-a" data-part="a">
+<p>\((a)\) 寫出特徵方程。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 4(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q4-b" data-part="b">
+<p>\((b)\) 利用特徵 ODE 解 \(u(x,0)=g(x)\) 的初值問題，核對 §2.1.2 式 (5)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 4(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:river@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 4 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>在河面上跟著同一滴水移動，所見的變化率是哪個導數？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>把 t 當作另一個空間座標，套 §3.2 的特徵 ODE。 <a href="@lesson:river@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>這題的方向不隨未知解改變，因此每個觀測點都有唯一的出發地。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先求時空軌跡與沿線函數值，再用終點把參數改寫成 (x,t)。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>令 \(X\) 表示空間、\(T\) 表示時間、\(Z=u(X,T)\)，特徵方程為 \(\dot X=b,\ \dot T=1,\ \dot Z=f(X,T)\)。若也寫出 §3.2 的梯度變數 \(P=D_xu,\ Q=u_t\)，則 \(F=b\cdot P+Q-f(X,T)\) 與特徵方程給 \(\dot P=D_x f,\ \dot Q=f_t\)。時空軌跡與 \(Z\) 的三條方程已足以恢復解。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>讓 \(T(s)=s,\ X(t)=x\)，則 \(X(s)=x+(s-t)b\)。沿線積分 \(\dot Z=f(X(s),s)\)，由 \(Z(0)=g(x-tb)\) 得</p>
+\[u(x,t)=g(x-tb)+\int_0^t f(x+(s-t)b,s)\,ds,\]
+<p>就是 §2.1.2 式 (5)。對公式作用 \(\partial_t+b\cdot D_x\)，第一項抵消，被積函數的鏈鎖項也抵消，僅留積分上限的 \(f(x,t)\)。令 \(t\downarrow0\) 得初值。任何古典解都必須沿同一條特徵滿足同一個積分公式。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>搬運決定資訊從哪裡來，沿線積分決定途中累積多少。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q5" data-question="5" data-keywords="Characteristics 有效解域">
+<p class="reference">Evans 第 155 頁 · 第 5 題</p>
+<h2>5. 畫出初值真正能到達的地方</h2>
+<p>用特徵線解以下三個初值問題。</p>
+<section class="ex-part" id="q5-a" data-part="a">
+<p>\((a)\quad x_1u_{x_1}+x_2u_{x_2}=2u,\quad u(x_1,1)=g(x_1).\)</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 5(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q5-b" data-part="b">
+<p>\((b)\quad x_1u_{x_1}+2x_2u_{x_2}+u_{x_3}=3u,\quad u(x_1,x_2,0)=g(x_1,x_2).\)</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 5(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q5-c" data-part="c">
+<p>\((c)\quad uu_{x_1}+u_{x_2}=1,\quad u(x_1,x_1)=x_1/2.\)</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 5(c) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:characteristic-local@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 5 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 特徵網格與失去可逆性的地方</summary>
+<figure class="experiment" id="q5-lab" data-lab="5">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label>選擇特徵問題<select data-knob="case"><option value="a">(a) 射線</option><option value="b">(b) 伸長率不同的三維流</option><option value="c">(c) 退化於 x₂ = 2</option></select></label><label><span>初始標籤 <output data-a></output></span><input type="range" min="-1" max="3" step="0.05" value="1" data-knob="a"></label><label><span>行走參數 <output data-s></output></span><input type="range" min="-1.4" max="2" step="0.05" value="1" data-knob="s"></label></div>
+<figcaption><span data-formula></span>選擇模型，觀察參數線如何投到資料域。第二題顯示固定標籤截面的投影。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>運動參數增加時，哪個座標能充當時鐘？資料面會不會漏過某些軌跡？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>沿初始線或初始面為每條特徵貼上標籤，再計算投影 Jacobian。 <a href="@lesson:characteristic-local@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>(a) 的第二座標不會改變符號。(c) 以終點的第二座標代替行走時間後，第一座標對初始標籤竟然是線性的。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>逐一解 ODE、反查出發點、標出可解域，最後用微分與初值作獨立驗算。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>從 \((a,1)\) 出發，\(\dot X_1=X_1,\ \dot X_2=X_2,\ \dot U=2U,\ U(0)=g(a)\)。解是 \((X_1,X_2,U)=(ae^s,e^s,e^{2s}g(a))\)。投影 Jacobian 是 \(e^{2s}>0\)，全域反解為 \(s=\log x_2,\ a=x_1/x_2\)，像恰是 \(x_2>0\)。故 \(u=x_2^2g(x_1/x_2)\)。令 \(\xi=x_1/x_2\)，則 \(u_{x_1}=x_2g'(\xi)\)、\(u_{x_2}=2x_2g(\xi)-x_1g'(\xi)\)，代入等於 \(2u\)，且 \(x_2=1\) 恢復 \(g\)。下半平面與 \(x_2=0\) 上的特徵從未穿過初始線。任意光滑 \(g\) 亦不保證能把上半平面解光滑延伸到邊界。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>從 \((a,b,0)\) 出發，\(\dot X_1=X_1,\ \dot X_2=2X_2,\ \dot X_3=1,\ \dot U=3U\)，所以 \(X=(ae^s,be^{2s},s)\)、\(U=e^{3s}g(a,b)\)。投影 Jacobian 是 \(e^{3s}\)，反解 \(s=x_3,\ a=x_1e^{-x_3},\ b=x_2e^{-2x_3}\) 對所有 \(\mathbb R^3\) 成立。令 \(L=x_1\partial_{x_1}+2x_2\partial_{x_2}+\partial_{x_3}\)，有 \(La=Lb=0,\ L(e^{3x_3})=3e^{3x_3}\)，故 \(Lu=3u\)，且 \(x_3=0\) 恢復 \(g\)。</p></section>
+<section class="ex-part-answer"><h3>(c)</h3><p>從 \((a,a)\) 出發，速度依次為 \((U,1,1)\)，初態 \(U=a/2\)。故 \(X_1=a+as/2+s^2/2,\ X_2=a+s,\ U=a/2+s\)。沿初始線，切向 \((1,1)\) 與特徵方向 \((a/2,1)\) 的行列式為 \(1-a/2\)，在 \(a=2\) 退化。令 \(y=X_2\)，則 \(X_1=y^2/2+(1-y/2)a\)，\((a,s)\mapsto(a,y)\) 的 Jacobian 為 1，投影的 Jacobian 因此為 \(1-y/2\)。在 \(y\ne2\)，代數反解唯一：</p>
+\[a=\frac{x_1-y^2/2}{1-y/2},\qquad u=y-a/2.\]
+<p>由 \(a_{x_1}=1/(1-y/2)\)、\(a_y=-u/(1-y/2)\)，直接得到 \(uu_{x_1}+u_y=1\)。在 \(x_1=y\ne2\) 時 \(a=y\)，恢復資料。從非特徵初值出發且保持可逆的兩個連通片是 \(a,y<2\) 和 \(a,y>2\)，等價於 \(y\ne2,\ x_1<3/2+(y-1)^2/2\)。同一公式在整個 \(y\ne2\) 仍為古典解，但有些反查路徑跨過退化線，不能宣稱可由局部特徵定理一路延拓。當 \(y=2\)，所有標籤投到 \((2,2)\)，而候選值 \(2-a/2\) 各異。在資料點 \((2,2)\)，初值沿切向要求 \(u_{x_1}+u_{x_2}=1/2\)，PDE 在 \(u=1\) 卻要求等於 1，所以不存在包含該點的 \(C^1\) 解。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>先畫出資料面，再算投影的像與行列式。這一步會直接告訴你反解公式可以在哪裡使用。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q6" data-question="6" data-keywords="Jacobian Euler formula continuity equation">
+<p class="reference">Evans 第 155 頁 · 第 6 題</p>
+<h2>6. 面積變大時，密度去了哪裡？</h2>
+<p>令 \(b\) 為 \(\mathbb R^n\) 上光滑向量場，令 \(X(s,x,t)\) 解 \(X_s=b(X)\)、\(X(t,x,t)=x\)，在所用時間段上假設流存在。</p>
+<section class="ex-part" id="q6-a" data-part="a">
+<p>\((a)\) 定義 \(J(s,x,t)=\det D_xX(s,x,t)\)，證明 \(J_s=(\operatorname{div} b)(X)J\)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 6(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q6-b" data-part="b">
+<p>\((b)\) 證明 \(u(x,t)=g(X(0,x,t))J(0,x,t)\) 解 \(u_t+\operatorname{div}(ub)=0\) 與 \(u(x,0)=g(x)\)。原書建議檢查沿流的 \(uJ\)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 6(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:characteristic-odes@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 6 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 同一團質量，變成不同面積</summary>
+<figure class="experiment" id="q6-lab" data-lab="6">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>x 方向伸長率 <output data-a></output></span><input type="range" min="-1" max="1" step="0.05" value="0.5" data-knob="a"></label><label><span>y 方向伸長率 <output data-b></output></span><input type="range" min="-1" max="1" step="0.05" value="-0.2" data-knob="b"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="t"></label></div>
+<figcaption><span data-formula></span>取二維線性向量場。圖中的藍色單位小格沿正向流伸縮。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>跟著一塊會伸縮的小面積走時，哪個乘積才應該不變？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>對初始位置做變分，並使用 Jacobi 的行列式微分公式。 <a href="@lesson:characteristic-odes@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>後向流把現在的小區塊拉回原地。公式裡的 J 是這次拉回的體積倍率。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先證流與逆流互逆，求 J 的 ODE，再在正向軌道上微分質量乘積。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>平滑 ODE 的解對初值可微。令 \(A=D_xX(s,x,t)\)，則 \(A_s=Db(X)A,\ A(t)=I\)。在共同存在域，ODE 唯一性給 \(X(t,X(s,x,t),s)=x\)，兩流互逆，所以 \(A\) 可逆。Jacobi 公式給 \(J_s=J\operatorname{tr}(A^{-1}Db(X)A)=J\,\operatorname{div} b(X)\)，且 \(J(t)=1\)。積分得 \(J=\exp\!\int_t^s\operatorname{div} b(X(\tau,x,t))\,d\tau>0\)。光滑本身不保證全域流，例如 \(b(x)=x^2\) 可有限時間爆破。結論在流存在且包含所用時間的開域成立。全域 Lipschitz 或至多線性增長可保證全域存在。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>記 \(Y(s)=X(s,y,0)\)、\(K(s)=\det D_yY(s)>0\)。後向流給 \(X(0,Y(s),s)=y\) 且 \(J(0,Y(s),s)=1/K(s)\)，所以 \(u(Y(s),s)K(s)=g(y)\)。微分並用 (a)，得到 \(K(s)(u_t+b\cdot Du+u\,\operatorname{div}b)=0\)，除以正值 \(K(s)\) 即得 PDE。此公式在從時間 \(t\) 能回到 0 的區域成立。在 \(t=0\)，\(X(0,x,0)=x,\ J(0,x,0)=1\)，故初值正確。相同乘積定律也給出流域中的唯一性。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>同一個 Jacobian，正向與後向互為倒數。用哪一個取決於你正在追蹤體積還是把密度拉回初值。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q7" data-question="7" data-keywords="Noncharacteristic normal">
+<p class="reference">Evans 第 156 頁 · 第 7 題</p>
+<h2>7. 彎曲的邊界也看同一個角度</h2>
+<p>證明 §3.2.3 式 (36)。若 \(\Gamma\) 在 \(x_0\) 附近並不平坦，非特徵條件為 \(D_pF(p_0,z_0,x_0)\cdot\nu(x_0)\ne0\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:characteristic-boundary@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 7 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果新座標的最後一維是離開邊界的方向，它的梯度沿哪裡？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>選取平坦化座標 y=Φ(x)，對新 PDE 的梯度變數使用鏈鎖律。 <a href="@lesson:characteristic-boundary@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>平坦座標的非特徵性取的是最後一個分量。該分量恰好是原特徵速度對邊界定義函數的方向導數。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>寫出變換後的 F，求對最後一個共變量的導數，再辨認法向。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>取局部微分同胚 \(y=\Phi(x)\)，使 \(\Gamma=\{\Phi_n=0\}\)。可用邊界圖形取 \(\Phi_n(x)=x_n-\gamma(x')\)，故 \(D\Phi_n(x_0)\ne0\)。令 \(v(y)=u(\Phi^{-1}(y))\)，則 \(D_xu=D\Phi(x)^\top D_yv\)。設 \(q=D_yv\)，新方程為 \(\widetilde F(q,z,y)=F(D\Phi(\Phi^{-1}y)^\top q,z,\Phi^{-1}y)\)。在對應的邊界資料點，\(\widetilde F_{q_n}=D_pF(p_0,z_0,x_0)\cdot D\Phi_n(x_0)\)。所有切向量 \(\tau\in T_{x_0}\Gamma\) 都是邊界曲線的速度，故 \(\tau\cdot D\Phi_n(x_0)=0\)。因此該梯度是 \(\nu(x_0)\) 的非零倍數，兩個非零條件等價，法向取內向或外向皆可。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>座標展平只改變測量方式。幾何上實際檢查的是特徵向量能不能穿過切空間。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q8" data-question="8" data-keywords="Implicit function vector flux">
+<p class="reference">Evans 第 156 頁 · 第 8 題</p>
+<h2>8. 隱式公式在哪裡真的定義出解？</h2>
+<p>確認 §3.2.5 的 \(u=g(x-tF'(u))\) 提供 \(u_t+\operatorname{div} F(u)=0\) 的隱式解，其中 \(F\) 是向量通量。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:characteristic-local@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 8 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>u 出現在等號兩側時，對它微分產生的項會集中到哪裡？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>先用隱函數定理，再對時間與每一個空間座標微分。 <a href="@lesson:characteristic-local@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>各個導數都會乘上同一個純量因子，這和特徵座標能否反解直接相連。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>令 y=x−tF′(u)，求 u 的隱函數偏導，再核對散度和初值。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>令 \(K(u,x,t)=u-g(x-tF'(u))\)、\(y=x-tF'(u)\)，並設 \(A=1+tDg(y)\cdot F''(u)\)。在一個 \(K=0\)、\(A\ne0\) 的點，光滑隱函數定理給局部唯一的光滑分支。鏈鎖律得到</p>
+\[A u_t=-Dg(y)\cdot F'(u),\qquad A u_{x_j}=g_{x_j}(y).\]
+<p>因此 \(A(u_t+F'(u)\cdot Du)=0\)，再用 \(F'(u)\cdot Du=\operatorname{div} F(u)\) 完成驗證。在 \(t=0\) 時 \(A=1\) 且 \(u=g(x)\)，所以每個初始點附近都可得到這樣的分支。若 \(A=0\)，必有 \(Dg(y)\ne0\)，空間微分式就和有限梯度矛盾，因而這個根無法由同一關係延成 \(C^1\) 分支。隱式式子的其他根也不由此自動取得熵可容許性。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>在解出公式以前，先檢查反解的分母。它可以提早指出古典特徵描述何處會崩解。</p>
+</div></details></div>
+</article>
+<footer class="prose foot"><p><a href="@lesson:problems-geometry@">上一篇習題 · 幾何與包絡</a></p>
+<p><a href="@lesson:problems-variational@">下一篇習題 · 變分與凸對偶</a></p>
+<p>題意依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §3.5 重述。</p></footer>
+</main></body></html>

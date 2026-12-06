@@ -1,0 +1,77 @@
+# MathForge Evans 交接
+
+## 版本定位
+
+V25 完成 Evans 第二版 Chapter 2–3 第一階段。GitHub 的 `chapter-three-problems-v25` 分支對應本版，從 V24 `fa78c0d38e3ba19f179228d804015937dbfdb671` 接續。檢出本文件所在的提交後，用 `git rev-parse HEAD` 取得完整版本。發布預覽採用 `https://raw.githack.com/Euricotalavan/mathforge-evans-preview/<full-sha>/preview/index.html`。教材按 Evans 第二版節次編排，正文以繁體中文推導，習題依原意重述並提供逐步提示、嚴謹詳解及可操作的圖。原書是查核來源，GitHub 專案保存自編教材和程式。
+
+## 正文與習題覆蓋
+
+- Chapter 2 的 §2.1–2.4 正文（第 17–81 頁）、§2.5 的 24 題（第 81–86 頁）、§2.6 參考文獻（第 86–87 頁）。
+- Chapter 3 的 §3.1–3.4 正文（第 89–154 頁）、§3.5 的 20 題及 14 個明列小題（第 154–158 頁）、§3.6 參考文獻（第 158 頁）。
+- `n-wave.html#audit-heading` 是正文對照，`#exercise-audit` 逐題列出第 2、3 章習題，`#references` 保留兩章原書引用鍵和學術來源。正文對照區分完整證明與原書的外部定理轉介。
+
+## 教材清單
+
+| 範圍 | 教材 slug，按閱讀順序 |
+| --- | --- |
+| §2.1 | `river` |
+| §2.2 | `laplace`, `mean-value`, `rigidity`, `green-function`, `energy-methods` |
+| §2.3 | `heat`, `heat-ball`, `heat-maximum`, `heat-cauchy`, `heat-regularity`, `heat-energy` |
+| §2.4 及第二章回顧 | `wave`, `wave-spheres`, `wave-descent`, `wave-dimensions`, `wave-duhamel`, `wave-energy`, `chapter-two` |
+| §2.5 | `problems-transport`, `problems-laplace`, `problems-heat`, `problems-wave` |
+| §3.1 | `complete-integrals`, `envelopes` |
+| §3.2 | `characteristic-collision`, `characteristic-odes`, `characteristic-boundary`, `characteristic-local` |
+| §3.3 | `path-action`, `hamilton-ode`, `legendre-transform`, `hopf-lax`, `hopf-lax-dynamic`, `hopf-lax-solution`, `semiconcavity`, `hj-weak-solutions`, `hj-uniqueness` |
+| §3.4 | `conservation-integral`, `rankine-hugoniot`, `shock-entropy`, `lax-oleinik`, `lax-oleinik-integral`, `entropy-estimate`, `entropy-duality`, `entropy-uniqueness`, `riemann-problem`, `decay-sup`, `n-wave` |
+| §3.5 第 1–3 題 | `problems-geometry` |
+| §3.5 第 4–8 題 | `problems-characteristics` |
+| §3.5 第 9–16 題 | `problems-variational` |
+| §3.5 第 17–20 題 | `problems-conservation` |
+| §2.6、§3.6 | `n-wave#references` |
+
+## 網站與共用程式
+
+- 編輯 `src/lessons/<slug>/index.html` 和各篇 JS/CSS。React 首頁的入口在 `src/main.tsx`，React 發行目錄下的教材仍由共用 HTML 產生器建置。
+- `scripts/build-lessons.mjs` 是教材註冊表及產生器。將源碼內的 `@lesson:<slug>@#<id>` 改寫成同一建置內的相對路徑。它在建置時逐一驗證 TeX，產生 CSP 雜湊，並在兩種建置加入 KaTeX。
+- `scripts/catalog.mjs` 以「章、節、依順序排列的 slug 與關鍵字」維護唯一編目。從標題、實驗、`data-question` 與 `data-part` 取得本篇錨點。目錄資料為 `[{chapter,title,groups:[{section,title,entries:[{slug,title,intro,keywords,targets}]}]}]`。錨點 `targets` 帶 `id`、`title` 和選用欄位 `level`、`question`、`part`、`keywords`、`featured`。`src/lessons/catalog.js` 提供層級搜尋、章限定的同號題搜尋、閱讀位置及換頁。
+- `src/lessons/figures.js` 提供 SVG 圖表與座標變換。`src/lessons/math.js` 提供 KaTeX 渲染及互動中的公式輸出。`theme.js` 和共用 CSS 管理淺色、深色、跟隨系統。
+- `src/lessons/problems/study.js` 統一逐步提示、續讀和狀態。兩章分別使用 `mathforge:evans:chapter-two:study`、`mathforge:evans:chapter-three:study`。兩者都存 `status`、`steps`、`last`，V14 保留數字鍵和五個展開層級。第三章以 `q5`、`q5-c` 等頁面錨點為鍵。每個小題可獨立保存，所有明列小題完成才計入該整題。進入第三章題號錨點時，已解鎖的區塊以收合狀態出現。
+- `src/lessons/problems-three/model.js` 是解析互動模型。第 20 題的 `waveState` 根據震波互動分段。`waveCandidates` 獨立枚舉四個成本，共同提供測試與瀏覽器讀值。
+- `preview/` 及 `vendor/katex/` 隨同 Git 提交，`dist/` 是可重建的 React 發行目錄。
+
+## 建置與驗收
+
+Node.js 22 以上，依 `package-lock.json` 安裝依賴。可執行：
+
+```sh
+npm ci
+node scripts/test.mjs
+node scripts/build.mjs
+node scripts/build-lessons.mjs --preview
+node scripts/check-catalog.mjs
+```
+
+模型測試由 `scripts/test.mjs` 找到各篇的 `model.test.js` / `model.test.ts`。目錄驗收會比對兩種輸出、所有站內連結、14 個第三章小題錨點及預設隱藏的解答。瀏覽器驗收需另外提供 Playwright 與 Chromium。可設定 `MATHFORGE_PLAYWRIGHT` 為 Playwright 的 `index.mjs` 全路徑，或在本機安裝 Playwright，再執行 `node scripts/browser-check-v25.mjs`。若要使用系統 Chromium，可設定 `MATHFORGE_CHROME` 為執行檔路徑。
+
+另見 [V25 驗收報告](V25-VERIFICATION.md) 的執行結果與已知問題。
+
+## 數學審查重點
+
+| 題號 | 核查結果 |
+| --- | --- |
+| 1–4 | 滿秩條件、包絡接點、退化參數、球面的局部圖形及傳輸式 (5) |
+| 5–8 | 5(c) 的退化線和不相容資料點、流映射的存在域、正反向體積倍率、彎曲邊界與隱函數非退化條件 |
+| 9–12 | 自由端點符號、兩種共軛、有限凸函數的雙重共軛及顯式對偶達界點 |
+| 13–16 | 閉球與開球差異、空集與擴展實數初值、定理 (37) 的係數及不共用極小點的 contraction |
+| 17–19 | 非有界震波的局部熵條件及初始跡、卷積正性、保留初始項的 cutoff 證明 |
+| 20 | 所有時間的分段剖面、三次相遇、RH 與熵條件、四支成本與三重同價 |
+
+## 教學品質與已知限制
+
+題目分六次展開，完整詳解以外另有由猜想到證明的提示。11 個實驗先從可觀察量切入。圖表由解析公式或具明確適用範圍的最佳化計算繪成，正式證明在詳解中。教學評估屬編寫與工程驗收，尚未取得學生試讀或學習成效資料。
+
+較長的公式及覆蓋表在窄螢幕可於區塊內水平捲動。第 20 題的動畫與互動讀值受浮點精度和繪圖時間範圍限制，分段公式適用所有正時間。兩章進度存於同一瀏覽器的本機資料；不同 origin 或瀏覽器各有獨立狀態。參考文獻索引保留原書指向，查閱文獻原文仍須回到所列書目。
+
+## 下一階段
+
+本階段以 Chapter 2–3 為範圍。等待創作者選定品質升級重點。可從 V25 的逐題續讀與完成狀態開始做試讀，記錄哪些提示太早揭露答案、哪些圖能讓讀者獨立推回證明。

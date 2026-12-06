@@ -10,7 +10,14 @@ const entries=data.flatMap(chapter=>chapter.groups.flatMap(group=>group.entries)
 const names=await readdir(new URL('../preview/',import.meta.url));
 const expected=names.filter(name=>name.endsWith('.html')&&name!=='index.html').map(name=>name.slice(0,-5)).sort();
 assert.deepEqual(entries.map(item=>item.slug).sort(),expected,'All standalone lessons registered');
-assert.ok(data.some(chapter=>chapter.groups.some(group=>group.section==='3.5'&&group.entries.length===0)));
+const exercises=section=>data.flatMap(chapter=>chapter.groups).find(group=>group.section===section).entries;
+const targets=entries=>entries.flatMap(entry=>entry.targets);
+assert.equal(exercises('3.5').length,4);
+const numbered=targets(exercises('3.5')).filter(target=>target.question&&!target.part);
+assert.deepEqual(numbered.map(target=>Number(target.question)),Array.from({length:20},(_,i)=>i+1));
+assert.deepEqual(targets(exercises('3.5')).filter(target=>target.part).map(target=>target.id),
+  ['q3-a','q3-b','q4-a','q4-b','q5-a','q5-b','q5-c','q6-a','q6-b','q9-a','q9-b','q9-c','q10-a','q10-b']);
+assert.equal(targets(exercises('2.5')).filter(target=>target.question).length,24);
 const integrity='sha256-'+createHash('sha256').update(preview).digest('base64');
 let anchors=0,questions=0,links=0;
 const routes=new Map();
@@ -28,6 +35,15 @@ for(const entry of entries){
     const hrefs=[...page.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m=>m[1]);
     routes.set(route,{ids,hrefs});
     for(const target of entry.targets)assert.ok(ids.has(target.id),entry.slug+' missing #'+target.id);
+    if(exercises('3.5').includes(entry)){
+      const articles=[...page.matchAll(/<article\b[^>]*data-question="(\d+)"[^>]*>([\s\S]*?)<\/article>/g)];
+      for(const [,question,article] of articles){
+        const stages=[...article.matchAll(/<details\b[^>]*data-stage="(\d+)"[^>]*\bhidden\b/g)].map(match=>Number(match[1]));
+        assert.deepEqual(stages,[1,2,3,4,5,6],entry.slug+' default stages for '+question);
+        assert.equal((article.match(/class="ex-part-answer"/g)??[]).length,
+          (article.match(/\bdata-part="/g)??[]).length,entry.slug+' independent subpart solutions '+question);
+      }
+    }
   }
   anchors+=entry.targets.length;
   questions+=entry.targets.filter(target=>target.question).length;
@@ -45,6 +61,8 @@ for(const [route,{hrefs}] of routes)for(const href of hrefs){
   links++;
 }
 assert.ok(entries.find(entry=>entry.slug==='n-wave').targets.some(target=>target.id==='audit-heading'&&target.featured));
+for(const id of ['exercise-audit','references'])
+  assert.ok(entries.find(entry=>entry.slug==='n-wave').targets.some(target=>target.id===id&&target.featured));
 const [start,home]=await Promise.all([file('preview','index.html'),file('dist','index.html')]);
 assert.ok(start.includes('data-catalog-landing'));
 assert.ok(home.includes('integrity="'+integrity+'"'));

@@ -23,9 +23,14 @@ const sections = [
       'entropy-uniqueness:3.4.3 Theorem 3 Total variation',
       "riemann-problem:3.4.4 Riemann Theorem 4 shock rarefaction",
       "decay-sup:3.4.5 Long time behavior Theorem 5 L infinity",
-      "n-wave:3.4.5 Long time behavior Theorem 6 N-wave 正文覆蓋審計",
+      "n-wave:3.4.5 Long time behavior Theorem 6 N-wave 正文覆蓋審計 習題覆蓋審計 2.6 3.6 References",
     ]],
-    ['3.5','Problems',[]],
+    ['3.5','Problems',[
+      'problems-geometry:Chapter 3 Problems Complete integrals Envelopes implicit PDE',
+      'problems-characteristics:Chapter 3 Problems characteristics flow Jacobian',
+      'problems-variational:Chapter 3 Problems Legendre transform Hopf–Lax semiconcavity',
+      'problems-conservation:Chapter 3 Problems entropy Burgers N-wave',
+    ]],
   ]],
 ];
 
@@ -41,8 +46,12 @@ function indexPage(slug, source) {
   const targets=[];
   const html=source.replace(/<main\b[\s\S]*?<\/main>/, main=>{
     if(isExercise){
-      for(const m of main.matchAll(/<article\b([^>]*\bdata-question="(\d+)"[^>]*)>[\s\S]*?<h2\b[^>]*>([\s\S]*?)<\/h2>/g))
-        targets.push({id:attribute(m[1],'id'),title:plain(m[3]),question:m[2]});
+      for(const m of main.matchAll(/<article\b([^>]*\bdata-question="(\d+)"[^>]*)>([\s\S]*?)<\/article>/g)){
+        const question=m[2],title=plain(m[3].match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1]);
+        targets.push({id:attribute(m[1],'id'),title,question,keywords:attribute(m[1],'data-keywords')});
+        for(const [,attrs,part] of m[3].matchAll(/<section\b([^>]*\bdata-part="([a-c])"[^>]*)>/g))
+          targets.push({id:attribute(attrs,'id'),title:'第 '+question+'('+part+') 題',question,part,level:3});
+      }
       return main;
     }
     let latest='';

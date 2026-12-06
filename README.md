@@ -64,3 +64,5 @@ V23 從 Evans 第二版 §3.4.3 開頭讀到第 147 頁 §3.4.4 之前。entropy
 全書入口為 preview/index.html。React 首頁及兩種建置中的各篇教材使用同一份目錄。更新章節歸屬、教材順序與搜尋關鍵字時編輯 scripts/catalog.mjs。目錄從教材原始標題、互動和題號建立，使用 node scripts/check-catalog.mjs 驗證兩種建置的目錄與錨點。
 
 V24 核對 Evans 第二版 pp. 147–154 的 §3.4.4–§3.4.5。riemann-problem 收錄 (53)–(56) 及定理 4，decay-sup 收錄 (57)–(62) 及定理 5，n-wave 收錄 (63)–(78)、定理 6 五步、例 3 續及 Chapter 2–3 正文審計。全書目錄可直接進入審計。§3.5 Problems 自第 154 頁由 V25 接續。
+
+V25 完成 Evans 第二版 §3.5 的 20 題與 14 個小題、兩章的逐題覆蓋審計和 §2.6、§3.6 延伸閱讀索引。由全書入口直接進入四篇習題。版本、建置、學習狀態及數學審查詳見 [HANDOFF.md](HANDOFF.md)。

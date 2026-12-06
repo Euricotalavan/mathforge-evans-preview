@@ -2,90 +2,16 @@ import {renderDocumentMath,renderSegments,texNumber} from '../math.js';
 import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,arrow,graph} from '../figures.js';
 import {rightAngleProbe,stepHeat,wallTemperature,diamond,telegraphTrails,energyPacket,energySplit} from './model.js';
 
+import {installStudy} from './study.js';
+
 renderDocumentMath();
 
-const storageKey='mathforge:evans:chapter-two:study';
-let study={status:{},steps:{},last:null};
-function syncStudy(){
-  try {
-    const saved=JSON.parse(localStorage.getItem(storageKey));
-    if(saved)study={status:saved.status??{},steps:saved.steps??{},last:saved.last??null};
-  } catch {}
-}
-function saveStudy(){
-  try {localStorage.setItem(storageKey,JSON.stringify(study));} catch {}
-}
-syncStudy();
-const advance=['看方向提示','看關鍵觀察','看證明骨架','看完整解答','看解題後回顧'];
-const questions=[...document.querySelectorAll('[data-question]')];
-const resume=document.querySelector('[data-resume]');
-const savedLast=study.last;
-if(savedLast&&/^problems-(transport|laplace|heat|wave)$/.test(savedLast.topic)&&/^q([1-9]|1[0-9]|2[0-4])$/.test(savedLast.id)){
-  const here=new URL(location.href);
-  const prev=here.pathname.endsWith('.html')&&!here.pathname.endsWith('/index.html')
-    ? './'+savedLast.topic+'.html' : '../'+savedLast.topic+'/index.html';
-  resume.href=prev+'#'+savedLast.id;
-  resume.textContent='回到上次閱讀 · 第 '+savedLast.id.slice(1)+' 題';
-  resume.hidden=false;
-}
-function updateSteps(article,amount,openLatest=false){
-  const stages=[...article.querySelectorAll('[data-stage]')];
-  for(const [i,stage] of stages.entries()){
-    stage.hidden=i>=amount;
-    if(stage.hidden)stage.open=false;
-  }
-  if(openLatest&&amount>0)stages[amount-1].open=true;
-  const next=article.querySelector('[data-next]');
-  next.hidden=amount===stages.length;
-  if(!next.hidden)next.textContent=advance[amount];
-  return stages[amount-1];
-}
-for(const q of questions){
-  const n=q.dataset.question, status=q.querySelector('[data-status]');
-  status.value=study.status[n]??'';
-  updateSteps(q,Number(study.steps[n])||0,true);
-  status.addEventListener('change',()=>{
-    syncStudy();
-    study.status[n]=status.value;saveStudy();
-  });
-  q.querySelector('[data-next]').addEventListener('click',()=>{
-    syncStudy();
-    const reached=Math.min(5,(Number(study.steps[n])||0)+1);
-    study.steps[n]=reached;
-    const stage=updateSteps(q,reached,true);
-    if(stage)stage.querySelector('summary').focus({preventScroll:true});
-    saveStudy();
-  });
-}
-document.querySelector('[data-hide]').addEventListener('click',()=>{
-  syncStudy();
-  for(const n of Object.keys(study.steps))study.steps[n]=Math.min(3,study.steps[n]);
-  for(const q of questions)updateSteps(q,Number(study.steps[q.dataset.question])||0);
-  const spoiler=document.querySelector('[data-lab="diamond"] [data-knob="show"]');
-  if(spoiler&&spoiler.value!=='hide'){
-    spoiler.value='hide';
-    spoiler.dispatchEvent(new Event('input'));
-  }
-  saveStudy();
-  document.querySelector('[data-announcement]').textContent='完整解答與回顧已收起。';
+installStudy({
+  storageKey:'mathforge:evans:chapter-two:study',
+  topics:['problems-transport','problems-laplace','problems-heat','problems-wave'],
+  advance:['看方向提示','看關鍵觀察','看證明骨架','看完整解答','看解題後回顧'],
+  legacy:true,
 });
-const topic=(location.pathname.match(/problems-(transport|laplace|heat|wave)/)??[])[0];
-let pageTimer;
-function rememberQuestion(){
-  const y=Math.min(270,innerHeight*.38);
-  const current=questions.findLast(q=>q.getBoundingClientRect().top<=y);
-  if(!current||!topic)return;
-  syncStudy();
-  if(study.last?.id!==current.id){
-    study.last={topic,id:current.id};
-    saveStudy();
-  }
-}
-addEventListener('scroll',()=>{
-  clearTimeout(pageTimer);
-  pageTimer=setTimeout(rememberQuestion,170);
-},{passive:true});
-addEventListener('pagehide',rememberQuestion);
 
 const tk=(...numbers)=>numbers.map(v=>[v,show(v)]);
 const m=(formula,value,digits=4)=>[formula+'='+texNumber(value,digits)];

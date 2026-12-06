@@ -14,8 +14,16 @@ const waveEnergyStyles = 'src/lessons/wave-energy/shared.css';
 const waveEnergyModel = 'src/lessons/wave-energy/model.js';
 const waveEnergyUI = 'src/lessons/wave-energy/ui.js';
 const problemTopics = ['problems-transport', 'problems-laplace', 'problems-heat', 'problems-wave'];
+const problemThreeTopics = ['problems-geometry','problems-characteristics','problems-variational','problems-conservation'];
+const studyModule = 'src/lessons/problems/study.js';
 const problems = Object.fromEntries(problemTopics.map(topic => [topic, {
+  './study.js': studyModule,
   './model.js': 'src/lessons/problems/model.js',
+  '../figures.js': 'src/lessons/figures.js',
+}]));
+const problemThree = Object.fromEntries(problemThreeTopics.map(topic => [topic, {
+  './study.js': studyModule,
+  './model.js': 'src/lessons/problems-three/model.js',
   '../figures.js': 'src/lessons/figures.js',
 }]));
 const nonlinearModel = 'src/lessons/complete-integrals/model.js';
@@ -83,6 +91,7 @@ const chapters = {
   'wave-energy': {'./model.js': waveEnergyModel, './ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
   'chapter-two': {'../wave-energy/model.js': waveEnergyModel, '../wave/model.js': 'src/lessons/wave/model.js', '../figures.js': 'src/lessons/figures.js'},
   ...problems,
+  ...problemThree,
   'complete-integrals': {'./model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
   envelopes: {'../complete-integrals/model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
   'characteristic-collision': {'./model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
@@ -93,7 +102,7 @@ const chapters = {
 const sharedStyles = {
   'riemann-problem': hamiltonStyles,
   'decay-sup': hamiltonStyles,
-  'n-wave': hamiltonStyles,
+  'n-wave': [hamiltonStyles,'src/lessons/problems/problems.css'],
   'entropy-estimate': hamiltonStyles,
   'entropy-duality': hamiltonStyles,
   'entropy-uniqueness': hamiltonStyles,
@@ -160,9 +169,9 @@ function tagMath(page, katex, chapter) {
 async function buildChapter(chapter, context) {
   const dir = `src/lessons/${chapter}/`;
   const {katex, css, license, engine, theme, preview} = context;
-  const interactiveProblems = Object.hasOwn(problems, chapter);
-  const entryPath = interactiveProblems ? 'src/lessons/problems/problems.js' : dir + chapter + '.js';
-  const stylePath = interactiveProblems ? 'src/lessons/problems/problems.css' : sharedStyles[chapter] ?? dir + chapter + '.css';
+  const studyEntry = Object.hasOwn(problems,chapter) ? 'problems' : Object.hasOwn(problemThree,chapter) ? 'problems-three' : null;
+  const entryPath = studyEntry ? 'src/lessons/'+studyEntry+'/problems.js' : dir + chapter + '.js';
+  const stylePath = studyEntry ? 'src/lessons/problems/problems.css' : sharedStyles[chapter] ?? dir + chapter + '.css';
   const [entry, extraCss] = await Promise.all([
     read(entryPath),
     chapter === 'river' ? '' : Promise.all([stylePath].flat().map(read)).then(styles => styles.join('\n')),

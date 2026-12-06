@@ -67,8 +67,15 @@
         let hits=0;
         for(const group of chapter.groups){
           const info=group.entries.map(item=>{
-            const targets=query?item.targets.filter(t=>norm(t.title).includes(query)||
-              (t.question && ['第'+t.question+'題','第 '+t.question+' 題','q'+t.question,t.question].includes(query))):[];
+            const qualified=query.match(/^(?:chapter\s*([23])\s*problem\s*|第\s*([二三23])\s*章\s*第\s*)(\d+)(?:\s*\(?([a-c])\)?)?\s*題?$/);
+            const chapterNumber=qualified?.[1]??({二:'2',三:'3'})[qualified?.[2]]??qualified?.[2];
+            const targets=query?item.targets.filter(t=>{
+              if(qualified)return chapter.chapter===chapterNumber&&t.question===qualified[3]&&(!qualified[4]||t.part===qualified[4]);
+              const n=t.question??'';
+              const part=t.part?'('+t.part+')':'';
+              return norm(t.title+' '+(t.keywords??'')).includes(query)||
+                (n&&['第'+n+part+'題','第 '+n+part+' 題','q'+n+part,n+part].includes(query));
+            }):[];
             const include=norm([item.title,item.intro,item.keywords,group.section,group.title].join(' ')).includes(query)||
               (item.slug.startsWith('problems-')&&'習題題目'.includes(query));
             return {item,targets,include};
@@ -85,7 +92,8 @@
             li.append(link);
             if(item.intro)li.append(make('small',item.intro));
             for(const target of query?targets:item.targets.filter(target=>target.featured))
-              li.append(anchor(href(item.slug)+'#'+target.id,target.title));
+              li.append(anchor(href(item.slug)+'#'+target.id,target.question?
+                '第'+({'2':'二','3':'三'})[chapter.chapter]+'章 · '+target.title:target.title));
             list.append(li);
           }
           if(info.length)subsection.append(list);

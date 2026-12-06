@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三章習題 · 震波與守恆｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.5 · 第三章習題 17–20</p><h1>震波、守恆與時間</h1>
+<p>除非另有說明，給定函數依原書視為光滑。展開提示前，可以先在紙上留下一個猜想。各個提示都是為了練習發現證明而設計的。</p></header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-geometry@">幾何與包絡</a><a href="@lesson:problems-characteristics@">特徵線</a><a href="@lesson:problems-variational@">變分與凸對偶</a><span aria-current="page">震波與守恆</span></div>
+<div class="ex-jump"><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a></div>
+<div class="ex-row"><a href="@lesson:n-wave@#exercise-audit">習題覆蓋表</a><a href="@lesson:n-wave@#references">延伸閱讀</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button></div>
+<div class="ex-row"><span data-progress aria-live="polite"></span><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q17" data-question="17" data-keywords="Unbounded entropy shock Burgers">
+<p class="reference">Evans 第 157 頁 · 第 17 題</p>
+<h2>17. 沒有全域上界的震波</h2>
+<p>驗證下式是 \(u_t+(u^2/2)_x=0\) 的一個非有界熵解：</p>
+\[u(x,t)=\begin{cases}-\frac23(t+\sqrt{3x+t^2}),&4x+t^2>0,\\0,&4x+t^2<0.\end{cases}\]
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:shock-entropy@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 17 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 比較非有界震波的時空曲線與剖面</summary>
+<figure class="experiment" id="q17-lab" data-lab="17">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.1" max="5" step="0.02" value="1.1" data-knob="t"></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>
+<figcaption><span data-formula></span>圖窗有限。解析解在右側遠處仍持續下降。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>先只看分界線。從左右靠近時，實際看見的是哪兩個數？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>用右區的隱式特徵式驗 PDE，並以 Rankine–Hugoniot 和局部熵不等式驗界面。 <a href="@lesson:shock-entropy@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>在活動區，根號的內容遠離零。震波的左右跡可直接代回速度公式。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>驗左右光滑區、跳躍、熵產生、局部可積性與初始跡。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>令 \(s(t)=-t^2/4\)。右區 \(x>s(t)\) 有 \(3x+t^2>t^2/4>0\)，原式選定 \(3u/2+t<0\)，並滿足 \(x=tu+3u^2/4\)。微分得 \((t+3u/2)u_x=1,\ (t+3u/2)u_t=-u\)，所以 \(u_t+uu_x=0\)。左區常數 0 滿足 PDE。對 \(t>0\)，左右跡 \(u_-=0,\ u_+=-t\)，其割線速度 \((u_-+u_+)/2=-t/2=s'(t)\)。分區積分分部，界面係數 \([u^2/2]-s'[u]\) 為零，故滿足分布守恆律。</p>
+<p>任取光滑凸熵 \(\eta\)，取 \(q'(v)=v\eta'(v)\)。熵產生的係數為 \([q]-s'[\eta]=-\int_{u_+}^{u_-}(v-s')\eta'(v)\,dv\)。因 \(s'\) 是區間中點，減去常數 \(\eta'(s')\) 不影響積分，餘下被積函數為非負，所以係數非正。亦可由光滑近似得到 \(|u-k|\) 的 Kružkov 不等式。對固定 \(t>0\)，右區 \(u_x=-1/\sqrt{3x+t^2}<0\)，且跳躍向下，故全空間有單側差分上界 0。</p>
+<p>在任意有界時空矩形中 \(u\) 局部有界，\(u\) 及通量均局部可積。當 \(t\downarrow0\) 時幾乎處處趨向 \(g(x)=-2\sqrt{x/3}\)（\(x>0\)）、\(0\)（\(x<0\)），由局部一致有界得 \(L^1_{\rm loc}\) 初始跡，也可在測試恆等式保留初值項。因 \(x\to+\infty\) 時 \(u\to-\infty\)，這是局部意義的熵解，超出 §3.4.3 全域有界唯一性定理。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>通過局部分布檢查只需要局部控制。若要引用全域唯一性，要重新核對解空間。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q18" data-question="18" data-keywords="Mollification one-sided estimate">
+<p class="reference">Evans 第 157 頁 · 第 18 題</p>
+<h2>18. 平均之後，斜率上界為什麼還在？</h2>
+<p>假設對所有 \(z>0\) 有 \(u(x+z)-u(x)\le Ez\)。令 \(u^\epsilon=\eta_\epsilon*u\)，證明 \(u^\epsilon_x\le E\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:entropy-duality@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 18 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>把 u 平移後取平均，和先平均再平移，會得到同一個數嗎？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>把差分移進卷積，留意核的符號和歸一化。 <a href="@lesson:entropy-duality@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>非負加權平均不會把同一個上界弄大。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>對固定 z 積分差分，除以 z，再讓 z 降到零。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>取 \(u\in L^1_{\rm loc}\)，標準 \(\eta_\epsilon\in C_c^\infty\) 非負且積分為 1。局部可積性讓每個卷積存在，緊支撐核也可反覆微分（把導數放到核上），故 \(u^\epsilon\) 光滑。對 \(z>0\)，</p>
+\[u^\epsilon(x+z)-u^\epsilon(x)=\int\eta_\epsilon(y)[u(x-y+z)-u(x-y)]\,dy\le Ez\int\eta_\epsilon=Ez.\]
+<p>固定 \(z\) 時若原不等式只在幾乎處處的 \(x\) 成立，積分結論仍然對每個 \(x\) 成立。除以 \(z>0\) 並取右極限，即得 \(u^\epsilon_x(x)\le E\)。核若有負權重，乘積的不等式方向可能反轉。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>把局部不等式變成對平均量的控制時，正性比光滑性更關鍵。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q19" data-question="19" data-keywords="Mass conservation cutoff N-wave">
+<p class="reference">Evans 第 158 頁 · 第 19 題</p>
+<h2>19. 如何用合法的測試函數秤總量？</h2>
+<p>假設 \(F(0)=0\)，\(u\) 是 \(u_t+F(u)_x=0\)（\(t>0\)）、\(u(x,0)=g(x)\) 的連續積分解，且 \(u\) 對每個有限時間帶 \(\mathbb R\times[0,T]\) 皆有緊支撐。證明 \(\int_{\mathbb R}u(x,t)\,dx=\int_{\mathbb R}g(x)\,dx\) 對所有 \(t>0\) 成立。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:conservation-integral@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 19 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果測試函數不能在整條實數線都等於 1，可以在哪裡才開始把它降到 0？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>取由時間支撐決定的空間 cutoff，代入弱式。 <a href="@lesson:conservation-integral@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>cutoff 開始變化的地方沒有波，F(0)=0 正好讓那裡的通量項消失。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>利用任意時間測試函數先得到常數，再匹配初始項並使用連續性。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>固定 \(T>0\)，取 \(R\) 使 \(u=0\) 於 \(|x|\ge R,\,0\le t\le T\)。初值也支撐在 \([-R,R]\)。取 \(\chi\in C_c^\infty(\mathbb R)\) 在 \([-R,R]\) 的鄰域恆為 1，並令 \(\varphi(x,t)=\chi(x)\psi(t)\)，\(\psi\) 光滑、支撐在 \([0,T)\)，可在零時非零。弱式中的 \(\int F(u)\chi'\psi\) 為零，因為在 \(\chi'\) 的支撐上 \(F(u)=F(0)=0\)。令 \(M(t)=\int u(x,t)\,dx\)、\(M_0=\int g\)，得到</p>
+\[\int_0^T M(t)\psi'(t)\,dt+M_0\psi(0)=0.\]
+<p>先取 \(\psi\in C_c^\infty((0,T))\)，分布導數顯示 \(M\) 幾乎處處等於常數 \(m\)。再取 \(\psi(0)\ne0\) 可得 \(m=M_0\)。由 \(u\) 在共享緊支撐上的連續性，\(M(t)\) 連續，所以結論在整段時間處處成立。任意選 \(T>t\) 即涵蓋所有正時間。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>把看似非法的全空間測試，換成只在需要的地方等於 1 的合法測試。支撐或尾端估計常是這一步的核心。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q20" data-question="20" data-keywords="Burgers Problem 20 wave interactions Lax Oleinik">
+<p class="reference">Evans 第 158 頁 · 第 20 題</p>
+<h2>20. 三個界面碰撞後，最後留下哪一道波？</h2>
+<p>明確求出 Burgers 方程 \(u_t+(u^2/2)_x=0\) 在 \(\mathbb R\times(0,\infty)\) 的唯一熵解。初值為</p>
+\[g(x)=\begin{cases}1&x<-1,\\0&-1<x<0,\\2&0<x<1,\\0&x>1.\end{cases}\]
+<p>畫出每個 \(t>0\) 的波形及時空交互作用。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:riemann-problem@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 20 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 追蹤三次交互作用</summary>
+<figure class="experiment" id="q20-lab" data-lab="20">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.02" max="18" step="0.01" value="0.9" data-knob="t"></label><label>鎖定震波<select data-knob="focus"><option value="left">左震波</option><option value="right">右震波</option><option value="joined">合併後震波</option></select></label><button type="button" class="ex-button" data-jump="1">右波入扇</button><button type="button" class="ex-button" data-jump="2">左波入扇</button><button type="button" class="ex-button" data-jump="11.65685424949238">兩道震波合併</button><label>前往任意正時間 <input aria-label="任意正時間" type="number" min="0" step="any" value="1" data-exact-time></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>
+<figcaption><span data-formula></span>選擇一條震波後可讀取兩側狀態、RH 速度和同價候選出發點。播放與滑桿用於觀看三次相遇，也可輸入 \(10^{-8}\) 到 \(10^{9}\) 的時間查看其他截面。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>在三個初始界面各放一個觀察者。誰先看見自己的波碰上別條特徵？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>一條路追蹤 Riemann 波及震波割線，另一條路在四個區間各算 Lax–Oleinik 成本。 <a href="@lesson:riemann-problem@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>震波進入稀疏扇後，一側狀態隨位置改變。速度不能繼續用原先的常數。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先算相遇時間與自由邊界 ODE。獨立地把原始積分分段線性化，比四個候選成本，最後核對各時段。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<h3>答案與時間軸</h3>
+<p>記 \(T=(2+\sqrt2)^2=6+4\sqrt2\)。合併前，左震波 \(x=A(t)\)，右震波 \(x=B(t)\)，其中</p>
+\[A(t)=\begin{cases}-1+t/2&0<t\le2,\\ t-\sqrt{2t}&2\le t\le T,\end{cases}\qquad B(t)=\begin{cases}1+t&0<t\le1,\\2\sqrt t&1\le t\le T.\end{cases}\]
+<p>下表列出從左到右的各開區間與狀態。震波線上的值可取右跡。在平滑接口取共同值。</p>
+<div class="math-block" role="region" tabindex="0" aria-label="第 20 題各時間階段"><table class="ex-wave-table"><thead><tr><th scope="col">時間</th><th scope="col">依序的分界</th><th scope="col">依序的狀態</th></tr></thead><tbody>
+<tr><td>\(0<t<1\)</td><td>\(A,0,2t,B\)</td><td>\(1,0,x/t,2,0\)</td></tr>
+<tr><td>\(1\le t<2\)</td><td>\(A,0,B\)</td><td>\(1,0,x/t,0\)</td></tr>
+<tr><td>\(2\le t<T\)</td><td>\(A,B\)</td><td>\(1,x/t,0\)</td></tr>
+<tr><td>\(T\le t\)</td><td>\(S=1+t/2\)</td><td>\(1,0\)</td></tr>
+</tbody></table></div>
+<p>在 \(t=1,2,T\) 消失的區間長度為零，表格按後一列讀。\(A(2)=0\) 時，零狀態與扇底一致。</p>
+
+<h3>路線 A · 直接追蹤特徵和震波</h3>
+<p>初始的 \(-1\) 是 \(1\to0\) 震波，速度 \(1/2\)。初始的 \(0\) 是 \(0\to2\) 的稀疏扇，兩側射線為 \(x=0,2t\)，內部 \(u=x/t\)。初始的 \(1\) 是 \(2\to0\) 震波，速度 1。右震波先在 \(1+t=2t\)，即 \(t=1\)，遇到扇頂。之後 RH 給 \(B'=B/(2t)\)，用 \(B(1)=2\) 得 \(B=2\sqrt t\)。相遇時速度也同為 1。</p>
+<p>左震波在 \(-1+t/2=0\)，即 \(t=2\)，遇到扇底。之後 \(A'=(1+A/t)/2\)，用積分因子 \(t^{-1/2}\) 及 \(A(2)=0\) 得 \(A=t-\sqrt{2t}\)。相遇時速度仍是 \(1/2\)。左震波右跡 \(A/t=1-\sqrt{2/t}<1\)，右震波左跡 \(B/t=2/\sqrt t>0\)，兩條皆是向下跳，且恰滿足割線公式。扇區內 \(u_t+uu_x=0\)，扇邊連續。所有常數區也滿足 PDE。</p>
+<p>兩震波解 \(A=B\) 給 \(\sqrt T=2+\sqrt2\)。碰撞點 \(A(T)=B(T)=2\sqrt T=1+T/2\)，中間扇區消失。兩側狀態 \(1\to0\) 形成速度 \(1/2\) 的新震波，因此 \(S(t)=A(T)+(t-T)/2=1+t/2\)，同樣向下跳並滿足 RH。各相遇時間的左右空間剖面在局部 \(L^1\) 連續，分區積分分部沒有額外水平跳躍項。最初三個界面附近的改變區間長度是 \(O(t)\)，故取得 \(g\) 的局部 \(L^1\) 初始跡。這是有界積分解。它連續區的空間斜率至多 \(1/t\)，所有不連續均向下，所以全域單側熵估計可取 \(u(x+z,t)-u(x,t)\le z/t\)。由 §3.4.3 定理 3 得唯一性。</p>
+
+<h3>路線 B · 從四個區間枚舉全域最小值</h3>
+<p>取 \(h(y)=\int_0^y g\)，在 \(I_1=(-\infty,-1]\)、\(I_2=[-1,0]\)、\(I_3=[0,1]\)、\(I_4=[1,\infty)\) 分別等於 \(y+1,0,2y,2\)。要最小化 \(h(y)+(x-y)^2/(2t)\)。在每段斜率 \(c_i=1,0,2,0\)，唯一段內候選是 \(y_i=\operatorname{proj}_{I_i}(x-tc_i)\)，最小成本 \(C_i=h(y_i)+(x-y_i)^2/(2t)\)。枚舉全部四個 \(C_i\)。所有達到最小成本的 \(y_i\) 都保留，重合的端點只算同一個位置。相應狀態是 \((x-y_i)/t\)。</p>
+<p>若 \(x<-1\)，\(y_1=x-t<-1\)，成本 \(x+1-t/2<0\)，其餘 \(h\ge0\)。若 \(-1\le x\le0\)，第二段成本為 0，右兩段也非負。第一段未截斷時成本 \(x+1-t/2\)，截在 \(-1\) 時成本非負。因而左邊分界為 \(x=-1+t/2\) 恰在 \(t\le2\) 時落在此區。嚴格勝出的一側依次給 \(1,0\)。</p>
+<p>對 \(x\ge0\)，第二段候選是 0，已包含在第三段。先只比較第三、四段。若 \(0<t\le1\)，第三段在 \(x\le2t\) 選 0，成本 \(x^2/(2t)\)，在 \(2t\le x\le1+2t\) 選 \(x-2t\)，成本 \(2x-2t\)。第四段在 \(x\ge1\) 成本恆為 2，在 \(x<1\) 成本至少 2。在 \(x\le2t\) 時平方成本至多 \(2t\le2\)，接著線性成本在 \(x=1+t\) 穿過 2，之後第四段勝出。第三段若截到 1，也只能給 \(2+(x-1)^2/(2t)\)。因此右系統給扇、狀態 2 及最右的 0。若 \(t>1\)，在 \(0\le x\le2t\) 比較平方成本和 2，於 \(x=2\sqrt t\in[1,2t]\) 打平。\(x<1\) 時平方成本小於 2，故不受第四段截斷影響。對 \(x\ge2t\)，第三段成本至少 \(2t>2\)，最右狀態仍為零。這獨立得到右分界 \(B\)。</p>
+<p>最後納入第一段。當 \(x>t-1\)，它截在 \(-1\)，比原點的平方成本大，所以排除。其餘區域成本 \(C_1=x+1-t/2\)。若 \(t\le2\)，在 \(0\le x\le t-1\) 有 \(x\le2t\)，差 \(C_1-x^2/(2t)\) 從非負的 \(1-t/2\) 起單調增加，故第一段不改變右系統。若 \(t>2\)，該差在 \(0\le x\le t-1\) 嚴格遞增，唯一零點是 \(a=t-\sqrt{2t}\)，且 \(0<a<t-1\)。在右側系統仍為扇的範圍，這就是 \(1\) 與 \(x/t\) 的分界。</p>
+<p>比較 \(a\) 與 \(B=2\sqrt t\)，得到 \(a<B\) 當且僅當 \(t<T\)。當 \(2<t<T\)，在 \(B\) 若左候選仍未截斷，已有 \(C_1>2\)，而 \(C_1\) 隨 \(x\) 上升；若已截斷，更不可能勝過原點候選。故 \(x>B\) 仍由右背景接手。當 \(t\ge T\)，從 \(0\) 到 \(B\) 左候選勝出或打平，\(x\ge B\) 時比較 \(C_1\) 與 2，於 \(x=1+t/2\in[B,t-1]\) 打平。故僅留 \(1\to0\) 震波。在 \(t=T,\ x=B\)，左、原點、右背景三個不同出發點同價，分別帶出 \(1,x/t,0\)。兩路獨立得到同一張分段表，代表值的選擇不改變積分解。左遠端的常數背景使 \(g\notin L^1\)，此處沒有用到 V24 的緊支撐 N-wave 定理。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>交互作用可以在時空圖上看見，也能在最佳化圖上看成三個候選同價。先分別推導，再對照兩種表示最容易找出漏掉的時間階段。</p>
+</div></details></div>
+</article>
+<footer class="prose foot"><p><a href="@lesson:problems-variational@">上一篇習題 · 變分與凸對偶</a></p>
+<p><a href="@lesson:n-wave@#exercise-audit">回到第二、三章最終覆蓋審計</a></p>
+<p>題意依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §3.5 重述。</p></footer>
+</main></body></html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三章習題 · 變分與凸對偶｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">題目導覽</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.5 · 第三章習題 9–16</p><h1>最佳化如何變成微分方程？</h1>
+<p>除非另有說明，給定函數依原書視為光滑。展開提示前，可以先在紙上留下一個猜想。各個提示都是為了練習發現證明而設計的。</p></header>
+<nav class="prose ex-nav" id="contents" aria-label="習題主題與題號">
+<div class="ex-tabs"><a href="@lesson:problems-geometry@">幾何與包絡</a><a href="@lesson:problems-characteristics@">特徵線</a><span aria-current="page">變分與凸對偶</span><a href="@lesson:problems-conservation@">震波與守恆</a></div>
+<div class="ex-jump"><a href="#q9">9</a><a href="#q10">10</a><a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a><a href="#q16">16</a></div>
+<div class="ex-row"><a href="@lesson:n-wave@#exercise-audit">習題覆蓋表</a><a href="@lesson:n-wave@#references">延伸閱讀</a><a data-resume hidden>回到上次閱讀</a><button class="ex-button" data-hide type="button">隱藏全部解答</button></div>
+<div class="ex-row"><span data-progress aria-live="polite"></span><span data-announcement role="status"></span></div>
+</nav>
+<article class="prose exercise" id="q9" data-question="9" data-keywords="Variations Euler–Lagrange free endpoint">
+<p class="reference">Evans 第 156 頁 · 第 9 題</p>
+<h2>9. 起點能移動時，邊界項說了什麼？</h2>
+<p>固定 \(t>0\) 與終點 \(x\in\mathbb R^n\)，在 \(\mathcal A=\{w\in C^2([0,t];\mathbb R^n):w(t)=x\}\) 最小化 \(\int_0^t L(\dot w,w)\,ds\)，起點不固定。</p>
+<section class="ex-part" id="q9-a" data-part="a">
+<p>\((a)\) 證明極小路徑 \(X\) 滿足 \(-\frac d{ds}D_vL(\dot X,X)+D_xL(\dot X,X)=0\)（\(0\le s\le t\)）。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 9(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q9-b" data-part="b">
+<p>\((b)\) 證明 \(D_vL(\dot X(0),X(0))=0\)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 9(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q9-c" data-part="c">
+<p>\((c)\) 若最小化 \(\int_0^t L(\dot w,w)\,ds+g(w(0))\)，證明通常的 Euler–Lagrange 方程並決定 \(s=0\) 的條件。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 9(c) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:path-action@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 9 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 固定起點與自由起點</summary>
+<figure class="experiment" id="q9-lab" data-lab="9">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>終止時間 <output data-t></output></span><input type="range" min="0.5" max="3" step="0.05" value="1" data-knob="t"></label><label><span>初始成本曲率 <output data-k></output></span><input type="range" min="0" max="4" step="0.1" value="1" data-knob="k"></label><label><span>指定的固定起點 <output data-y></output></span><input type="range" min="-2" max="2" step="0.05" value="-1" data-knob="y"></label></div>
+<figcaption><span data-formula></span>以速度平方的一半為動能成本，固定終點 x=1。可移動的起點由初始二次成本決定。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>只限制終點時，分部積分的哪一端還能留下來？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>取 wε=X+εη，要求 η(t)=0。先用緊支撐的變分看內部。 <a href="@lesson:path-action@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>所有允許的變分都必須使一階變化為零。碰到一個可任意選取的端點值，它前面的係數便必須為零。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>微分泛函，對速度項分部積分，再依序測試內部及起點。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>設 \(P(s)=D_vL(\dot X(s),X(s))\)。任取 \(\eta\in C_c^\infty((0,t);\mathbb R^n)\)，\(X+\epsilon\eta\) 仍可行。沿固定路徑的小變動落在緊集內，光滑性允許在積分內微分。極小給 \(\int_0^t(P\cdot\dot\eta+D_xL\cdot\eta)\,ds=0\)。分部積分和變分基本引理推出 \(-\dot P+D_xL=0\) 在內部成立，連續性延至兩端。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>任取 \(\eta\in C^2\) 且 \(\eta(t)=0\)，\(\eta(0)\) 可以是任意向量（如取仿射插值）。一次變分分部積分後等於 \(\int_0^t(D_xL-\dot P)\cdot\eta\,ds+[P\cdot\eta]_0^t\)。內部項由 Euler–Lagrange 方程消失，終點項為零，僅留 \(-P(0)\cdot\eta(0)=0\)，故 \(P(0)=0\)。</p></section>
+<section class="ex-part-answer"><h3>(c)</h3><p>對含初始成本的泛函，\(\delta I=\int_0^t(P\cdot\dot\eta+D_xL\cdot\eta)\,ds+Dg(X(0))\cdot\eta(0)\)。取支撐在內部的 \(\eta\) 仍得到 \(-\dot P+D_xL=0\)，端點同樣由連續性延伸。再取任意 \(\eta(0)\) 且 \(\eta(t)=0\)，只剩 \((Dg(X(0))-P(0))\cdot\eta(0)=0\)，故 \(D_vL(\dot X(0),X(0))=Dg(X(0))\)。負號來自積分下限。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>自由的邊界變分會產生方程。變分模型中，哪個量被固定，決定哪條自然條件會出現。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q10" data-question="10" data-keywords="Legendre transform powers quadratic">
+<p class="reference">Evans 第 156 頁 · 第 10 題</p>
+<h2>10. 曲線和平面各有什麼共軛？</h2>
+<p>設 \(H:\mathbb R^n\to\mathbb R\) 為凸函數，記 \(L=H^*\)。</p>
+<section class="ex-part" id="q10-a" data-part="a">
+<p>\((a)\) 若 \(H(p)=|p|^r/r\)、\(1<r<\infty\)，證明 \(L(v)=|v|^s/s\)，其中 \(1/r+1/s=1\)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 10(a) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<section class="ex-part" id="q10-b" data-part="b">
+<p>\((b)\) 若 \(H(p)=p^\top Ap/2+b\cdot p\)，\(A\) 對稱正定、\(b\in\mathbb R^n\)，計算 \(L(v)\)。</p>
+<label class="ex-status"><span>學習狀態</span><select aria-label="第 10(b) 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label>
+</section>
+<div class="ex-row"><a class="ex-reference" href="@lesson:legendre-transform@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 10 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 同一方向在共軛後有多昂貴？</summary>
+<figure class="experiment" id="q10-lab" data-lab="10">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>A 的第一特徵值 <output data-a></output></span><input type="range" min="0.3" max="3" step="0.05" value="1.6" data-knob="a"></label><label><span>A 的第二特徵值 <output data-c></output></span><input type="range" min="0.3" max="3" step="0.05" value="0.7" data-knob="c"></label><label><span>選取 v₁ <output data-v></output></span><input type="range" min="-1" max="2" step="0.05" value="1.1" data-knob="v"></label><label><span>選取 v₂ <output data-w></output></span><input type="range" min="-1.5" max="1.5" step="0.05" value="0.7" data-knob="w"></label></div>
+<figcaption><span data-formula></span>取正定對角矩陣。橢圓是相同成本的等高線，橘點和綠點成對滿足等號。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>要讓一個線性獎勵最大，p 的方向會朝哪裡？二次懲罰改變時方向還相同嗎？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>利用凸共軛的 supremum 定義。徑向情形用 Cauchy–Schwarz，二次情形用配方。 <a href="@lesson:legendre-transform@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>在徑向例中，方向可以先解決。一般正定矩陣會用 A 把臨界點拉向不同的方向。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先找候選最大點，再證明達到全域最大值，最後代回算值。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<section class="ex-part-answer"><h3>(a)</h3><p>若 \(v=0\)，\(-|p|^r/r\) 在 \(p=0\) 取得最大值 0。若 \(v\ne0\)，固定 \(\rho=|p|\)，Cauchy–Schwarz 給 \(p\cdot v\le\rho|v|\)，取 \(p=\rho v/|v|\) 達等號。於是最大化 \(\rho |v|-\rho^r/r\)（\(\rho\ge0\)）。導數 \(|v|-\rho^{r-1}\) 先正後負，故唯一最大在 \(\rho=|v|^{1/(r-1)}\)，代入得 \((1-1/r)|v|^{r/(r-1)}=|v|^s/s\)。</p></section>
+<section class="ex-part-answer"><h3>(b)</h3><p>寫 \(w=v-b,\ p_*=A^{-1}w\)。有 \(p^\top w-p^\top Ap/2=w^\top A^{-1}w/2-(p-p_*)^\top A(p-p_*)/2\)。正定性使第二項非正，且恰在 \(p=p_*\) 取等。故 \(L(v)=(v-b)^\top A^{-1}(v-b)/2\)。若 \(v=b\)，最大點為 0，值也為 0。</p></section>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>共軛運算把控制代價的曲率反過來。原先昂貴的方向，對偶成本沿對應方向變得平緩。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q11" data-question="11" data-keywords="Subdifferential Fenchel Young convex duality">
+<p class="reference">Evans 第 156 頁 · 第 11 題</p>
+<h2>11. 折角處，哪一些斜率可以支撐它？</h2>
+<p>設 \(H:\mathbb R^n\to\mathbb R\) 凸，定義 \(v\in\partial H(p)\) 為所有 \(r\in\mathbb R^n\) 皆有 \(H(r)\ge H(p)+v\cdot(r-p)\)。令 \(L=H^*\)，證明 \(v\in\partial H(p)\iff p\in\partial L(v)\iff p\cdot v=H(p)+L(v)\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:legendre-transform@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 11 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 折角可以有一整排支撐線</summary>
+<figure class="experiment" id="q11-lab" data-lab="11">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>嘗試的斜率 <output data-v></output></span><input type="range" min="-1.8" max="1.8" step="0.05" value="0.6" data-knob="v"></label></div>
+<figcaption><span data-formula></span>取 H(p)=|p|。在 p=0，所有介於 −1 與 1 的斜率都有支撐線。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>沒有唯一斜率時，怎麼用一條支撐線判斷某個點是最佳點？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>把次梯度不等式重新排列成凸共軛的最大化判準。 <a href="@lesson:legendre-transform@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>Fenchel–Young 的差是任取點與最佳值的距離，等號便是原變數和對偶變數能配對。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先證第一組等價，再交換 H、L，並核對雙重共軛。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>定義 \(L(v)=\sup_r(r\cdot v-H(r))\)，可取 \(+\infty\)。在有限值點，次微分由同一個支撐超平面不等式定義，在無窮值點則為空。任取 \(p\) 立即得 \(p\cdot v\le H(p)+L(v)\)。\(v\in\partial H(p)\) 等價於每個 \(r\) 都滿足 \(r\cdot v-H(r)\le p\cdot v-H(p)\)，也就是 \(p\) 達到 supremum，與等號等價。</p>
+<p>同理 \(p\in\partial L(v)\) 等價於 \(v\) 達到 \(L^*(p)\) 的 supremum。此處 \(H\) 在全空間有限且凸，因內點上的有限凸函數局部 Lipschitz，\(H\) 連續、下半連續且 proper。Fenchel–Moreau 定理給 \(L^*=H^{**}=H\)。於是第二個極大值條件也是同一個等號。幾何上，支撐面 \(z=H(p)+v\cdot(r-p)\) 可以在折角有多種斜率。全程只用凸性與閉性。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>把微分方程換成支撐不等式。凸函數有折角時，最佳化的一階判準仍然可用。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q12" data-question="12" data-keywords="Fenchel duality attained minimum maximum">
+<p class="reference">Evans 第 157 頁 · 第 12 題</p>
+<h2>12. 兩個看來相反的最佳化為什麼相等？</h2>
+<p>設 \(L_1,L_2:\mathbb R^n\to\mathbb R\) 凸、光滑且超線性。令 \(H_i=L_i^*\)，證明 \(\min_v[L_1(v)+L_2(v)]=\max_p[-H_1(p)-H_2(-p)]\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:legendre-transform@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 12 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>怎樣讓兩個 Fenchel–Young 不等式的線性項相消？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>試著用 p 與 −p 作為兩個對偶變數。 <a href="@lesson:legendre-transform@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>原問題的臨界點令兩個梯度互為相反數，正好提供可以讓兩個不等式同時取等的變數。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>用超線性取得極小點，再從其梯度構造極大點。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>和函數連續且超線性，令其全域極小點為 \(v_*\)，存在性來自有界的子水平集與極值定理。每個 \(H_i(p)\) 有限，因固定 \(p\) 時，\(p\cdot v-L_i(v)\to-\infty\) 隨 \(|v|\to\infty\)，且值連續。對任意 \(v,p\)，Fenchel–Young 給 \(L_1(v)+H_1(p)\ge p\cdot v\) 與 \(L_2(v)+H_2(-p)\ge-p\cdot v\)。相加得到所求的弱對偶界。</p>
+<p>極小點滿足 \(DL_1(v_*)+DL_2(v_*)=0\)。取 \(p_*=DL_1(v_*)\)，則 \(-p_*=DL_2(v_*)\)。由凸函數的切平面支持不等式，兩個共軛在 \(v_*\) 同時達最大，因此兩條 Fenchel–Young 皆取等。此 \(p_*\) 取得對偶最大值，且值等於原最小值。沒有假設嚴格凸性或唯一極小點。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>先找一條任何人都不能超過的界，再從原問題的最小點造出達界的對偶證書。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q13" data-question="13" data-keywords="Hopf–Lax finite propagation search radius">
+<p class="reference">Evans 第 157 頁 · 第 13 題</p>
+<h2>13. 最佳的出發點最遠能在哪裡？</h2>
+<p>證明 Hopf–Lax 式 \(u(x,t)=\min_{y\in\mathbb R^n}\{t L((x-y)/t)+g(y)\}\) 可將搜尋限制在 \(B(x,Rt)\)，其中 \(H=L^*\)、\(R=\sup_{\mathbb R^n}|DH(Dg)|\)。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設、題首的光滑慣例，並檢查球的邊界。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:hopf-lax@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 13 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 框出最遠的出發點</summary>
+<figure class="experiment" id="q13-lab" data-lab="13">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>觀測位置 <output data-x></output></span><input type="range" min="-2" max="2" step="0.05" value="0.6" data-knob="x"></label><label><span>初值斜率 <output data-a></output></span><input type="range" min="-1.5" max="1.5" step="0.05" value="0.9" data-knob="a"></label><label><span>時間 <output data-t></output></span><input type="range" min="0.2" max="3" step="0.05" value="1.2" data-knob="t"></label></div>
+<figcaption><span data-formula></span>取 H(p)=p²/2 與光滑仿射初值，這是最優點恰好碰到閉球邊界的例子。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果最佳出發點在很遠處，沿一直線挪動它時，兩種成本是否能互相平衡？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>在全空間極小點用一階條件，藉 Legendre 對偶將 DL 換成 DH。 <a href="@lesson:hopf-lax@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>控制的其實是最優速度。乘上經過時間後，便能控制最遠可能的出發點。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先證最小點存在，推導距離界，再說清楚何時用閉球的 min 或開球的 inf。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>在光滑凸共軛的設定，\(L\) 超線性而 \(g\) Lipschitz，成本連續且強制，在 \(\mathbb R^n\) 取到最小點 \(y_*\)。以 \(v_*=(x-y_*)/t\)，對 \(y\) 的一階條件是 \(DL(v_*)=Dg(y_*)\)。凸共軛等號給 \(v_*\in\partial H(Dg(y_*))\)，由 \(H\) 可微便有 \(v_*=DH(Dg(y_*))\)，故 \(|x-y_*|\le Rt\)。\(Dg\) 有界且 \(DH\) 連續，所以 \(R\) 有限。閉球 \(\overline B(x,Rt)\) 的最小值恰等於全空間極小值，且當 \(R=0\) 時仍可用退化閉球 \(\{x\}\)。若照 §A.2 採開球，\(R>0\) 時可藉連續性用內點逼近球面，結論應寫成 inf。開球未必取到 min，例如 \(H(p)=p^2/2,\ g(y)=ay\)（\(a\ne0\)）時唯一最小點 \(x-ta\) 就在球面。這裡用到極小點上的 \(Dg(y_*)\)，單有 a.e. 可微性不足以在這一步代用。</p>
+<p>因此固定 \((x,t)\) 的變分值只需半徑 \(Rt\) 內的資料，前提是速度界已適用。§2.4 的波動有限傳播則由特徵錐或局部能量控制，速度是方程指定的波速。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>先控制最佳化的變數，再縮小搜尋範圍。遇到等號可達時，檢查集合的邊界是否被包含。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q14" data-question="14" data-keywords="Distance field extended real initial data">
+<p class="reference">Evans 第 157 頁 · 第 14 題</p>
+<h2>14. 離集合越遠，最小代價如何變化？</h2>
+<p>令 \(E\subset\mathbb R^n\) 閉。若 Hopf–Lax 能用於 \(u_t+|Du|^2=0\)（\(t>0\)）、初值在 \(E\) 上為 0 而在外部為 \(+\infty\) 的問題，證明它給出 \(u(x,t)=\operatorname{dist}(x,E)^2/(4t)\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:hopf-lax-solution@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 14 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 從集合上最靠近你的地方出發</summary>
+<figure class="experiment" id="q14-lab" data-lab="14">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label>集合 E<select data-knob="set"><option value="point">單點</option><option value="pair">兩個分離點</option><option value="disk">圓盤</option><option value="nonconvex">兩個分離圓盤</option></select></label><label><span>觀察點 x₁ <output data-x></output></span><input type="range" min="-2.5" max="2.5" step="0.05" value="0.4" data-knob="x"></label><label><span>觀察點 x₂ <output data-y></output></span><input type="range" min="-2" max="2" step="0.05" value="1.1" data-knob="y"></label><label><span>時間 <output data-t></output></span><input type="range" min="0.2" max="3" step="0.05" value="1" data-knob="t"></label></div>
+<figcaption><span data-formula></span>拖動觀察點。離散點與圓盤組合皆以精確投影計算，虛線為由距離定義的等高線。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果某些起點代價是無窮大，哪些候選還值得比較？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>先算 H(p)=|p|² 的共軛，再把有限成本候選限制在 E。 <a href="@lesson:hopf-lax-solution@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>二次移動成本的排序和歐氏距離完全相同，所以只需要找最近點。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>配方得到 L，把變分式改成在 E 取極小，最後處理閉性與空集。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>\(p\cdot v-|p|^2=|v|^2/4-|p-v/2|^2\)，所以 \(L(v)=|v|^2/4\)。形式代入，\(y\notin E\) 的成本是 \(+\infty\)，在 \(E\) 上則是 \(|x-y|^2/(4t)\)。如 \(E\ne\varnothing\)，取最小化序列，因距離有界可取收斂子序列，閉性令極限屬於 \(E\)，所以最小值為 \(\operatorname{dist}(x,E)^2/(4t)\)。最近點不必唯一，最小值仍唯一。當 \(E=\varnothing\)，以 \(\inf\varnothing=+\infty\) 定義距離，變分值恆為 \(+\infty\)，沒有有限值解。對非空 \(E\)，形式結果在 \(E\) 恆為零，對 \(x\notin E\) 則因距離為正而在 \(t\downarrow0\) 發散，符合點態的擴展實數初值。此處超出先前有限 Lipschitz 初值定理的假設。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>把集合條件寫成 0 或無窮大，可以把受限制的最佳化放進同一個公式。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q15" data-question="15" data-keywords="Semiconcavity Lemma 4">
+<p class="reference">Evans 第 157 頁 · 第 15 題</p>
+<h2>15. 為什麼證半凹性只需要一個出發點？</h2>
+<p>補齊 §3.3.3 引理 4 的證明。在 \(D^2H\ge\theta I\) 與 Hopf–Lax 假設下，對每個 \(t>0\) 證明 \(u(x+z,t)-2u(x,t)+u(x-z,t)\le |z|^2/(\theta t)\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:semiconcavity@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 15 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>可以把兩個相鄰位置的出發點故意選成同一個嗎？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>由一致凸性取得共軛 Hessian 的上界，再使用中心點的最小化候選。 <a href="@lesson:semiconcavity@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>兩邊的值只需上界，只有中心的值被乘以負數，所以中心要取到最小。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>推導 L 的二階差分式 (37)，把同一候選代入 x±z，最後消去 g。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>由 \(D^2H\ge\theta I\) 知 \(H\) 超線性，對每個 \(v\) 取到唯一最大點 \(p(v)\)，並有 \(DH(p)=v\)。反函數定理給 \(D^2L(v)=[D^2H(p(v))]^{-1}\le\theta^{-1}I\)。沿線用二階積分公式，</p>
+\[L(v+w)-2L(v)+L(v-w)=\int_{-1}^{1}(1-|s|)\, w^\top D^2L(v+sw)w\,ds\le |w|^2/\theta.\]
+<p>取 \(v=(v_1+v_2)/2,\ w=(v_1-v_2)/2\)，並除以 2，得到原書式</p>
+\[\frac{L(v_1)+L(v_2)}2\le L\!\left(\frac{v_1+v_2}2\right)+\frac{|v_1-v_2|^2}{8\theta}.\tag{37}\]
+<p>由成本的強制性和連續性取 \(y_*\) 使 \(u(x,t)=tL((x-y_*)/t)+g(y_*)\)。在 \(x+z\) 和 \(x-z\)，都把 \(y_*\) 當可行候選，得到兩個上界。相加再減中心的兩倍，\(g(y_*)\) 恰抵消。令 \(v=(x-y_*)/t,\ w=z/t\)，二階差分至多 \(t|w|^2/\theta=|z|^2/(\theta t)\)。\(z=0\) 時是等式，證明也不需要 \(u\) 已經可微。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>證一側的差分界時，先辨認哪些位置只需代入同一個可行候選。那能讓麻煩的初始成本完全抵消。</p>
+</div></details></div>
+</article>
+<article class="prose exercise" id="q16" data-question="16" data-keywords="L infinity contraction stability">
+<p class="reference">Evans 第 157 頁 · 第 16 題</p>
+<h2>16. 初值差一點，解會越差越多嗎？</h2>
+<p>設 \(u_i\)（\(i=1,2\)）是 \(u_{it}+H(Du_i)=0\)（\(t>0\)）、\(u_i(x,0)=g_i(x)\) 由同一 Hopf–Lax 公式給出的解。證明對所有 \(t>0\)，\(\sup_x|u_1(x,t)-u_2(x,t)|\le\sup_y|g_1(y)-g_2(y)|\)。</p>
+
+<div class="ex-row"><a class="ex-reference" href="@lesson:hopf-lax-dynamic@">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 16 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
+<details class="exercise-lab"><summary>互動 · 最便宜的起點變了，最大誤差有變大嗎？</summary>
+<figure class="experiment" id="q16-lab" data-lab="16">
+<div class="ex-diagram" data-drawing></div>
+<div class="controls ex-controls"><label><span>觀察位置 <output data-x></output></span><input type="range" min="-3.14" max="3.14" step="0.02" value="1" data-knob="x"></label><label><span>初始最大誤差 δ <output data-d></output></span><input type="range" min="0" max="0.75" step="0.025" value="0.55" data-knob="d"></label><label><span>時間 <output data-t></output></span><input type="range" min="0.1" max="1.2" step="0.05" value="0.8" data-knob="t"></label></div>
+<figcaption><span data-formula></span>取 g₁=0，g₂=δcos(y)，以 tδ<1 保證成本嚴格凸。全域最大誤差可由 x=0 的解析值證實。</figcaption>
+</figure></details>
+<div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
+<details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
+<p>如果兩份價目表上的每項報價最多差 1 元，最便宜的價格最多會差多少？</p>
+</div></details>
+<details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
+<p>把 g₁ 和 g₂ 在每個候選點直接比較，再取極小值。 <a href="@lesson:hopf-lax-dynamic@">回到相關正文</a>。</p>
+</div></details>
+<details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
+<p>即使最低價出現在不同候選，逐點不等式也會傳遞到最小值。</p>
+</div></details>
+<details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
+<p>先推 u₁≤u₂+δ，交換角色推另一向，最後取上確界。</p>
+</div></details>
+<details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
+<p>令 \(\delta=\sup_y|g_1(y)-g_2(y)|\)。若 \(\delta=+\infty\) 結論自明。否則對每個候選 \(y\)，記共同的移動成本 \(C(y)=tL((x-y)/t)\)，則 \(C(y)+g_1(y)\le C(y)+g_2(y)+\delta\)。在兩邊取 inf 得 \(u_1(x,t)\le u_2(x,t)+\delta\)。同理 \(g_2\le g_1+\delta\) 給 \(u_2\le u_1+\delta\)。對 \(x\) 取 supremum 即得結果，未假設兩個最小化點相同，甚至不需要用到達極小。若 \(g_1=g_2\)，便重現同公式內的唯一性。這個估計也給初值擾動的穩定性。</p>
+</div></details>
+<details class="ex-stage" data-stage="6" hidden><summary>帶走一個思想</summary><div>
+<p>共同的最佳化算子保留逐點排序與加常數。兩個簡單性質合在一起，就能控制整體誤差。</p>
+</div></details></div>
+</article>
+<footer class="prose foot"><p><a href="@lesson:problems-characteristics@">上一篇習題 · 特徵線</a></p>
+<p><a href="@lesson:problems-conservation@">下一篇習題 · 震波與守恆</a></p>
+<p>題意依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §3.5 重述。</p></footer>
+</main></body></html>

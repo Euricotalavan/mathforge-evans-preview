@@ -28,3 +28,9 @@ article.exercise { border-top:1px solid var(--line);padding-top:1.2rem;margin-bl
 .mv-label { fill:var(--muted);font:14px var(--sans); }
 .mv-key { fill:var(--ink);font:600 17px var(--sans); }
 @media(max-width:480px){ .mv-label { font-size:16px; } .mv-key { font-size:18px; } }
+
+.ex-part { padding-block:.2rem .7rem;scroll-margin-top:6rem; }
+.ex-part-answer h3 { font-size:1.1rem;margin-block:1.2rem .35rem; }
+.ex-wave-table { border-collapse:collapse;font-size:.94rem;margin-block:.6rem; }
+.ex-wave-table td,.ex-wave-table th { border-bottom:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top; }
+.ex-controls [data-exact-time] { max-width:8rem;color:var(--ink);background:var(--paper);border:1px solid var(--track); }
