@@ -27,7 +27,12 @@ const hopfModel = 'src/lessons/hopf-lax/model.js';
 const hopfUI = 'src/lessons/hopf-lax/ui.js';
 const hopfStyles = [hamiltonStyles, 'src/lessons/hopf-lax/shared.css'];
 const hopfOther = {'../hopf-lax/model.js': hopfModel, '../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'};
+const semiModel = 'src/lessons/semiconcavity/model.js';
+const semiUI = {...hopfOther, '../semiconcavity/model.js': semiModel};
 const chapters = {
+  'semiconcavity': {'./model.js': semiModel, '../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'},
+  'hj-weak-solutions': semiUI,
+  'hj-uniqueness': semiUI,
   'hopf-lax': {'./model.js': hopfModel, './ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'},
   'hopf-lax-dynamic': hopfOther,
   'hopf-lax-solution': hopfOther,
@@ -62,6 +67,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'semiconcavity': hamiltonStyles,
+  'hj-weak-solutions': hamiltonStyles,
+  'hj-uniqueness': hamiltonStyles,
   'hopf-lax': hopfStyles,
   'hopf-lax-dynamic': hopfStyles,
   'hopf-lax-solution': hopfStyles,

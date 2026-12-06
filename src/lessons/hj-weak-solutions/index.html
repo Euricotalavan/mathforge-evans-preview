@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼某些尖角可以存在？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.3.3(a)–(b) · 半凹估計與弱解定義</p><h1>為什麼某些尖角可以存在？</h1><p>上一課的第一種做法，是把初值的半凹性帶進未來。如果初值自己有朝上的尖角，還有辦法嗎？這次我們改看移動成本，問 Hamiltonian 能否替它加上一個曲率上限。</p></header>
+<section id="curvature" class="nl-opening"><div class="prose"><h2>一邊變得更凸，另一邊反而變平</h2>
+<p>原書稱 \(C^2\) 凸函數 \(H\) <strong>一致凸</strong>（uniformly convex），若有 \(\theta>0\) 使得所有 \(p,\xi\in\mathbb R^n\) 滿足</p>
+\[\xi^\top D^2H(p)\xi\ge\theta|\xi|^2.\tag{35}\]
+<p>二次模型 \(H(p)=\theta|p|^2/2\) 的共軛是 \(L(v)=|v|^2/(2\theta)\)，可配方直接算出。曲率一個是 \(\theta\)，另一個是 \(1/\theta\)。</p></div>
+<figure class="experiment nl-lab" id="curvature-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>一致凸常數 θ <output data-theta></output></span><input id="curvature-theta" type="range" min="0.25" max="3" step="0.05" value="1"></label><label><span>兩端距中點的距離 <output data-h></output></span><input id="curvature-h" type="range" min="0.15" max="1.75" step="0.05" value="0.85"></label></div><figcaption><span data-formula></span>同一個 θ 讓左圖的 H 變陡，右圖的 L 變平。橘弦的中間高度減去原曲線中點高度，是式 (36)、(37) 比較的量。</figcaption></figure>
+<div class="prose"><h3>式 (36) · 先取掉 H 的最低曲率</h3>
+<p>沿線段對 \(H(p)-\theta|p|^2/2\) 用二階導數判準，得到它是凸函數。令 \(\bar p=(p_1+p_2)/2\)，取此凸函數的中點不等式並移回二次項。因為 \((|p_1|^2+|p_2|^2)/2-|\bar p|^2=|p_1-p_2|^2/4\)，</p>
+\[H(\bar p)\le \tfrac12[H(p_1)+H(p_2)]-\tfrac{\theta}{8}|p_1-p_2|^2.\tag{36}\]
+<h3 id="dual-proof">式 (37) · 直接由 Legendre 對偶證明</h3>
+<p>令 \(m=(v_1+v_2)/2\)。選 \(p_0\) 使 \(L(m)=m\cdot p_0-H(p_0)\)。最大值存在，因 \(H\) 超線性且連續。內點一階條件給 \(DH(p_0)=m\)。由帶積分餘項的 Taylor 公式和 (35)，對任意 \(q\) 有</p>
+\[H(q)\ge H(p_0)+m\cdot(q-p_0)+\tfrac{\theta}{2}|q-p_0|^2.\]
+<p>因此對任意 \(v,q\)，有 \(v\cdot q-H(q)\le L(m)+p_0\cdot(v-m)+(v-m)\cdot(q-p_0)-\theta|q-p_0|^2/2\)。最後兩項配方後的上確界是 \(|v-m|^2/(2\theta)\)。在左側對 \(q\) 取上確界，便得到</p>
+\[L(v)\le L(m)+p_0\cdot(v-m)+\frac{|v-m|^2}{2\theta}.\]
+<p>分別用 \(v=v_1,v_2\)，平均後線性項相消，且 \(|v_i-m|^2=|v_1-v_2|^2/4\)，故</p>
+\[\tfrac12[L(v_1)+L(v_2)]\le L(m)+\frac{|v_1-v_2|^2}{8\theta}.\tag{37}\]
+<p>這補上原書留作練習的推導。證明只用最優點、強凸的 Taylor 下界與配方，無須先對凸共軛取二次微分。</p></div></section>
+<section id="candidates"><div class="prose"><h2>引理 4 · Semiconcavity again</h2>
+<p>在 (35) 下，式 (21) 的 \(u\) 對所有 \(x,z\in\mathbb R^n,\ t>0\) 滿足 \(\Delta_z^2 u(x,t)\le |z|^2/(\theta t)\)。如前選中央最小化點 \(y\)，但兩個外側問題都用同一個 \(y\) 當候選起點。令 \(\bar v=(x-y)/t,\ v_\pm=(x\pm z-y)/t\)。三條路的初始成本全是 \(g(y)\)，所以</p>
+\[\begin{aligned}
+\Delta_z^2u(x,t)&\le t[L(v_+)+L(v_-)-2L(\bar v)]\\
+ &\le 2t\,\frac{|v_+-v_-|^2}{8\theta}\\
+ &= 2t\,\frac{|2z/t|^2}{8\theta}
+ =\frac{|z|^2}{\theta t}.
+\end{aligned}\]
+<p>用式 (37) 才得到第二個不等號。切換下圖看看 <a href="@lesson:semiconcavity@#inherit">引理 3</a> 的平移候選與引理 4 的固定候選。前者讓移動費抵消，後者讓起點費抵消。</p></div>
+<figure class="experiment nl-lab" id="routes-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>比較方法<select id="routes-kind"><option value="shift">引理 3 · 三個起點一起平移</option><option value="fixed">引理 4 · 三條路用同一個起點</option></select></label><label><span>中央終點 x <output data-x></output></span><input id="routes-x" type="range" min="-1.5" max="1.5" step="0.01" value="0.65"></label><label><span>抵達時間 t <output data-t></output></span><input id="routes-t" type="range" min="0.2" max="2" step="0.01" value="1.05"></label><label><span>兩側偏移 z <output data-h></output></span><input id="routes-h" type="range" min="0.05" max="1" step="0.01" value="0.55"></label></div><figcaption><span data-formula></span>固定同一組示例 H(p)=p²/2、g(y)=−|y|，才能直接比較兩種證明。左圖藍線是候選路，右圖橘點是各自真正的最小成本，藍點是用候選路得到的上界。</figcaption></figure></section>
+<section id="regularize"><div class="prose"><h2>正時間可以創造半凹性</h2>
+<p>取 \(H(p)=p^2/2\)，此時 \(\theta=1\)。從 \(g(x)=|x|\) 出發，<a href="@lesson:hopf-lax-dynamic@#corners">V19 的一維解</a>在 \(|x|\le t\) 是 \(x^2/(2t)\)，外側是 \(|x|-t/2\)。三個取樣點都在二次區內時，正規化差分恰等於 \(1/t\)。換成 \(-|x|\)，解仍有向下的尖角，卻仍服從半凹上界。兩個 \(n\) 維證明會在下一篇收錄。</p></div>
+<figure class="experiment nl-lab" id="regularize-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>初始尖角<select id="regularize-kind"><option value="up">向上 · |x|</option><option value="down">向下 · −|x|</option></select></label><label><span>正時間 t <output data-t></output></span><input id="regularize-t" type="range" min="0.05" max="2.5" step="0.01" value="1"></label><label><span>觀察點 x <output data-x></output></span><input id="regularize-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>取樣間距 h <output data-h></output></span><input id="regularize-h" type="range" min="0.005" max="1" step="0.005" value="0.25"></label></div><div class="nl-actions"><button type="button" data-origin>把取樣移回尖角中心</button></div><figcaption><span data-formula></span>左圖虛線是初值，實線是正時間解。右圖放大弦與中點。差分比在二次區內可剛好等於 1/t。</figcaption></figure>
+<div class="prose"><p>引理 4 的上界可以隨 \(t\downarrow0\) 發散，所以它容許原本的初值有朝上的尖角。引理 4 保證的只是單側曲率控制，\(-|x|-t/2\) 已說明正時間函數也可以不可微。這和<a href="@lesson:heat-regularity@">熱方程的平滑效果</a>不同。</p></div></section>
+<section class="prose" id="weak"><h2>式 (38) · 我們要稱哪個函數為弱解？</h2>
+<p>依 Evans 本節的定義，先要求 \(u:\mathbb R^n\times[0,\infty)\to\mathbb R\) 全域 Lipschitz。對初值問題</p>
+\[\begin{cases}
+u_t+H(D_xu)=0 &\text{在 }\mathbb R^n\times(0,\infty),\\
+u=g &\text{在 }t=0 ,
+\end{cases}\tag{38}\]
+<ol type="a">
+<li>每個 \(x\in\mathbb R^n\) 都有 \(u(x,0)=g(x)\)。</li>
+<li>\(u_t+H(D_xu)=0\) 在 \(\mathbb R^n\times(0,\infty)\) 幾乎處處成立。</li>
+<li>存在同一個 \(C\ge0\)，對一切 \(x,z\in\mathbb R^n,\ t>0\)，有 \(\Delta_z^2u(x,t)\le C(1+1/t)|z|^2\)。</li>
+</ol>
+<p>式 (33) 的 \(u_1=0\) 滿足三條，且可取 \(C=0\)。\(u_2\) 同樣 Lipschitz，也通過 (a)、(b)。但固定任一 \(t>0\)，在 \(x=0\) 取 \(0\lt h\lt t\)，有 \(u_2(\pm h,t)=h-t\) 及 \(u_2(0,t)=-t\)，所以 \(\Delta_h^2u_2(0,t)=2h\)。比值 \(2/h\) 無上界，它在 (c) 被排除。下一篇會證明，這個條件足夠讓兩份通過檢查的答案相同。</p>
+<p>這裡的「弱解」專指 Evans 給 (38) 選定的概念。分布解、熵解和黏性解各自有另外的定義，任何關聯都需要相應的假設與證明。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#curvature">一致凸與對偶</a><a href="#dual-proof">式 (37) 的證明</a><a href="#candidates">引理 4</a><a href="#regularize">正時間的曲率</a><a href="#weak">弱解定義</a></nav>
+<p><a href="@lesson:semiconcavity@">上一篇 · 兩個答案都正確，為什麼還要選？</a></p><p><a href="@lesson:hj-uniqueness@">下一篇 · 如何證明世界只剩下一個答案？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 125–126，式 (35)–(38) 與引理 4。</p></footer>
+</main></body></html>

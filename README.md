@@ -37,6 +37,8 @@ V18 延續 Evans 第二版 pp. 110–118。第 30 篇 path-action 收錄 §3.3 �
 
 V19 核對 Evans 第二版 pp. 118–123、§3.3.2(b) 至結束。hopf-lax 收錄式 (17)–(21)、定理 4、Jensen 與取得最小值的證明。hopf-lax-dynamic 收錄式 (22)–(30)、引理 1–2。hopf-lax-solution 收錄 Rademacher 定理的引用、式 (31)–(32)、定理 5–6，及餘弦初值在特徵折疊後的全域分支比較。此範圍沒有另行標示的例題或 Remark。V20 從第 124 頁 §3.3.3「Weak solutions, uniqueness」及 (a)「Semiconcavity」開始。
 
+V20 完整收錄 Evans 第二版 pp. 124–130 的 §3.3.3。semiconcavity 覆蓋式 (33)–(34)、原書反例和引理 3。hj-weak-solutions 覆蓋式 (35)–(38)、引理 4 與弱解定義，補證 (37)。hj-uniqueness 覆蓋式 (39)–(51)、定理 7–8 及兩個 n 維原書例子，補證 (43)，收錄第 10 章預告與 §3.3 正文索引。§3.3 由 V18–V20 覆蓋式 (1)–(51)、定理 1–8 與引理 1–4。V21 從第 130 頁 §3.4「Introduction to Conservation Laws」開頭開始。
+
 ## 從哪裡開始讀程式
 
 `src/main.tsx` 組裝七組實驗；`src/demos/` 存放原始的 React/SVG 實驗元件、模型、CSS 和模型測試。先看模型，再看元件如何將數值畫成圖。

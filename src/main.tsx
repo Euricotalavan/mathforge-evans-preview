@@ -68,6 +68,9 @@ function River() {
     <p><a href="./hopf-lax/index.html">閱讀〈如何從無數條路中選出答案？〉</a></p>
     <p><a href="./hopf-lax-dynamic/index.html">閱讀〈一段旅程為什麼可以拆成兩段？〉</a></p>
     <p><a href="./hopf-lax-solution/index.html">閱讀〈特徵線相撞之後，數學還能繼續嗎？〉</a></p>
+    <p><a href="./semiconcavity/index.html">閱讀〈兩個答案都正確，為什麼還要選？〉</a></p>
+    <p><a href="./hj-weak-solutions/index.html">閱讀〈為什麼某些尖角可以存在？〉</a></p>
+    <p><a href="./hj-uniqueness/index.html">閱讀〈如何證明世界只剩下一個答案？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

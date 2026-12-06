@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何證明世界只剩下一個答案？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.3.3(b) · Theorems 7–8</p><h1>如何證明世界只剩下一個答案？</h1><p>兩份答案都通過半凹性檢查。從同樣的初值出發，它們還有機會分開嗎？把兩份答案相減，會得到一個傳輸方程。半凹性會給它一條恰好夠用的單側估計。</p></header>
+<section class="prose" id="guide"><h2>定理 7 · Uniqueness of weak solutions</h2><p>假設 \(H\in C^2\) 且滿足 (19) 的凸性與超線性，\(g\) 滿足 (20) 的全域 Lipschitz 條件。則 (38) 至多有一個<a href="@lesson:hj-weak-solutions@#weak">本節定義的弱解</a>。這是唯一性定理，一致凸性沒有列在假設裡。</p><p>原書在證明旁註明初讀可略過。可以先看四個互動，再沿這條路讀完整證明。</p><ol><li><a href="#linearize">把兩份答案相減，並測量非負差異</a></li><li><a href="#mollify">平滑係數，得到式 (43)–(46)</a></li><li><a href="#cone">用縮小球估計局部差異</a></li><li><a href="#cutoff">從正時間的零能量合法起算</a></li></ol></section>
+<section id="linearize"><div class="prose"><h2>兩個非線性答案，相減後卻是線性傳輸</h2>
+<p>設 \(u,\tilde u\) 都是弱解，\(w=u-\tilde u\)。在兩者都可微且方程成立的點，固定 \((x,t)\)，沿梯度線段 \(P_r=rD_xu+(1-r)D_x\tilde u\) 微分 \(H(P_r)\)。由微積分基本定理，</p>
+\[\begin{aligned}
+w_t&=-H(D_xu)+H(D_x\tilde u)\\
+&=-\int_0^1 DH(P_r)\cdot(D_xu-D_x\tilde u)\,dr .
+\end{aligned}\]
+<p>因此取 \(b(x,t)=\int_0^1 DH(P_r)\,dr\)，得到</p>
+\[w_t+b\cdot D_x w=0\quad\text{a.e.}\tag{39}\]
+<p>兩個梯度幾乎處處定義，\(b\) 有界且可測。這個正則性還不足以直接套用<a href="@lesson:river@">古典特徵線法</a>。</p></div>
+<figure class="experiment nl-lab" id="linearize-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>第一個梯度 Du <output data-p></output></span><input id="linearize-p" type="range" min="-1.5" max="1.5" step="0.01" value="1.05"></label><label><span>第二個梯度 Dũ <output data-q></output></span><input id="linearize-q" type="range" min="-1.5" max="1.5" step="0.01" value="-0.6"></label></div><figcaption><span data-formula></span>用 H(p)=p⁴/4 示意。左圖是 H 的兩個端點。右圖沿連接梯度的線段取 DH，藍虛線標出它的平均。兩梯度相等時也可以直接算平均。</figcaption></figure>
+<div class="prose"><h3>先避免正負抵消</h3><p>取任意光滑的 \(\phi:\mathbb R\to[0,\infty)\)，令 \(v=\phi(w)\)。它在有界時空區域上 Lipschitz。由幾乎處處鏈鎖律，把 (39) 乘上 \(\phi'(w)\) 得到</p>
+\[v_t+b\cdot D_xv=0\quad\text{a.e.}\tag{40}\]
+<p>我們要積分的是非負的差異 \(v\)，所以零積分可以推出它處處為零。先保留 \(\phi\) 的選擇自由，最後需要它在一段區間上恰好為零。</p></div></section>
+<section class="prose" id="mollify"><h2>卷積把梯度變光滑，仍保留單側估計</h2>
+<p>取非負、積分為 1、支撐在單位球內的標準時空 mollifier \(\eta\)，令 \(\eta_\varepsilon(a,\tau)=\varepsilon^{-(n+1)}\eta(a/\varepsilon,\tau/\varepsilon)\)。只在 \(s>\varepsilon\) 定義 \(u^\varepsilon(y,s)=\int\eta_\varepsilon(a,\tau)u(y-a,s-\tau)\,da\,d\tau\)，\(\tilde u^\varepsilon\) 同理。這樣積分完全落在正時間。</p>
+<p>Lipschitz 函數的弱梯度等於其幾乎處處的古典梯度，卷積可以和弱微分交換（附錄 §C.5）。平均梯度後，</p>
+\[|D_xu^\varepsilon|\le\operatorname{Lip}(u),\qquad |D_x\tilde u^\varepsilon|\le\operatorname{Lip}(\tilde u).\tag{41}\]
+<p>在弱梯度的 Lebesgue 點，近似恆等核收斂到原值，故在正時間幾乎處處有</p>
+\[D_xu^\varepsilon\to D_xu,\qquad D_x\tilde u^\varepsilon\to D_x\tilde u.\tag{42}\]
+<h3 id="proof43">式 (43) · 補上原書的習題</h3>
+<p>以 \(C_0\) 同時控制兩份弱解在 (38)(c) 的常數。若 \(s>2\varepsilon\)，卷積內 \(s-\tau\ge s-\varepsilon>s/2\)。在固定 \(s\) 對空間做中心差分可移進卷積：</p>
+\[\begin{aligned}
+\Delta_z^2u^\varepsilon(y,s)
+ &=\int\eta_\varepsilon(a,\tau)\,
+      \Delta_z^2u(y-a,s-\tau)\,da\,d\tau\\
+ &\le C_0(1+2/s)|z|^2 .
+\end{aligned}\]
+<p>非負權重與總質量 1 讓上界保留下來。令 \(z=h\xi\)，除以 \(h^2\) 並令 \(h\to0\)。平滑函數的極限為 \(\xi^\top D_x^2u^\varepsilon(y,s)\xi\)。另一份解同樣處理，取 \(C=2C_0\)，即有</p>
+\[D_x^2u^\varepsilon,\ D_x^2\tilde u^\varepsilon\le C(1+1/s)I,\qquad s>2\varepsilon.\tag{43}\]
+<p>常數與 \(\varepsilon\) 無關。用平滑後的梯度重新代入 Hamiltonian：</p>
+\[b_\varepsilon(y,s)=\int_0^1 DH\big(rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon\big)\,dr.\tag{44}\]
+<p>這一步先平滑兩個解，再施加通常非線性的 \(DH\)。由 (41)–(42) 和 \(DH\) 的連續性，\(b_\varepsilon\) 一致有界，且幾乎處處收斂到 \(b\)。</p></section>
+<section id="divergence"><div class="prose"><h2>只要控制散度的上側</h2>
+<p>由 (40)，\(v_t+b_\varepsilon\cdot D_xv=(b_\varepsilon-b)\cdot D_xv\) 幾乎處處。以乘積法則改寫成</p>
+\[\begin{aligned}
+v_t+\operatorname{div}_x(vb_\varepsilon)
+  &= (\operatorname{div}_x b_\varepsilon)v\\
+  &\quad+(b_\varepsilon-b)\cdot D_xv .
+\end{aligned}\tag{45}\]
+<p>令 \(P^\varepsilon_r=rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon\)，\(B_r=rD_x^2u^\varepsilon+(1-r)D_x^2\tilde u^\varepsilon\)。逐一把 \(\partial_{x_i}\) 用鏈鎖律帶進 (44)，得到</p>
+\[\begin{aligned}
+\operatorname{div}_x b_\varepsilon
+  &=\int_0^1\sum_{i,k}H_{p_ip_k}(P_r^\varepsilon)(B_r)_{ki}\,dr\\
+  &=\int_0^1\operatorname{tr}\big(D^2H(P_r^\varepsilon)B_r\big)\,dr\\
+  &\le C'(1+1/s).
+\end{aligned}\tag{46}\]
+<p>最後一步中 \(A=D^2H(P_r^\varepsilon)\ge0\)，而 \(B_r\le cI\)（這裡 \(c=C(1+1/s)\)）。因 \(A^{1/2}(cI-B_r)A^{1/2}\) 半正定，取跡再用循環性得 \(\operatorname{tr}(AB_r)\le c\operatorname{tr}A\)。只需用 (41) 的緊球控制 \(D^2H\) 的跡。這個估計容許很大的負散度。</p></div>
+<figure class="experiment nl-lab" id="divergence-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>u 的曲率上界 a <output data-a></output></span><input id="divergence-a" type="range" min="0" max="2" step="0.05" value="0.65"></label><label><span>ũ 的曲率上界 c <output data-c></output></span><input id="divergence-c" type="range" min="0" max="2" step="0.05" value="0.45"></label><label><span>平滑轉折的寬度 ε <output data-eps></output></span><input id="divergence-eps" type="range" min="0.04" max="1" step="0.01" value="0.18"></label><label><span>觀察位置 <output data-x></output></span><input id="divergence-x" type="range" min="-2" max="2" step="0.01" value="0"></label></div><figcaption><span data-formula></span>用同一個光滑向下轉折模擬平滑後的剖面。右圖比較 b 的散度與單側上界。中心可以有很強的壓縮，因此下側大小未必受上界控制。</figcaption></figure>
+<div class="prose"><p>一維二次示例的 \(b=(u_x+\tilde u_x)/2\)。取剖面 \(u(x)=ax^2/2-\sqrt{x^2+\varepsilon^2}\)、\(\tilde u(x)=cx^2/2-\sqrt{x^2+\varepsilon^2}\)。這些是用來觀察曲率的切片，不假設它們解了 PDE。在此 \(b_x=(a+c)/2-\varepsilon^2/(x^2+\varepsilon^2)^{3/2}\le (a+c)/2\)，原點的負項可變得很大。</p></div></section>
+<section id="cone"><div class="prose"><h2>跟著縮小的球，把差異留在裡面檢查</h2>
+<p>固定未來的 \((x_0,t_0)\)，定義原書的速度界</p>
+\[\begin{aligned}
+K&=\max(\operatorname{Lip}(u),\operatorname{Lip}(\tilde u)),\\
+R&=\max_{|p|\le K}|DH(p)|.
+\end{aligned}\tag{47}\]
+<p>由 (41)、(44)，\(|b_\varepsilon|\le R\)。反向錐是 \(0\le t\le t_0,\ |x-x_0|\le R(t_0-t)\)。記 \(B_t=B(x_0,\rho(t))\)、\(\rho(t)=R(t_0-t)\)，令 \(e(t)=\int_{B_t}v(x,t)\,dx\)。若 \(R=0\)，下文可用任意正速度上界代替 \(R\)，所有符號估計相同。</p></div>
+<figure class="experiment nl-lab" id="cone-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>未來觀察點 x₀ <output data-x></output></span><input id="cone-x" type="range" min="-1" max="1" step="0.05" value="0.3"></label><label><span>未來時刻 t₀ <output data-t></output></span><input id="cone-t" type="range" min="0.8" max="2.5" step="0.05" value="1.6"></label><label><span>現在時間占 t₀ 的比例 <output data-part></output></span><input id="cone-part" type="range" min="0" max="1" step="0.01" value="0.4"></label><label><span>已知速度上界 R <output data-r></output></span><input id="cone-r" type="range" min="0.3" max="2" step="0.05" value="1"></label><label><span>局部速度 b 與 R 的比 <output data-b></output></span><input id="cone-b" type="range" min="-1" max="1" step="0.05" value="0.4"></label><label>檢查哪一側邊界<select id="cone-side"><option value="right">右側 · 外法向向右</option><option value="left">左側 · 外法向向左</option></select></label></div><div class="nl-actions"><button type="button" data-match>讓通量剛好為零</button><button type="button" data-play aria-pressed="false">播放縮小的球</button></div><figcaption><span data-formula></span>左圖是 1 維空間與時間的反向錐。右圖是固定時刻的空間切面。藍箭頭表示 b，外法向與邊界朝內的速度分別標示。通量讀數用 v=1 示意。</figcaption></figure>
+<div class="prose"><h3>完整的移動區域估計</h3>
+<p>和<a href="@lesson:wave-energy@#shrinking">V13 的有限傳播能量法</a>一樣，把 \(x=x_0+\rho(t)y\) 代換到單位球。\(v\) 局部 Lipschitz，所以 \(e\) 在緊的正時間區間絕對連續。鏈鎖律在幾乎每組 \((y,t)\) 成立，因為 \(\rho>0\) 時這個時空換元局部雙 Lipschitz。可在積分內微分。乘上 Jacobian \(\rho^n\) 後，徑向的兩項合為 \((\rho'/\rho)\operatorname{div}_x[(x-x_0)v]\)。在球上用散度定理及 \((x-x_0)\cdot\nu=\rho\)，得到</p>
+\[e'(t)=\int_{B_t}v_t\,dx-R\int_{\partial B_t}v\,dS.\]
+<p>對 \(t>2\varepsilon\)，用 (45) 後再分部積分。\(v b_\varepsilon\) 在該球是 Lipschitz 向量場，可用散度定理，或先平滑後取跡極限。於是對幾乎所有這樣的 \(t\)，</p>
+\[\begin{aligned}
+e'(t)&=-\int_{\partial B_t}v(b_\varepsilon\cdot\nu+R)\,dS\\
+ &\quad+\int_{B_t}(\operatorname{div}b_\varepsilon)v\,dx\\
+ &\quad+\int_{B_t}(b_\varepsilon-b)\cdot D_xv\,dx .
+\end{aligned}\]
+<p>因 \(v\ge0,\ b_\varepsilon\cdot\nu+R\ge0\)，邊界項非正。散度項由 (46) 至多是 \(C'(1+1/t)e(t)\)。對任一趨零的可數序列 \(\varepsilon_j\)，去掉移動公式與各 \(\varepsilon_j\) 的時間例外集合。再由 Fubini，對幾乎每個固定的 \(t\)，在球內幾乎處處有 \(b_{\varepsilon_j}\to b\)。誤差的絕對值被 \(2R|D_xv|\) 支配，球有限且 \(D_xv\) 在這個區域有界。對充分大的 \(j\) 有 \(t>2\varepsilon_j\)，由支配收斂把誤差送到零，得</p>
+\[e'(t)\le C'(1+1/t)e(t)\quad\text{a.e. }0<t<t_0.\tag{48}\]
+<p>此時平滑參數 \(\varepsilon\) 已消失，留下的是差異本身的估計。</p></div></section>
+<section id="cutoff"><div class="prose"><h2>從正時間起算，但讓起始能量恰好等於零</h2>
+<p>係數 \(1/t\) 在零附近不可積分。即使非負 \(e(t)=t\) 滿足 \(e'=e/t\) 且 \(e(0)=0\)，它在正時間仍為正。所以要改變測量差異的方式，才能在正時間開始用 Gronwall。</p></div>
+<figure class="experiment nl-lab" id="cutoff-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>起算時間 δ <output data-delta></output></span><input id="cutoff-delta" type="range" min="0.01" max="0.8" step="0.01" value="0.23"></label><label><span>差值的 Lipschitz 界 M <output data-m></output></span><input id="cutoff-m" type="range" min="0" max="3" step="0.05" value="1.4"></label><label><span>微分估計係數 C <output data-c></output></span><input id="cutoff-c" type="range" min="0.25" max="2" step="0.05" value="1"></label><label><span>推算到 r <output data-end></output></span><input id="cutoff-end" type="range" min="1" max="2.5" step="0.05" value="1.7"></label></div><div class="nl-actions"><button type="button" data-half>把 δ 縮小一半</button></div><figcaption><span data-formula></span>左圖的 e(t)=t 是不能直接從零時刻套 Gronwall 的純量反例。右圖橘色區間內 φδ 恰為零。當 δ 縮小時，右圖的允許誤差 δM 跟著收窄。</figcaption></figure>
+<div class="prose"><p>固定 \(0<\delta<r<t_0\)，取 \(M=\operatorname{Lip}(u)+\operatorname{Lip}(\tilde u)\)。兩份解同初值，所以對每個 \(x\)，\(|w(x,\delta)|\le\delta M\)。現在才選 \(\phi_\delta\)。例如令 \(\phi_\delta(z)=0\) 當 \(|z|\le\delta M\)，否則令 \(\phi_\delta(z)=\exp(-1/(z^2-(\delta M)^2))\)。這個函數光滑、非負，在區間外嚴格為正。用它定義 \(v\)，有 \(v(x,\delta)=0\)，故 \(e(\delta)=0\)。</p>
+<p>式 (48) 對這個 \(v\) 成立。在 \([\delta,r]\)，絕對連續的 \(e\) 可合法套用 Gronwall（附錄 §B.2）：</p>
+\[0\le e(r)\le e(\delta)\exp\!\left(C'\!\int_\delta^r(1+1/s)\,ds\right)=0.\]
+<p>先固定 \(\delta>0\)，指數因子有限，乘上的確是零。非負且連續的 \(v(\cdot,r)\) 有零積分，故在開球 \(B(x_0,R(t_0-r))\) 恆為零，並由連續性延伸到閉球。由 \(\phi_\delta\) 的零值集合可知 \(|u-\tilde u|\le\delta M\) 於該球。固定 \(r\) 令 \(\delta\downarrow0\)，得 \(u=\tilde u\)。對每個 \(r<t_0\) 都可這樣做，最後沿 \(x_0\) 令 \(r\uparrow t_0\)，在錐的頂點用連續性得到 \(u(x_0,t_0)=\tilde u(x_0,t_0)\)。\((x_0,t_0)\) 任意，定理 7 證畢。</p></div></section>
+<section class="prose" id="theorem8"><h2>定理 8 · Hopf–Lax formula as weak solution</h2>
+<p>假設 \(H\in C^2\) 滿足 (19)，\(g\) 滿足 (20)。若 \(g\) 半凹或 \(H\) 一致凸，則</p>
+\[u(x,t)=\min_y\{tL((x-y)/t)+g(y)\}\]
+<p>給出 (38) 的唯一弱解。由定理 4 建構公式。定理 6 給全域 Lipschitz、初值與 PDE a.e.。若 \(g\) 半凹，引理 3 給 \(\Delta_z^2u\le C_g|z|^2\)。若 \(H\) 一致凸，引理 4 給 \(\Delta_z^2u\le |z|^2/(\theta t)\)。任一個上界都推出 (38)(c)。最後用定理 7 得唯一性。額外條件在這裡用來驗證所建構的函數符合定義。</p></section>
+<section class="prose" id="examples"><h2>原書的兩個 \(n\) 維例子</h2>
+<h3>例 (i) · 從 \(|x|\) 出發</h3>
+\[\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &\text{在 }\mathbb R^n\times(0,\infty),\\
+u=|x| &\text{在 }t=0 .
+\end{cases}\tag{49}\]
+<p>\(H(p)=|p|^2/2,\ L(v)=|v|^2/2\)，一致凸常數是 1。由 (21)，</p>
+\[u(x,t)=\min_y\{|x-y|^2/(2t)+|y|\}.\tag{50}\]
+<p>令 \(\rho=|x|\)。當 \(x\ne0\)，把 \(y\) 的長度 \(r=|y|\) 固定，Cauchy–Schwarz 說距離最小在 \(y=rx/\rho\)。所以比較 \(r\ge0\) 上的 \((\rho-r)^2/(2t)+r\)，唯一最小半徑 \(r=(\rho-t)_+\)。在 \(x=0\) 也直接看得最優 \(y=0\)。這保留了原書在 \(y\ne0\) 時的駐點式 \((y-x)/t+y/|y|=0\)。當 \(|x|>t\)，得 \(y=(|x|-t)x/|x|\)。當 \(|x|\le t\)，取 \(y=0\)。因此</p>
+\[u(x,t)=\begin{cases}|x|-t/2 & |x|\ge t,\\ |x|^2/(2t)& |x|\le t.\end{cases}\]
+<p>兩支在 \(|x|=t>0\) 的值、空間梯度和時間導數都一致，所以 \(t>0\) 時為 \(C^1\)，徑向二階導數仍有跳變。內部 \(D_xu=x/t,\ u_t=-|x|^2/(2t^2)\)，外部 \(D_xu=x/|x|,\ u_t=-1/2\)，故方程成立。定理 6 給全域 Lipschitz 和初值，引理 4 給半凹常數 \(1/t\)。初值在原點沒有半凹上界，正時間卻有。</p>
+<h3>例 (ii) · 從 \(-|x|\) 出發</h3>
+\[\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &\text{在 }\mathbb R^n\times(0,\infty),\\
+u=-|x| &\text{在 }t=0 .
+\end{cases}\tag{51}\]
+<p>同一個 \(H,L\) 給 \(u=\min_y\{|x-y|^2/(2t)-|y|\}\)。對 \(y\ne0\) 的梯度是 \((y-x)/t-y/|y|\)。用同一個徑向比較，當 \(x\ne0\) 時，\(r\) 最優在 \(\rho+t\)，所以 \(y=(|x|+t)x/|x|\)。當 \(x=0\) 時，方向任意，整個球面 \(|y|=t\) 都最優。在 \(n=1\)，它就是兩個點 \(\pm t\)。代回得到 \(u(x,t)=-|x|-t/2\)，在 \(t=0\) 也讀回正確初值。對 \(x\ne0\)，\((D_xu,u_t)=(-x/|x|,-1/2)\) 給 PDE。例外的 \(x=0\) 在時空中測度零。函數全域 Lipschitz，且每個時間切片都凹，可取半凹常數零。這裡留下的是向下尖角，與 (33) 那個被排除的向上尖角不同。</p>
+<p>原書最後預告第 10 章將引進另一種弱解概念，也能處理 \(H\) 非凸的情形。</p></section>
+<section class="prose" id="review"><h2>§3.3 的工具連起來了</h2>
+<nav class="hj-dependency" aria-label="Hamilton–Jacobi 數學依賴圖">
+<p><a href="@lesson:characteristic-odes@">特徵線</a> → <a href="@lesson:characteristic-collision@">古典解失效</a> → <a href="@lesson:path-action@#action">變分法</a> → <a href="@lesson:path-action@#euler">Euler–Lagrange</a> → <a href="@lesson:hamilton-ode@#hamilton">Hamilton’s ODE</a> → <a href="@lesson:legendre-transform@#duality">Legendre transform</a>。</p>
+<p><a href="@lesson:hopf-lax@#theorem">Hopf–Lax</a> → <a href="@lesson:hopf-lax-dynamic@#lipschitz">時空 Lipschitz</a> → <a href="@lesson:hopf-lax-solution@#theorem">PDE a.e.</a> → <a href="@lesson:semiconcavity@#counter">非唯一性</a> → <a href="@lesson:hj-weak-solutions@#weak">半凹性</a>。</p>
+<p><a href="#divergence">散度上界</a> → <a href="#cone">局部能量估計</a> → <a href="#cutoff">Gronwall</a> → <a href="#theorem8">唯一弱解</a>。</p></nav>
+<ul><li>§3.3 導入、§3.3.1 與 §3.3.2(a)，頁 110–118，式 (1)–(16)、定理 1–3，見 <a href="@lesson:path-action@">V18 三篇</a>。</li><li>§3.3.2(b)，頁 118–123，式 (17)–(32)、定理 4–6、引理 1–2，見 <a href="@lesson:hopf-lax@">V19 三篇</a>。</li><li>§3.3.3，頁 124–130，式 (33)–(51)、引理 3–4、定理 7–8 和例子，見 <a href="@lesson:semiconcavity@">V20 三篇</a>。</li></ul>
+<h3 id="next">V21 · 方程式沒有錯，錯的是我們對解的定義</h3><p>在光滑的一維情況，對 \(u_t+H(u_x)=0\) 形式上取空間微分，令 \(v=u_x\)，就得 \(v_t+(H(v))_x=0\)。當 \(u\) 有尖角時，形式上讀出的 \(v\) 可能真的有跳躍。這只是進入守恆律的線索。弱解之間的關係要另外論證。下一篇從第 130 頁 §3.4〈Introduction to Conservation Laws〉開頭開始。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#guide">定理 7</a><a href="#linearize">線性化</a><a href="#mollify">平滑與式 (43)</a><a href="#divergence">散度</a><a href="#cone">縮小球</a><a href="#cutoff">Gronwall</a><a href="#theorem8">定理 8</a><a href="#examples">原書例子</a><a href="#review">§3.3 回顧</a></nav>
+<p><a href="@lesson:hj-weak-solutions@">上一篇 · 為什麼某些尖角可以存在？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 126–130，式 (39)–(51)、定理 7–8、例 (i)–(ii) 及第 10 章預告。</p></footer>
+</main></body></html>

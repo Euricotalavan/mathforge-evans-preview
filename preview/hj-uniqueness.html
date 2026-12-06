@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何證明世界只剩下一個答案？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-id7WWt8nloWM0lcScKbxjgcLMq6vu+jeQVK3C6gQhHQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+
+.nl-opening { margin-block-start: 1.5rem; }
+.nl-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.nl-controls label { flex-basis: 10rem; }
+.nl-controls select { display: block; width: 100%; min-height: 2.4rem; padding: .2rem .35rem; color: var(--ink); background: var(--paper); border: 1px solid var(--track); border-radius: .25rem; font: inherit; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.nl-actions button { min-height: 2.5rem; padding: .25rem .7rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--boat); background: var(--paper); cursor: pointer; }
+.nl-lab [data-formula] { display: block; margin-bottom: .45rem; color: var(--ink); }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hj-handle { touch-action: none; cursor: grab; }
+.hj-handle:active { cursor: grabbing; }
+.hj-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
+.hj-compare > div, .hj-dependency { border: 1px solid var(--line); padding: .75rem; background: var(--chart); }
+.hj-number-line { height: 1.5rem; position: relative; margin-block: .35rem; }
+.hj-number-line::before { position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--track); content: ""; }
+.hj-number-line span { position: absolute; inset: calc(50% - .25rem) auto auto 57%; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--shore); }
+.hj-route-sample { display: flex; justify-content: space-between; color: var(--boat); margin-block: .35rem; }
+.hj-dependency a { display: inline; }
+#next { scroll-margin-top: 4.3rem; }
+@media (max-width: 640px) {
+  .nl-pair, .hj-compare { grid-template-columns: 1fr; }
+  .nl-pair svg { max-width: 27rem; margin-inline: auto; }
+  .nl-controls label { flex-basis: 8rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">
+import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal,blue,warm,gray,seq,show,stroke,line,dot,path,dashed,arrow,plate,graph,svg,title,text,lin} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {plotTools} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiBwbG90VG9vbHMoe2dyYXBoLHNlcSxzaG93LHN0cm9rZSxwYXRoLGRhc2hlZCxsaW5lLGRvdCxhcnJvd30pIHsKICBmdW5jdGlvbiBjaGFydCh7aGVhZGluZyxkb21haW4sc2VyaWVzPVtdLG1hcmtzPVtdLGluY2x1ZGU9W10seWxpbSx4dGlja3MseXRpY2tzLGRlY29yYXRlfSkgewogICAgY29uc3QgdmFsdWVzID0gWy4uLnNlcmllcy5mbGF0TWFwKCh7cG9pbnRzfSk9PnBvaW50cy5tYXAocG9pbnQ9PnBvaW50Py5bMV0pLmZpbHRlcihOdW1iZXIuaXNGaW5pdGUpKSwKICAgICAgLi4ubWFya3MubWFwKG1hcms9Pm1hcmtbMV0pLCAuLi5pbmNsdWRlXTsKICAgIGxldCBib3R0b20gPSBNYXRoLm1pbigwLC4uLnZhbHVlcyksIHRvcCA9IE1hdGgubWF4KDAsLi4udmFsdWVzKTsKICAgIGlmICh5bGltKSBbYm90dG9tLHRvcF0gPSB5bGltOwogICAgY29uc3Qgc3BhbiA9IE1hdGgubWF4KC4wMSwgdG9wLWJvdHRvbSk7CiAgICBjb25zdCBsb3cgPSBib3R0b20tLjEqc3BhbiwgaGlnaCA9IHRvcCsuMSpzcGFuOwogICAgY29uc3QgZHggPSBkb21haW5bMV0tZG9tYWluWzBdOwogICAgY29uc3Qgc3RlcCA9IG5pY2VTdGVwKHNwYW4vMyk7CiAgICBjb25zdCB0aWNrcyA9IFtdOwogICAgZm9yKGxldCBqPU1hdGguY2VpbChib3R0b20vc3RlcCk7IGo8PU1hdGguZmxvb3IodG9wL3N0ZXApO2orKykgdGlja3MucHVzaChqKnN0ZXApOwogICAgcmV0dXJuIGdyYXBoKHtoZWFkaW5nLHhEb21haW46ZG9tYWluLHlEb21haW46W2xvdyxoaWdoXSwKICAgICAgeHRpY2tzOih4dGlja3MgPz8gW2RvbWFpblswXSxkb21haW5bMF0rZHgvMixkb21haW5bMV1dKS5tYXAoeD0+W3gsbnVtYmVyKHgpXSksCiAgICAgIHl0aWNrczp5dGlja3M/P3RpY2tzLGZvcm1hdFk6bnVtYmVyLGN1cnZlczpbXSwKICAgICAgZXh0cmFzOihYLFksdG9wUGl4ZWwsYm90dG9tUGl4ZWwpPT57CiAgICAgICAgY29uc3Qgdmlld3BvcnQgPSB7WCxZLHRvcFBpeGVsLGJvdHRvbVBpeGVsLGxvdyxoaWdofTsKICAgICAgICBjb25zdCBkZWNvcmF0aW9uID0gZGVjb3JhdGU/Lih2aWV3cG9ydCk/P3t9OwogICAgICAgIHJldHVybiAoZGVjb3JhdGlvbi5iZWhpbmQ/PycnKSArCiAgICAgICAgICBzZXJpZXMubWFwKCh7cG9pbnRzLGNvbG9yLGdob3N0fSk9PmRyYXdTZXJpZXMocG9pbnRzLFgsWSxnaG9zdD9kYXNoZWQoY29sb3IpOnN0cm9rZShjb2xvciwyLjUpKSkuam9pbignJykgKwogICAgICAgICAgbWFya3MuZmlsdGVyKChbeF0pPT54Pj1kb21haW5bMF0mJng8PWRvbWFpblsxXSkubWFwKChbeCx5LGNvbG9yLGhvbGxvd10pPT5kb3QoWCh4KSxZKHkpLDQuNiwKICAgICAgICAgICAgaG9sbG93PydmaWxsPSJ2YXIoLS1jaGFydCkiICcrc3Ryb2tlKGNvbG9yLDIpOidmaWxsPSInK2NvbG9yKyciIHN0cm9rZT0idmFyKC0tY2hhcnQpIiBzdHJva2Utd2lkdGg9IjEuMyInKSkuam9pbignJykgKwogICAgICAgICAgKGRlY29yYXRpb24uZnJvbnQ/PycnKTsKICAgICAgfX0pOwogIH0KCiAgZnVuY3Rpb24gZHJhd1Nlcmllcyhwb2ludHMsWCxZLGF0dHJzKSB7CiAgICBjb25zdCBzZWdtZW50cz1bW11dOwogICAgZm9yKGNvbnN0IHBvaW50IG9mIHBvaW50cykgewogICAgICBpZiAocG9pbnQgPT09IG51bGwpIHNlZ21lbnRzLnB1c2goW10pOwogICAgICBlbHNlIHNlZ21lbnRzLmF0KC0xKS5wdXNoKFtYKHBvaW50WzBdKSxZKHBvaW50WzFdKV0pOwogICAgfQogICAgcmV0dXJuIHNlZ21lbnRzLmZpbHRlcihwb2ludHM9PnBvaW50cy5sZW5ndGg+MSkubWFwKHBvaW50cz0+cGF0aChwb2ludHMsYXR0cnMpKS5qb2luKCcnKTsKICB9CgogIGZ1bmN0aW9uIG51bWJlcih4KSB7CiAgICByZXR1cm4gTWF0aC5hYnMoeCk+PTEwMCA/IHNob3coeCwwKSA6IE1hdGguYWJzKHgpPj0xMCA/IHNob3coeCwxKSA6IHNob3coeCwyKTsKICB9CgogIGZ1bmN0aW9uIG5pY2VTdGVwKHgpIHsKICAgIGNvbnN0IHBsYWNlPTEwKipNYXRoLmZsb29yKE1hdGgubG9nMTAoeCkpOwogICAgcmV0dXJuIChbMSwyLDUsMTBdLmZpbmQobj0+bipwbGFjZT49eCk/PzEwKSpwbGFjZTsKICB9CgogIGNvbnN0IGN1cnZlID0gKGRvbWFpbixmbixjb2xvcixnaG9zdD1mYWxzZSxuPTEwMCkgPT4gKHtjb2xvcixnaG9zdCxwb2ludHM6c2VxKC4uLmRvbWFpbixuKS5tYXAoeD0+W3gsZm4oeCldKX0pOwogIGNvbnN0IGN1cnNvciA9ICh4LHtYLHRvcFBpeGVsLGJvdHRvbVBpeGVsfSxjb2xvcikgPT4gbGluZShYKHgpLHRvcFBpeGVsLFgoeCksYm90dG9tUGl4ZWwsZGFzaGVkKGNvbG9yKSk7CiAgY29uc3QgaGFuZGxlID0gKGF0LGtleSxjb2xvcikgPT4gZG90KC4uLmF0LDE0LCdkYXRhLWhhbmRsZT0iJytrZXkrJyIgY2xhc3M9ImhqLWhhbmRsZSIgZmlsbD0idHJhbnNwYXJlbnQiJykgKwogICAgZG90KC4uLmF0LDYuNSwnZmlsbD0iJytjb2xvcisnIiBwb2ludGVyLWV2ZW50cz0ibm9uZSInKTsKCiAgZnVuY3Rpb24gc2V0KHBsYXRlLHZhbHVlcykgewogICAgZm9yKGNvbnN0IFtrZXksdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIHBsYXRlLmNvbnRyb2woa2V5KS52YWx1ZT1TdHJpbmcodmFsdWUpOwogICAgcGxhdGUuY29udHJvbChPYmplY3Qua2V5cyh2YWx1ZXMpLmF0KC0xKSkuZGlzcGF0Y2hFdmVudChuZXcgRXZlbnQoJ2lucHV0JykpOwogIH0KCiAgZnVuY3Rpb24gZHJhZ1Bvc2l0aW9uKHBsYXRlLCBwb3NpdGlvbkZyb21GcmFjdGlvbikgewogICAgY29uc3QgZHJhd2luZz1wbGF0ZS5lbCgnZHJhd2luZycpOwogICAgbGV0IGFjdGl2ZT1udWxsOwogICAgZHJhd2luZy5hZGRFdmVudExpc3RlbmVyKCdwb2ludGVyZG93bicsZXZlbnQ9PnsKICAgICAgY29uc3QgZ3JpcD1ldmVudC50YXJnZXQuY2xvc2VzdCgnW2RhdGEtaGFuZGxlXScpOwogICAgICBpZighZ3JpcHx8YWN0aXZlfHxldmVudC5idXR0b24hPT0wKSByZXR1cm47CiAgICAgIGFjdGl2ZT17a2V5OmdyaXAuZGF0YXNldC5oYW5kbGUscG9pbnRlcjpldmVudC5wb2ludGVySWR9OwogICAgICBkcmF3aW5nLnNldFBvaW50ZXJDYXB0dXJlKGV2ZW50LnBvaW50ZXJJZCk7CiAgICB9KTsKICAgIGRyYXdpbmcuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcm1vdmUnLGV2ZW50PT57CiAgICAgIGlmKGFjdGl2ZT8ucG9pbnRlciE9PWV2ZW50LnBvaW50ZXJJZCkgcmV0dXJuOwogICAgICBjb25zdCBzdmc9ZHJhd2luZy5xdWVyeVNlbGVjdG9yKCdzdmcnKTsKICAgICAgY29uc3QgcG9pbnQ9bmV3IERPTVBvaW50KGV2ZW50LmNsaWVudFgsZXZlbnQuY2xpZW50WSkubWF0cml4VHJhbnNmb3JtKHN2Zy5nZXRTY3JlZW5DVE0oKS5pbnZlcnNlKCkpOwogICAgICBjb25zdCBpbnB1dD1wbGF0ZS5jb250cm9sKGFjdGl2ZS5rZXkpOwogICAgICBjb25zdCB5PU1hdGgubWF4KE51bWJlcihpbnB1dC5taW4pLE1hdGgubWluKE51bWJlcihpbnB1dC5tYXgpLHBvc2l0aW9uRnJvbUZyYWN0aW9uKCgyMDUtcG9pbnQueSkvMTYwKSkpOwogICAgICBzZXQocGxhdGUse1thY3RpdmUua2V5XTpNYXRoLnJvdW5kKHkqMTAwMCkvMTAwMH0pOwogICAgfSk7CiAgICBkcmF3aW5nLmFkZEV2ZW50TGlzdGVuZXIoJ2xvc3Rwb2ludGVyY2FwdHVyZScsZXZlbnQ9PnsKICAgICAgaWYoYWN0aXZlPy5wb2ludGVyPT09ZXZlbnQucG9pbnRlcklkKSBhY3RpdmU9bnVsbDsKICAgIH0pOwogIH0KCiAgcmV0dXJuIHtjaGFydCxjdXJ2ZSxjdXJzb3IsaGFuZGxlLGFycm93LHNldCxkcmFnUG9zaXRpb259Owp9Cg==';
+import {quarticLine,smoothedField,coneSlice,cutoffData,phi} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiB2YWxsZXkoeCx0LGRlbGF5PTApewogIGNvbnN0IGE9TWF0aC5tYXgoMCx0LWRlbGF5KSwgaW5zaWRlPU1hdGguYWJzKHgpPGEsIHZhbHVlPU1hdGgubWluKDAsTWF0aC5hYnMoeCktYSk7CiAgaWYodD09PTB8fCh0PT09ZGVsYXkmJng9PT0wKXx8KGE+MCYmKHg9PT0wfHxNYXRoLmFicyh4KT09PWEpKSlyZXR1cm4ge3ZhbHVlLHV4Om51bGwsdXQ6bnVsbCxyZXNpZHVhbDpudWxsfTsKICBjb25zdCB1eD1pbnNpZGU/TWF0aC5zaWduKHgpOjAsIHV0PWluc2lkZT8tMTowOwogIHJldHVybiB7dmFsdWUsdXgsdXQscmVzaWR1YWw6dXQrdXgqdXh9Owp9CgpleHBvcnQgY29uc3QgcHJvZmlsZXM9e3VwOk1hdGguYWJzLGRvd246eD0+LU1hdGguYWJzKHgpLHNxdWFyZTp4PT54Kngsc2luZTpNYXRoLnNpbn07CgpleHBvcnQgZnVuY3Rpb24gY2hvcmQoZix4LGgpewogIGNvbnN0IGxlZnQ9Zih4LWgpLHJpZ2h0PWYoeCtoKSxtaWRkbGU9Zih4KSxhdmVyYWdlPShsZWZ0K3JpZ2h0KS8yOwogIGNvbnN0IGRpZmZlcmVuY2U9MiooYXZlcmFnZS1taWRkbGUpOwogIHJldHVybiB7bGVmdCxyaWdodCxtaWRkbGUsYXZlcmFnZSxkaWZmZXJlbmNlLHJhdGlvOmRpZmZlcmVuY2UvKGgqaCl9Owp9CgpleHBvcnQgZnVuY3Rpb24gcXVhcnRpY0xpbmUocCxxKXsKICBjb25zdCBhdmVyYWdlPShwK3EpKihwKnArcSpxKS80OwogIGNvbnN0IGRpZmZlcmVuY2U9KHAtcSkqYXZlcmFnZTsKICByZXR1cm4ge2F2ZXJhZ2UsZGlmZmVyZW5jZSx3VGltZTotZGlmZmVyZW5jZX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBzbW9vdGhlZEZpZWxkKGEsYyxlcHMseCl7CiAgY29uc3QgbWF4RGl2PShhK2MpLzIsIGxlbmd0aD1NYXRoLmh5cG90KHgsZXBzKTsKICByZXR1cm4ge2I6bWF4RGl2KngteC9sZW5ndGgsIGRpdjptYXhEaXYtZXBzKmVwcy8obGVuZ3RoKiozKSwgbWF4RGl2fTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGNvbmVTbGljZSh4MCx0MCxwYXJ0LFIscmF0aW8sc2lkZSl7CiAgY29uc3QgdD10MCpwYXJ0LCByYWRpdXM9UioodDAtdCksIGI9UipyYXRpbywgb3V0d2FyZD1zaWRlPT09J3JpZ2h0Jz8xOi0xOwogIGNvbnN0IGJvdW5kYXJ5PXgwK291dHdhcmQqcmFkaXVzLCBib3VuZGFyeVZlbG9jaXR5PS1SKm91dHdhcmQ7CiAgY29uc3QgZmx1eD0tKG91dHdhcmQqYitSKTsKICByZXR1cm4ge3QscmFkaXVzLGIsb3V0d2FyZCxib3VuZGFyeSxib3VuZGFyeVZlbG9jaXR5LGZsdXh9Owp9CgpleHBvcnQgZnVuY3Rpb24gY3V0b2ZmRGF0YShkZWx0YSxNLEMsZW5kKXsKICBjb25zdCB0aHJlc2hvbGQ9ZGVsdGEqTSwgZXhwb25lbnQ9QyooZW5kLWRlbHRhK01hdGgubG9nKGVuZC9kZWx0YSkpOwogIHJldHVybiB7dGhyZXNob2xkLGV4cG9uZW50fTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHBoaSh6LHRocmVzaG9sZCxzY2FsZT0xKXsKICBjb25zdCBleGNlc3M9eip6LXRocmVzaG9sZCp0aHJlc2hvbGQ7CiAgcmV0dXJuIGV4Y2Vzczw9MD8wOk1hdGguZXhwKC1zY2FsZS9leGNlc3MpOwp9Cg==';
+
+renderDocumentMath();
+const {chart,curve,cursor,set}=plotTools({graph,seq,show,stroke,path,dashed,line,dot,arrow});
+const m=(key,value)=>[key+'='+texNumber(value,5)];
+
+{
+  const f=plate('linearize',renderSegments);
+  f.watch(()=>{
+    const p=f.number('p'),q=f.number('q'),{average,difference,wTime}=quarticLine(p,q),H=x=>x**4/4;
+    f.draw(chart({heading:'梯度 p · H 的兩個高度',domain:[-1.65,1.65],series:[
+      curve([-1.65,1.65],H,teal),{points:[[q,H(q)],[p,H(p)]],color:warm}],
+      marks:[[p,H(p),warm],[q,H(q),blue]]}),
+    chart({heading:'線段參數 r · DH 與平均',domain:[0,1],series:[
+      curve([0,1],r=>(r*p+(1-r)*q)**3,teal),curve([0,1],()=>average,blue,true)],
+      marks:[[0,q**3,blue],[1,p**3,warm]]}));
+    f.values({p:show(p),q:show(q)});
+    f.math(m('b',average),' · ',m('H(Du)-H(D\\tilde u)',difference),' · ',
+      m('Dw',p-q),' · ',m('w_t',wTime),' ｜ ',['w_t+b\\,Dw=0']);
+  });
+}
+
+{
+  const f=plate('divergence',renderSegments);
+  f.watch(()=>{
+    const a=f.number('a'),c=f.number('c'),eps=f.number('eps'),x=f.number('x');
+    const state=y=>smoothedField(a,c,eps,y),{b,div,maxDiv}=state(x),domain=[-2.15,2.15];
+    f.draw(chart({heading:'空間位置 · 平均梯度 b',domain,series:[curve(domain,y=>state(y).b,teal)],
+      marks:[[x,b,warm]],decorate:p=>({behind:cursor(x,p,gray)})}),
+    chart({heading:'散度 · 只控制上界',domain,series:[curve(domain,y=>state(y).div,blue,false,172),
+      curve(domain,()=>maxDiv,teal,true)],marks:[[x,div,warm]],decorate:p=>({behind:cursor(x,p,gray)})}));
+    f.values({a:show(a),c:show(c),eps:show(eps),x:show(x)});
+    f.math(m('b',b),' · ',m('b_x',div),' ｜ ',m('\\text{散度上界}',maxDiv),'。');
+  });
+}
+
+{
+  const f=plate('cone',renderSegments);
+  const play=f.el('play');
+  let frame=null,start=0,origin=0;
+  function stop(){
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;
+    play.textContent='播放縮小的球';
+    play.setAttribute('aria-pressed','false');
+  }
+  f.el('match').addEventListener('click',()=>set(f,{b:f.control('side').value==='right'?-1:1}));
+  function draw(){
+    const x=f.number('x'),t0=f.number('t'),part=f.number('part'),R=f.number('r'),ratio=f.number('b');
+    const side=f.control('side').value, out=coneSlice(x,t0,part,R,ratio,side);
+    const X=lin(x-R*t0*1.22,x+R*t0*1.22,43,332),Y=lin(0,t0,194,55);
+    const triangle=[[X(x-R*t0),Y(0)],[X(x),Y(t0)],[X(x+R*t0),Y(0)],[X(x-R*t0),Y(0)]];
+    const cn=title(30,'反向錐與現在的時間切片')+line(33,194,337,194,'class="axis"')+
+      line(43,194,43,46,'class="axis"')+path(triangle,'style="fill:var(--fill-green)" '+stroke(teal,2))+
+      line(X(x-out.radius),Y(out.t),X(x+out.radius),Y(out.t),stroke(warm,4))+
+      dot(X(x),Y(t0),5,'fill="'+warm+'"')+text(X(x)+12,Y(t0)-5,'未來觀察點')+
+      text(31,52,'t')+text(328,213,'x');
+    const xLeft=X(x-out.radius),xRight=X(x+out.radius),boundary=X(out.boundary);
+    const stem=out.outward;
+    const slice=title(30,'縮小區域 · 選定邊界的速度')+line(24,123,336,123,'class="axis"')+
+      line(xLeft,123,xRight,123,stroke(teal,6))+dot(xLeft,123,4,'fill="'+teal+'"')+
+      dot(xRight,123,4,'fill="'+teal+'"')+dot(boundary,123,7,'fill="'+warm+'"')+
+      arrow([boundary,87],[boundary+stem*21,87],gray)+
+      (ratio===0?dot(boundary,145,4,'fill="'+blue+'"'):arrow([boundary,145],[boundary+ratio*24,145],blue))+
+      arrow([boundary,178],[boundary-stem*26,178],warm)+
+      text(28,69,'外法向 ν')+text(28,151,'b')+text(28,201,'邊界朝內 · 速率 R');
+    f.draw(svg(360,225,'反向錐、未來點與時間切片',cn),svg(360,225,'局部速度與移動邊界',slice));
+    f.values({x:show(x),t:show(t0),part:show(part),r:show(R),b:show(ratio)});
+    f.math(m('t',out.t),' · ',m('\\rho(t)',out.radius),' · ',m('b',out.b),' · ',
+      m('\\nu',out.outward),' · ',m('\\text{邊界速度}',out.boundaryVelocity),' ｜ ',
+      m('-(b\\nu+R)',out.flux),'。',out.radius===0?'已到錐的頂點。':out.flux===0?'向內速度達到 R，這側通量為零。':'這側的能量邊界項非正。');
+  }
+  function animate(now){
+    if(!start)start=now;
+    const next=Math.min(1,Math.round((origin+(now-start)/2400)*100)/100), slider=f.control('part');
+    if(next!==f.number('part')){ slider.value=String(next); draw(); }
+    if(next===1)stop();
+    else frame=requestAnimationFrame(animate);
+  }
+  play.addEventListener('click',()=>{
+    if(frame!==null){stop();return;}
+    if(f.number('part')===1)f.control('part').value='0';
+    origin=f.number('part'); start=0;
+    play.textContent='暫停';play.setAttribute('aria-pressed','true');
+    frame=requestAnimationFrame(animate);
+  });
+  f.watch(()=>{stop();draw();});
+}
+
+{
+  const f=plate('cutoff',renderSegments);
+  f.el('half').addEventListener('click',()=>set(f,{delta:Math.max(.01,Math.round(f.number('delta')*50)/100)}));
+  f.watch(()=>{
+    const delta=f.number('delta'),M=f.number('m'),C=f.number('c'),r=f.number('end');
+    const {threshold,exponent}=cutoffData(delta,M,C,r),range=[-3.2,3.2];
+    f.draw(chart({heading:'e(t)=t · 從正時間 δ 起算',domain:[0,r],series:[
+      curve([0,r],x=>x,gray,true),curve([delta,r],()=>0,teal)],
+      marks:[[delta,delta,blue],[delta,0,warm],[r,0,warm]],decorate:p=>({behind:cursor(delta,p,gray)})}),
+    chart({heading:'差值 w · φδ 的零值區間',domain:range,ylim:[0,1],series:[curve(range,z=>phi(z,threshold,.15),teal)],marks:[[-threshold,0,warm],[threshold,0,warm]],
+      decorate:({X,topPixel,bottomPixel})=>({behind:'<rect x="'+X(-threshold)+'" y="'+topPixel+
+        '" width="'+(X(threshold)-X(-threshold))+'" height="'+(bottomPixel-topPixel)+'" fill="var(--fill-warm)"/>'})}));
+    f.values({delta:show(delta),m:show(M),c:show(C),end:show(r)});
+    f.math(m('\\delta M',threshold),' · ',m('C\\int_\\delta^r(1+1/s)\\,ds',exponent),
+      ' ｜ 截斷後以 ',['e(\\delta)=0'],' 起算，所以 ',['e(r)=0'],'。');
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.3.3(b) · Theorems 7–8</p><h1>如何證明世界只剩下一個答案？</h1><p>兩份答案都通過半凹性檢查。從同樣的初值出發，它們還有機會分開嗎？把兩份答案相減，會得到一個傳輸方程。半凹性會給它一條恰好夠用的單側估計。</p></header>
+<section class="prose" id="guide"><h2>定理 7 · Uniqueness of weak solutions</h2><p>假設 <span class="math-inline" data-tex="H\in C^2">H\in C^2</span> 且滿足 (19) 的凸性與超線性，<span class="math-inline" data-tex="g">g</span> 滿足 (20) 的全域 Lipschitz 條件。則 (38) 至多有一個<a href="./hj-weak-solutions.html#weak">本節定義的弱解</a>。這是唯一性定理，一致凸性沒有列在假設裡。</p><p>原書在證明旁註明初讀可略過。可以先看四個互動，再沿這條路讀完整證明。</p><ol><li><a href="#linearize">把兩份答案相減，並測量非負差異</a></li><li><a href="#mollify">平滑係數，得到式 (43)–(46)</a></li><li><a href="#cone">用縮小球估計局部差異</a></li><li><a href="#cutoff">從正時間的零能量合法起算</a></li></ol></section>
+<section id="linearize"><div class="prose"><h2>兩個非線性答案，相減後卻是線性傳輸</h2>
+<p>設 <span class="math-inline" data-tex="u,\tilde u">u,\tilde u</span> 都是弱解，<span class="math-inline" data-tex="w=u-\tilde u">w=u-\tilde u</span>。在兩者都可微且方程成立的點，固定 <span class="math-inline" data-tex="(x,t)">(x,t)</span>，沿梯度線段 <span class="math-inline" data-tex="P_r=rD_xu+(1-r)D_x\tilde u">P_r=rD_xu+(1-r)D_x\tilde u</span> 微分 <span class="math-inline" data-tex="H(P_r)">H(P_r)</span>。由微積分基本定理，</p>
+<div class="math-block" data-tex="\begin{aligned}
+w_t&amp;=-H(D_xu)+H(D_x\tilde u)\\
+&amp;=-\int_0^1 DH(P_r)\cdot(D_xu-D_x\tilde u)\,dr .
+\end{aligned}">\begin{aligned}
+w_t&amp;=-H(D_xu)+H(D_x\tilde u)\\
+&amp;=-\int_0^1 DH(P_r)\cdot(D_xu-D_x\tilde u)\,dr .
+\end{aligned}</div>
+<p>因此取 <span class="math-inline" data-tex="b(x,t)=\int_0^1 DH(P_r)\,dr">b(x,t)=\int_0^1 DH(P_r)\,dr</span>，得到</p>
+<div class="math-block" data-tex="w_t+b\cdot D_x w=0\quad\text{a.e.}\tag{39}">w_t+b\cdot D_x w=0\quad\text{a.e.}\tag{39}</div>
+<p>兩個梯度幾乎處處定義，<span class="math-inline" data-tex="b">b</span> 有界且可測。這個正則性還不足以直接套用<a href="./river.html">古典特徵線法</a>。</p></div>
+<figure class="experiment nl-lab" id="linearize-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>第一個梯度 Du <output data-p></output></span><input id="linearize-p" type="range" min="-1.5" max="1.5" step="0.01" value="1.05"></label><label><span>第二個梯度 Dũ <output data-q></output></span><input id="linearize-q" type="range" min="-1.5" max="1.5" step="0.01" value="-0.6"></label></div><figcaption><span data-formula></span>用 H(p)=p⁴/4 示意。左圖是 H 的兩個端點。右圖沿連接梯度的線段取 DH，藍虛線標出它的平均。兩梯度相等時也可以直接算平均。</figcaption></figure>
+<div class="prose"><h3>先避免正負抵消</h3><p>取任意光滑的 <span class="math-inline" data-tex="\phi:\mathbb R\to[0,\infty)">\phi:\mathbb R\to[0,\infty)</span>，令 <span class="math-inline" data-tex="v=\phi(w)">v=\phi(w)</span>。它在有界時空區域上 Lipschitz。由幾乎處處鏈鎖律，把 (39) 乘上 <span class="math-inline" data-tex="\phi'(w)">\phi'(w)</span> 得到</p>
+<div class="math-block" data-tex="v_t+b\cdot D_xv=0\quad\text{a.e.}\tag{40}">v_t+b\cdot D_xv=0\quad\text{a.e.}\tag{40}</div>
+<p>我們要積分的是非負的差異 <span class="math-inline" data-tex="v">v</span>，所以零積分可以推出它處處為零。先保留 <span class="math-inline" data-tex="\phi">\phi</span> 的選擇自由，最後需要它在一段區間上恰好為零。</p></div></section>
+<section class="prose" id="mollify"><h2>卷積把梯度變光滑，仍保留單側估計</h2>
+<p>取非負、積分為 1、支撐在單位球內的標準時空 mollifier <span class="math-inline" data-tex="\eta">\eta</span>，令 <span class="math-inline" data-tex="\eta_\varepsilon(a,\tau)=\varepsilon^{-(n+1)}\eta(a/\varepsilon,\tau/\varepsilon)">\eta_\varepsilon(a,\tau)=\varepsilon^{-(n+1)}\eta(a/\varepsilon,\tau/\varepsilon)</span>。只在 <span class="math-inline" data-tex="s&gt;\varepsilon">s&gt;\varepsilon</span> 定義 <span class="math-inline" data-tex="u^\varepsilon(y,s)=\int\eta_\varepsilon(a,\tau)u(y-a,s-\tau)\,da\,d\tau">u^\varepsilon(y,s)=\int\eta_\varepsilon(a,\tau)u(y-a,s-\tau)\,da\,d\tau</span>，<span class="math-inline" data-tex="\tilde u^\varepsilon">\tilde u^\varepsilon</span> 同理。這樣積分完全落在正時間。</p>
+<p>Lipschitz 函數的弱梯度等於其幾乎處處的古典梯度，卷積可以和弱微分交換（附錄 §C.5）。平均梯度後，</p>
+<div class="math-block" data-tex="|D_xu^\varepsilon|\le\operatorname{Lip}(u),\qquad |D_x\tilde u^\varepsilon|\le\operatorname{Lip}(\tilde u).\tag{41}">|D_xu^\varepsilon|\le\operatorname{Lip}(u),\qquad |D_x\tilde u^\varepsilon|\le\operatorname{Lip}(\tilde u).\tag{41}</div>
+<p>在弱梯度的 Lebesgue 點，近似恆等核收斂到原值，故在正時間幾乎處處有</p>
+<div class="math-block" data-tex="D_xu^\varepsilon\to D_xu,\qquad D_x\tilde u^\varepsilon\to D_x\tilde u.\tag{42}">D_xu^\varepsilon\to D_xu,\qquad D_x\tilde u^\varepsilon\to D_x\tilde u.\tag{42}</div>
+<h3 id="proof43">式 (43) · 補上原書的習題</h3>
+<p>以 <span class="math-inline" data-tex="C_0">C_0</span> 同時控制兩份弱解在 (38)(c) 的常數。若 <span class="math-inline" data-tex="s&gt;2\varepsilon">s&gt;2\varepsilon</span>，卷積內 <span class="math-inline" data-tex="s-\tau\ge s-\varepsilon&gt;s/2">s-\tau\ge s-\varepsilon&gt;s/2</span>。在固定 <span class="math-inline" data-tex="s">s</span> 對空間做中心差分可移進卷積：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\Delta_z^2u^\varepsilon(y,s)
+ &amp;=\int\eta_\varepsilon(a,\tau)\,
+      \Delta_z^2u(y-a,s-\tau)\,da\,d\tau\\
+ &amp;\le C_0(1+2/s)|z|^2 .
+\end{aligned}">\begin{aligned}
+\Delta_z^2u^\varepsilon(y,s)
+ &amp;=\int\eta_\varepsilon(a,\tau)\,
+      \Delta_z^2u(y-a,s-\tau)\,da\,d\tau\\
+ &amp;\le C_0(1+2/s)|z|^2 .
+\end{aligned}</div>
+<p>非負權重與總質量 1 讓上界保留下來。令 <span class="math-inline" data-tex="z=h\xi">z=h\xi</span>，除以 <span class="math-inline" data-tex="h^2">h^2</span> 並令 <span class="math-inline" data-tex="h\to0">h\to0</span>。平滑函數的極限為 <span class="math-inline" data-tex="\xi^\top D_x^2u^\varepsilon(y,s)\xi">\xi^\top D_x^2u^\varepsilon(y,s)\xi</span>。另一份解同樣處理，取 <span class="math-inline" data-tex="C=2C_0">C=2C_0</span>，即有</p>
+<div class="math-block" data-tex="D_x^2u^\varepsilon,\ D_x^2\tilde u^\varepsilon\le C(1+1/s)I,\qquad s&gt;2\varepsilon.\tag{43}">D_x^2u^\varepsilon,\ D_x^2\tilde u^\varepsilon\le C(1+1/s)I,\qquad s&gt;2\varepsilon.\tag{43}</div>
+<p>常數與 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 無關。用平滑後的梯度重新代入 Hamiltonian：</p>
+<div class="math-block" data-tex="b_\varepsilon(y,s)=\int_0^1 DH\big(rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon\big)\,dr.\tag{44}">b_\varepsilon(y,s)=\int_0^1 DH\big(rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon\big)\,dr.\tag{44}</div>
+<p>這一步先平滑兩個解，再施加通常非線性的 <span class="math-inline" data-tex="DH">DH</span>。由 (41)–(42) 和 <span class="math-inline" data-tex="DH">DH</span> 的連續性，<span class="math-inline" data-tex="b_\varepsilon">b_\varepsilon</span> 一致有界，且幾乎處處收斂到 <span class="math-inline" data-tex="b">b</span>。</p></section>
+<section id="divergence"><div class="prose"><h2>只要控制散度的上側</h2>
+<p>由 (40)，<span class="math-inline" data-tex="v_t+b_\varepsilon\cdot D_xv=(b_\varepsilon-b)\cdot D_xv">v_t+b_\varepsilon\cdot D_xv=(b_\varepsilon-b)\cdot D_xv</span> 幾乎處處。以乘積法則改寫成</p>
+<div class="math-block" data-tex="\begin{aligned}
+v_t+\operatorname{div}_x(vb_\varepsilon)
+  &amp;= (\operatorname{div}_x b_\varepsilon)v\\
+  &amp;\quad+(b_\varepsilon-b)\cdot D_xv .
+\end{aligned}\tag{45}">\begin{aligned}
+v_t+\operatorname{div}_x(vb_\varepsilon)
+  &amp;= (\operatorname{div}_x b_\varepsilon)v\\
+  &amp;\quad+(b_\varepsilon-b)\cdot D_xv .
+\end{aligned}\tag{45}</div>
+<p>令 <span class="math-inline" data-tex="P^\varepsilon_r=rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon">P^\varepsilon_r=rD_xu^\varepsilon+(1-r)D_x\tilde u^\varepsilon</span>，<span class="math-inline" data-tex="B_r=rD_x^2u^\varepsilon+(1-r)D_x^2\tilde u^\varepsilon">B_r=rD_x^2u^\varepsilon+(1-r)D_x^2\tilde u^\varepsilon</span>。逐一把 <span class="math-inline" data-tex="\partial_{x_i}">\partial_{x_i}</span> 用鏈鎖律帶進 (44)，得到</p>
+<div class="math-block" data-tex="\begin{aligned}
+\operatorname{div}_x b_\varepsilon
+  &amp;=\int_0^1\sum_{i,k}H_{p_ip_k}(P_r^\varepsilon)(B_r)_{ki}\,dr\\
+  &amp;=\int_0^1\operatorname{tr}\big(D^2H(P_r^\varepsilon)B_r\big)\,dr\\
+  &amp;\le C'(1+1/s).
+\end{aligned}\tag{46}">\begin{aligned}
+\operatorname{div}_x b_\varepsilon
+  &amp;=\int_0^1\sum_{i,k}H_{p_ip_k}(P_r^\varepsilon)(B_r)_{ki}\,dr\\
+  &amp;=\int_0^1\operatorname{tr}\big(D^2H(P_r^\varepsilon)B_r\big)\,dr\\
+  &amp;\le C'(1+1/s).
+\end{aligned}\tag{46}</div>
+<p>最後一步中 <span class="math-inline" data-tex="A=D^2H(P_r^\varepsilon)\ge0">A=D^2H(P_r^\varepsilon)\ge0</span>，而 <span class="math-inline" data-tex="B_r\le cI">B_r\le cI</span>（這裡 <span class="math-inline" data-tex="c=C(1+1/s)">c=C(1+1/s)</span>）。因 <span class="math-inline" data-tex="A^{1/2}(cI-B_r)A^{1/2}">A^{1/2}(cI-B_r)A^{1/2}</span> 半正定，取跡再用循環性得 <span class="math-inline" data-tex="\operatorname{tr}(AB_r)\le c\operatorname{tr}A">\operatorname{tr}(AB_r)\le c\operatorname{tr}A</span>。只需用 (41) 的緊球控制 <span class="math-inline" data-tex="D^2H">D^2H</span> 的跡。這個估計容許很大的負散度。</p></div>
+<figure class="experiment nl-lab" id="divergence-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>u 的曲率上界 a <output data-a></output></span><input id="divergence-a" type="range" min="0" max="2" step="0.05" value="0.65"></label><label><span>ũ 的曲率上界 c <output data-c></output></span><input id="divergence-c" type="range" min="0" max="2" step="0.05" value="0.45"></label><label><span>平滑轉折的寬度 ε <output data-eps></output></span><input id="divergence-eps" type="range" min="0.04" max="1" step="0.01" value="0.18"></label><label><span>觀察位置 <output data-x></output></span><input id="divergence-x" type="range" min="-2" max="2" step="0.01" value="0"></label></div><figcaption><span data-formula></span>用同一個光滑向下轉折模擬平滑後的剖面。右圖比較 b 的散度與單側上界。中心可以有很強的壓縮，因此下側大小未必受上界控制。</figcaption></figure>
+<div class="prose"><p>一維二次示例的 <span class="math-inline" data-tex="b=(u_x+\tilde u_x)/2">b=(u_x+\tilde u_x)/2</span>。取剖面 <span class="math-inline" data-tex="u(x)=ax^2/2-\sqrt{x^2+\varepsilon^2}">u(x)=ax^2/2-\sqrt{x^2+\varepsilon^2}</span>、<span class="math-inline" data-tex="\tilde u(x)=cx^2/2-\sqrt{x^2+\varepsilon^2}">\tilde u(x)=cx^2/2-\sqrt{x^2+\varepsilon^2}</span>。這些是用來觀察曲率的切片，不假設它們解了 PDE。在此 <span class="math-inline" data-tex="b_x=(a+c)/2-\varepsilon^2/(x^2+\varepsilon^2)^{3/2}\le (a+c)/2">b_x=(a+c)/2-\varepsilon^2/(x^2+\varepsilon^2)^{3/2}\le (a+c)/2</span>，原點的負項可變得很大。</p></div></section>
+<section id="cone"><div class="prose"><h2>跟著縮小的球，把差異留在裡面檢查</h2>
+<p>固定未來的 <span class="math-inline" data-tex="(x_0,t_0)">(x_0,t_0)</span>，定義原書的速度界</p>
+<div class="math-block" data-tex="\begin{aligned}
+K&amp;=\max(\operatorname{Lip}(u),\operatorname{Lip}(\tilde u)),\\
+R&amp;=\max_{|p|\le K}|DH(p)|.
+\end{aligned}\tag{47}">\begin{aligned}
+K&amp;=\max(\operatorname{Lip}(u),\operatorname{Lip}(\tilde u)),\\
+R&amp;=\max_{|p|\le K}|DH(p)|.
+\end{aligned}\tag{47}</div>
+<p>由 (41)、(44)，<span class="math-inline" data-tex="|b_\varepsilon|\le R">|b_\varepsilon|\le R</span>。反向錐是 <span class="math-inline" data-tex="0\le t\le t_0,\ |x-x_0|\le R(t_0-t)">0\le t\le t_0,\ |x-x_0|\le R(t_0-t)</span>。記 <span class="math-inline" data-tex="B_t=B(x_0,\rho(t))">B_t=B(x_0,\rho(t))</span>、<span class="math-inline" data-tex="\rho(t)=R(t_0-t)">\rho(t)=R(t_0-t)</span>，令 <span class="math-inline" data-tex="e(t)=\int_{B_t}v(x,t)\,dx">e(t)=\int_{B_t}v(x,t)\,dx</span>。若 <span class="math-inline" data-tex="R=0">R=0</span>，下文可用任意正速度上界代替 <span class="math-inline" data-tex="R">R</span>，所有符號估計相同。</p></div>
+<figure class="experiment nl-lab" id="cone-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>未來觀察點 x₀ <output data-x></output></span><input id="cone-x" type="range" min="-1" max="1" step="0.05" value="0.3"></label><label><span>未來時刻 t₀ <output data-t></output></span><input id="cone-t" type="range" min="0.8" max="2.5" step="0.05" value="1.6"></label><label><span>現在時間占 t₀ 的比例 <output data-part></output></span><input id="cone-part" type="range" min="0" max="1" step="0.01" value="0.4"></label><label><span>已知速度上界 R <output data-r></output></span><input id="cone-r" type="range" min="0.3" max="2" step="0.05" value="1"></label><label><span>局部速度 b 與 R 的比 <output data-b></output></span><input id="cone-b" type="range" min="-1" max="1" step="0.05" value="0.4"></label><label>檢查哪一側邊界<select id="cone-side"><option value="right">右側 · 外法向向右</option><option value="left">左側 · 外法向向左</option></select></label></div><div class="nl-actions"><button type="button" data-match>讓通量剛好為零</button><button type="button" data-play aria-pressed="false">播放縮小的球</button></div><figcaption><span data-formula></span>左圖是 1 維空間與時間的反向錐。右圖是固定時刻的空間切面。藍箭頭表示 b，外法向與邊界朝內的速度分別標示。通量讀數用 v=1 示意。</figcaption></figure>
+<div class="prose"><h3>完整的移動區域估計</h3>
+<p>和<a href="./wave-energy.html#shrinking">V13 的有限傳播能量法</a>一樣，把 <span class="math-inline" data-tex="x=x_0+\rho(t)y">x=x_0+\rho(t)y</span> 代換到單位球。<span class="math-inline" data-tex="v">v</span> 局部 Lipschitz，所以 <span class="math-inline" data-tex="e">e</span> 在緊的正時間區間絕對連續。鏈鎖律在幾乎每組 <span class="math-inline" data-tex="(y,t)">(y,t)</span> 成立，因為 <span class="math-inline" data-tex="\rho&gt;0">\rho&gt;0</span> 時這個時空換元局部雙 Lipschitz。可在積分內微分。乘上 Jacobian <span class="math-inline" data-tex="\rho^n">\rho^n</span> 後，徑向的兩項合為 <span class="math-inline" data-tex="(\rho'/\rho)\operatorname{div}_x[(x-x_0)v]">(\rho'/\rho)\operatorname{div}_x[(x-x_0)v]</span>。在球上用散度定理及 <span class="math-inline" data-tex="(x-x_0)\cdot\nu=\rho">(x-x_0)\cdot\nu=\rho</span>，得到</p>
+<div class="math-block" data-tex="e'(t)=\int_{B_t}v_t\,dx-R\int_{\partial B_t}v\,dS.">e'(t)=\int_{B_t}v_t\,dx-R\int_{\partial B_t}v\,dS.</div>
+<p>對 <span class="math-inline" data-tex="t&gt;2\varepsilon">t&gt;2\varepsilon</span>，用 (45) 後再分部積分。<span class="math-inline" data-tex="v b_\varepsilon">v b_\varepsilon</span> 在該球是 Lipschitz 向量場，可用散度定理，或先平滑後取跡極限。於是對幾乎所有這樣的 <span class="math-inline" data-tex="t">t</span>，</p>
+<div class="math-block" data-tex="\begin{aligned}
+e'(t)&amp;=-\int_{\partial B_t}v(b_\varepsilon\cdot\nu+R)\,dS\\
+ &amp;\quad+\int_{B_t}(\operatorname{div}b_\varepsilon)v\,dx\\
+ &amp;\quad+\int_{B_t}(b_\varepsilon-b)\cdot D_xv\,dx .
+\end{aligned}">\begin{aligned}
+e'(t)&amp;=-\int_{\partial B_t}v(b_\varepsilon\cdot\nu+R)\,dS\\
+ &amp;\quad+\int_{B_t}(\operatorname{div}b_\varepsilon)v\,dx\\
+ &amp;\quad+\int_{B_t}(b_\varepsilon-b)\cdot D_xv\,dx .
+\end{aligned}</div>
+<p>因 <span class="math-inline" data-tex="v\ge0,\ b_\varepsilon\cdot\nu+R\ge0">v\ge0,\ b_\varepsilon\cdot\nu+R\ge0</span>，邊界項非正。散度項由 (46) 至多是 <span class="math-inline" data-tex="C'(1+1/t)e(t)">C'(1+1/t)e(t)</span>。對任一趨零的可數序列 <span class="math-inline" data-tex="\varepsilon_j">\varepsilon_j</span>，去掉移動公式與各 <span class="math-inline" data-tex="\varepsilon_j">\varepsilon_j</span> 的時間例外集合。再由 Fubini，對幾乎每個固定的 <span class="math-inline" data-tex="t">t</span>，在球內幾乎處處有 <span class="math-inline" data-tex="b_{\varepsilon_j}\to b">b_{\varepsilon_j}\to b</span>。誤差的絕對值被 <span class="math-inline" data-tex="2R|D_xv|">2R|D_xv|</span> 支配，球有限且 <span class="math-inline" data-tex="D_xv">D_xv</span> 在這個區域有界。對充分大的 <span class="math-inline" data-tex="j">j</span> 有 <span class="math-inline" data-tex="t&gt;2\varepsilon_j">t&gt;2\varepsilon_j</span>，由支配收斂把誤差送到零，得</p>
+<div class="math-block" data-tex="e'(t)\le C'(1+1/t)e(t)\quad\text{a.e. }0&lt;t&lt;t_0.\tag{48}">e'(t)\le C'(1+1/t)e(t)\quad\text{a.e. }0&lt;t&lt;t_0.\tag{48}</div>
+<p>此時平滑參數 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 已消失，留下的是差異本身的估計。</p></div></section>
+<section id="cutoff"><div class="prose"><h2>從正時間起算，但讓起始能量恰好等於零</h2>
+<p>係數 <span class="math-inline" data-tex="1/t">1/t</span> 在零附近不可積分。即使非負 <span class="math-inline" data-tex="e(t)=t">e(t)=t</span> 滿足 <span class="math-inline" data-tex="e'=e/t">e'=e/t</span> 且 <span class="math-inline" data-tex="e(0)=0">e(0)=0</span>，它在正時間仍為正。所以要改變測量差異的方式，才能在正時間開始用 Gronwall。</p></div>
+<figure class="experiment nl-lab" id="cutoff-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>起算時間 δ <output data-delta></output></span><input id="cutoff-delta" type="range" min="0.01" max="0.8" step="0.01" value="0.23"></label><label><span>差值的 Lipschitz 界 M <output data-m></output></span><input id="cutoff-m" type="range" min="0" max="3" step="0.05" value="1.4"></label><label><span>微分估計係數 C <output data-c></output></span><input id="cutoff-c" type="range" min="0.25" max="2" step="0.05" value="1"></label><label><span>推算到 r <output data-end></output></span><input id="cutoff-end" type="range" min="1" max="2.5" step="0.05" value="1.7"></label></div><div class="nl-actions"><button type="button" data-half>把 δ 縮小一半</button></div><figcaption><span data-formula></span>左圖的 e(t)=t 是不能直接從零時刻套 Gronwall 的純量反例。右圖橘色區間內 φδ 恰為零。當 δ 縮小時，右圖的允許誤差 δM 跟著收窄。</figcaption></figure>
+<div class="prose"><p>固定 <span class="math-inline" data-tex="0&lt;\delta&lt;r&lt;t_0">0&lt;\delta&lt;r&lt;t_0</span>，取 <span class="math-inline" data-tex="M=\operatorname{Lip}(u)+\operatorname{Lip}(\tilde u)">M=\operatorname{Lip}(u)+\operatorname{Lip}(\tilde u)</span>。兩份解同初值，所以對每個 <span class="math-inline" data-tex="x">x</span>，<span class="math-inline" data-tex="|w(x,\delta)|\le\delta M">|w(x,\delta)|\le\delta M</span>。現在才選 <span class="math-inline" data-tex="\phi_\delta">\phi_\delta</span>。例如令 <span class="math-inline" data-tex="\phi_\delta(z)=0">\phi_\delta(z)=0</span> 當 <span class="math-inline" data-tex="|z|\le\delta M">|z|\le\delta M</span>，否則令 <span class="math-inline" data-tex="\phi_\delta(z)=\exp(-1/(z^2-(\delta M)^2))">\phi_\delta(z)=\exp(-1/(z^2-(\delta M)^2))</span>。這個函數光滑、非負，在區間外嚴格為正。用它定義 <span class="math-inline" data-tex="v">v</span>，有 <span class="math-inline" data-tex="v(x,\delta)=0">v(x,\delta)=0</span>，故 <span class="math-inline" data-tex="e(\delta)=0">e(\delta)=0</span>。</p>
+<p>式 (48) 對這個 <span class="math-inline" data-tex="v">v</span> 成立。在 <span class="math-inline" data-tex="[\delta,r]">[\delta,r]</span>，絕對連續的 <span class="math-inline" data-tex="e">e</span> 可合法套用 Gronwall（附錄 §B.2）：</p>
+<div class="math-block" data-tex="0\le e(r)\le e(\delta)\exp\!\left(C'\!\int_\delta^r(1+1/s)\,ds\right)=0.">0\le e(r)\le e(\delta)\exp\!\left(C'\!\int_\delta^r(1+1/s)\,ds\right)=0.</div>
+<p>先固定 <span class="math-inline" data-tex="\delta&gt;0">\delta&gt;0</span>，指數因子有限，乘上的確是零。非負且連續的 <span class="math-inline" data-tex="v(\cdot,r)">v(\cdot,r)</span> 有零積分，故在開球 <span class="math-inline" data-tex="B(x_0,R(t_0-r))">B(x_0,R(t_0-r))</span> 恆為零，並由連續性延伸到閉球。由 <span class="math-inline" data-tex="\phi_\delta">\phi_\delta</span> 的零值集合可知 <span class="math-inline" data-tex="|u-\tilde u|\le\delta M">|u-\tilde u|\le\delta M</span> 於該球。固定 <span class="math-inline" data-tex="r">r</span> 令 <span class="math-inline" data-tex="\delta\downarrow0">\delta\downarrow0</span>，得 <span class="math-inline" data-tex="u=\tilde u">u=\tilde u</span>。對每個 <span class="math-inline" data-tex="r&lt;t_0">r&lt;t_0</span> 都可這樣做，最後沿 <span class="math-inline" data-tex="x_0">x_0</span> 令 <span class="math-inline" data-tex="r\uparrow t_0">r\uparrow t_0</span>，在錐的頂點用連續性得到 <span class="math-inline" data-tex="u(x_0,t_0)=\tilde u(x_0,t_0)">u(x_0,t_0)=\tilde u(x_0,t_0)</span>。<span class="math-inline" data-tex="(x_0,t_0)">(x_0,t_0)</span> 任意，定理 7 證畢。</p></div></section>
+<section class="prose" id="theorem8"><h2>定理 8 · Hopf–Lax formula as weak solution</h2>
+<p>假設 <span class="math-inline" data-tex="H\in C^2">H\in C^2</span> 滿足 (19)，<span class="math-inline" data-tex="g">g</span> 滿足 (20)。若 <span class="math-inline" data-tex="g">g</span> 半凹或 <span class="math-inline" data-tex="H">H</span> 一致凸，則</p>
+<div class="math-block" data-tex="u(x,t)=\min_y\{tL((x-y)/t)+g(y)\}">u(x,t)=\min_y\{tL((x-y)/t)+g(y)\}</div>
+<p>給出 (38) 的唯一弱解。由定理 4 建構公式。定理 6 給全域 Lipschitz、初值與 PDE a.e.。若 <span class="math-inline" data-tex="g">g</span> 半凹，引理 3 給 <span class="math-inline" data-tex="\Delta_z^2u\le C_g|z|^2">\Delta_z^2u\le C_g|z|^2</span>。若 <span class="math-inline" data-tex="H">H</span> 一致凸，引理 4 給 <span class="math-inline" data-tex="\Delta_z^2u\le |z|^2/(\theta t)">\Delta_z^2u\le |z|^2/(\theta t)</span>。任一個上界都推出 (38)(c)。最後用定理 7 得唯一性。額外條件在這裡用來驗證所建構的函數符合定義。</p></section>
+<section class="prose" id="examples"><h2>原書的兩個 <span class="math-inline" data-tex="n">n</span> 維例子</h2>
+<h3>例 (i) · 從 <span class="math-inline" data-tex="|x|">|x|</span> 出發</h3>
+<div class="math-block" data-tex="\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &amp;\text{在 }\mathbb R^n\times(0,\infty),\\
+u=|x| &amp;\text{在 }t=0 .
+\end{cases}\tag{49}">\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &amp;\text{在 }\mathbb R^n\times(0,\infty),\\
+u=|x| &amp;\text{在 }t=0 .
+\end{cases}\tag{49}</div>
+<p><span class="math-inline" data-tex="H(p)=|p|^2/2,\ L(v)=|v|^2/2">H(p)=|p|^2/2,\ L(v)=|v|^2/2</span>，一致凸常數是 1。由 (21)，</p>
+<div class="math-block" data-tex="u(x,t)=\min_y\{|x-y|^2/(2t)+|y|\}.\tag{50}">u(x,t)=\min_y\{|x-y|^2/(2t)+|y|\}.\tag{50}</div>
+<p>令 <span class="math-inline" data-tex="\rho=|x|">\rho=|x|</span>。當 <span class="math-inline" data-tex="x\ne0">x\ne0</span>，把 <span class="math-inline" data-tex="y">y</span> 的長度 <span class="math-inline" data-tex="r=|y|">r=|y|</span> 固定，Cauchy–Schwarz 說距離最小在 <span class="math-inline" data-tex="y=rx/\rho">y=rx/\rho</span>。所以比較 <span class="math-inline" data-tex="r\ge0">r\ge0</span> 上的 <span class="math-inline" data-tex="(\rho-r)^2/(2t)+r">(\rho-r)^2/(2t)+r</span>，唯一最小半徑 <span class="math-inline" data-tex="r=(\rho-t)_+">r=(\rho-t)_+</span>。在 <span class="math-inline" data-tex="x=0">x=0</span> 也直接看得最優 <span class="math-inline" data-tex="y=0">y=0</span>。這保留了原書在 <span class="math-inline" data-tex="y\ne0">y\ne0</span> 時的駐點式 <span class="math-inline" data-tex="(y-x)/t+y/|y|=0">(y-x)/t+y/|y|=0</span>。當 <span class="math-inline" data-tex="|x|&gt;t">|x|&gt;t</span>，得 <span class="math-inline" data-tex="y=(|x|-t)x/|x|">y=(|x|-t)x/|x|</span>。當 <span class="math-inline" data-tex="|x|\le t">|x|\le t</span>，取 <span class="math-inline" data-tex="y=0">y=0</span>。因此</p>
+<div class="math-block" data-tex="u(x,t)=\begin{cases}|x|-t/2 &amp; |x|\ge t,\\ |x|^2/(2t)&amp; |x|\le t.\end{cases}">u(x,t)=\begin{cases}|x|-t/2 &amp; |x|\ge t,\\ |x|^2/(2t)&amp; |x|\le t.\end{cases}</div>
+<p>兩支在 <span class="math-inline" data-tex="|x|=t&gt;0">|x|=t&gt;0</span> 的值、空間梯度和時間導數都一致，所以 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時為 <span class="math-inline" data-tex="C^1">C^1</span>，徑向二階導數仍有跳變。內部 <span class="math-inline" data-tex="D_xu=x/t,\ u_t=-|x|^2/(2t^2)">D_xu=x/t,\ u_t=-|x|^2/(2t^2)</span>，外部 <span class="math-inline" data-tex="D_xu=x/|x|,\ u_t=-1/2">D_xu=x/|x|,\ u_t=-1/2</span>，故方程成立。定理 6 給全域 Lipschitz 和初值，引理 4 給半凹常數 <span class="math-inline" data-tex="1/t">1/t</span>。初值在原點沒有半凹上界，正時間卻有。</p>
+<h3>例 (ii) · 從 <span class="math-inline" data-tex="-|x|">-|x|</span> 出發</h3>
+<div class="math-block" data-tex="\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &amp;\text{在 }\mathbb R^n\times(0,\infty),\\
+u=-|x| &amp;\text{在 }t=0 .
+\end{cases}\tag{51}">\begin{cases}
+u_t+\tfrac12|D_xu|^2=0 &amp;\text{在 }\mathbb R^n\times(0,\infty),\\
+u=-|x| &amp;\text{在 }t=0 .
+\end{cases}\tag{51}</div>
+<p>同一個 <span class="math-inline" data-tex="H,L">H,L</span> 給 <span class="math-inline" data-tex="u=\min_y\{|x-y|^2/(2t)-|y|\}">u=\min_y\{|x-y|^2/(2t)-|y|\}</span>。對 <span class="math-inline" data-tex="y\ne0">y\ne0</span> 的梯度是 <span class="math-inline" data-tex="(y-x)/t-y/|y|">(y-x)/t-y/|y|</span>。用同一個徑向比較，當 <span class="math-inline" data-tex="x\ne0">x\ne0</span> 時，<span class="math-inline" data-tex="r">r</span> 最優在 <span class="math-inline" data-tex="\rho+t">\rho+t</span>，所以 <span class="math-inline" data-tex="y=(|x|+t)x/|x|">y=(|x|+t)x/|x|</span>。當 <span class="math-inline" data-tex="x=0">x=0</span> 時，方向任意，整個球面 <span class="math-inline" data-tex="|y|=t">|y|=t</span> 都最優。在 <span class="math-inline" data-tex="n=1">n=1</span>，它就是兩個點 <span class="math-inline" data-tex="\pm t">\pm t</span>。代回得到 <span class="math-inline" data-tex="u(x,t)=-|x|-t/2">u(x,t)=-|x|-t/2</span>，在 <span class="math-inline" data-tex="t=0">t=0</span> 也讀回正確初值。對 <span class="math-inline" data-tex="x\ne0">x\ne0</span>，<span class="math-inline" data-tex="(D_xu,u_t)=(-x/|x|,-1/2)">(D_xu,u_t)=(-x/|x|,-1/2)</span> 給 PDE。例外的 <span class="math-inline" data-tex="x=0">x=0</span> 在時空中測度零。函數全域 Lipschitz，且每個時間切片都凹，可取半凹常數零。這裡留下的是向下尖角，與 (33) 那個被排除的向上尖角不同。</p>
+<p>原書最後預告第 10 章將引進另一種弱解概念，也能處理 <span class="math-inline" data-tex="H">H</span> 非凸的情形。</p></section>
+<section class="prose" id="review"><h2>§3.3 的工具連起來了</h2>
+<nav class="hj-dependency" aria-label="Hamilton–Jacobi 數學依賴圖">
+<p><a href="./characteristic-odes.html">特徵線</a> → <a href="./characteristic-collision.html">古典解失效</a> → <a href="./path-action.html#action">變分法</a> → <a href="./path-action.html#euler">Euler–Lagrange</a> → <a href="./hamilton-ode.html#hamilton">Hamilton’s ODE</a> → <a href="./legendre-transform.html#duality">Legendre transform</a>。</p>
+<p><a href="./hopf-lax.html#theorem">Hopf–Lax</a> → <a href="./hopf-lax-dynamic.html#lipschitz">時空 Lipschitz</a> → <a href="./hopf-lax-solution.html#theorem">PDE a.e.</a> → <a href="./semiconcavity.html#counter">非唯一性</a> → <a href="./hj-weak-solutions.html#weak">半凹性</a>。</p>
+<p><a href="#divergence">散度上界</a> → <a href="#cone">局部能量估計</a> → <a href="#cutoff">Gronwall</a> → <a href="#theorem8">唯一弱解</a>。</p></nav>
+<ul><li>§3.3 導入、§3.3.1 與 §3.3.2(a)，頁 110–118，式 (1)–(16)、定理 1–3，見 <a href="./path-action.html">V18 三篇</a>。</li><li>§3.3.2(b)，頁 118–123，式 (17)–(32)、定理 4–6、引理 1–2，見 <a href="./hopf-lax.html">V19 三篇</a>。</li><li>§3.3.3，頁 124–130，式 (33)–(51)、引理 3–4、定理 7–8 和例子，見 <a href="./semiconcavity.html">V20 三篇</a>。</li></ul>
+<h3 id="next">V21 · 方程式沒有錯，錯的是我們對解的定義</h3><p>在光滑的一維情況，對 <span class="math-inline" data-tex="u_t+H(u_x)=0">u_t+H(u_x)=0</span> 形式上取空間微分，令 <span class="math-inline" data-tex="v=u_x">v=u_x</span>，就得 <span class="math-inline" data-tex="v_t+(H(v))_x=0">v_t+(H(v))_x=0</span>。當 <span class="math-inline" data-tex="u">u</span> 有尖角時，形式上讀出的 <span class="math-inline" data-tex="v">v</span> 可能真的有跳躍。這只是進入守恆律的線索。弱解之間的關係要另外論證。下一篇從第 130 頁 §3.4〈Introduction to Conservation Laws〉開頭開始。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#guide">定理 7</a><a href="#linearize">線性化</a><a href="#mollify">平滑與式 (43)</a><a href="#divergence">散度</a><a href="#cone">縮小球</a><a href="#cutoff">Gronwall</a><a href="#theorem8">定理 8</a><a href="#examples">原書例子</a><a href="#review">§3.3 回顧</a></nav>
+<p><a href="./hj-weak-solutions.html">上一篇 · 為什麼某些尖角可以存在？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 126–130，式 (39)–(51)、定理 7–8、例 (i)–(ii) 及第 10 章預告。</p></footer>
+</main></body></html>

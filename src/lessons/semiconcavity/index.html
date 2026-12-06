@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩個答案都正確，為什麼還要選？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">V20 · 當最好的路不只一條，誰才是正確答案？</p><h1>兩個答案都正確，為什麼還要選？</h1><p>想像兩台機器都能預測未來。你餵給它們同樣的初始資料，得到兩個不同的答案。你逐條檢查，兩個答案都對得上初始資料，都有 Lipschitz 界，也都在幾乎每個地方滿足方程式。</p><p>如果兩個答案都通過了，那我們究竟該把什麼叫作解？</p></header>
+<section id="counter" class="nl-opening"><div class="prose"><h2>同樣從零開始，一台機器卻挖出一條谷</h2>
+<p>Evans 的反例是 \(H(p)=p^2\)。注意係數，此處的 \(H\) 是上一輪二次範例的兩倍。</p>
+\[\begin{cases}u_t+|u_x|^2=0 &\text{在 }\mathbb R\times(0,\infty),\\ u=0 &\text{在 }t=0.\end{cases}\tag{33}\]
+<p>第一個答案 \(u_1(x,t)=0\)。第二個答案 \(u_2=\min(0,|x|-t)\) 展開是</p>
+\[u_2(x,t)=\begin{cases}
+0 & |x|\ge t,\\ x-t & 0\le x\le t,\\ -x-t & -t\le x\le 0 .
+\end{cases}\]
+</div><figure class="experiment nl-lab" id="counter-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>觀察時間 t <output data-t></output></span><input id="counter-t" type="range" min="0" max="2.5" step="0.01" value="1.2"></label><label><span>觀察位置 x <output data-x></output></span><input id="counter-x" type="range" min="-2.5" max="2.5" step="any" value="0.5"></label><label><span>凹谷延後出現的時間 a <output data-delay></output></span><input id="counter-delay" type="range" min="0" max="1.5" step="0.05" value="0"></label></div><div class="nl-actions"><button type="button" data-origin>檢查尖角 x = 0</button><button type="button" data-seam>檢查右側接縫</button></div><figcaption><span data-formula></span>上方兩圖是時空曲面的線框，藍線標出所選時刻。下方比較固定時間剖面與兩個導數。虛線標出接縫，空心點是未定義導數的左右極限。</figcaption></figure>
+<div class="prose"><p>外側區域 \((u_t,u_x)=(0,0)\)，右內側是 \((-1,1)\)，左內側是 \((-1,-1)\)。所以三個開區域的殘差都精確為零。正時間的三條接縫 \(x=0\) 與 \(x=\pm t\) 是二維測度零的集合。圖上若觀察點正好落在接縫，會保留導數未定義的資訊。</p>
+<p>取絕對值、對實數取最小值 \(\min(0,\cdot)\) 都是 1-Lipschitz，因此 \(|u_2(x,t)-u_2(y,s)|\le |x-y|+|t-s|\)。在 \(t=0\)，\(u_2(x,0)=0\)。但 \(u_2(0,t)=-t\) 對 \(t>0\) 有別於 \(u_1\)，兩者都符合 V19 已驗證的三項性質。</p>
+<p>原書指出這類答案有無限多個。可把谷的出現延到任意 \(a\ge0\)，定義 \(u_a(x,t)=\min(0,|x|-(t-a)_+)\)。同樣的 Lipschitz 估計成立。\(t\lt a\) 時是零，\(t>a\) 時只把上面的分區平移，排除的額外時間切片 \(t=a\) 仍然是測度零。所有初值都是零，且 \(u_a(0,t)=-(t-a)_+\) 讓不同 \(a\) 可分辨。</p></div></section>
+<section id="difference"><div class="prose"><h2>讓一條弦指出函數往哪邊彎</h2><p>從中間 \(x\) 往左右各走 \(h\)。兩端的平均高度，減去中間實際高度，再乘二，就是 \(\Delta_h^2 f(x)=f(x+h)-2f(x)+f(x-h)\)。在光滑情況下，除以 \(h^2\) 才能和二階導數比較。把 \(x\) 設成零，反覆縮小 \(h\)，觀察三個剖面。</p></div>
+<figure class="experiment nl-lab" id="difference-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>選一個剖面<select id="difference-kind"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option><option value="square">拋物線 · x²</option></select></label><label><span>觀察位置 x <output data-x></output></span><input id="difference-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>取樣間距 h <output data-h></output></span><input id="difference-h" type="range" min="0.001" max="1" step="0.001" value="0.4"></label></div><div class="nl-actions"><button type="button" data-small>把 h 縮小一半</button><button type="button" data-origin>移到 x = 0</button></div><figcaption><span data-formula></span>橘色弦在中間位置的高度是兩端平均。藍點是原函數的中點。右圖放大比較兩者。</figcaption></figure>
+<div class="prose"><p>在 \(x=0\)，\(|x|\) 給 \(2/h\)，\(-|x|\) 給 \(-2/h\)，\(x^2\) 給 \(2\)。第一個量往正無窮走，第二個量往負無窮走，第三個量保持有限。如果只要求這些量有一個共同的<strong>上界</strong>，向下的尖角就能留下來。</p></div></section>
+<section class="prose" id="definition"><h2>半凹性是一個單側的二階控制</h2>
+<p>對此處連續的 \(g:\mathbb R^n\to\mathbb R\)，半凹性（semiconcavity）指存在常數 \(C\) 使得對每組 \(x,z\in\mathbb R^n\)，</p>
+\[g(x+z)-2g(x)+g(x-z)\le C|z|^2.\tag{34}\]
+<p>可把 \(C\) 取非負。令 \(G(x)=g(x)-C|x|^2/2\)。因為 \(|x+z|^2-2|x|^2+|x-z|^2=2|z|^2\)，式 (34) 等價於 \(G(x)\ge (G(x+z)+G(x-z))/2\)。這就是中點凹性。反覆二等分端點間的線段，對所有二進分數 \(\lambda\) 得到 \(G((1-\lambda)a+\lambda b)\ge(1-\lambda)G(a)+\lambda G(b)\)。由連續性讓二進分數逼近任意 \(\lambda\in[0,1]\)，得到凹性。反過來取 \(\lambda=1/2\) 即得 (34)。</p>
+<p>若 \(g\in C^2\)，取 \(z=h\xi\)，除以 \(h^2\) 並令 \(h\to0\)，得到 \(\xi^\top D^2g(x)\xi\le C|\xi|^2\)。反過來，若這個上界處處成立，\(G\) 限制在任意直線上的二階導數都非正，所以 \(G\) 凹。原書提出 \(\sup|D^2g|\lt\infty\) 作為容易檢查的充分條件。實際需要控制的只是 Hessian 的上側。</p></section>
+<section id="correct"><div class="prose"><h2>扣掉一個拋物面，再把弦拉直</h2><p>在右圖檢查 \(G=f-Cx^2/2\)。單次檢查只對現在選的三點有效。全域結論要靠上面的等價描述。</p></div>
+<figure class="experiment nl-lab" id="correct-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>原函數<select id="correct-kind"><option value="sine">sin x</option><option value="down">−|x|</option><option value="up">|x|</option></select></label><label><span>二次修正係數 C <output data-c></output></span><input id="correct-c" type="range" min="0" max="3" step="0.01" value="0.6"></label><label><span>觀察位置 x <output data-x></output></span><input id="correct-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>取樣間距 h <output data-h></output></span><input id="correct-h" type="range" min="0.001" max="1" step="0.001" value="0.4"></label></div><div class="nl-actions"><button type="button" data-threshold>設 C = 1</button></div><figcaption><span data-formula></span>右圖的橘色弦可隨取樣點移動。中點在弦的上方表示這組點通過凹性檢查。</figcaption></figure>
+<div class="prose"><p>\((\sin x)''=-\sin x\le1\)，所以 \(C=1\) 足夠，且在 \(x=-\pi/2\) 達到上界。\(-|x|\) 本身已凹，\(C=0\) 就足夠。對 \(|x|\)，無論 \(C\) 多大，原點的正規化差分扣掉 \(C\) 仍是 \(2/h-C\)。取足夠小的 \(h\)，中點還是低於弦。</p></div></section>
+<section class="prose" id="inherit"><h2>引理 3 · Semiconcavity</h2>
+<p>若 \(g\) 滿足 (34)，以 Hopf–Lax 式 (21) 定義的 \(u\) 在每個 \(t>0\) 都有相同的空間半凹常數 \(C\)。固定 \(x,t\)，取達到最小值的 \(y\)，所以 \(u(x,t)=tL((x-y)/t)+g(y)\)。在 \(x+z\) 的問題試 \(y+z\)，在 \(x-z\) 試 \(y-z\)。這兩個起點只須是合法候選。</p>
+\[\begin{aligned}
+u(x\pm z,t)&\le tL((x-y)/t)+g(y\pm z),\\
+u(x+z,t)-2u(x,t)+u(x-z,t)
+&\le g(y+z)-2g(y)+g(y-z)\\
+&\le C|z|^2 .
+\end{aligned}\]
+<p>三條路的位移都是 \(x-y\)，因此移動成本抵消。兩個外側的候選點未必真的最便宜，這就是第一個不等號的來源。下一篇可以<a href="@lesson:hj-weak-solutions@#candidates">切換路線圖</a>，比較另一種取得同類上界的方法。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#counter">非唯一性反例</a><a href="#difference">正負尖角</a><a href="#definition">半凹性</a><a href="#correct">扣掉拋物面</a><a href="#inherit">引理 3</a></nav>
+<p><a href="@lesson:hopf-lax-solution@">上一篇 · 特徵線相撞之後，數學還能繼續嗎？</a></p><p><a href="@lesson:hj-weak-solutions@">下一篇 · 為什麼某些尖角可以存在？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 124–125，式 (33)–(34) 與引理 3。</p></footer>
+</main></body></html>
