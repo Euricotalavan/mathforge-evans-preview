@@ -164,12 +164,13 @@
       const link=event.target.closest('a');
       if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       const dest=new URL(link.href,location.href);
-      if(dest.pathname===location.pathname&&dest.hash){
+      if(dest.pathname===location.pathname){
         event.preventDefault();
-        const target=targetOf(dest.hash);
         dialog.close();
-        if(location.hash!==dest.hash)history.pushState(null,'',dest.hash);
-        reveal(target,true);
+        if(dest.hash){
+          if(location.hash!==dest.hash)history.pushState(null,'',dest.hash);
+          reveal(targetOf(dest.hash),true);
+        }
       }else{save();dialog.close();}
     });
     let frame=0;
