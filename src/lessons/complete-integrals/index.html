@@ -53,7 +53,7 @@ w_{a_n}&w_{x_1a_n}&\cdots&w_{x_na_n}
 \end{pmatrix}_{n\times(n+1)}.\tag{2}
 \]
 <p>每一列是轉動一個參數後，「高度與所有坡度」的一階變化。這是映射 \(a\mapsto(w,D_xw)\) 的 Jacobian 的轉置。滿秩表示這些變化相互獨立，且取出某 \(n\) 個座標後可局部反解參數。</p>
-<p>原書用減少一個參數來解釋此條件。若 \(B\subset\mathbb R^{n-1}\) 為開集，且有 \(C^1\) 參數映射 \(\psi:A\to B\)，使 \(w(x;a)=\widetilde w(x;\psi(a))\)（式 (3)），則鏈鎖律給</p>
+<p>原書用減少一個參數來解釋此條件。若 \(B\subset\mathbb R^{n-1}\) 為開集，且有 \(C^1\) 參數映射 \(\psi:A\to B\)，使 \(w(x;a)=\widetilde w(x;\psi(a))\)（式 (3)）。這裡對被排除的參數族要求 \(\widetilde w\) 在空間與參數中聯合 \(C^2\)，便可對高度與空間梯度皆使用鏈鎖律。於是</p>
 \[
 \begin{aligned}
  w_{a_j}&=\sum_{k=1}^{n-1}\widetilde w_{b_k}\,\psi_{k,a_j},\\

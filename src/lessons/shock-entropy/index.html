@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><!-- lesson assets --></head>
 <body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
-<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。算出來仍是同一個速度，而且兩邊都能通過積分檢查。可是從時空圖上看，一種有特徵線從兩側進來，另一種卻把特徵線往外送。它們都該被接受嗎？</p></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。原先的速度公式還能用嗎？先分別檢查一個跳躍和一個連續扇，再問守恆是否足以選出答案。</p></header>
+<div class="prose discovery" data-discovery="weak-solutions-two"><p>Burgers 的初值左 0、右 1。你可以直接接在 \(x=t/2\) 上，也可以在 \(0<x<t\) 用 \(x/t\) 連接。先猜哪個會通過質量檢查，並替跳躍算一次割線速度。</p><details data-check><summary>略過猜想，查看核對</summary><p>兩個都能通過。跳躍的割線速度 \((1/2-0)/(1-0)=1/2\)。連續扇在兩側接線的通量相消。要挑哪一個才是熵解，還需要額外條件。</p></details></div>
 <section class="prose" id="alternatives"><h2>原書例 2 · 兩個答案又同時通過檢查</h2>
 <p>沿用 Burgers 問題 (13)，把初始資料改成向上跳躍：</p>
 \[g(x)=\begin{cases}0&x\lt0,\\1&x>0.\end{cases}\tag{15}\]

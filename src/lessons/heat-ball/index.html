@@ -81,9 +81,10 @@
 
     <section id="weights">
       <div class="prose"><h2>球裡的點，該各投一票嗎？</h2><p>選 \(y^2+2s\) 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
-      <figure class="experiment" id="weight-lab">
+      <div class="prose discovery" data-discovery="heat-ball-which-weight"><p>同一時間切片，中心和側壁附近哪裡的權重較大？再固定同一非零偏移，比較遠、近兩個仍在球內的時間。</p><details data-check><summary>略過猜想，查看核對</summary><p>權重隨偏移平方上升，並除以時間差的平方。先在下圖只看權重，再切換到讀值和乘積比較。</p></details></div>
+<figure class="experiment" id="weight-lab">
         <div class="hb-triptych" data-drawing></div>
-        <div class="controls hb-controls">
+        <div class="controls hb-controls"><label>顯示 <select id="weight-view"><option value="weight">只看權重</option><option value="comparison">權重、讀數與乘積</option></select></label>
           <label>熱方程解<select id="weight-kind"><option value="quadratic">二次溫度與線性時間</option><option value="constant">常數</option><option value="linear">空間一次函數</option><option value="wave">衰減中的餘弦波</option></select></label>
           <label><span>頂點位置 <output data-x></output></span><input id="weight-x" type="range" min="-.65" max=".65" step=".05" value=".25"></label>
           <label><span>熱球尺度（對數） <output data-r></output></span><input id="weight-r" type="range" min="-3" max=".36" step=".01" value=".29"></label>
@@ -98,7 +99,8 @@
       </div>
     </section>
 
-    <section id="proof">
+    <div class="prose discovery" data-discovery="heat-ball-find-weight"><p>把熱球頂點移到 \((0,0)\)。要用分部積分，先找一個在側面等於零、空間梯度為 \(y/(2s)\) 的量。對空間積回去後，還剩什麼自由？用側面半徑 \(R(s)\) 解它。</p><details data-check><summary>略過猜想，查看核對</summary><p>積回得到 \(|y|^2/(4s)+C(s)\)，帶入側壁 \(|y|=R(s)\) 得 \(\psi=(|y|^2-R(s)^2)/(4s)\)。由側壁的熱核等值 \(r^n\Phi=1\) 化簡，這正是 \(\log(r^n\Phi)\)。</p></details></div>
+<section id="proof">
       <div class="prose">
         <h2>為什麼改了尺度，答案仍然一樣？</h2>
         <h3>Theorem 3 · 熱方程的平均值公式</h3>

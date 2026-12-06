@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從一條曲線建造整個解？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-VItHVSxVX7aFLih5l2dmtWMVKEq2z01j7f2ZZhh2SaQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從一條曲線建造整個解？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iZ8/UexTaKtLZemNfeRR+q+YntB6oHl7spXBNagZ5L0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -403,12 +403,13 @@ function inflowDiagram(kind,a){
         line(X(state(label,1).x),Y(1),X(state(label,1.55).x),Y(1.55),dashed(blue));
     }
     art+=line(33,Y(1),337,Y(1),dashed(gray))+text(43,Y(1)-5,'首次退化')+
-      line(33,Y(tau),337,Y(tau),stroke(warm,1.4))+mark(X(current.x),Y(tau))+text(321,228,'x');
+      line(33,Y(tau),337,Y(tau),stroke(warm,1.4))+mark(X(current.x),Y(tau))+text(321,228,'x')+
+      text(42,52,'τ = t/t*');
     f.draw(svg(360,235,'Burgers 退化前後的時空網格',art),graph({heading:'從 a 到 X(a,t) 的映射',
       xDomain:[-2.4,2.4],yDomain:[-2.6,2.6],xticks:axes([-2,0,2]),yticks:[-2,0,2],
       curves:[[x=>x,gray,true],[a=>state(a,tau).x,tau>1?warm:teal,tau>1]],marks:[[a,current.x,warm]]}));
-    f.values({A:show(A),t:show(t,4),a:show(a)});
-    f.math(m('t_*',1/A),'、',m('t/t_*',tau),'、',m('X_a',current.jac),'。',tau===1?
+    f.values({A:show(A),t:show(tau,4),a:show(a)});
+    f.math(m('t',t),'、',m('t_*',1/A),'、',m('t/t_*',tau),'、',m('X_a',current.jac),'。',tau===1?
       '在 a=0 首次失去光滑反解。':tau>1?'有些區段已折返，同一位置可以出現多個出發標籤。':'映射仍嚴格遞增，起點能從位置光滑找回。');
   });
 }
@@ -591,7 +592,7 @@ u_{x_j}
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">
 <label><span>初值振幅 <output data-A></output></span><input id="fold-A" type="range" min=".4" max="2" step=".05" value="1"></label>
-<label><span>觀察時間 <output data-t></output></span><input id="fold-t" type="range" min="0" max="1.55" step="any" value=".52"></label>
+<label><span>正規化時間 τ = t/t* <output data-t></output></span><input id="fold-t" type="range" min="0" max="1.55" step="any" value=".52"></label>
 <label><span>出發位置 <output data-a></output></span><input id="fold-a" type="range" min="-1.45" max="1.45" step=".01" value="0"></label>
 </div>
 <div class="nl-actions"><button type="button" data-play>播放</button><button type="button" data-critical>跳到首次退化</button></div>

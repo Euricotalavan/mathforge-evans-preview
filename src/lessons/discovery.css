@@ -1,0 +1,25 @@
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第二章習題 · 熱方程｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-IvVlNjDT2B2zw6xPX7bojRdhInkYGf7p8ALOEgwfNyA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>第二章習題 · 熱方程｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-IvVlNjDT2B2zw6xPX7bojRdhInkYGf7p8ALOEgwfNyA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -55,7 +55,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -582,7 +582,7 @@ u(x,t)&amp;=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q15" data-question="15" data-parts="">
 <p class="reference">Evans 第 84 頁 · 15</p>
 <h2>15. 牆壁的哪個時刻，熱傳到這裡？</h2>
-<p><span class="math-inline" data-tex="g:[0,\infty)\to\mathbb R">g:[0,\infty)\to\mathbb R</span> 且 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span>。依變數替換、奇反射及熱核推導半直線上 <span class="math-inline" data-tex="u_t-u_{xx}=0">u_t-u_{xx}=0</span>、<span class="math-inline" data-tex="u(x,0)=0">u(x,0)=0</span>（<span class="math-inline" data-tex="x&gt;0">x&gt;0</span>）、<span class="math-inline" data-tex="u(0,t)=g(t)">u(0,t)=g(t)</span> 的下列解。</p>
+<p><span class="math-inline" data-tex="g:[0,\infty)\to\mathbb R">g:[0,\infty)\to\mathbb R</span> 且 <span class="math-inline" data-tex="g(0)=0">g(0)=0</span>。推導半直線上 <span class="math-inline" data-tex="u_t-u_{xx}=0">u_t-u_{xx}=0</span>、<span class="math-inline" data-tex="u(x,0)=0">u(x,0)=0</span>（<span class="math-inline" data-tex="x&gt;0">x&gt;0</span>）、<span class="math-inline" data-tex="u(0,t)=g(t)">u(0,t)=g(t)</span> 的下列解。</p>
 <div class="math-block" data-tex="u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.">u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.</div>
 
 <div class="ex-row"><a class="ex-reference" href="./heat.html#duhamel">回到相關正文</a>
@@ -591,8 +591,9 @@ u(x,t)&amp;=e^{-ct}S_tg(x)\\
 <div class="controls ex-controls"><label><span>邊界歷史</span><select data-knob="kind"><option value="pulse">先升後降</option><option value="step">持續加熱</option></select></label><label><span>開始加熱時刻 <output data-s></output></span><input type="range" min="0.2" max="2" step="0.05" value="0.7" data-knob="s"></label><label><span>加熱長度 <output data-w></output></span><input type="range" min="0.2" max="1.5" step="0.05" value="0.9" data-knob="w"></label><label><span>牆面溫度 <output data-a></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="a"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0" max="4" step="0.05" value="2" data-knob="t"></label><label><span>觀察深度 <output data-x></output></span><input type="range" min="0.05" max="3" step="0.05" value="0.65" data-knob="x"></label></div><figcaption><span data-formula></span>可用牆面的一次跳升或先升後降做教學示例。室內曲線與每段的貢獻用 erfc 的解析表示計算，顯示數值為近似。</figcaption></figure></details>
 <div class="ex-steps">
 <button class="ex-button" data-next type="button">看方向提示</button>
-<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>奇反射最適合邊界值為零的函數。先減去什麼？
-</p></div></details>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div>
+<p>原書提示：先用變數替換把牆的值化為零，再試奇反射及熱核。在牆壁處減掉什麼能做到第一步？</p>
+</div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>減去 <span class="math-inline" data-tex="g(t)">g(t)</span> 後，右半線的源為 <span class="math-inline" data-tex="-g'(t)">-g'(t)</span>。整線上的奇延拓是 <span class="math-inline" data-tex="-g'(t)\operatorname{sgn}x">-g'(t)\operatorname{sgn}x</span>。
 </p></div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先算熱核與 <span class="math-inline" data-tex="\operatorname{sgn}">\operatorname{sgn}</span> 的卷積，再對時間分部積分。用核的質量與遠離端點的衰減查邊界。</p></div></details>
@@ -613,7 +614,7 @@ u(x,t)&amp;=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q16" data-question="16" data-parts="">
 <p class="reference">Evans 第 84 頁 · 16</p>
 <h2>16. 把時間方向稍微往下壓</h2>
-<p><span class="math-inline" data-tex="U">U</span> 有界。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)\cap C(\overline{U_T})">u\in C^2_1(U_T)\cap C(\overline{U_T})</span> 解熱方程，用 <span class="math-inline" data-tex="u_\varepsilon=u-\varepsilon t">u_\varepsilon=u-\varepsilon t</span> 直接證明 <span class="math-inline" data-tex="\max_{\overline{U_T}}u=\max_{\Gamma_T}u">\max_{\overline{U_T}}u=\max_{\Gamma_T}u</span>。</p>
+<p><span class="math-inline" data-tex="U">U</span> 有界。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)\cap C(\overline{U_T})">u\in C^2_1(U_T)\cap C(\overline{U_T})</span> 解熱方程，直接證明 <span class="math-inline" data-tex="\max_{\overline{U_T}}u=\max_{\Gamma_T}u">\max_{\overline{U_T}}u=\max_{\Gamma_T}u</span>。</p>
 
 <div class="ex-row"><a class="ex-reference" href="./heat-maximum.html#maximum">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 16 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
@@ -622,7 +623,7 @@ u(x,t)&amp;=e^{-ct}S_tg(x)\\
 <button class="ex-button" data-next type="button">看方向提示</button>
 <details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若最大值在時間頂面，雖然不能往未來看，從過去往這一點看得到什麼時間導數資訊？
 </p></div></details>
-<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>最大點空間 Hessian 半負定。不論時間在內部或頂面，都有足夠的符號資訊檢查 <span class="math-inline" data-tex="(\partial_t-\Delta)u_\varepsilon">(\partial_t-\Delta)u_\varepsilon</span>。
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>原書提示取 <span class="math-inline" data-tex="u_\varepsilon=u-\varepsilon t">u_\varepsilon=u-\varepsilon t</span>。最大點空間 Hessian 半負定。在內部或頂面分別判斷時間導數的符號，再檢查 <span class="math-inline" data-tex="(\partial_t-\Delta)u_\varepsilon">(\partial_t-\Delta)u_\varepsilon</span>。
 </p></div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>找出算子的矛盾符號，再用 <span class="math-inline" data-tex="0\le t\le T">0\le t\le T</span> 讓擾動一致消失。</p></div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>，<span class="math-inline" data-tex="\Gamma_T=\overline{U_T}\setminus U_T">\Gamma_T=\overline{U_T}\setminus U_T</span>。<span class="math-inline" data-tex="(\partial_t-\Delta)u_\varepsilon=-\varepsilon&lt;0">(\partial_t-\Delta)u_\varepsilon=-\varepsilon&lt;0</span>。若 <span class="math-inline" data-tex="u_\varepsilon">u_\varepsilon</span> 在 <span class="math-inline" data-tex="U_T">U_T</span> 取得全域最大值，空間有 <span class="math-inline" data-tex="\Delta u_\varepsilon\le0">\Delta u_\varepsilon\le0</span>。在 <span class="math-inline" data-tex="0&lt;t&lt;T">0&lt;t&lt;T</span> 有 <span class="math-inline" data-tex="(u_\varepsilon)_t=0">(u_\varepsilon)_t=0</span>，在 <span class="math-inline" data-tex="t=T">t=T</span> 由 <span class="math-inline" data-tex="[u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0">[u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0</span> 得左導數非負。因此在兩種情形熱算子都非負，矛盾。連續性與緊性讓最大值落在 <span class="math-inline" data-tex="\Gamma_T">\Gamma_T</span>，於是 <span class="math-inline" data-tex="u(x,t)\le\max_{\Gamma_T}u+\varepsilon T">u(x,t)\le\max_{\Gamma_T}u+\varepsilon T</span>，送 <span class="math-inline" data-tex="\varepsilon\downarrow0">\varepsilon\downarrow0</span> 得等號。</p>
@@ -635,7 +636,7 @@ u(x,t)&amp;=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q17" data-question="17" data-parts="a,b,c,d">
 <p class="reference">Evans 第 84 頁 · 17（a、b、c、d）</p>
 <h2>17. 熱的次解：平均只能往哪一邊偏？</h2>
-<p>稱 <span class="math-inline" data-tex="v\in C^2_1(U_T)">v\in C^2_1(U_T)</span> 為熱方程次解，若 <span class="math-inline" data-tex="v_t-\Delta v\le0">v_t-\Delta v\le0</span>。</p>
+<p>稱 <span class="math-inline" data-tex="v\in C^2_1(U_T)">v\in C^2_1(U_T)</span> 為熱方程次解，若 <span class="math-inline" data-tex="v_t-\Delta v\le0">v_t-\Delta v\le0</span>。第 (b) 小題沿用正文的假設 <span class="math-inline" data-tex="U">U</span> 有界且 <span class="math-inline" data-tex="v\in C(\overline{U_T})">v\in C(\overline{U_T})</span>，使封閉柱與拋物邊界上的最大值有意義。</p>
 <ol type="a"><li>證明對每個 <span class="math-inline" data-tex="E(x,t;r)\subset U_T">E(x,t;r)\subset U_T</span>，有 <span class="math-inline" data-tex="v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds">v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds</span>。</li><li>由此證明 <span class="math-inline" data-tex="\max_{\overline{U_T}}v=\max_{\Gamma_T}v">\max_{\overline{U_T}}v=\max_{\Gamma_T}v</span>。</li><li>若 <span class="math-inline" data-tex="u">u</span> 解熱方程且 <span class="math-inline" data-tex="\phi">\phi</span> 光滑凸，證明 <span class="math-inline" data-tex="\phi(u)">\phi(u)</span> 是次解。</li><li>對熱方程解 <span class="math-inline" data-tex="u">u</span>，證明 <span class="math-inline" data-tex="|Du|^2+u_t^2">|Du|^2+u_t^2</span> 是次解。</li></ol>
 
 <div class="ex-row"><a class="ex-reference" href="./heat-ball.html#proof">回到相關正文</a>

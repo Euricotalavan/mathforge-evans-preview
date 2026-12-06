@@ -17,6 +17,7 @@
 <p>在古典解能沿整條特徵線讀取的時間區間，\(z(t)=u(\mathbf x(t),t)\) 且 \(z(0)=g(\mathbf x(0))\)，所以</p>
 \[u(\mathbf x(t),t)=g(\mathbf x(0))+\int_0^t L(\dot{\mathbf x}(s))\,ds.\]
 <p>左邊是沿特徵線走到終點時讀出的函數值。右邊是初始成本加沿途累積的作用量。特徵投影相撞後，無法直接用這個古典推導指定該讀哪個值。Evans 改問所有可到達終點的路各要花多少。</p></section>
+<div class="prose discovery" data-discovery="hopf-why-inf"><p>暫時假設光滑解存在。沿任意一條到 \((x,t)\) 的路，\(\frac{d}{ds}u(w(s),s)=-H(Du)+Du\cdot\dot w\)。用共軛的定義，比較這個量與 \(L(\dot w)\)。各條路給上界還是下界？哪一條路可能取等號？</p><details data-check><summary>略過猜想，查看核對</summary><p>每條路給一個上界，取最緊的上界就是取 inf。若特徵可追到初時，令 \(\dot w=DH(Du)\)，Fenchel 等號讓該路達到上界。即使古典特徵交叉，後面仍可獨立定義最佳成本。</p></details></div>
 <section class="prose" id="variational"><h2>終點指定，出發地由你選</h2>
 <p>固定 \(x\in\mathbb R^n\) 與 \(t>0\)。可容許曲線是 \(w\in C^1([0,t];\mathbb R^n)\) 且 \(w(t)=x\)。曲線和 \(w(0)\) 都可以改動。V18 的作用量問題固定兩端，此處由 \(g(w(0))\) 記帳。</p>
 \[\begin{aligned}

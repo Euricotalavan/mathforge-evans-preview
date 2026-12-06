@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不必追蹤碰撞，也能知道答案｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-QYFUudljI4sz7SADRsaI3+I2nczeijHrQvVDDvFjkp0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不必追蹤碰撞，也能知道答案｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-tTJBgIeqiVAjfCIghA5jld/aFsaesCTXzJhlznJAALc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -382,6 +408,53 @@ const m=(key,value)=>[key+'='+texNumber(value,6)];
   f.el('initial').addEventListener('click',()=>plots.set(f,{x:-.3,t:.15,stage:3}));
   f.el('interior').addEventListener('click',()=>plots.set(f,{x:0,t:1,stage:0}));
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -501,9 +574,11 @@ u(x,t)&amp;=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt\sqrt{2t},\\0&amp;x&gt;\
 <div class="math-block" data-tex="\int_0^\infty\!\!\int_{\mathbb R}
  [u\varphi_t+F(u)\varphi_x]\,dx\,dt+\int_{\mathbb R} g(x)\varphi(x,0)\,dx=0.">\int_0^\infty\!\!\int_{\mathbb R}
  [u\varphi_t+F(u)\varphi_x]\,dx\,dt+\int_{\mathbb R} g(x)\varphi(x,0)\,dx=0.</div>
-<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 <span class="math-inline" data-tex="w">w</span> 的一階導數。兩次分部積分途中出現的混合導數 <span class="math-inline" data-tex="\varphi_{tx}">\varphi_{tx}</span> 屬於光滑測試函數。</p></section><section class="prose" id="test-functions"><h2 id="toc-94a884dee6">把兩次積分分部拆開看</h2>
+<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 <span class="math-inline" data-tex="w">w</span> 的一階導數。兩次分部積分途中出現的混合導數 <span class="math-inline" data-tex="\varphi_{tx}">\varphi_{tx}</span> 屬於光滑測試函數。</p></section><div class="prose discovery" data-discovery="lax-moving-test"><p>換成左 1、右 0 的移動震波 <span class="math-inline" data-tex="s(t)=t/2">s(t)=t/2</span>。令 <span class="math-inline" data-tex="\varphi">\varphi</span> 是正時間內緊支撐的光滑測試，且在一段震波上為正。想從位勢 <span class="math-inline" data-tex="w=\min(x-t/2,0)">w=\min(x-t/2,0)</span> 取到 <span class="math-inline" data-tex="u=w_x">u=w_x</span>，測試的哪個導數能幫忙？兩個時空積分還會各自為零嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>以 <span class="math-inline" data-tex="\varphi_x">\varphi_x</span> 測試。左側 <span class="math-inline" data-tex="w_t=-1/2">w_t=-1/2</span>、<span class="math-inline" data-tex="F(u)=1/2">F(u)=1/2</span>，右側皆零。逐時對 <span class="math-inline" data-tex="x&lt;s(t)">x&lt;s(t)</span> 積分，<span class="math-inline" data-tex="\int_{-\infty}^{s(t)}\varphi_x=\varphi(s(t),t)">\int_{-\infty}^{s(t)}\varphi_x=\varphi(s(t),t)</span>。故兩項分別為 <span class="math-inline" data-tex="-\frac12\int\varphi(s(t),t)dt">-\frac12\int\varphi(s(t),t)dt</span> 與它的相反數，各自非零、相加為零。接著看兩次分部積分如何在有初始項時操作。</p></details></div>
+<section class="prose" id="test-functions"><h2 id="toc-94a884dee6">把兩次積分分部拆開看</h2>
 <p>用上面的靜止震波與測試函數 <span class="math-inline" data-tex="\varphi(x,t)=\beta(x)\alpha(t)">\varphi(x,t)=\beta(x)\alpha(t)</span> 示範。沿用 <a href="./conservation-integral.html#probe">V21 的平滑函數</a> <span class="math-inline" data-tex="B(z)=e^{-1/(1-z^2)}">B(z)=e^{-1/(1-z^2)}</span>（<span class="math-inline" data-tex="|z|\lt1">|z|\lt1</span>，其餘為 <span class="math-inline" data-tex="0">0</span>），令 <span class="math-inline" data-tex="\beta(x)=B((x-X)/a)">\beta(x)=B((x-X)/a)</span>、<span class="math-inline" data-tex="\alpha(t)=B((t-T)/b)">\alpha(t)=B((t-T)/b)</span>。它在空間及時間皆具緊支撐，當 <span class="math-inline" data-tex="T\lt b">T\lt b</span> 時可碰到初始截面。畫面以 <span class="math-inline" data-tex="t=\max(0,T-0.22)">t=\max(0,T-0.22)</span> 的切片展示 <span class="math-inline" data-tex="\varphi,\varphi_x,\varphi_t">\varphi,\varphi_x,\varphi_t</span>。</p>
-<p>本例 <span class="math-inline" data-tex="w_t=-1/2,\ F(u)=1/2">w_t=-1/2,\ F(u)=1/2</span> 幾乎處處，故 (35) 兩項各自為零。記 <span class="math-inline" data-tex="K=\alpha(0)\int g(x)\beta(x)\,dx">K=\alpha(0)\int g(x)\beta(x)\,dx</span>，由 <span class="math-inline" data-tex="\int \beta'=0">\int \beta'=0</span>、<span class="math-inline" data-tex="\int h\beta'=-\int g\beta">\int h\beta'=-\int g\beta</span>，得 <span class="math-inline" data-tex="\iint w\varphi_{tx}=K">\iint w\varphi_{tx}=K</span>。時間分部積分後的兩項便為 <span class="math-inline" data-tex="-K">-K</span> 與 <span class="math-inline" data-tex="K">K</span>，空間分部積分只是改寫這兩個值。畫面以複合中點法計算 <span class="math-inline" data-tex="K">K</span>，利用 <span class="math-inline" data-tex="B">B</span> 的 Lipschitz 界給出離散誤差上界。公式在這個測試族的計算與上面的任意測試函數證明相互對照。</p></section><figure class="experiment nl-lab" id="test-proof-lab">
+<p>本例 <span class="math-inline" data-tex="w_t=-1/2,\ F(u)=1/2">w_t=-1/2,\ F(u)=1/2</span> 幾乎處處，故 (35) 兩項各自為零。記 <span class="math-inline" data-tex="K=\alpha(0)\int g(x)\beta(x)\,dx">K=\alpha(0)\int g(x)\beta(x)\,dx</span>，由 <span class="math-inline" data-tex="\int \beta'=0">\int \beta'=0</span>、<span class="math-inline" data-tex="\int h\beta'=-\int g\beta">\int h\beta'=-\int g\beta</span>，得 <span class="math-inline" data-tex="\iint w\varphi_{tx}=K">\iint w\varphi_{tx}=K</span>。時間分部積分後的兩項便為 <span class="math-inline" data-tex="-K">-K</span> 與 <span class="math-inline" data-tex="K">K</span>，空間分部積分只是改寫這兩個值。畫面以複合中點法計算 <span class="math-inline" data-tex="K">K</span>，利用 <span class="math-inline" data-tex="B">B</span> 的 Lipschitz 界給出離散誤差上界。公式在這個測試族的計算與上面的任意測試函數證明相互對照。</p></section><div class="prose discovery" data-discovery="lax-initial"><p>先選來源的時間寬度 <span class="math-inline" data-tex="b">b</span>，試時間中心 <span class="math-inline" data-tex="T=b/2">T=b/2</span> 與 <span class="math-inline" data-tex="T=2b">T=2b</span>。哪組會碰到 <span class="math-inline" data-tex="t=0">t=0</span>？預測後再點下圖兩個時間預設。</p><details data-check><summary>略過猜想，查看核對</summary><p>當 <span class="math-inline" data-tex="T=b/2">T=b/2</span>，零時在支撐內，可能留下 <span class="math-inline" data-tex="\alpha(0)\int g\beta">\alpha(0)\int g\beta</span>；當 <span class="math-inline" data-tex="T=2b">T=2b</span>，時間支撐完全在正時間，初始項為零。前一組是否真的非零還要看空間積分。</p></details></div>
+<figure class="experiment nl-lab" id="test-proof-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>測試中心 X <output data-x></output></span><input id="test-proof-x" type="range" min="-1.4" max="1.4" step="0.05" value="-0.3"></label><label><span>時間中心 T <output data-t></output></span><input id="test-proof-t" type="range" min="0" max="1.5" step="0.05" value="0.15"></label><label>證明步驟<select id="test-proof-stage"><option value="0">一 · 乘上 φₓ</option><option value="1">二 · 時間分部積分</option><option value="2">三 · 空間分部積分</option><option value="3">四 · 初始項恢復 g</option><option value="4">五 · 積分解恆等式</option></select></label></div>
 <div class="nl-actions"><button type="button" data-initial>讓測試碰到初始時間</button><button type="button" data-interior>把測試移到正時間</button></div>
 <figcaption><span data-formula></span><strong data-status></strong> 綠線是測試函數，橘線是空間導數，藍色虛線是時間導數。下方初始截面的高度決定邊界項是否出現。</figcaption></figure><section class="prose" id="dependencies"><h2 id="toc-056fdbb3f9">從初始資料到積分解</h2>

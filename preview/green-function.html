@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如何為一個房間量身打造物理定律？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iBd6hJKS9KXCxs58YFLc2ZcBqITS0ztMaqBiJ9+C7aU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-2a6DZm2+lj+5aHsCam7YgAVBbKYxer5ViCQsrpcB+04=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -59,7 +59,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -469,8 +469,10 @@ function wallTrace(source, mark) {
     const plot = (heading, yMax, fn, color, yticks) => graph({heading, xDomain: [-8, 8], yDomain: [0, yMax],
       xticks: [[-8, '−8'], [-4, '−4'], [0, '0'], [4, '4'], [8, '8']], yticks,
       height: 185, curves: [[fn, color]], extras: (sx, _sy, top, bottom) => line(sx(x), top, sx(x), bottom, dashed())});
-    f.draw(plot('牆面溫度 g', 34, g, warm, [0, 16, 32]), plot('Poisson 權重 P', maxWeight * 1.12, weight, teal, [0, maxWeight]),
-      plot('加權後 Pg', (18 + a) * maxWeight * 1.12, s => g(s) * weight(s), blue, [0, (18 + a) * maxWeight]));
+    const kernel = plot('Poisson 權重 P · 全線積分為 1', maxWeight * 1.12, weight, teal, [0, maxWeight]);
+    f.draw(...(f.control('view').value === 'kernel' ? [kernel] : [kernel,
+      plot('牆面溫度 g · 同一位置橫軸', 34, g, warm, [0, 16, 32]),
+      plot('加權後 Pg · 另用縱軸單位', (18 + a) * maxWeight * 1.12, s => g(s) * weight(s), blue, [0, (18 + a) * maxWeight])]));
     f.values({x: show(x), h: show(h), a: show(a), center: show(center)});
     const delta = center < 0 ? `s+${format(-center)}` : `s-${format(center)}`;
     const mode = shape === 'wave' ? String.raw`\cos(${delta})` : String.raw`\frac{1}{1+(${delta})^2}`;
@@ -715,7 +717,7 @@ SOFTWARE.
       <div class="prose"><h2 id="toc-c52ce4f667">離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="./mean-value.html#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
       <figure class="experiment" id="half-lab">
         <div class="gf-strip" data-drawing></div>
-        <div class="controls gf-controls">
+        <div class="controls gf-controls"><label>比較圖 <select id="half-view"><option value="kernel">先看權重與歸一化</option><option value="transfer">比較牆溫及乘積</option></select></label>
           <label><span>觀察點水平位置 <output data-x></output></span><input id="half-x" type="range" min="-3" max="3" step=".05" value="0"></label>
           <label><span>高度 <output data-h></output></span><input id="half-h" type="range" min=".12" max="2" step=".01" value=".55"></label>
           <label><span>暖區中心 <output data-center></output></span><input id="half-center" type="range" min="-3" max="3" step=".05" value="1"></label>

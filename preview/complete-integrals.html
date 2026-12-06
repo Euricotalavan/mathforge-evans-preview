@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-yKH7+BXpzi8OsgaemoDs0QJVeah1LHFqOA/ln5kfhag=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-yKH7+BXpzi8OsgaemoDs0QJVeah1LHFqOA/ln5kfhag=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -401,7 +401,7 @@ w_{a_1}&amp;w_{x_1a_1}&amp;\cdots&amp;w_{x_na_1}\\
 w_{a_n}&amp;w_{x_1a_n}&amp;\cdots&amp;w_{x_na_n}
 \end{pmatrix}_{n\times(n+1)}.\tag{2}</div>
 <p>每一列是轉動一個參數後，「高度與所有坡度」的一階變化。這是映射 <span class="math-inline" data-tex="a\mapsto(w,D_xw)">a\mapsto(w,D_xw)</span> 的 Jacobian 的轉置。滿秩表示這些變化相互獨立，且取出某 <span class="math-inline" data-tex="n">n</span> 個座標後可局部反解參數。</p>
-<p>原書用減少一個參數來解釋此條件。若 <span class="math-inline" data-tex="B\subset\mathbb R^{n-1}">B\subset\mathbb R^{n-1}</span> 為開集，且有 <span class="math-inline" data-tex="C^1">C^1</span> 參數映射 <span class="math-inline" data-tex="\psi:A\to B">\psi:A\to B</span>，使 <span class="math-inline" data-tex="w(x;a)=\widetilde w(x;\psi(a))">w(x;a)=\widetilde w(x;\psi(a))</span>（式 (3)），則鏈鎖律給</p>
+<p>原書用減少一個參數來解釋此條件。若 <span class="math-inline" data-tex="B\subset\mathbb R^{n-1}">B\subset\mathbb R^{n-1}</span> 為開集，且有 <span class="math-inline" data-tex="C^1">C^1</span> 參數映射 <span class="math-inline" data-tex="\psi:A\to B">\psi:A\to B</span>，使 <span class="math-inline" data-tex="w(x;a)=\widetilde w(x;\psi(a))">w(x;a)=\widetilde w(x;\psi(a))</span>（式 (3)）。這裡對被排除的參數族要求 <span class="math-inline" data-tex="\widetilde w">\widetilde w</span> 在空間與參數中聯合 <span class="math-inline" data-tex="C^2">C^2</span>，便可對高度與空間梯度皆使用鏈鎖律。於是</p>
 <div class="math-block" data-tex="\begin{aligned}
  w_{a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{b_k}\,\psi_{k,a_j},\\
  w_{x_i a_j}&amp;=\sum_{k=1}^{n-1}\widetilde w_{x_i b_k}\,\psi_{k,a_j}.

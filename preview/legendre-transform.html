@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線如何用無數條直線重新描述？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-mtD2dupmM1wOuxRVJKVgwNIjmrnSwad0ijpKoXTe7bo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線如何用無數條直線重新描述？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-1UxAOA6EAl7nDYV8s1PXU80BzpWMSpk/PrsG5Dyp4VY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -277,23 +277,26 @@ const set = (f,key,value) => {
 
 {
   const f = plate('support', renderSegments);
-  f.el('touch').addEventListener('click',()=>set(f,'gap',0));
+  f.el('touch').addEventListener('click',()=>{set(f,'view','solution');set(f,'gap',-(f.number('p')**2)/2);});
   f.watch(()=>{
     const p=f.number('p'), gap=f.number('gap'), H=p*p/2;
-    const domain=[-2.5,2.5], intercept=-H+gap;
+    const domain=[-2.5,2.5], intercept=gap;
+    const revealed=f.control('view').value==='solution';
     const best=v=>p*v-H;
     const trial=v=>p*v+intercept;
     const objective=v=>p*v-v*v/2;
     const axis=ticks([-2,0,2]);
-    f.draw(graph({heading:'同一斜率 · 比較直線高度',xDomain:domain,yDomain:[-9.4,4.6],
-      xticks:axis,yticks:[-8,-4,0,4],curves:[[v=>v*v/2,teal],[best,gray,true],[trial,warm]],marks:[[p,H,blue]],
-      extras:(x,y)=>line(x(0),y(-H),x(0),y(intercept),dashed(warm))}),
-    graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[-8.5,2.7],
+    const left=graph({heading:'同一斜率 · 比較直線高度',xDomain:domain,yDomain:[-9.4,4.6],
+      xticks:axis,yticks:[-8,-4,0,4],curves:revealed?[[v=>v*v/2,teal],[best,gray,true],[trial,warm]]:[[v=>v*v/2,teal],[trial,warm]],
+      marks:revealed?[[p,H,blue]]:[]});
+    const right=()=>graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[-8.5,2.7],
       xticks:axis,yticks:[-8,-4,0,2],curves:[[objective,blue]],marks:[[p,H,warm]],
-      extras:(x,y)=>line(x(-2.5),y(-intercept),x(2.5),y(-intercept),dashed(gray))}));
+      extras:(x,y)=>line(x(-2.5),y(-intercept),x(2.5),y(-intercept),dashed(gray))});
+    f.draw(...(revealed?[left,right()]:[left]));
     f.values({p:show(p),gap:show(gap)});
-    const status=gap<0?'直線還能往上抬。':gap>0?'直線穿過凸函數。':'現在是支撐線。';
-    f.math(value('v^*',p),' · ',value('b',intercept),' · ',value('L^*(p)',H),'。',status);
+    const distance=intercept+H;
+    const status=Math.abs(distance)<1e-8?'現在是支撐線。':distance<0?'直線還能往上抬。':'直線穿過凸函數。';
+    f.math(value('b',intercept),'。',status,...(revealed?[' ',value('v^*',p),' · ',value('L^*(p)',H)]:[]));
   });
 }
 
@@ -381,7 +384,7 @@ SOFTWARE.
 <header class="prose opening"><p class="reference">Evans §3.3.2(a) · Legendre transform</p><h1>一條曲線如何用無數條直線重新描述？</h1><p>把尺放在碗底下面。先固定尺的斜率，然後慢慢把它往上推。只要尺還沒穿過碗底，能推到多高？改變斜率再做一次。這些剛好貼住碗底的直線，足以把整個碗底重新畫出來。</p></header>
 <section class="nl-opening" id="support"><div class="prose"><h2 id="toc-43444acd39">把一把尺往上推</h2><p>先看 <span class="math-inline" data-tex="L(v)=v^2/2">L(v)=v^2/2</span>。同斜率的直線寫成 <span class="math-inline" data-tex="y=pv+b">y=pv+b</span>。只要有某個 <span class="math-inline" data-tex="v">v</span> 的直線高度超過 <span class="math-inline" data-tex="L(v)">L(v)</span>，尺就穿過了曲線。移動左圖橘線，觀察它在哪個高度剛好碰到曲線。</p></div>
 <figure class="experiment nl-lab" id="support-lab"><div class="nl-pair" data-drawing></div>
-<div class="controls nl-controls"><label><span>直線的斜率 p <output data-p></output></span><input id="support-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>與支撐位置的垂直位移 <output data-gap></output></span><input id="support-gap" type="range" min="-2" max="1.2" step="0.01" value="-0.7"></label></div><div class="nl-actions"><button type="button" data-touch>移到剛好接觸</button></div>
+<div class="controls nl-controls"><label>顯示 <select id="support-view"><option value="trial">先試直線</option><option value="solution">揭露支撐線及共軛</option></select></label><label><span>直線的斜率 p <output data-p></output></span><input id="support-p" type="range" min="-2" max="2" step="0.01" value="1"></label><label><span>試驗直線的截距 <output data-gap></output></span><input id="support-gap" type="range" min="-4" max="1.2" step="any" value="-0.7"></label></div><div class="nl-actions"><button type="button" data-touch>移到剛好接觸</button></div>
 <figcaption><span data-formula></span>左圖實線可上下移，虛線是剛好撐住曲線的位置。右圖的最高點決定支撐線的截距。</figcaption></figure>
 <div class="prose"><p>要在每個 <span class="math-inline" data-tex="v">v</span> 都有 <span class="math-inline" data-tex="pv+b\le L(v)">pv+b\le L(v)</span>，必須 <span class="math-inline" data-tex="b\le L(v)-pv">b\le L(v)-pv</span> 對每個 <span class="math-inline" data-tex="v">v</span> 成立。最大的允許截距是 <span class="math-inline" data-tex="b_*=\inf_v(L(v)-pv)">b_*=\inf_v(L(v)-pv)</span>。換一個符號就是 <span class="math-inline" data-tex="H(p)=-b_*=\sup_v(pv-L(v))">H(p)=-b_*=\sup_v(pv-L(v))</span>。在此 <span class="math-inline" data-tex="pv-v^2/2=p^2/2-(v-p)^2/2">pv-v^2/2=p^2/2-(v-p)^2/2</span>。最高點 <span class="math-inline" data-tex="v^*=p">v^*=p</span>，支撐線為 <span class="math-inline" data-tex="y=pv-p^2/2">y=pv-p^2/2</span>。</p></div></section>
 <section class="prose" id="transform"><h2 id="toc-ee79f12d15">每個斜率，都找得到一條支撐線嗎？</h2>

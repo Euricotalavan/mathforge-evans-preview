@@ -43,8 +43,9 @@
       </div>
     </section>
     <section id="dirichlet">
-      <div class="prose"><h2>讓所有合格的曲線競爭</h2><p>在 \(0\le x\le1\) 的棒上，左端固定為零，右端固定為一。沒有熱源時，真正的溫度是 \(u(x)=x\)。我們往上或往下加一個正弦隆起，兩端都不動。拖動振幅，看看能源帳單上多出了多少。</p></div>
-      <figure class="experiment" id="energy-lab">
+      <div class="prose"><h2>讓所有合格的曲線競爭</h2><p>在 \(0\le x\le1\) 固定兩端為 0 與 1。先用下方的多項式設計一個候選，再讓曲線加上正弦隆起測試。</p></div>
+      <div class="prose discovery" data-discovery="dirichlet-minimize"><p>試 \(w=x+a x(1-x)\)，棒內有常數熱源 \(q\)。端點不動。若 \(q>0\)，猜最省能量的 \(a\) 是正、零或負。先檢查 \(\int_0^1x(1-x)dx\) 和 \(\int_0^1(1-2x)^2 dx\)。</p><details data-check><summary>略過猜想，查看核對</summary><p>這兩個積分分別是 \(1/6,1/3\)。因此 \(I(w)=\frac12-\frac q2+(a^2-qa)/6\)，最小在 \(a=q/2\)。由此猜測，任何合法的零邊界擾動，其能量的一階項在解上都應為零，下面會驗證。</p></details></div>
+<figure class="experiment" id="energy-lab">
         <div class="energy-strip energy-trial" data-drawing></div>
         <div class="controls">
           <label><span>偏離解的振幅 <output data-a></output></span><input id="energy-a" type="range" min="-1" max="1" step=".01" value=".6"></label>

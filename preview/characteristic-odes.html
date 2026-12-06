@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-JCiuMZH1pBeutHHnvv9MsWN7dNg8HdvA1rquc48/pOU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Zy7wzi1GEf1P9li77nmt0SUfGuIzjHU9UCawUWM3xPc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -247,6 +247,32 @@ main #observers { margin-block-start: 1.15rem; }
  .nl-pair { grid-template-columns:1fr; }
  .nl-pair svg { max-width:26rem;margin-inline:auto; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -411,6 +437,53 @@ function bookProjection(kind,a,s,end){
       ...(kind==='3'&&a===0?['零標籤留在邊界，不能從它走進半空間。']:[]));
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -548,6 +621,7 @@ SOFTWARE.
 
 <section id="examples">
 <div class="prose"><h2 id="toc-7a8e3cfc2a">Evans 原書的三道特徵線計算</h2><p>三題都從邊界出發。旋轉題的高度隨角度放大，第二題是位置永遠走直線但高度先爆破，第三題則連速度都必須讀取坡度。圖中的 <span class="math-inline" data-tex="g">g</span> 選了一個方便操作的例子，正文保留原題的資料。</p></div>
+<div class="prose discovery" data-discovery="characteristic-three"><ol><li>例 1 先預測從 <span class="math-inline" data-tex="(a,0)">(a,0)</span> 開始的特徵會不會改變距原點的距離。</li><li>例 2 若 <span class="math-inline" data-tex="z(0)=2">z(0)=2</span>，高度會在哪個 <span class="math-inline" data-tex="s">s</span> 失去有限值？</li><li>例 3 的法向速度和初始坡度同號時，從負標籤往正 <span class="math-inline" data-tex="s">s</span> 走，會走進右半平面嗎？</li></ol><details data-check><summary>略過猜想，查看核對</summary><p>例 1 半徑不變，因 <span class="math-inline" data-tex="\dot x\perp x">\dot x\perp x</span>。例 2 用 <span class="math-inline" data-tex="(1/z)'=-1">(1/z)'=-1</span> 得 <span class="math-inline" data-tex="s=1/2">s=1/2</span>。例 3 的負初始坡度給負的法向速度，要往負 <span class="math-inline" data-tex="s">s</span> 才走入 <span class="math-inline" data-tex="x_1&gt;0">x_1&gt;0</span>。逐個切換下圖的例子驗算。</p></details></div>
 <figure class="experiment nl-lab" id="book-lab">
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">

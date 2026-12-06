@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從無數條路中選出答案？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-gCYDGQwfg6ii8NT9y5bMyiD5r+xTjK0MUoja6mnLRLo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從無數條路中選出答案？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Q5iRYf55z1OVf2bCfvmlN9uHX13/OzWvPLDOTu1CsvY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -265,6 +265,32 @@ main #observers { margin-block-start: 1.15rem; }
 .hl-candidates th { font-weight: 650; color: var(--ink); }
 .hl-candidates [data-best] { color: var(--shore); font-weight: 650; }
 .hl-candidates caption { text-align: start; color: var(--muted); }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">
@@ -354,6 +380,53 @@ const list=values=>values.map(x=>show(x,5)).join('、');
       visible.length===0?'最佳點位於目前視窗之外。':'');
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -394,6 +467,7 @@ SOFTWARE.
 <p>在古典解能沿整條特徵線讀取的時間區間，<span class="math-inline" data-tex="z(t)=u(\mathbf x(t),t)">z(t)=u(\mathbf x(t),t)</span> 且 <span class="math-inline" data-tex="z(0)=g(\mathbf x(0))">z(0)=g(\mathbf x(0))</span>，所以</p>
 <div class="math-block" data-tex="u(\mathbf x(t),t)=g(\mathbf x(0))+\int_0^t L(\dot{\mathbf x}(s))\,ds.">u(\mathbf x(t),t)=g(\mathbf x(0))+\int_0^t L(\dot{\mathbf x}(s))\,ds.</div>
 <p>左邊是沿特徵線走到終點時讀出的函數值。右邊是初始成本加沿途累積的作用量。特徵投影相撞後，無法直接用這個古典推導指定該讀哪個值。Evans 改問所有可到達終點的路各要花多少。</p></section>
+<div class="prose discovery" data-discovery="hopf-why-inf"><p>暫時假設光滑解存在。沿任意一條到 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 的路，<span class="math-inline" data-tex="\frac{d}{ds}u(w(s),s)=-H(Du)+Du\cdot\dot w">\frac{d}{ds}u(w(s),s)=-H(Du)+Du\cdot\dot w</span>。用共軛的定義，比較這個量與 <span class="math-inline" data-tex="L(\dot w)">L(\dot w)</span>。各條路給上界還是下界？哪一條路可能取等號？</p><details data-check><summary>略過猜想，查看核對</summary><p>每條路給一個上界，取最緊的上界就是取 inf。若特徵可追到初時，令 <span class="math-inline" data-tex="\dot w=DH(Du)">\dot w=DH(Du)</span>，Fenchel 等號讓該路達到上界。即使古典特徵交叉，後面仍可獨立定義最佳成本。</p></details></div>
 <section class="prose" id="variational"><h2 id="toc-82bb0c33f7">終點指定，出發地由你選</h2>
 <p>固定 <span class="math-inline" data-tex="x\in\mathbb R^n">x\in\mathbb R^n</span> 與 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>。可容許曲線是 <span class="math-inline" data-tex="w\in C^1([0,t];\mathbb R^n)">w\in C^1([0,t];\mathbb R^n)</span> 且 <span class="math-inline" data-tex="w(t)=x">w(t)=x</span>。曲線和 <span class="math-inline" data-tex="w(0)">w(0)</span> 都可以改動。V18 的作用量問題固定兩端，此處由 <span class="math-inline" data-tex="g(w(0))">g(w(0))</span> 記帳。</p>
 <div class="math-block" data-tex="\begin{aligned}

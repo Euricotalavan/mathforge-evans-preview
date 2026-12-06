@@ -60,7 +60,8 @@
       </div>
     </section>
 
-    <section id="limits">
+    <div class="prose discovery" data-discovery="heat-limit-order"><p>想讓遠側牆上 \(u-\mu B_y\le M\) 並在觀察點送 \(\mu\to0\)。你會先固定牆的位置，還是固定 \(\mu>0\)？</p><label>我先固定 <select data-choice><option value="">先想想</option><option data-reply="想像側牆處原解為正，乘上障礙的小係數卻快變成零。">側牆</option><option data-reply="再找依賴於 μ 的側牆。">μ</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>每個固定的 \(\mu>0\) 都可以把牆送得夠遠，使成長更快的障礙函數蓋過原解。固定距離先拿掉 \(\mu\)，側壁符號可能失效。把階段切到側壁比較，重做這個順序。</p></details></div>
+<section id="limits">
       <div class="prose"><h2>先撤掉遠方的牆，再拿掉中心的修正</h2><p>固定觀察點，從第一階段往下選。第三步挑一面足夠遠的牆後，上界就只剩觀察點上的小修正。繼續把牆往外推，留意這個修正為什麼不跟著增大。</p></div>
       <figure class="experiment" id="limits-lab">
         <div class="hc-pair" data-drawing></div>

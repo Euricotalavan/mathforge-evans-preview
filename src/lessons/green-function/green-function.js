@@ -202,8 +202,10 @@ function wallTrace(source, mark) {
     const plot = (heading, yMax, fn, color, yticks) => graph({heading, xDomain: [-8, 8], yDomain: [0, yMax],
       xticks: [[-8, '−8'], [-4, '−4'], [0, '0'], [4, '4'], [8, '8']], yticks,
       height: 185, curves: [[fn, color]], extras: (sx, _sy, top, bottom) => line(sx(x), top, sx(x), bottom, dashed())});
-    f.draw(plot('牆面溫度 g', 34, g, warm, [0, 16, 32]), plot('Poisson 權重 P', maxWeight * 1.12, weight, teal, [0, maxWeight]),
-      plot('加權後 Pg', (18 + a) * maxWeight * 1.12, s => g(s) * weight(s), blue, [0, (18 + a) * maxWeight]));
+    const kernel = plot('Poisson 權重 P · 全線積分為 1', maxWeight * 1.12, weight, teal, [0, maxWeight]);
+    f.draw(...(f.control('view').value === 'kernel' ? [kernel] : [kernel,
+      plot('牆面溫度 g · 同一位置橫軸', 34, g, warm, [0, 16, 32]),
+      plot('加權後 Pg · 另用縱軸單位', (18 + a) * maxWeight * 1.12, s => g(s) * weight(s), blue, [0, (18 + a) * maxWeight])]));
     f.values({x: show(x), h: show(h), a: show(a), center: show(center)});
     const delta = center < 0 ? `s+${format(-center)}` : `s-${format(center)}`;
     const mode = shape === 'wave' ? String.raw`\cos(${delta})` : String.raw`\frac{1}{1+(${delta})^2}`;

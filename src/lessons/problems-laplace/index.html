@@ -227,6 +227,7 @@ u(x)&\le \frac{r^{n-2}(r+|x|)}{(r-|x|)^{n-1}}u(0).
 <h2>11. 把無窮遠翻回原點</h2>
 <p>對 \(x\ne0\) 設 \(y=I(x)=x/|x|^2\)。Kelvin 變換是 \(\mathcal Ku(x)=|x|^{2-n}u(I(x))\)。證明調和函數經此變換後，在反演所對應的去心區域仍調和。</p>
 
+<div class="prose discovery" data-discovery="kelvin-power"><p>先預測裸反演會不會保住調和性。以 \(u(y)=y_1\) 試 \(x_1r^m\)。對乘積求 Laplacian，猜哪個負指數會讓它消失。</p><details data-check><summary>略過猜想，查看核對</summary><p>\(\Delta(x_1 r^m)=m(m+n)x_1r^{m-2}\)。裸反演是 \(m=-2\)，一般留下 \(-2(n-2)x_1/r^4\)；在二維例外。乘 \(r^{2-n}\) 後改成 \(m=-n\)，此項消失。完整解答推導所有調和函數的鏈鎖律。</p></details></div>
 <div class="ex-row"><a class="ex-reference" href="@lesson:green-function@#inversion">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 11 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
 <details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="kelvin"><div class="ex-diagram" data-drawing></div>

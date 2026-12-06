@@ -109,16 +109,16 @@
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>沒有唯一斜率時，怎麼用一條支撐線判斷某個點是最佳點？</p>
+<p>對 \(H(p)=|p|\)，從原點試畫斜率 0、1、2 的直線。哪一條會在線圖的一側穿出去？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>把次梯度不等式重新排列成凸共軛的最大化判準。 <a href="@lesson:legendre-transform@">回到相關正文</a>。</p>
+<p>把支撐不等式重排成對 \(\tilde p\cdot v-H(\tilde p)\) 的上界，再與<a href="@lesson:legendre-transform@">共軛定義</a>比較。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>Fenchel–Young 的差是任取點與最佳值的距離，等號便是原變數和對偶變數能配對。</p>
+<p>一旦在 \(\tilde p=p\) 取到上界，Fenchel–Young 差 \(H(p)+L(v)-p\cdot v\) 正好為零。這個差是代數餘量；圖上的點與線若比較的是固定橫座標，才可把它看成縱向高度差。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證第一組等價，再交換 H、L，並核對雙重共軛。</p>
+<p>先用原始支撐不等式導出共軛有等號。逆向把上確界的等號展開成每個候選的不等式；交換 \(H,L\) 時寫明雙重共軛的條件。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <p>定義 \(L(v)=\sup_r(r\cdot v-H(r))\)，可取 \(+\infty\)。在有限值點，次微分由同一個支撐超平面不等式定義，在無窮值點則為空。任取 \(p\) 立即得 \(p\cdot v\le H(p)+L(v)\)。\(v\in\partial H(p)\) 等價於每個 \(r\) 都滿足 \(r\cdot v-H(r)\le p\cdot v-H(p)\)，也就是 \(p\) 達到 supremum，與等號等價。</p>
@@ -170,16 +170,16 @@
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>如果最佳出發點在很遠處，沿一直線挪動它時，兩種成本是否能互相平衡？</p>
+<p>取二次移動費、初值 \(g(y)=ay\)。若把起點從 \(x\) 往左推一小步，哪一項以一步的長度改變，哪一項開始只按長度平方改變？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>把最優速度往任意候選速度挪一小段。初值的變化可用導數，移動成本可用凸函數的弦不等式。參考<a href="#q11">第 11 題的次微分對偶</a>。</p>
+<p>在任一個最小點附近沿一條線試探。移動費用<a href="#q11">凸性與次微分</a>估計，初始成本用微分。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>想像移動成本的圖有尖角。從最小化條件得到的支撐斜率一樣能經由對偶辨認最優速度。乘上經過時間，就能控制出發點的距離。</p>
+<p>讓速度從 \(v_*\) 朝任意 \(w\) 走很小一步。即使 \(L\) 不可微，整段弦的斜率仍提供所需上界。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證最小點存在。對速度做沿線擾動，以弦不等式消去移動成本的差商，再辨認留下的次微分條件。最後檢查閉球的 min 和開球的 inf。</p>
+<p>先將「新成本不較小」和凸弦上界接起來，除以步長。求得支撐斜率後再轉回 \(H\)，最後獨立檢查球面和零半徑。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <p>固定 \(x\) 與 \(t>0\)。沿用 <a href="@lesson:hopf-lax@">§3.3.2</a> 的假設，\(H\) 光滑、凸、超線性，\(L=H^*\) 有限、連續、凸而且超線性。全域 Lipschitz 的 \(g\) 至多以線性速度下降，故成本 \(tL((x-y)/t)+g(y)\) 在 \(|y|\to\infty\) 時趨向 \(+\infty\)。連續性與緊性給出最小點 \(y_*\)。</p>

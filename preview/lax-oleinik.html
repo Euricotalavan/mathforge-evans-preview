@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何預測震波的未來？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-dVg9yD1p+stlLFcMpKGz4b2KAxcU2m6yEasF210Dp38=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何預測震波的未來？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-RVhKOMApfqNKzVoTF1iPKW3eOd7RqReAwPe4p7BBZWs=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -378,6 +404,53 @@ const m=(key,value)=>[key+'='+texNumber(value,6)];
   draggablePair(f,plots.set);
   f.el('reset').addEventListener('click',()=>plots.set(f,{x1:-.85,x2:1.25,y0:-1.15,y1:.65,t:1}));
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -496,7 +569,8 @@ SOFTWARE.
  \lt L\!\left(\frac{x_1-y_1}{t}\right)+L\!\left(\frac{x_2-y}{t}\right).\tag{33}</div>
 <p>乘以 <span class="math-inline" data-tex="t">t</span> 並加上 <span class="math-inline" data-tex="h(y)+h(y_1)">h(y)+h(y_1)</span>。右邊的第一條路是 <span class="math-inline" data-tex="x_1">x_1</span> 的最優路，依 (31) 它的成本不大於左邊抵達 <span class="math-inline" data-tex="x_1">x_1</span> 的路。移去這兩項就得到 (32)。因此任何比 <span class="math-inline" data-tex="y_1">y_1</span> 小的 <span class="math-inline" data-tex="y">y</span> 都不能是 <span class="math-inline" data-tex="x_2">x_2</span> 的最小化點。這證明了更強的排序：<span class="math-inline" data-tex="x_1">x_1</span> 的<strong>每一個</strong>最小化點，都不大於 <span class="math-inline" data-tex="x_2">x_2</span> 的<strong>每一個</strong>最小化點。</p></section><section class="prose" id="countable"><h2 id="toc-696f086f9f">證明第 3 步 · 哪些位置會出現兩個答案？</h2>
 <p>每個 <span class="math-inline" data-tex="x,t">x,t</span> 取最小化點集合的最小元素為 <span class="math-inline" data-tex="y(x,t)">y(x,t)</span>。依第 2 步，固定 <span class="math-inline" data-tex="t">t</span> 的 <span class="math-inline" data-tex="y(\cdot,t)">y(\cdot,t)</span> 單調不減。如果在 <span class="math-inline" data-tex="x">x</span> 有兩個最小化點 <span class="math-inline" data-tex="a\lt b">a\lt b</span>，可令 <span class="math-inline" data-tex="a">a</span> 是最小者。對任何 <span class="math-inline" data-tex="x'&gt;x">x'&gt;x</span>，強排序給 <span class="math-inline" data-tex="y(x',t)\ge b">y(x',t)\ge b</span>，而 <span class="math-inline" data-tex="y(x,t)=a">y(x,t)=a</span>。因此 <span class="math-inline" data-tex="y(\cdot,t)">y(\cdot,t)</span> 在 <span class="math-inline" data-tex="x">x</span> 不連續。</p>
-<p>單調函數在每個有限位置有左右極限。每個不連續點的左右極限之間有一個非空開區間，可在其中選一個有理數。不同不連續點所得的開區間互不相交，故可用不同有理數標記，總數至多可數。這就證明每個固定時刻只有至多可數個最小化點不唯一的位置。</p></section><section class="prose" id="differentiate"><h2 id="toc-eecc9e0b85">證明第 4 步 · 只對最佳值做合法的微分</h2>
+<p>單調函數在每個有限位置有左右極限。每個不連續點的左右極限之間有一個非空開區間，可在其中選一個有理數。不同不連續點所得的開區間互不相交，故可用不同有理數標記，總數至多可數。這就證明每個固定時刻只有至多可數個最小化點不唯一的位置。</p></section><div class="prose discovery" data-discovery="lax-fixed"><p>在 <span class="math-inline" data-tex="x">x</span> 找到最佳 <span class="math-inline" data-tex="y">y</span> 後，把觀察點移到 <span class="math-inline" data-tex="x+h">x+h</span>，但先鎖住 <span class="math-inline" data-tex="y">y</span>。這時成本曲線在 <span class="math-inline" data-tex="x+h">x+h</span> 的值是最佳值的上界還是下界？若兩條曲線在 <span class="math-inline" data-tex="x">x</span> 相碰且都可微，斜率能不同嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>固定候選一定給上界，在 <span class="math-inline" data-tex="x">x</span> 取等號。差函數有局部極值，兩條斜率相同。因此可微點上可以直接微分固定的成本曲線。下面仍保留原書的可數例外與可微性論證。</p></details></div>
+<section class="prose" id="differentiate"><h2 id="toc-eecc9e0b85">證明第 4 步 · 只對最佳值做合法的微分</h2>
 <p>固定 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>。由 Hopf–Lax 理論 <span class="math-inline" data-tex="w(\cdot,t)">w(\cdot,t)</span> 是 Lipschitz，故幾乎處處可微。由單調函數的微分定理，<span class="math-inline" data-tex="y(\cdot,t)">y(\cdot,t)</span> 也幾乎處處可微。在兩者共同可微的 <span class="math-inline" data-tex="x">x</span>，縮寫 <span class="math-inline" data-tex="y=y(x,t)">y=y(x,t)</span> 與 <span class="math-inline" data-tex="v=(x-y)/t">v=(x-y)/t</span>。因為</p>
 <div class="math-block" data-tex="h(y(x,t))=w(x,t)-tL\!\left(\frac{x-y(x,t)}t\right),">h(y(x,t))=w(x,t)-tL\!\left(\frac{x-y(x,t)}t\right),</div>
 <p>右邊兩項都可微，所以左邊的<strong>整個複合函數</strong>在 <span class="math-inline" data-tex="x">x</span> 可微。即使 <span class="math-inline" data-tex="h">h</span> 在 <span class="math-inline" data-tex="y">y</span> 本身沒有導數，也能走這一步。記 <span class="math-inline" data-tex="D=(d/dx)[h(y(x,t))]">D=(d/dx)[h(y(x,t))]</span>，對最佳值表示式微分得</p>

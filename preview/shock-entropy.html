@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-33agbsBe1xAhQok6JzTcd/TTltu6q50kWy9TiBRBSAs=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-+iBvJCEyY2drHvSlwvtRGC8JehkyS0WGy0tJgPSd5M8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">
@@ -380,6 +406,53 @@ const fanProfile=t=>[[domain[0],0],[0,0],[t,1],[domain[1],1]];
   const stop=play(f,set,'t',1.05);
   f.el('meeting').addEventListener('click',()=>{stop();set(f,{t:2});});
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -404,7 +477,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
 <body data-layout="preview" data-lesson="shock-entropy"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
-<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。算出來仍是同一個速度，而且兩邊都能通過積分檢查。可是從時空圖上看，一種有特徵線從兩側進來，另一種卻把特徵線往外送。它們都該被接受嗎？</p></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。原先的速度公式還能用嗎？先分別檢查一個跳躍和一個連續扇，再問守恆是否足以選出答案。</p></header>
+<div class="prose discovery" data-discovery="weak-solutions-two"><p>Burgers 的初值左 0、右 1。你可以直接接在 <span class="math-inline" data-tex="x=t/2">x=t/2</span> 上，也可以在 <span class="math-inline" data-tex="0&lt;x&lt;t">0&lt;x&lt;t</span> 用 <span class="math-inline" data-tex="x/t">x/t</span> 連接。先猜哪個會通過質量檢查，並替跳躍算一次割線速度。</p><details data-check><summary>略過猜想，查看核對</summary><p>兩個都能通過。跳躍的割線速度 <span class="math-inline" data-tex="(1/2-0)/(1-0)=1/2">(1/2-0)/(1-0)=1/2</span>。連續扇在兩側接線的通量相消。要挑哪一個才是熵解，還需要額外條件。</p></details></div>
 <section class="prose" id="alternatives"><h2 id="toc-9a61c951c5">原書例 2 · 兩個答案又同時通過檢查</h2>
 <p>沿用 Burgers 問題 (13)，把初始資料改成向上跳躍：</p>
 <div class="math-block" data-tex="g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}">g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}</div>

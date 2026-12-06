@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第三章習題 · 變分與凸對偶｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ob46USc+Clqf78jUR/BcWoJRPAgNmZu3x5Bn/cunWgA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>第三章習題 · 變分與凸對偶｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ob46USc+Clqf78jUR/BcWoJRPAgNmZu3x5Bn/cunWgA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -55,7 +55,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -723,16 +723,16 @@ SOFTWARE.
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>沒有唯一斜率時，怎麼用一條支撐線判斷某個點是最佳點？</p>
+<p>對 <span class="math-inline" data-tex="H(p)=|p|">H(p)=|p|</span>，從原點試畫斜率 0、1、2 的直線。哪一條會在線圖的一側穿出去？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>把次梯度不等式重新排列成凸共軛的最大化判準。 <a href="./legendre-transform.html">回到相關正文</a>。</p>
+<p>把支撐不等式重排成對 <span class="math-inline" data-tex="\tilde p\cdot v-H(\tilde p)">\tilde p\cdot v-H(\tilde p)</span> 的上界，再與<a href="./legendre-transform.html">共軛定義</a>比較。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>Fenchel–Young 的差是任取點與最佳值的距離，等號便是原變數和對偶變數能配對。</p>
+<p>一旦在 <span class="math-inline" data-tex="\tilde p=p">\tilde p=p</span> 取到上界，Fenchel–Young 差 <span class="math-inline" data-tex="H(p)+L(v)-p\cdot v">H(p)+L(v)-p\cdot v</span> 正好為零。這個差是代數餘量；圖上的點與線若比較的是固定橫座標，才可把它看成縱向高度差。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證第一組等價，再交換 H、L，並核對雙重共軛。</p>
+<p>先用原始支撐不等式導出共軛有等號。逆向把上確界的等號展開成每個候選的不等式；交換 <span class="math-inline" data-tex="H,L">H,L</span> 時寫明雙重共軛的條件。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <p>定義 <span class="math-inline" data-tex="L(v)=\sup_r(r\cdot v-H(r))">L(v)=\sup_r(r\cdot v-H(r))</span>，可取 <span class="math-inline" data-tex="+\infty">+\infty</span>。在有限值點，次微分由同一個支撐超平面不等式定義，在無窮值點則為空。任取 <span class="math-inline" data-tex="p">p</span> 立即得 <span class="math-inline" data-tex="p\cdot v\le H(p)+L(v)">p\cdot v\le H(p)+L(v)</span>。<span class="math-inline" data-tex="v\in\partial H(p)">v\in\partial H(p)</span> 等價於每個 <span class="math-inline" data-tex="r">r</span> 都滿足 <span class="math-inline" data-tex="r\cdot v-H(r)\le p\cdot v-H(p)">r\cdot v-H(r)\le p\cdot v-H(p)</span>，也就是 <span class="math-inline" data-tex="p">p</span> 達到 supremum，與等號等價。</p>
@@ -784,16 +784,16 @@ SOFTWARE.
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>如果最佳出發點在很遠處，沿一直線挪動它時，兩種成本是否能互相平衡？</p>
+<p>取二次移動費、初值 <span class="math-inline" data-tex="g(y)=ay">g(y)=ay</span>。若把起點從 <span class="math-inline" data-tex="x">x</span> 往左推一小步，哪一項以一步的長度改變，哪一項開始只按長度平方改變？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>把最優速度往任意候選速度挪一小段。初值的變化可用導數，移動成本可用凸函數的弦不等式。參考<a href="#q11">第 11 題的次微分對偶</a>。</p>
+<p>在任一個最小點附近沿一條線試探。移動費用<a href="#q11">凸性與次微分</a>估計，初始成本用微分。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>想像移動成本的圖有尖角。從最小化條件得到的支撐斜率一樣能經由對偶辨認最優速度。乘上經過時間，就能控制出發點的距離。</p>
+<p>讓速度從 <span class="math-inline" data-tex="v_*">v_*</span> 朝任意 <span class="math-inline" data-tex="w">w</span> 走很小一步。即使 <span class="math-inline" data-tex="L">L</span> 不可微，整段弦的斜率仍提供所需上界。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證最小點存在。對速度做沿線擾動，以弦不等式消去移動成本的差商，再辨認留下的次微分條件。最後檢查閉球的 min 和開球的 inf。</p>
+<p>先將「新成本不較小」和凸弦上界接起來，除以步長。求得支撐斜率後再轉回 <span class="math-inline" data-tex="H">H</span>，最後獨立檢查球面和零半徑。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <p>固定 <span class="math-inline" data-tex="x">x</span> 與 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>。沿用 <a href="./hopf-lax.html">§3.3.2</a> 的假設，<span class="math-inline" data-tex="H">H</span> 光滑、凸、超線性，<span class="math-inline" data-tex="L=H^*">L=H^*</span> 有限、連續、凸而且超線性。全域 Lipschitz 的 <span class="math-inline" data-tex="g">g</span> 至多以線性速度下降，故成本 <span class="math-inline" data-tex="tL((x-y)/t)+g(y)">tL((x-y)/t)+g(y)</span> 在 <span class="math-inline" data-tex="|y|\to\infty">|y|\to\infty</span> 時趨向 <span class="math-inline" data-tex="+\infty">+\infty</span>。連續性與緊性給出最小點 <span class="math-inline" data-tex="y_*">y_*</span>。</p>

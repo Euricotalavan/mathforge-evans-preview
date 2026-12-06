@@ -152,12 +152,13 @@ function inflowDiagram(kind,a){
         line(X(state(label,1).x),Y(1),X(state(label,1.55).x),Y(1.55),dashed(blue));
     }
     art+=line(33,Y(1),337,Y(1),dashed(gray))+text(43,Y(1)-5,'首次退化')+
-      line(33,Y(tau),337,Y(tau),stroke(warm,1.4))+mark(X(current.x),Y(tau))+text(321,228,'x');
+      line(33,Y(tau),337,Y(tau),stroke(warm,1.4))+mark(X(current.x),Y(tau))+text(321,228,'x')+
+      text(42,52,'τ = t/t*');
     f.draw(svg(360,235,'Burgers 退化前後的時空網格',art),graph({heading:'從 a 到 X(a,t) 的映射',
       xDomain:[-2.4,2.4],yDomain:[-2.6,2.6],xticks:axes([-2,0,2]),yticks:[-2,0,2],
       curves:[[x=>x,gray,true],[a=>state(a,tau).x,tau>1?warm:teal,tau>1]],marks:[[a,current.x,warm]]}));
-    f.values({A:show(A),t:show(t,4),a:show(a)});
-    f.math(m('t_*',1/A),'、',m('t/t_*',tau),'、',m('X_a',current.jac),'。',tau===1?
+    f.values({A:show(A),t:show(tau,4),a:show(a)});
+    f.math(m('t',t),'、',m('t_*',1/A),'、',m('t/t_*',tau),'、',m('X_a',current.jac),'。',tau===1?
       '在 a=0 首次失去光滑反解。':tau>1?'有些區段已折返，同一位置可以出現多個出發標籤。':'映射仍嚴格遞增，起點能從位置光滑找回。');
   });
 }

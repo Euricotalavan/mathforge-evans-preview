@@ -80,16 +80,16 @@
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>運動參數增加時，哪個座標能充當時鐘？資料面會不會漏過某些軌跡？</p>
+<p>在 (c) 先取初始點 \((1,1)\)。讓特徵時間走 0.1，這一點的 \(x_2\) 先增還是減？換從 \((3,3)\) 出發比較，哪個量可以代替特徵時間當座標？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>沿初始線或初始面為每條特徵貼上標籤，再計算投影 Jacobian。 <a href="@lesson:characteristic-local@">回到相關正文</a>。</p>
+<p>試用 <a href="@lesson:characteristic-odes@">特徵 ODE</a>，在 (c) 令 \(x_2\) 當時鐘；(a)、(b) 先沿線解各個座標。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>(a) 的第二座標不會改變符號。(c) 以終點的第二座標代替行走時間後，第一座標對初始標籤竟然是線性的。</p>
+<p>(c) 在固定 \(x_2\) 的截面，檢查終點 \(x_1\) 如何依賴初始參數。係數若為零，再分開檢查可到達的點和其餘點。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>逐一解 ODE、反查出發點、標出可解域，最後用微分與初值作獨立驗算。</p>
+<p>積分三條 ODE，消去時間參數。對每段求逆，然後用初始截面的非特徵條件和沿途的退化點篩掉形式延伸。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <section class="ex-part-answer"><h3>(a)</h3><p>從 \((a,1)\) 出發，\(\dot X_1=X_1,\ \dot X_2=X_2,\ \dot U=2U,\ U(0)=g(a)\)。解是 \((X_1,X_2,U)=(ae^s,e^s,e^{2s}g(a))\)。投影 Jacobian 是 \(e^{2s}>0\)，全域反解為 \(s=\log x_2,\ a=x_1/x_2\)，像恰是 \(x_2>0\)。故 \(u=x_2^2g(x_1/x_2)\)。令 \(\xi=x_1/x_2\)，則 \(u_{x_1}=x_2g'(\xi)\)、\(u_{x_2}=2x_2g(\xi)-x_1g'(\xi)\)，代入等於 \(2u\)，且 \(x_2=1\) 恢復 \(g\)。下半平面與 \(x_2=0\) 上的特徵從未穿過初始線。任意光滑 \(g\) 亦不保證能把上半平面解光滑延伸到邊界。</p></section>
@@ -125,16 +125,16 @@
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>
-<p>跟著一塊會伸縮的小面積走時，哪個乘積才應該不變？</p>
+<p>把一塊面積 1、密度 3 的材料拉成面積 2。若沒有穿出邊界的質量，新密度是多少？把這塊材料沿同一路拉回，面積乘幾倍？</p>
 </div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div>
-<p>對初始位置做變分，並使用 Jacobi 的行列式微分公式。 <a href="@lesson:characteristic-odes@">回到相關正文</a>。</p>
+<p>先對 <a href="@lesson:characteristic-local@">流映射</a> 的初始位置微分，再用 Jacobi 行列式公式。</p>
 </div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div>
-<p>後向流把現在的小區塊拉回原地。公式裡的 J 是這次拉回的體積倍率。</p>
+<p>沿正向路徑，面積乘的倍率與密度乘的倍率互逆。從終點追回初值時，用的是反向映射的 Jacobian。</p>
 </div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div>
-<p>先證流與逆流互逆，求 J 的 ODE，再在正向軌道上微分質量乘積。</p>
+<p>分別寫出矩陣變分式和沿流密度的導數。求它們的乘積導數，最後以逆映射驗證課本的公式。</p>
 </div></details>
 <details class="ex-stage" data-stage="5" hidden><summary>完整詳解</summary><div>
 <section class="ex-part-answer"><h3>(a)</h3><p>平滑 ODE 的解對初值可微。令 \(A=D_xX(s,x,t)\)，則 \(A_s=Db(X)A,\ A(t)=I\)。在共同存在域，ODE 唯一性給 \(X(t,X(s,x,t),s)=x\)，兩流互逆，所以 \(A\) 可逆。Jacobi 公式給 \(J_s=J\operatorname{tr}(A^{-1}Db(X)A)=J\,\operatorname{div} b(X)\)，且 \(J(t)=1\)。積分得 \(J=\exp\!\int_t^s\operatorname{div} b(X(\tau,x,t))\,d\tau>0\)。光滑本身不保證全域流，例如 \(b(x)=x^2\) 可有限時間爆破。結論在流存在且包含所用時間的開域成立。全域 Lipschitz 或至多線性增長可保證全域存在。</p></section>

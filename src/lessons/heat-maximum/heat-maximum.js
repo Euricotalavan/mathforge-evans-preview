@@ -90,7 +90,7 @@ function axes(x, t, xs, ts, heading) {
     art += line(x(X), t(time), x(trail[0]), t(trail[1]), dashed(ink));
     if (split) art += line(x(X), t(earlier), x(Y), t(earlier), dashed(gray)) +
       text(x(1.1), t(earlier)+23, '兩個分支之間有空隙', 'text-anchor="middle"');
-    for (const i of [step - 1, step + 1].filter(i => i >= 0 && i < plan.steps)) art += drawBall(...plan.at(i), plan.radius, false);
+    if (step + 1 < plan.steps) art += drawBall(...plan.at(step + 1), plan.radius, false);
     art += drawBall(cx, ct, plan.radius, true);
     const [nextX, nextT] = plan.at(step + 1);
     art += marker(x(nextX), t(nextT), blue, 2.8) +

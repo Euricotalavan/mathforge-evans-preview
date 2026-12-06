@@ -14,23 +14,26 @@ const set = (f,key,value) => {
 
 {
   const f = plate('support', renderSegments);
-  f.el('touch').addEventListener('click',()=>set(f,'gap',0));
+  f.el('touch').addEventListener('click',()=>{set(f,'view','solution');set(f,'gap',-(f.number('p')**2)/2);});
   f.watch(()=>{
     const p=f.number('p'), gap=f.number('gap'), H=p*p/2;
-    const domain=[-2.5,2.5], intercept=-H+gap;
+    const domain=[-2.5,2.5], intercept=gap;
+    const revealed=f.control('view').value==='solution';
     const best=v=>p*v-H;
     const trial=v=>p*v+intercept;
     const objective=v=>p*v-v*v/2;
     const axis=ticks([-2,0,2]);
-    f.draw(graph({heading:'同一斜率 · 比較直線高度',xDomain:domain,yDomain:[-9.4,4.6],
-      xticks:axis,yticks:[-8,-4,0,4],curves:[[v=>v*v/2,teal],[best,gray,true],[trial,warm]],marks:[[p,H,blue]],
-      extras:(x,y)=>line(x(0),y(-H),x(0),y(intercept),dashed(warm))}),
-    graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[-8.5,2.7],
+    const left=graph({heading:'同一斜率 · 比較直線高度',xDomain:domain,yDomain:[-9.4,4.6],
+      xticks:axis,yticks:[-8,-4,0,4],curves:revealed?[[v=>v*v/2,teal],[best,gray,true],[trial,warm]]:[[v=>v*v/2,teal],[trial,warm]],
+      marks:revealed?[[p,H,blue]]:[]});
+    const right=()=>graph({heading:'逐點比較 pv − L(v)',xDomain:domain,yDomain:[-8.5,2.7],
       xticks:axis,yticks:[-8,-4,0,2],curves:[[objective,blue]],marks:[[p,H,warm]],
-      extras:(x,y)=>line(x(-2.5),y(-intercept),x(2.5),y(-intercept),dashed(gray))}));
+      extras:(x,y)=>line(x(-2.5),y(-intercept),x(2.5),y(-intercept),dashed(gray))});
+    f.draw(...(revealed?[left,right()]:[left]));
     f.values({p:show(p),gap:show(gap)});
-    const status=gap<0?'直線還能往上抬。':gap>0?'直線穿過凸函數。':'現在是支撐線。';
-    f.math(value('v^*',p),' · ',value('b',intercept),' · ',value('L^*(p)',H),'。',status);
+    const distance=intercept+H;
+    const status=Math.abs(distance)<1e-8?'現在是支撐線。':distance<0?'直線還能往上抬。':'直線穿過凸函數。';
+    f.math(value('b',intercept),'。',status,...(revealed?[' ',value('v^*',p),' · ',value('L^*(p)',H)]:[]));
   });
 }
 

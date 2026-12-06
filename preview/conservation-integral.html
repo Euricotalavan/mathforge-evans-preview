@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼塞車會向後移動？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-x8cOLq/FrKkxfmrC5nyrQDLNWW1j10C3JZKPoD8ppqI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼塞車會向後移動？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-zgtk+zedWAZR+TzQvkMw4knY0SloaIY7SjUZJ2nyb/w=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">
@@ -353,6 +379,53 @@ const m=(key,n)=>[key+'='+texNumber(n,6)];
     f.el(key).addEventListener('click',()=>set(f,{x,t}));
   }
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -377,10 +450,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
 <body data-layout="preview" data-lesson="conservation-integral"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
-<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4 與 §3.4.1(a) · 守恆形式、測試函數、積分解</p><h1>為什麼塞車會向後移動？</h1><p>想像你正在高速公路上開車。前方突然塞車。每部車都還朝前移動，塞車的尾端卻可能朝你逼近。向後傳的是車流密度的變化。如果每部車的運動都很平順，整段道路的密度又為什麼會突然跳一下？</p></header>
-<section class="prose" id="traffic"><h2 id="toc-a249d3f55c">每部車都向右，塞車尾端卻向左</h2>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4 與 §3.4.1(a) · 守恆形式、測試函數、積分解</p><h1>車流與塞車尾端，朝同一個方向嗎？</h1><p>想像你正在高速公路上開車。前方突然塞車。每部車都繼續前進。你能靠兩個路口的流量，判斷擁擠路段會變長還是變短嗎？</p></header>
+<section class="prose" id="traffic"><h2 id="toc-a249d3f55c">如何判斷塞車尾端的方向？</h2>
 <p>先看一個交通流的教學模型。密度 <span class="math-inline" data-tex="\rho\in[0,1]">\rho\in[0,1]</span>，車速 <span class="math-inline" data-tex="V(\rho)=1-\rho">V(\rho)=1-\rho</span>。車子的通量是 <span class="math-inline" data-tex="F(\rho)=\rho V(\rho)=\rho(1-\rho)">F(\rho)=\rho V(\rho)=\rho(1-\rho)</span>：每單位長度的車輛數乘上車速，給出每單位時間通過觀測站的車輛數。</p>
-<p>把左側設為 <span class="math-inline" data-tex="0.2">0.2</span>，右側設為 <span class="math-inline" data-tex="0.9">0.9</span>。兩邊的車速分別是 <span class="math-inline" data-tex="0.8">0.8</span> 和 <span class="math-inline" data-tex="0.1">0.1</span>，都朝右。密度界面的速度卻是 <span class="math-inline" data-tex="(0.16-0.09)/(0.2-0.9)=-0.1">(0.16-0.09)/(0.2-0.9)=-0.1</span>。右側每單位時間能通過較少的車輛，原先較空的道路會有更多路段變擁擠。在平滑密度區，追蹤密度的是第三種速度 <span class="math-inline" data-tex="F'(\rho)=1-2\rho">F'(\rho)=1-2\rho</span>。</p></section><figure class="experiment nl-lab" id="traffic-lab">
+<div class="prose discovery" data-discovery="traffic-direction"><p>左密度 <span class="math-inline" data-tex="0.2">0.2</span>、車速 <span class="math-inline" data-tex="0.8">0.8</span>，右密度 <span class="math-inline" data-tex="0.9">0.9</span>、車速 <span class="math-inline" data-tex="0.1">0.1</span>。每部車都向右，尾端呢？先算兩個路口每單位時間各通過多少輛車。</p><label>我的方向 <select data-choice><option value="">先想想</option><option data-reply="用流量差與密度差的符號核對。">向左</option><option data-reply="車速向右。再檢查擁擠路段正在增加還是縮短。">向右</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>把左側設為 <span class="math-inline" data-tex="0.2">0.2</span>，右側設為 <span class="math-inline" data-tex="0.9">0.9</span>。兩邊的車速分別是 <span class="math-inline" data-tex="0.8">0.8</span> 和 <span class="math-inline" data-tex="0.1">0.1</span>，都朝右。密度界面的速度卻是 <span class="math-inline" data-tex="(0.16-0.09)/(0.2-0.9)=-0.1">(0.16-0.09)/(0.2-0.9)=-0.1</span>。右側每單位時間能通過較少的車輛，原先較空的道路會有更多路段變擁擠。在平滑密度區，追蹤密度的是第三種速度 <span class="math-inline" data-tex="F'(\rho)=1-2\rho">F'(\rho)=1-2\rho</span>。</p></details></div></section><figure class="experiment nl-lab" id="traffic-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左密度 ρₗ <output data-left></output></span><input id="traffic-left" type="range" min="0" max="1" step="0.01" value="0.2"></label><label><span>右密度 ρᵣ <output data-right></output></span><input id="traffic-right" type="range" min="0" max="1" step="0.01" value="0.9"></label><label><span>時間 t <output data-t></output></span><input id="traffic-t" type="range" min="0" max="1.5" step="0.01" value="0.7"></label><label><span>觀測站 x <output data-x></output></span><input id="traffic-x" type="range" min="-1.55" max="1.55" step="0.05" value="0"></label></div>
 <div class="nl-actions"><button type="button" data-preset>重現向後塞車</button><button type="button" data-play aria-pressed="false">播放車流</button></div>
 <figcaption><span data-formula></span><strong data-status></strong> 曲線與數值使用正規化單位。車輛動畫用兩段均勻的局部道路表示密度與方向。這個簡化模型用來觀察車流現象。深色點標示觀測站，藍色虛線標示稀疏扇邊界。</figcaption></figure><section class="prose" id="balance"><h2 id="toc-8fd6faa4c4">一段路裡的車，從哪裡進來、從哪裡出去？</h2>

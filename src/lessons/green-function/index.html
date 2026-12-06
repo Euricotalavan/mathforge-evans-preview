@@ -136,7 +136,7 @@
       <div class="prose"><h2>離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="@lesson:mean-value@#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
       <figure class="experiment" id="half-lab">
         <div class="gf-strip" data-drawing></div>
-        <div class="controls gf-controls">
+        <div class="controls gf-controls"><label>比較圖 <select id="half-view"><option value="kernel">先看權重與歸一化</option><option value="transfer">比較牆溫及乘積</option></select></label>
           <label><span>觀察點水平位置 <output data-x></output></span><input id="half-x" type="range" min="-3" max="3" step=".05" value="0"></label>
           <label><span>高度 <output data-h></output></span><input id="half-h" type="range" min=".12" max="2" step=".01" value=".55"></label>
           <label><span>暖區中心 <output data-center></output></span><input id="half-center" type="range" min="-3" max="3" step=".05" value="1"></label>

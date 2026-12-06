@@ -7,6 +7,7 @@
 <h1>一群直線如何創造一條曲線？</h1>
 <p>桌上只有直尺。你一條一條畫直線，紙上卻慢慢浮出一條彎曲的邊界。把其中兩條線靠得更近，看看它們的交點往哪裡跑。這份「快要重合」的資訊，會給我們一種新的組裝方法。</p></header>
 
+<div class="prose discovery" data-discovery="envelope-contact"><p>固定 \(x=1\)，取 \(\ell_a(x)=2ax-a^2\)。猜 \(a=0,1,2\) 哪條線的高度可能和附近參數的線相切。先讓 \(a\) 加一點，算高度差會先升、先降，還是一階不動。</p><label>我的接觸參數 <select data-choice><option value="">先想想</option><option data-reply="試 h&gt;0，這條線高度仍上升。">0</option><option data-reply="高度差只剩二階項。">1</option><option data-reply="試 h&lt;0，這條線高度仍上升。">2</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>\(\ell_{a+h}(1)-\ell_a(1)=2(1-a)h-h^2\)。兩側微擾的一階差同時為零給 \(a=1\)；這族碰巧有最大值。包絡的基本條件是對參數駐點，可能是局部最小，甚至兩者皆非。例如 \(w(x;a)=a^3+ax\) 在 \(x=a=0\) 有駐點，但不是極值。</p></details></div>
 <section class="nl-opening" id="lines">
 <figure class="experiment nl-lab" id="lines-lab">
 <div class="nl-one" data-drawing></div>
@@ -15,7 +16,7 @@
 <label><span>當前參數 <output data-a></output></span><input id="lines-a" type="range" min="-1.5" max="1.5" step="0.05" value="0.6"></label>
 <label><span>兩參數差 <output data-d></output></span><input id="lines-d" type="range" min="0" max="1" step="0.01" value="0.65"></label>
 <label><span>拋物線</span><select id="lines-show"><option value="hide">先隱藏</option><option value="show">疊上包絡線</option></select></label>
-</div><figcaption><span data-formula></span> 橘色實線是 \(a\)，藍色虛線是 \(a+h\)。圓點標出交點，菱形標出極限切點。</figcaption>
+</div><figcaption><span data-formula></span> 橘色實線是 \(a\)，藍色虛線是 \(a+h\)。圓點標出交點。猜完極限後疊上包絡線，才會看見菱形切點。</figcaption>
 </figure>
 <div class="prose">
 <p>這族直線是 \(\ell_a(x)=2ax-a^2\)。當 \(h\ne0\)，解 \(\ell_a(x)=\ell_{a+h}(x)\) 得交點 \((a+h/2,a^2+ah)\)；當 \(h\to0\)，它趨到 \((a,a^2)\)。在 \(h=0\) 時兩線重合，並無單一交點，但極限切點仍清楚。</p>
@@ -79,6 +80,7 @@ D_a^2w &= -s\big(d^{-1}I_n+d^{-3}qq^{\mathsf T}\big).
 <section id="subfamilies">
 <div class="prose"><h2>先從大族中挑一條路，再沿那條路找駐點</h2>
 <p>回到近平面的模型。原有兩個自由度，現在要求每個角度只能搭配一個指定高度 \(c=h(\theta)\)。拖動觀察點，看看現場有幾個可選的駐點，是否能在附近延續同一支。</p></div>
+<div class="prose discovery" data-discovery="envelope-branch"><p>先只找參數圖上的水平切線。看到多個候選時，挑一個根，再到空間圖追它附近的小段。哪一條判斷在左右候選切換時仍成立？</p><details data-check><summary>略過猜想，查看核對</summary><p>每個候選都先檢查 \(w_\theta=0\)。支線的穩定性則另外檢查 \(w_{\theta\theta}\ne0\)，後者才能用隱函數定理追一條局部分支。依序看下方的參數側與空間側。</p></details></div>
 <figure class="experiment nl-lab" id="branches-lab">
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">

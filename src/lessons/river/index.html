@@ -91,7 +91,8 @@
           <h2 id="jump-title">染料有一條切得很齊的邊</h2>
           <p>現在換一種放染料的方法。只在 \(-1\le x\le 1\) 這一段倒入染料，段內濃度是 1，段外是 0。把時間往前拉，看看那條邊有沒有被水抹平。</p>
         </div>
-        <figure class="experiment" id="jump-lab" aria-labelledby="jump-title">
+        <div class="prose discovery" data-discovery="transport-weak"><p>染料的邊緣在跳，還能用測試函數檢查傳輸嗎？沿著哪個移動座標固定初始染料的標籤？試把測試函數的 \(\varphi_t+b\cdot D\varphi\) 湊成一個全導數。</p><details data-check><summary>略過猜想，查看核對</summary><p>令 \(x=y+tb,\ u(x,t)=g(y)\)。平移的行列式為 1，而且 \(d_t\varphi(y+tb,t)=\varphi_t+b\cdot D\varphi\)。若 \(\varphi\) 光滑、在閉半空間緊支撐，Fubini 後沿每條線積到無窮遠，得到</p>\[\int_0^\infty\!\int u(\varphi_t+b\cdot D\varphi)\,dx\,dt=-\int g(y)\varphi(y,0)\,dy.\]<p>測試區域有限，\(g\in L^1_{\mathrm{loc}}\) 即可使積分合法。跳躍面上的任意取值不改變積分。</p></details></div>
+<figure class="experiment" id="jump-lab" aria-labelledby="jump-title">
           <div data-drawing></div>
           <div class="controls">
             <label for="jump-time"><span>階梯前進時間 \(t\) <output data-time for="jump-time"></output></span><input id="jump-time" type="range" min="0" max="3" step="0.05" value="1"></label>

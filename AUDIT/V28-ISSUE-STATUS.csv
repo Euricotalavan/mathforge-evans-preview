@@ -1,0 +1,67 @@
+id,severity,lesson,original_anchor,original_problem,prior_plan,status,new_plan,changed_location,change_and_reading_task,mathematical_check,browser_evidence
+V26-001,P1,green-function,representation,一般 C¹ 邊界無法保證調和修正有逐點有限的法向導數跡。教材沿用 Evans p.34 的證明省略，補上的『自區域內側』仍不能給出所需正則性，也未說明邊界積分是否採用幾乎處處的弱跡。,,fixed V27,,representation,獨立重建保角反例。完成經典正則性條件及 C¹ 弱跡、對稱證明。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-002,P1,envelopes,spheres,球帽完全積分的混合導數符號相反。Evans p.93 印錯的是 Dₐw，教材的首階校勘正確，但教材新增的混合導數再出現自己的符號錯誤。,,fixed V27,,spheres,分開混合塊及參數 Hessian。中心差分、偏心及秩驗算。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-003,P1,riemann-problem,theorem4,實際使用的定理假設強於此處。Evans p.147 相對 p.143 有同一省略；存在性及剖面公式成立，缺口在唯一性。,,fixed V27,,theorem4,測試逼近、C¹ 流、總變差與有序極限，另以速度場再卷積複核。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-004,P1,n-wave,example3,若沿用最小出發點代表，右震波上等號錯誤。這是代表函數歧義，與 L¹ 主定理分開。,,fixed V27,,example3,t≥2 的每個切片 a.e. 相等。t=4 兩個出發點及跡值。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-005,P1,problems-characteristics,q5-lab,"橘線畫整條 x₂=2，但特徵參數映射的退化像只有 (2,2)。",,fixed V27,,q5-lab,分出退化像、無前像、正規初始資料的直接可達與形式延伸。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-006,P1,problems-characteristics,q6-lab,"圖形用正向面積變化率，但未標出 J 的方向或時間兩端，和緊鄰題解的 J(0,x,t) 讀法相反。",,fixed V27,,q6-lab,膨脹、收縮及零散度，各核對正反倍率與質量。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-007,P1,problems-variational,q13,題設承接 H 光滑、凸、超線性，未保證 L 可微。證明的第一個一階條件可能連定義都沒有。,,fixed V27,,q13,用次微分處理共軛不可微。保留光滑 g 的假設及閉球端點。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-008,P2,river,jump,文本宣告檢驗結果，但沒展示積分式或理由。對第一次見到測試函數的讀者，最重要的從追蹤直線到合法積分一步被略過。這是教學缺口，原書本節也只介紹廣義解的需求。,V28,fixed V28,,transport-weak,先找移動座標，再展開三行弱式。,平移、Fubini、緊支撐與跳躍面零測集,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-009,P2,laplace,singular-lab,近奇點時看見截斷而非直接代入,V29,open,V29,singular-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-010,P2,mean-value,shape-lab,峰與鞍的局部彎曲對照,V29,open,V29,shape-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-011,P2,rigidity,estimate-lab,導數階次與尺度同變,V28,open,V29,estimate-lab,加入固定階數的半徑倍率任務，方向及步驟已折疊。圖仍以正規化幾何描畫，需新增絕對半徑資料及讀數。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-012,P2,rigidity,remainder-lab,再操作 Taylor 截斷餘項,V29,open,V29,remainder-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-013,P2,green-function,half-lab,三幅 Poisson 核與溫度曲線的尺度彼此不同,V28,fixed V28,,half-lab,預設只呈現核與歸一化。可切換同一橫軸的牆溫、權重、乘積。,原有 Poisson 模型與一、三圖切換,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-014,P2,green-function,half-poisson,在實變 PDE 的主線突然引入複分析留數且沒提供前置指向，讓讀者難以區分目前要懂的 Poisson 核與額外的解析核對。,V29,open,V29,half-poisson,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-015,P2,energy-methods,dirichlet,題面先給唯一解，再讓讀者移動代表偏離解的參數。操作驗證能量上升，讀者無須發現哪個候選使能量最小、或為何要看一階項。,V28,fixed V28,,dirichlet-minimize,先用多項式候選猜能量最小點，再接正弦擾動及一般一階變分。,積分 1/6、1/3 及 a=q/2,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-016,P2,heat,duhamel,Theorem 2 的支撐量詞對入門讀者不明。採用每個有限時間帶有同一個緊集時，教材證明成立。採用逐時緊支撐時，推導中的一致界及表示式都可能失效。Evans pp.47–48 同樣使用 compact support in the variable x。,V27,fixed V28,,duhamel,明列有限時間帶的共同空間緊支撐。,一致導數界與分部積分假設,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-017,P2,heat-ball,proof,教材辨認出 ψ 在側界為零和 Dψ=y/(2s)，但順序讓讀者在已知 ψ 後核對兩條性質，缺少由分部積分的需要倒找 ψ。,V28,fixed V28,,heat-ball-find-weight,先從欲求梯度和側壁零值回推 ψ。,積分常數由 Φ=r⁻ⁿ 的側壁決定,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-018,P2,heat-ball,weight-lab,等溫線幾何接上帶權通量,V28,fixed V28,,heat-ball-which-weight,先猜同切片的兩個位置，預設只看權重。,同一幾何與權重模型，一、三圖切換,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-019,P2,heat-maximum,past-lab,反向熱球串接證明過程,V28,fixed V28,,heat-maximum-next,先判斷熱球能否跨空隙，圖只保留兩個相接熱球。,正式連通路徑及模型的步進不變,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-020,P2,heat-cauchy,limits,最困難的是辨認兩個極限的相依性。控制項呈現各步驟，初學者進入時已得到唯一正確順序。,V28,fixed V28,,heat-limit-order,先選固定 μ 或遠牆，再以側壁不等式核對。,固定 μ 後 R→∞ 的符號檢查,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-021,P2,heat-regularity,scale-lab,空間半徑和各階導數縮放,V29,open,V29,scale-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-022,P2,wave,string-lab,張力箭頭能說明彎曲如何產生加速度,V28,fixed V28,,string-tension,在讀圖前先判斷兩個端點的垂直拉力與共同偏移。,小斜率近似下合力取兩端斜率差,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-023,P2,wave-dimensions,machine,操作能核對既定遞迴，讀者較難在學到操作子前推測要修補哪一項。奇偶高維篇在這一步直接從一種二次模型過渡到抽象係數。,V28,fixed V28,,wave-weight,一維殘差、權重、降維、正規化、球面投影及兩個遷移。,五組權重係數、球面模型及奇偶維初值,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-024,P2,wave-energy,depend-lab,依賴域和初值支撐交會,V29,open,V29,depend-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-025,P2,wave-energy,shrinking,先固定縮球速度 1，再驗通量估計，因果錐的斜率因此像定理先送的一個選項。,V28,fixed V28,,wave-cone-speed,先代 λ=1/2 與同向導數，找出要縮多快。,λ≥1 是涵蓋所有通量的充分且銳利條件,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-026,P2,problems-laplace,q11,實驗展示反演對點的位置改變，題目最難的二階鏈鎖律一階剩項及補償權重沒有對應探究。,V28,fixed V28,,kelvin-power,先用線性調和例摸索缺少的冪次。,Δ(x₁rᵐ)=m(m+n)x₁rᵐ⁻²，二維例外,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-027,P2,problems-laplace,q5,多小題共用揭示及學習進度，讀者無法只看卡關小題，也不能單獨記錄其完成狀態。,V28,open,V29,q5,第二章第 5 題需使四個小題各自記錄完成與提示進度，同時遷移原整題識別碼及擴充目錄測試。保留舊狀態格式，排 V29。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-028,P2,problems-heat,q15,將原書列在 Hint 的操作併入必讀題面。第 16 題也將 u−εt 直接寫成題面要求，方向提示失去讓讀者選工具的作用。,V28,fixed V28,,q15 / q16,保留要算的結果，把原書操作移到提示。,第 15 題先減牆面值，第 16 題才揭 εt,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-029,P2,problems-heat,q17,四小題共用一把提示梯，前兩層主要引領 (a)。在 (c) 或 (d) 卡住時，讀者得跳到直接揭示所有小題的解答。,V29,open,V29,q17,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-030,P2,problems-heat,q17,讀者在正式求解前未被告知附加條件。原題沿用前節背景，對只開習題的讀者仍不足。,V27,fixed V28,,q17,(b) 題面直接給封閉柱緊性與連續性。,最大值存在所需假設,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-031,P2,envelopes,branches-lab,參數方程挑分支的模型混合多圖與多狀態,V28,open,V29,branches-lab,增加先找駐點再追局部分支的任務，原多狀態視圖仍共用六個控制項。需將幾何視圖和根的選擇狀態拆成兩個步驟。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-032,P2,envelopes,lines-lab,開場想讓讀者從鄰線交點發現相切位置，但隱藏曲線後仍看得到已求出的切點及相應讀值。,V28,fixed V28,,envelope-contact,先猜接觸參數，隱藏曲線時同步隱藏切點及讀數。,h≠0 的交點、h→0 的極限與非極值駐點,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-033,P2,characteristic-odes,book-lab,三個原書例共用標籤但不共用判準,V28,fixed V28,,characteristic-three,旋轉、爆破、進域各有獨立預測。,半徑守恆、初值 2 的極點、負標籤時間方向,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-034,P2,characteristic-local,fold-lab,控制量與時空圖縱軸採 t/t_*，相鄰輸出顯示實際時間 t，控制與軸均沒有說明其正規化。,V28,fixed V28,,fold-lab,滑桿與圖軸同用 τ，分列實際時間。,A=2 時 τ=1，t=0.5,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-035,P2,path-action,route-lab,圖的成本是均勻的，無法展示地形使繞行有利。即使讀者完成操作，模型也不能回答位置成本的情景。,V28,fixed V28,,action-speeds,以同一路程的兩組速度作比較，地形留在位置成本概念。,二次成本 1 與 2,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-036,P2,hamilton-ode,phase-lab,重複 osc 的軌跡但多相圖,V29,open,V29,phase-lab,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-037,P2,legendre-transform,support-lab,目標支撐位置在預設展示中可直接由虛線讀出，減少讀者建立猜想的空間。,V28,fixed V28,,support-lab,獨立直線截距與單圖預測，切換才顯示支撐線和共軛。,L(v)=v²/2 的截距 −p²/2 與一、二圖切換,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-038,P2,hopf-lax,variational,尚未解釋為何比較方向必須是 inf。核心工具的選擇在讀者能驗證前已揭示。,V28,fixed V28,,hopf-why-inf,沿任意路導出上界，再問哪一條路取等。,Fenchel 不等式與 DH(Du) 取等,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-039,P2,hopf-lax-solution,short-lab,差商方向、時間尺度、速度與最優路徑同畫,V28,open,V29,short-lab,新增任選速度和最優速度的先後任務。舊圖仍同時顯示方向、時間尺度及最優路徑，需另改畫面。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-040,P2,hj-weak-solutions,routes-lab,兩種候選點搬法與推導同時顯示,V28,open,V29,routes-lab,新增兩種搬移的可計算對比。舊面板仍把路徑與推導同時顯示，需把兩個選擇在同一固定樣本上分階段串起來。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-041,P2,hj-uniqueness,cutoff-lab,初始時間奇異界使 Gronwall 推不出唯一性,V28,open,V29,cutoff-lab,前置 e=t 反例和推理任務。截斷實驗仍在同畫面呈現反例與實際估計，下一輪拆成兩個視圖。,已做的探索在頁上驗證，原缺陷保留,EVIDENCE/V28-DISCOVERY-BROWSER.json
+V26-042,P2,hj-uniqueness,guide,起初缺少能測試學生是否發現為何要建造這些步驟的具體任務。關鍵 t⁻¹ 困難在近結尾才出現。,V28,fixed V28,,hj-singular,在定理前用 e=t 暴露初時積分失敗。,e′=e/t、正時截斷與速度上界,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-043,P2,conservation-integral,traffic,中心懸念在第一次操作前已回答。,V28,fixed V28,,traffic-direction,方向先由兩邊通過量推測，Revealed 才看界面割線。,流量 0.16、0.09 和前緣速度 −0.1,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-044,P2,shock-entropy,alternatives,比較互動難以檢驗讀者自己能否判別哪個解能通過弱式。,V28,fixed V28,,weak-solutions-two,靜態先比較跳躍與連續扇，再揭兩者都通過。,割線速度 1/2；扇界的通量連續,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-045,P2,lax-oleinik,differentiate,正文給出技術上合法的路線，但缺少介紹定住一個候選點的機會，抵銷了成本包絡的直覺。,V28,fixed V28,,lax-fixed,先固定候選點比較局部上界，再回到原證明。,成本相切且可微時差函數斜率為零,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-046,P2,lax-oleinik-integral,test-functions,當 w_t=−1/2、F(u)=1/2 時，兩個時空積分對任一空間緊支撐測試函數都個別為零，示例沒有顯示挑 φ_x 做轉換的必要性。,V28,fixed V28,,lax-moving-test,加入平移震波及非零積分，與靜止例對照。,"兩項為 ∓(1/2)∫φ(t/2,t)dt",EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-047,P2,lax-oleinik-integral,test-proof-lab,測試函數導數和初始項直接畫好,V28,fixed V28,,lax-initial,先判斷時間支撐碰不碰零時，再操作原有預設。,T=b/2 可能非零，T=2b 時初始項消失,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-048,P2,entropy-duality,deform-lab,壓縮導致導數放大，但符號與 TV 的分工不顯,V28,fixed V28,,adjoint-squeeze,先估最大斜率和總變差，說清正 k 的正向流與逆讀。,窄一半斜率加倍而 TV 保持 2,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-049,P2,entropy-duality,terminal,證明講清楚終值選定後的公式，尚未使讀者發現為何選終值。,V28,fixed V28,,adjoint-endpoint,實作先選終點與符號，有具體修正回饋。,常速度模型的支撐、負號、初始項消去,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-050,P2,entropy-uniqueness,split-lab,τ 和 ε 的兩個極限被畫在同屏,V28,fixed V28,,adjoint-order,先選估計和極限順序。示意尺度控制另外展開。,一致 TV 常數先固定 τ₀，最後才 τ→0,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-051,P2,n-wave,bands-lab,區間參數多，容易誤認數值 C 是一般定理,V28,fixed V28,,n-wave-error,先配中央與過渡帶誤差，進階模型係數折疊。,二次模型用途與一般 Taylor 餘項分開,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-052,P2,n-wave,outer,文字的外區界看似對所有 t；給出的估計只追蹤充分大的 t。Evans 原書同樣高度壓縮這個步驟。 後段以有限速度補足小時間，主 L¹ 結論成立。,,fixed V27,,outer,標記外區和內區成本比較先用充分大的 t，小時間另以有限傳播處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-053,P2,n-wave,rescale-lab,圖上的前緣像素位置與 t 不變，遮住原座標中的寬度增長。,V28,fixed V28,,rescale-lab,原尺度曲線使用固定寬度的橫軸，視窗跟隨中心。,橫軸同寬，振幅衰減與支撐寬度成長可比較,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-054,P2,problems-conservation,q17,明確公式處處 ≤0，故 0 是全域上界；失去的是全域下界。 此處是題名的方向用語，解析公式及證明仍正確。,,fixed V27,,q17,改為有上界 0 而無下界，保留局部熵的證明。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-055,P2,problems-conservation,q17-lab,升到 t=5 時，剖面走進橫軸文字帶，圖框和資料值矛盾。,,fixed V27,,q17-lab,畫框包含解析最低值及全部滑桿時間。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-056,P2,problems-conservation,q20-lab,容易完成操作而沒有從 RH 或四分支成本做出任何預測。,V28,fixed V28,,q20-first / q20-timeline,五關可略過，完整事件圖與成本路線各自按需揭露。,t=4 兩速、九個事件樣本、三重同價和 2/a,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-057,P3,river,sources,Duhamel 是正確的跨章關聯，但這個連結沒有保留原書 §2.1.2 式 (5) 的直接後續用途。,V29,open,V29,sources,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-058,P3,laplace,limit,Evans p.24 證明後的 Gilbarg–Trudinger 附註沒有在本段對應。站上書目指向涵蓋 Laplace 和 Poisson 的通論，未指出此處的正則性放寬。,V29,open,V29,limit,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-059,P3,green-function,half-poisson,標準平滑核在同一章前面的教材，指稱章節有誤。,V29,open,V29,half-poisson,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-060,P3,wave-descent,transform,d’Alembert 公式在同章同節較早位置。,V27,fixed V28,,transform,改成本章先前的一維證明，附有效錨點。,建置後站內連結檢查,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-061,P3,wave-dimensions,next,實際下一篇講持續外力的波方程，能量篇還在其後。,V27,fixed V28,,next,下篇改為非齊次波動方程，保留舊目錄錨點。,既有錨點回歸與站內連結檢查,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-062,P3,problems-wave,q18,兩句之間的關係需明示。解內部光滑與非負時間閉域所需的微分初跡是不同條件。,V27,fixed V28,,q18,題面補三階交換及所需的閉域初跡。,u_tt 初跡等於 Δu 初跡，為零,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-063,P3,complete-integrals,rank,降低參數數量的詮釋用到 w̃ 對參數的混合偏導，但只說 ψ 為 C¹，沒有對 w̃ 的聯合正則性作明示。Evans 的敘述同樣省略。,V27,fixed V28,,rank,明列被排除子族的聯合 C² 條件。,高度與梯度均能套鏈鎖律，秩界原樣,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V26-064,P3,problems-characteristics,q5-c,跨頁到題目後焦點仍在 BODY；同頁本篇目錄有移焦，兩者不一致。,V30,open,V30,q5-c,保留在 V26 缺陷清單，留待後續處理。,原紀錄見 V27-ISSUE-STATUS.csv,
+V26-065,P3,problems-variational,q11,所謂距離可能被讀成 p 和接觸點間的幾何長度。,V28,fixed V28,,q11,把差值表述為最大得分減候選得分。,Fenchel–Young 等號與次微分對偶,EVIDENCE/V28-DISCOVERY-BROWSER.json; 頁面及連結見 V28-REGRESSION.md
+V27-001,P2,hopf-lax-solution,collision,"把正駐點唯一性的敘述限於折回區間 (0,π)。At=10 的符號序列重現區間外多根。",,fixed V27,,collision,"把正駐點唯一性的敘述限於折回區間 (0,π)。At=10 的符號序列重現區間外多根。",原紀錄見 V27-ISSUE-STATUS.csv,

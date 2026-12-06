@@ -183,7 +183,9 @@ async function buildChapter(chapter, context) {
     const js = path.endsWith('.ts') ? await stripTypes(code) : code;
     return [specifier, `data:text/javascript;base64,${Buffer.from(js).toString('base64')}`];
   }));
-  const script = scriptText(urls.reduce((code, [specifier, url]) => code.replace(`'${specifier}'`, () => `'${url}'`), entry));
+  const hasDiscovery = source.includes('data-discovery');
+  const lessonEntry = urls.reduce((code, [specifier, url]) => code.replace(`'${specifier}'`, () => `'${url}'`), entry);
+  const script = scriptText(hasDiscovery ? `${lessonEntry}\n${context.discoveryScript}` : lessonEntry);
   const enginePolicy = preview ? "'self'" : `'${digest(engine)}'`;
   const policy = `default-src 'none'; script-src ${enginePolicy} '${context.catalogHash}' '${digest(theme)}' '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
   const {html, count} = tagMath(source, katex, chapter);
@@ -193,7 +195,7 @@ async function buildChapter(chapter, context) {
     `<link rel="stylesheet" href="${preview ? '.' : '..'}/catalog.css">`,
     `<script defer src="${preview ? '.' : '..'}/catalog.js" integrity="${context.catalogHash}"></script>`,
     preview ? `<link rel="stylesheet" href="./katex.min.css">` : `<style>${context.katexCss}</style>`,
-    `<style>${css}\n${extraCss}</style>`,
+    `<style>${css}\n${extraCss}${hasDiscovery ? '\n' + context.discoveryCss : ''}</style>`,
     preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
     `<script type="module">${script}</script>`,
     `<!-- ${license.replace(/--/g, '–')} -->`,
@@ -233,10 +235,11 @@ export async function buildLessons({only = Object.keys(chapters), preview = fals
     writeFile(new URL(layout+'catalog.js',root),catalogJs),
     writeFile(new URL(layout+'catalog.css',root),catalogCss),
   ]);
-  const [katexSource, vendorCss, license, css, controlsCss, themeSource] = await Promise.all([
+  const [katexSource, vendorCss, license, css, controlsCss, themeSource, discoveryScript, discoveryCss] = await Promise.all([
     read(vendor + 'katex.min.js'), read(vendor + 'katex.min.css'),
     read(vendor + 'KATEX-LICENSE.txt'), read('src/lessons/lesson.css'),
     read('src/lessons/theme-control.css'), read('src/lessons/theme.js'),
+    read('src/lessons/discovery.js'), read('src/lessons/discovery.css'),
   ]);
   const module = {exports: {}};
   runInNewContext(katexSource, {module, exports: module.exports}, {filename: 'katex.min.js'});
@@ -248,7 +251,7 @@ export async function buildLessons({only = Object.keys(chapters), preview = fals
     await writeFile(new URL('preview/katex.min.css', root), webFonts);
   }
   const context = {katex: module.exports, css: css + '\n' + controlsCss, license, engine: scriptText(katexSource),
-    theme: scriptText(themeSource), katexCss, katexSource, preview, pages, catalogHash};
+    theme: scriptText(themeSource), katexCss, katexSource, preview, pages, catalogHash, discoveryScript, discoveryCss};
   if(preview) await buildLanding(context, catalogHash);
   await Promise.all(only.map(chapter => buildChapter(chapter, context)));
   return catalogHash;

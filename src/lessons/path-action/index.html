@@ -2,10 +2,11 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大自然如何選擇自己的路？｜MathForge Evans</title><!-- lesson assets --></head>
 <body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
-<header class="prose opening"><p class="reference">Evans §3.3、§3.3.1(a) · Calculus of variations</p><h1>大自然如何選擇自己的路？</h1><p>假設你要從一座城市到另一座城市。可以走直線，也可以繞過山脈，甚至先走一小段看起來完全相反的方向。每條路的地形、速度、移動成本都不同，最短的路還會是最好的路嗎？</p>
+<header class="prose opening"><p class="reference">Evans §3.3、§3.3.1(a) · Calculus of variations</p><h1>大自然如何選擇自己的路？</h1><p>假設你要從一座城市到另一座城市。先把地形固定。兩趟走同一條直路，到達時間也一樣，一趟等速，一趟先快後慢。兩趟會花一樣多的力氣嗎？</p>
 <p>把問題交給大自然。一個粒子從起點抵達終點時，能不能用某種最佳化原理描述它的路？接下來會看到，這個想法可以一路接回前面遇到的非線性 PDE 特徵方程。</p></header>
 <section class="nl-opening" id="route"><div class="prose"><h2>同一段路，換個走法就要付另一個價錢</h2>
 <p>兩座城市相距 1，出發到抵達共有 3 個時間單位。假定瞬時成本是速度的平方的一半。先比較等速直線和先快後慢。再試著停留一段時間，看看相同的距離會變成多少成本。</p></div>
+<div class="prose discovery" data-discovery="action-speeds"><p>同一條直路，兩個等長時間段，總位移為 2。試比較兩趟速度 (1,1) 和 (0,2)。要算總路程，還是要算速度平方的和？</p><details data-check><summary>略過猜想，查看核對</summary><p>兩組路程都為 2，二次移動費分別是 1、2。實驗只改速度與路徑。加入 \(L(v,x)\) 的位置成本後，何處經過才會成為新的問題。</p></details></div>
 <figure class="experiment nl-lab" id="route-lab"><div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls"><label>比較行程<select id="route-preset"><option value="steady">等速直線</option><option value="fast">先快後慢</option><option value="detour">繞路</option><option value="pause">先停留再加速</option><option value="custom">自選控制點</option></select></label><label><span>第一個點 · 水平 <output data-x1></output></span><input id="route-x1" type="range" min="0" max="1" step="0.01" value="0.3333333333333333"></label><label><span>第一個點 · 垂直 <output data-y1></output></span><input id="route-y1" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label><label><span>第二個點 · 水平 <output data-x2></output></span><input id="route-x2" type="range" min="0" max="1" step="0.01" value="0.6666666666666666"></label><label><span>第二個點 · 垂直 <output data-y2></output></span><input id="route-y2" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label></div>
 <figcaption><span data-formula></span>左邊拖兩個圓點，或用滑桿設定位置。每段分到同樣長的時間。右邊階梯越高，表示那一段走得越快。直線預設使用精確的等分位置。</figcaption></figure>

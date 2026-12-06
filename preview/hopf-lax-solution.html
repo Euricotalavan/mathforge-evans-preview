@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>特徵線相撞之後，數學還能繼續嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ceEfwtw0+S/W9yTcPwqbwfAxBqtbQWYnbRBaHBJcr8k=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>特徵線相撞之後，數學還能繼續嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-MWCOwPtAHxPwjzkzf898fHSXYTy9q+yoCi6uPai9weg=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -265,6 +265,32 @@ main #observers { margin-block-start: 1.15rem; }
 .hl-candidates th { font-weight: 650; color: var(--ink); }
 .hl-candidates [data-best] { color: var(--shore); font-weight: 650; }
 .hl-candidates caption { text-align: start; color: var(--muted); }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">
@@ -404,6 +430,53 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
   f.el('origin').addEventListener('click',()=>set(f,{x:0}));
   f.watch(()=>{stop();draw();});
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -434,6 +507,7 @@ SOFTWARE.
 <p>Lipschitz 的意思是，任兩處的高度差有距離乘上一個統一常數作上界。絕對值函數 <span class="math-inline" data-tex="|x|">|x|</span> 就符合這個要求，即使在 <span class="math-inline" data-tex="0">0</span> 沒有導數。<strong>Rademacher 定理</strong>說，開集 <span class="math-inline" data-tex="U\subset\mathbb R^m">U\subset\mathbb R^m</span> 上的局部 Lipschitz 函數在 <span class="math-inline" data-tex="U">U</span> 幾乎處處可微，指其可能不可微的集合具有 <span class="math-inline" data-tex="m">m</span> 維 Lebesgue 測度零。Evans 在此引用結果，證明放在 §5.8.3。</p>
 <p>由引理 2，令 <span class="math-inline" data-tex="m=n+1">m=n+1</span>、<span class="math-inline" data-tex="U=\mathbb R^n\times(0,\infty)">U=\mathbb R^n\times(0,\infty)</span>，便能對 <span class="math-inline" data-tex="u(x,t)">u(x,t)</span> 使用定理。這裡的可微是時空聯合可微，允許沿任意固定時空方向展開。前篇的 <span class="math-inline" data-tex="-|x|-t/2">-|x|-t/2</span> 在 <span class="math-inline" data-tex="x=0">x=0</span> 的整條正時間直線上都沒有空間導數，這條線在時空平面面積仍為零。有些問題恰好依賴那些例外點，稍後談唯一性時還會回到它們。</p></section>
 <section id="short"><div class="prose"><h2 id="toc-200e8614a9">從眼前出發，只走一小步</h2><p>定理 5（<strong>Solving the Hamilton–Jacobi equation</strong>）說，若 (21) 的 <span class="math-inline" data-tex="u">u</span> 在 <span class="math-inline" data-tex="(x,t)">(x,t)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 可微，就有 <span class="math-inline" data-tex="u_t(x,t)+H(D_xu(x,t))=0">u_t(x,t)+H(D_xu(x,t))=0</span>。下面先看任選一條短路與最佳短路的差距，再分別證明兩個方向。</p></div>
+<div class="prose discovery" data-discovery="hopf-short-choice"><p>先選向前比較，固定一段短時間和一個任意速度，寫出它給的單側不等式。要證另一方向時，還能任選速度嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>任選路給上界。倒過來要用到達目前點的最優路，才能得到比較的等號，再用微分夾住 PDE 所需的一側。此時才切到向後。</p></details></div>
 <figure class="experiment nl-lab" id="short-lab"><div class="nl-pair hl-plots" data-drawing></div>
 <div class="controls nl-controls"><label>初值<select id="short-g"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option></select></label><label>比較方向<select id="short-dir"><option value="forward">向前 · 原書第一步</option><option value="backward">向後 · 從終點回看</option></select></label><label><span>觀察點 x <output data-x></output></span><input id="short-x" type="range" min="-2.5" max="2.5" step="0.01" value="0.55"></label><label><span>觀察時間 t <output data-t></output></span><input id="short-t" type="range" min="0.3" max="2.5" step="0.01" value="1"></label><label><span>短時間 h <output data-h></output></span><input id="short-h" type="range" min="0.01" max="0.8" step="0.01" value="0.14"></label><label><span>候選速度 v <output data-v></output></span><input id="short-v" type="range" min="-2" max="2" step="any" value="0"></label></div><div class="nl-actions"><button type="button" data-best>選擇最佳速度</button><button type="button" data-origin>移到 x = 0</button></div>
 <figcaption><span data-formula></span>藍線是你選的短路，橘線從目前的最佳出發點走到觀察點。移動速度會改變短時間差商，但只有在古典導數存在時才顯示 PDE 殘差與 Fenchel–Young 差值。</figcaption></figure>

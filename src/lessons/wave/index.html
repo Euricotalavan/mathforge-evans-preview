@@ -42,7 +42,8 @@
 
     <section id="string">
       <div class="prose"><h2>繩子彎在哪裡，力就往哪裡拉</h2><p>把小段繩子移到山頂。左邊的人沿著繩子往左下拉，右邊的人往右下拉。再移到谷底，看兩支箭頭的垂直分量怎麼改變。</p></div>
-      <figure class="experiment wv-plate" id="string-lab">
+      <div class="prose discovery" data-discovery="string-tension"><p>左端小斜率是 \(-0.04\)，右端是 \(+0.04\)，中央近乎水平。兩端各沿切線往外拉，猜垂直合力的方向。兩個斜率同加 \(0.02\) 時，小斜率近似下會翻轉嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>左端朝左，垂直分量約 \(-T(-0.04)\)，右端約 \(T(0.04)\)，同向往上。合力約 \(T\) 乘兩端斜率之差，共同增加量抵消。用原有圖比較山頂與谷底。</p></details></div>
+<figure class="experiment wv-plate" id="string-lab">
         <div class="wv-single" data-drawing></div>
         <div class="controls wv-controls">
           <label>繩形<select id="string-shape"><option value="cos">單一彎曲</option><option value="ripple">加上一道細波</option></select></label>

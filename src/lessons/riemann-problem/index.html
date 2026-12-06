@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當兩個不同的世界相遇｜MathForge Evans</title><!-- lesson assets --></head>
 <body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span></header>
-<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.4 · Riemann 問題與定理 4</p><h1>當兩個不同的世界相遇</h1><p>一條道路的左半邊和右半邊原本各自平穩。把兩邊接起來，交界可能變成一道尖銳的震波，也可能展成一片平滑的過渡區域。只換左右兩個數字，就能看見兩種答案。</p></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.4 · Riemann 問題與定理 4</p><h1>當兩個不同的世界相遇</h1><p>左半軸是一種常數，右半軸是另一種。兩側的特徵會往對方擠，還是留下空隙？<a href="#theorem4">直接看定理與證明</a>。</p></header>
+<div class="prose discovery" data-discovery="riemann-predict"><p>取 \(F(u)=u^2/2\)，先把左態 2、右態 0 的特徵射線各畫一條，再對調左右，畫第二次。哪種留下空隙？若通量改為別的一致凸函數，還能用什麼排序？</p><label>左 2、右 0 的波 <select data-choice><option value="">先想想</option><option data-reply="左射線追上較慢的右射線。">震波</option><option data-reply="先對照左速 2 和右速 0，檢查兩側實際間距。">稀疏扇</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>第一組左速 2、右速 0，左側會追上右側，必須求一條共同的震波。對調後左速 0、右速 2，中間留下空隙，要填入一束速度介於 0、2 的射線。一般比較 \(F'(u_l)\) 和 \(F'(u_r)\)。可在<a href="#riemann-lab">剖面實驗</a>用兩種預設核對。</p></details></div>
 <section id="theorem4" class="prose"><h2>定理 4 · 交界只有兩種基本演化</h2>
 <p>考慮純量守恆律 \(u_t+F(u)_x=0\)，取 \(F\in C^2(\mathbb R)\) 且 \(F''\ge\theta>0\)。在全線積分這個下界，得 \(F'\) 嚴格遞增且在兩端分別趨向 \(-\infty,+\infty\)，所以 \(G=(F')^{-1}\in C^1(\mathbb R)\)。<strong>Riemann 問題</strong>的初值在半軸上各為常數，\(u_l\ne u_r\)：</p>
 \[g(x)=\begin{cases}u_l&x<0,\\u_r&x>0.\end{cases}\tag{53}\]

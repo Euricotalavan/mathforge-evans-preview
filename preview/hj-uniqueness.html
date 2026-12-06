@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何證明世界只剩下一個答案？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-id7WWt8nloWM0lcScKbxjgcLMq6vu+jeQVK3C6gQhHQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何證明世界只剩下一個答案？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-/7njUJR3+Exnwc9rn5fP4vC90GzYBa/ttj7gOxQwWeQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">
@@ -371,6 +397,53 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
       ' ｜ 截斷後以 ',['e(\\delta)=0'],' 起算，所以 ',['e(r)=0'],'。');
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -396,6 +469,7 @@ SOFTWARE.
  --></head>
 <body data-layout="preview" data-lesson="hj-uniqueness"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §3.3.3(b) · Theorems 7–8</p><h1>如何證明世界只剩下一個答案？</h1><p>兩份答案都通過半凹性檢查。從同樣的初值出發，它們還有機會分開嗎？把兩份答案相減，會得到一個傳輸方程。半凹性會給它一條恰好夠用的單側估計。</p></header>
+<div class="prose discovery" data-discovery="hj-singular"><p>試用 <span class="math-inline" data-tex="e'(t)\le e(t)/t">e'(t)\le e(t)/t</span> 及 <span class="math-inline" data-tex="e(0)=0">e(0)=0</span> 推 <span class="math-inline" data-tex="e=0">e=0</span>。先代 <span class="math-inline" data-tex="e(t)=t">e(t)=t</span> 看看。若在一個正時間 <span class="math-inline" data-tex="\delta">\delta</span> 能得到的是 <span class="math-inline" data-tex="e(\delta)=0">e(\delta)=0</span>，還欠什麼才能合法在空間積分裡使用這件事？</p><details data-check><summary>略過猜想，查看核對</summary><p><span class="math-inline" data-tex="e(t)=t">e(t)=t</span> 正好飽和不等式，零初值不足以啟動從零起算的 Gronwall。可以用截斷讓正部在 <span class="math-inline" data-tex="\delta">\delta</span> 真正等於零，再在隨時間縮小的區域積分，讓速度上界控制邊界通量。<a href="#cutoff-lab">比較截斷後的圖</a>。</p></details></div>
 <section class="prose" id="guide"><h2 id="toc-74ce5a7e2d">定理 7 · Uniqueness of weak solutions</h2><p>假設 <span class="math-inline" data-tex="H\in C^2">H\in C^2</span> 且滿足 (19) 的凸性與超線性，<span class="math-inline" data-tex="g">g</span> 滿足 (20) 的全域 Lipschitz 條件。則 (38) 至多有一個<a href="./hj-weak-solutions.html#weak">本節定義的弱解</a>。這是唯一性定理，一致凸性沒有列在假設裡。</p><p>原書在證明旁註明初讀可略過。可以先看四個互動，再沿這條路讀完整證明。</p><ol><li><a href="#linearize">把兩份答案相減，並測量非負差異</a></li><li><a href="#mollify">平滑係數，得到式 (43)–(46)</a></li><li><a href="#cone">用縮小球估計局部差異</a></li><li><a href="#cutoff">從正時間的零能量合法起算</a></li></ol></section>
 <section id="linearize"><div class="prose"><h2 id="toc-766e5644ec">兩個非線性答案，相減後卻是線性傳輸</h2>
 <p>設 <span class="math-inline" data-tex="u,\tilde u">u,\tilde u</span> 都是弱解，<span class="math-inline" data-tex="w=u-\tilde u">w=u-\tilde u</span>。在兩者都可微且方程成立的點，固定 <span class="math-inline" data-tex="(x,t)">(x,t)</span>，沿梯度線段 <span class="math-inline" data-tex="P_r=rD_xu+(1-r)D_x\tilde u">P_r=rD_xu+(1-r)D_x\tilde u</span> 微分 <span class="math-inline" data-tex="H(P_r)">H(P_r)</span>。由微積分基本定理，</p>

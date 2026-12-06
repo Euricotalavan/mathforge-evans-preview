@@ -50,13 +50,13 @@ const num=x=>show(x,4);
   const W=(Math.sqrt(p*d)+Math.sqrt(q*d))*Math.sqrt(t);
   const H=Math.max(Math.sqrt(p/(d*t)),Math.sqrt(q/(d*t)));
   const height=Math.max(.5,1.1*Math.sqrt(Math.max(p,q)/d));
-  const profile=(heading,center,time)=>{
-   const scale=Math.sqrt(time);
+  const profile=(heading,center,time,fixed=false)=>{
+   const scale=fixed?Math.sqrt(2**Number(f.control('k').max)):1;
    const range=[center-(Math.sqrt(p*d)+1)*scale,center+(Math.sqrt(q*d)+1)*scale];
    return chart({heading,domain:range,ylim:[-height,height],
     series:[line(envelope(range,p,q,time,d,center))]});
   };
-  const original=profile('原始座標 · N-wave',b*t,t);
+  const original=profile('原始尺度 · 固定橫軸寬度，視窗跟隨中心',b*t,t,true);
   const rescaled=profile('自相似座標 · 固定輪廓',0,1);
   f.draw(...(scaled?[rescaled,original]:[original,rescaled]));
   f.values({p:num(p),q:num(q),d:num(d),b:num(b),k:num(t)});

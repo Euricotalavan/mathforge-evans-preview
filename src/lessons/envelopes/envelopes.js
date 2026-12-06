@@ -31,12 +31,12 @@ const rad=Math.PI/180;
         const p=[X(tangent[0]),Y(tangent[1])],d=5;
         return background+plotLine(X,Y,range,2*a,-a*a,stroke(warm,2.7))+
           (h?plotLine(X,Y,range,2*(a+h),-((a+h)**2),dashed(blue)):'')+
-          path([[p[0]-d,p[1]],[p[0],p[1]-d],[p[0]+d,p[1]],[p[0],p[1]+d],[p[0]-d,p[1]]],stroke(teal,2))+
+          (showParabola?path([[p[0]-d,p[1]],[p[0],p[1]-d],[p[0]+d,p[1]],[p[0],p[1]+d],[p[0]-d,p[1]]],stroke(teal,2)):'')+
           (intersection?point(X(intersection[0]),Y(intersection[1]),blue,4):'');
       }}));
     f.values({n,a:show(a),d:show(h)});
     f.math(intersection?'兩線交於 ':'兩線重合，沒有唯一交點。',...(intersection?[v('(x,y)',intersection),'。']:[]),
-      '切點 ',v('(a,a^2)',tangent),'。',...(!h?['再增加參數差，便能追蹤交點的極限。']:[]));
+      ...(showParabola?['切點 ',v('(a,a^2)',tangent),'。']:[]),...(!h?['再增加參數差，便能追蹤交點的極限。']:[]));
   });
 }
 

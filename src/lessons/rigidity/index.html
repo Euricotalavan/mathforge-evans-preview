@@ -66,12 +66,13 @@
           \]
           <p>最後一步用了 \(|\nu_i|\le1\)，以及球面面積除以體積等於 \(n/s\)。先把圖上的階數留在 1，拖著橘點繞內球一圈。橘點走到哪裡，以它為中心的小球就跟到哪裡。</p>
         </div>
-        <figure class="experiment" id="estimate-lab" aria-labelledby="derivatives-title">
+        <div class="prose discovery" data-discovery="rigidity-scale"><p>先固定 \(n=2\)、導數階數 \(k=1\)，並固定 \(L=\int_B|u|\) 在估計式中的值。若可用半徑加倍，光從尺度看，導數上界乘多少？然後只改成 \(k=2\) 再算一次。</p><details data-check><summary>略過猜想，查看核對</summary><p>體積倒數給 \(r^{-2}\)，每做一次導數再付 \(r^{-1}\)。第一階得到 \(1/8\)，第二階 \(1/16\)。這比較的是估計式在同一 \(L\) 下的尺度因子。若真的換大球，\(L\) 還須重新計算。</p></details></div>
+<figure class="experiment" id="estimate-lab" aria-labelledby="derivatives-title">
           <div data-drawing></div>
           <div class="controls rg-controls">
             <label for="estimate-k"><span>導數階數 \(k\) <output data-k></output></span><input id="estimate-k" type="range" min="1" max="12" value="1"></label>
-            <label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
-            <label class="rg-select">證明中的位置<select id="estimate-step"><option value="inclusion">球的包含關係</option><option value="surface">從導數到球面</option><option value="bound">整理估計常數</option></select></label>
+            <details><summary>展開方向與證明步驟</summary><label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
+            <label class="rg-select">證明中的位置<select id="estimate-step"><option value="inclusion">球的包含關係</option><option value="surface">從導數到球面</option><option value="bound">整理估計常數</option></select></label></details>
           </div>
           <figcaption data-formula></figcaption>
         </figure>

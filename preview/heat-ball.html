@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如果時間也有形狀呢？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-O3KCd+qcm/KkcK503eKOf3exp94yEirFDBsgAn5av5M=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-lBTq/AQzQA2fK8/aNNkrfK7BHTf6alUkGoSnc5WwOLw=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -59,7 +59,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -258,6 +258,32 @@ main #observers { margin-block-start: 1.15rem; }
   .mv-single .mv-label { font-size: 18px; }
   .mv-single .mv-key { font-size: 20px; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath, renderSegments, texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -428,9 +454,10 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
     };
     const wt = (z, _s, age) => z * z / (4 * r * age * age);
     const u = (z, s) => profile(kind, x0 + z, s, k);
-    f.draw(drawDensity('時空讀數 u', 'value-disc', u, false),
-      drawDensity('權重密度 w', 'weight-disc', wt, true),
-      drawDensity('積分貢獻 u × w', 'product-disc', (z, s, age) => u(z, s) * wt(z, s, age), true));
+    const weight = drawDensity('權重密度 w', 'weight-disc', wt, true);
+    f.draw(...(f.control('view').value === 'weight' ? [weight] : [weight,
+      drawDensity('時空讀數 u', 'value-disc', u, false),
+      drawDensity('積分貢獻 u × w', 'product-disc', (z, s, age) => u(z, s) * wt(z, s, age), true)]));
     f.values({x: show(x0), r: small(r), k});
     f.control('k').disabled = kind !== 'wave';
     f.math([`u(y,s)=${modes[kind]}`], '；普通平均約 ', [fmt(result.ordinary, 8)], '，加權約 ',
@@ -471,6 +498,53 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
     };
     f.math(...note[mode]);
   });
+}
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
 }
 </script>
 <!-- The MIT License (MIT)
@@ -575,9 +649,10 @@ SOFTWARE.
 
     <section id="weights">
       <div class="prose"><h2 id="toc-608446eb96">球裡的點，該各投一票嗎？</h2><p>選 <span class="math-inline" data-tex="y^2+2s">y^2+2s</span> 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
-      <figure class="experiment" id="weight-lab">
+      <div class="prose discovery" data-discovery="heat-ball-which-weight"><p>同一時間切片，中心和側壁附近哪裡的權重較大？再固定同一非零偏移，比較遠、近兩個仍在球內的時間。</p><details data-check><summary>略過猜想，查看核對</summary><p>權重隨偏移平方上升，並除以時間差的平方。先在下圖只看權重，再切換到讀值和乘積比較。</p></details></div>
+<figure class="experiment" id="weight-lab">
         <div class="hb-triptych" data-drawing></div>
-        <div class="controls hb-controls">
+        <div class="controls hb-controls"><label>顯示 <select id="weight-view"><option value="weight">只看權重</option><option value="comparison">權重、讀數與乘積</option></select></label>
           <label>熱方程解<select id="weight-kind"><option value="quadratic">二次溫度與線性時間</option><option value="constant">常數</option><option value="linear">空間一次函數</option><option value="wave">衰減中的餘弦波</option></select></label>
           <label><span>頂點位置 <output data-x></output></span><input id="weight-x" type="range" min="-.65" max=".65" step=".05" value=".25"></label>
           <label><span>熱球尺度（對數） <output data-r></output></span><input id="weight-r" type="range" min="-3" max=".36" step=".01" value=".29"></label>
@@ -592,7 +667,8 @@ SOFTWARE.
       </div>
     </section>
 
-    <section id="proof">
+    <div class="prose discovery" data-discovery="heat-ball-find-weight"><p>把熱球頂點移到 <span class="math-inline" data-tex="(0,0)">(0,0)</span>。要用分部積分，先找一個在側面等於零、空間梯度為 <span class="math-inline" data-tex="y/(2s)">y/(2s)</span> 的量。對空間積回去後，還剩什麼自由？用側面半徑 <span class="math-inline" data-tex="R(s)">R(s)</span> 解它。</p><details data-check><summary>略過猜想，查看核對</summary><p>積回得到 <span class="math-inline" data-tex="|y|^2/(4s)+C(s)">|y|^2/(4s)+C(s)</span>，帶入側壁 <span class="math-inline" data-tex="|y|=R(s)">|y|=R(s)</span> 得 <span class="math-inline" data-tex="\psi=(|y|^2-R(s)^2)/(4s)">\psi=(|y|^2-R(s)^2)/(4s)</span>。由側壁的熱核等值 <span class="math-inline" data-tex="r^n\Phi=1">r^n\Phi=1</span> 化簡，這正是 <span class="math-inline" data-tex="\log(r^n\Phi)">\log(r^n\Phi)</span>。</p></details></div>
+<section id="proof">
       <div class="prose">
         <h2 id="toc-04241a9200">為什麼改了尺度，答案仍然一樣？</h2>
         <h3 id="toc-72d27bab8a">Theorem 3 · 熱方程的平均值公式</h3>

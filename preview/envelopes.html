@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-8aX5unOuFZQgBQIuB9e7VM7UaLvxh6k3ubHaiKUChGk=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-B/KPUfGnNmC7g0walQPlpXkGALm/AfONXfEwIuU4DD4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -247,6 +247,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair { grid-template-columns:1fr; }
   .nl-pair svg { max-width:26rem;margin-inline:auto; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -282,12 +308,12 @@ const rad=Math.PI/180;
         const p=[X(tangent[0]),Y(tangent[1])],d=5;
         return background+plotLine(X,Y,range,2*a,-a*a,stroke(warm,2.7))+
           (h?plotLine(X,Y,range,2*(a+h),-((a+h)**2),dashed(blue)):'')+
-          path([[p[0]-d,p[1]],[p[0],p[1]-d],[p[0]+d,p[1]],[p[0],p[1]+d],[p[0]-d,p[1]]],stroke(teal,2))+
+          (showParabola?path([[p[0]-d,p[1]],[p[0],p[1]-d],[p[0]+d,p[1]],[p[0],p[1]+d],[p[0]-d,p[1]]],stroke(teal,2)):'')+
           (intersection?point(X(intersection[0]),Y(intersection[1]),blue,4):'');
       }}));
     f.values({n,a:show(a),d:show(h)});
     f.math(intersection?'兩線交於 ':'兩線重合，沒有唯一交點。',...(intersection?[v('(x,y)',intersection),'。']:[]),
-      '切點 ',v('(a,a^2)',tangent),'。',...(!h?['再增加參數差，便能追蹤交點的極限。']:[]));
+      ...(showParabola?['切點 ',v('(a,a^2)',tangent),'。']:[]),...(!h?['再增加參數差，便能追蹤交點的極限。']:[]));
   });
 }
 
@@ -431,6 +457,53 @@ const rad=Math.PI/180;
       ...(cross&&f.control('view').value==='slice'?['剖面沿水平位置移動，綠實線是包絡分支，橘色虛線是切平面。']:[]));
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -461,6 +534,7 @@ SOFTWARE.
 <h1>一群直線如何創造一條曲線？</h1>
 <p>桌上只有直尺。你一條一條畫直線，紙上卻慢慢浮出一條彎曲的邊界。把其中兩條線靠得更近，看看它們的交點往哪裡跑。這份「快要重合」的資訊，會給我們一種新的組裝方法。</p></header>
 
+<div class="prose discovery" data-discovery="envelope-contact"><p>固定 <span class="math-inline" data-tex="x=1">x=1</span>，取 <span class="math-inline" data-tex="\ell_a(x)=2ax-a^2">\ell_a(x)=2ax-a^2</span>。猜 <span class="math-inline" data-tex="a=0,1,2">a=0,1,2</span> 哪條線的高度可能和附近參數的線相切。先讓 <span class="math-inline" data-tex="a">a</span> 加一點，算高度差會先升、先降，還是一階不動。</p><label>我的接觸參數 <select data-choice><option value="">先想想</option><option data-reply="試 h&gt;0，這條線高度仍上升。">0</option><option data-reply="高度差只剩二階項。">1</option><option data-reply="試 h&lt;0，這條線高度仍上升。">2</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p><span class="math-inline" data-tex="\ell_{a+h}(1)-\ell_a(1)=2(1-a)h-h^2">\ell_{a+h}(1)-\ell_a(1)=2(1-a)h-h^2</span>。兩側微擾的一階差同時為零給 <span class="math-inline" data-tex="a=1">a=1</span>；這族碰巧有最大值。包絡的基本條件是對參數駐點，可能是局部最小，甚至兩者皆非。例如 <span class="math-inline" data-tex="w(x;a)=a^3+ax">w(x;a)=a^3+ax</span> 在 <span class="math-inline" data-tex="x=a=0">x=a=0</span> 有駐點，但不是極值。</p></details></div>
 <section class="nl-opening" id="lines">
 <figure class="experiment nl-lab" id="lines-lab">
 <div class="nl-one" data-drawing></div>
@@ -469,7 +543,7 @@ SOFTWARE.
 <label><span>當前參數 <output data-a></output></span><input id="lines-a" type="range" min="-1.5" max="1.5" step="0.05" value="0.6"></label>
 <label><span>兩參數差 <output data-d></output></span><input id="lines-d" type="range" min="0" max="1" step="0.01" value="0.65"></label>
 <label><span>拋物線</span><select id="lines-show"><option value="hide">先隱藏</option><option value="show">疊上包絡線</option></select></label>
-</div><figcaption><span data-formula></span> 橘色實線是 <span class="math-inline" data-tex="a">a</span>，藍色虛線是 <span class="math-inline" data-tex="a+h">a+h</span>。圓點標出交點，菱形標出極限切點。</figcaption>
+</div><figcaption><span data-formula></span> 橘色實線是 <span class="math-inline" data-tex="a">a</span>，藍色虛線是 <span class="math-inline" data-tex="a+h">a+h</span>。圓點標出交點。猜完極限後疊上包絡線，才會看見菱形切點。</figcaption>
 </figure>
 <div class="prose">
 <p>這族直線是 <span class="math-inline" data-tex="\ell_a(x)=2ax-a^2">\ell_a(x)=2ax-a^2</span>。當 <span class="math-inline" data-tex="h\ne0">h\ne0</span>，解 <span class="math-inline" data-tex="\ell_a(x)=\ell_{a+h}(x)">\ell_a(x)=\ell_{a+h}(x)</span> 得交點 <span class="math-inline" data-tex="(a+h/2,a^2+ah)">(a+h/2,a^2+ah)</span>；當 <span class="math-inline" data-tex="h\to0">h\to0</span>，它趨到 <span class="math-inline" data-tex="(a,a^2)">(a,a^2)</span>。在 <span class="math-inline" data-tex="h=0">h=0</span> 時兩線重合，並無單一交點，但極限切點仍清楚。</p>
@@ -537,6 +611,7 @@ D_a^2w &amp;= -s\big(d^{-1}I_n+d^{-3}qq^{\mathsf T}\big).
 <section id="subfamilies">
 <div class="prose"><h2 id="toc-3e140a7721">先從大族中挑一條路，再沿那條路找駐點</h2>
 <p>回到近平面的模型。原有兩個自由度，現在要求每個角度只能搭配一個指定高度 <span class="math-inline" data-tex="c=h(\theta)">c=h(\theta)</span>。拖動觀察點，看看現場有幾個可選的駐點，是否能在附近延續同一支。</p></div>
+<div class="prose discovery" data-discovery="envelope-branch"><p>先只找參數圖上的水平切線。看到多個候選時，挑一個根，再到空間圖追它附近的小段。哪一條判斷在左右候選切換時仍成立？</p><details data-check><summary>略過猜想，查看核對</summary><p>每個候選都先檢查 <span class="math-inline" data-tex="w_\theta=0">w_\theta=0</span>。支線的穩定性則另外檢查 <span class="math-inline" data-tex="w_{\theta\theta}\ne0">w_{\theta\theta}\ne0</span>，後者才能用隱函數定理追一條局部分支。依序看下方的參數側與空間側。</p></details></div>
 <figure class="experiment nl-lab" id="branches-lab">
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">

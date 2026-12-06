@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第三章習題 · 震波與守恆｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ob46USc+Clqf78jUR/BcWoJRPAgNmZu3x5Bn/cunWgA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>第三章習題 · 震波與守恆｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-XkTpM2GuInUjVg5WBJAJjf61ZKJ/IxNajWBKlKMLl9Y=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -55,7 +55,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -271,6 +271,32 @@ article.exercise { border-top:1px solid var(--line);padding-top:1.2rem;margin-bl
 .ex-wave-table { border-collapse:collapse;font-size:.94rem;margin-block:.6rem; }
 .ex-wave-table td,.ex-wave-table th { border-bottom:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top; }
 .ex-controls [data-exact-time] { max-width:8rem;color:var(--ink);background:var(--paper);border:1px solid var(--track); }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -592,6 +618,53 @@ for(const panel of document.querySelectorAll('[data-lab]')){
     if(!wrapper.open)stop();
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -725,7 +798,17 @@ SOFTWARE.
 <p>畫出每個 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 的波形及時空交互作用。</p>
 
 <div class="ex-row"><a class="ex-reference" href="./riemann-problem.html">回到相關正文</a><label class="ex-status"><span>學習狀態</span><select aria-label="第 20 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
-<details class="exercise-lab"><summary>互動 · 追蹤三次交互作用</summary>
+<p>可以依序比較兩條解題路線，也可以直接跳到<a href="#q20-lab">完整動畫</a>，或使用下面的詳解按鈕。</p><div class="prose discovery" data-discovery="q20-first"><p><strong>1. 誰先遇到誰？</strong> 先從上面的初值判斷 −1、0、1 各生出什麼波，寫出速度。哪兩條線最先相遇？</p><label>三個界面的波與速度 <input type="text" data-prediction autocomplete="off"></label><label>最先相遇 <select data-choice><option value="">先想想</option><option data-reply="先解 −1+t/2=0，再和右邊的時間比較。">左震波與左扇界</option><option data-reply="比較 1+t 與 2t 的位置。">右震波與右扇界</option></select></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>左震波 <span class="math-inline" data-tex="x=-1+t/2">x=-1+t/2</span>，由 <span class="math-inline" data-tex="0">0</span> 出發的扇界是 <span class="math-inline" data-tex="x=0,2t">x=0,2t</span>，右震波 <span class="math-inline" data-tex="x=1+t">x=1+t</span>。右邊先相遇，因 <span class="math-inline" data-tex="1+t=2t">1+t=2t</span> 給 <span class="math-inline" data-tex="t=1">t=1</span>，左邊到 <span class="math-inline" data-tex="x=0">x=0</span> 要 <span class="math-inline" data-tex="t=2">t=2</span>。</p><figure><svg viewBox="0 0 300 132" width="420" role="img" aria-labelledby="initial-rays-title">
+<title id="initial-rays-title">由三個初始界面出發的波，畫到第一次會合</title>
+<path d="M35 105H270 M35 105V17" fill="none" stroke="var(--ink)"/>
+<path d="M72 105L99 25 M180 105L234 25" fill="none" stroke="var(--figure-warm,var(--ink))" stroke-width="3"/>
+<path d="M126 105V25 M126 105L234 25" fill="none" stroke="var(--figure-blue,var(--ink))" stroke-width="2" stroke-dasharray="5 3"/>
+<g fill="var(--ink)" font-size="13"><text x="65" y="124">−1</text><text x="122" y="124">0</text><text x="175" y="124">1</text><text x="230" y="124">2</text><text x="260" y="101">x</text><text x="17" y="23">t</text><text x="17" y="34">1</text></g>
+</svg><figcaption>實線是兩道震波，虛線是稀疏扇的兩條邊界。圖停在第一次相遇。</figcaption></figure></details></div><details class="discovery-step"><summary>第 2 關 · 入扇後的速度</summary><div class="prose discovery" data-discovery="q20-speeds"><p><strong>2. 入扇後，速度還固定嗎？</strong> 扇內 <span class="math-inline" data-tex="u=x/t">u=x/t</span>。在 <span class="math-inline" data-tex="t=4">t=4</span>，左震波位置為 <span class="math-inline" data-tex="4-\sqrt8">4-\sqrt8</span>，右震波位置為 <span class="math-inline" data-tex="4">4</span>。依各自的左右狀態寫出速度與可延伸到其他時間的 ODE。</p><label>我的兩個瞬時速度 <input type="text" data-prediction autocomplete="off"></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>左波連接 <span class="math-inline" data-tex="1">1</span> 與 <span class="math-inline" data-tex="A/t">A/t</span>，故 <span class="math-inline" data-tex="A'=(1+A/t)/2">A'=(1+A/t)/2</span>，此時為 <span class="math-inline" data-tex="1-1/(2\sqrt2)">1-1/(2\sqrt2)</span>。右波連接 <span class="math-inline" data-tex="B/t">B/t</span> 與 <span class="math-inline" data-tex="0">0</span>，故 <span class="math-inline" data-tex="B'=B/(2t)">B'=B/(2t)</span>，此時為 <span class="math-inline" data-tex="1/2">1/2</span>。平均的是震波當下的兩側狀態。用入扇的位置當 ODE 初值，下一關再比兩條路。</p></details></div></details>
+<details class="discovery-step"><summary>第 3 關 · 合併</summary><div class="prose discovery" data-discovery="q20-merge"><p><strong>3. 兩道震波在哪裡合併？</strong> 從 <span class="math-inline" data-tex="A(2)=0">A(2)=0</span>、<span class="math-inline" data-tex="B(1)=2">B(1)=2</span> 解上關的兩條 ODE。寫出相遇方程，並找出碰撞後仍留在外側的兩個狀態。</p><label>我的相遇方程和合併後兩態 <input type="text" data-prediction autocomplete="off"></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>把左方程同乘積分因子 <span class="math-inline" data-tex="t^{-1/2}">t^{-1/2}</span>，得到 <span class="math-inline" data-tex="A=t-\sqrt{2t}">A=t-\sqrt{2t}</span>；右邊給 <span class="math-inline" data-tex="B=2\sqrt t">B=2\sqrt t</span>。令兩者相等得 <span class="math-inline" data-tex="t=6+4\sqrt2">t=6+4\sqrt2</span>，合併後只連接 1 與 0，速度 <span class="math-inline" data-tex="1/2">1/2</span>。<a href="#q20-lab">前往完整動畫與三個精確事件</a>。</p></details></div></details>
+<details class="discovery-step"><summary>第 4 關 · 用另一條路核對</summary><div class="prose discovery" data-discovery="q20-cost"><p><strong>4. 從成本重做。</strong> 暫時收起波追蹤。先取 <span class="math-inline" data-tex="h(0)=0">h(0)=0</span>，對四段初值積分。如果某段的自由最小點落在區間之外，限制在原區間後去哪裡找？</p><label>四段 h 與離開區間時的做法 <input type="text" data-prediction autocomplete="off"></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check data-close-on-open="#q20-timeline, #q20 [data-stage=&quot;5&quot;]"><summary>略過猜想，查看核對</summary><p>四段是 <span class="math-inline" data-tex="y+1,0,2y,2">y+1,0,2y,2</span>，分界在 <span class="math-inline" data-tex="-1,0,1">-1,0,1</span>。把無限制最小點 <span class="math-inline" data-tex="x-tg">x-tg</span> 投影回該段，因為嚴格凸的二次成本從自由最小點往兩側遞增。比較四個成本，保留所有同價點。在合併的 <span class="math-inline" data-tex="t=6+4\sqrt2,\ x=4+2\sqrt2">t=6+4\sqrt2,\ x=4+2\sqrt2</span>，不同的最小點是 <span class="math-inline" data-tex="x-t,0,x">x-t,0,x</span>。<a href="#q20-lab">開啟比較成本的動畫</a>。</p></details></div></details>
+<details class="discovery-step"><summary>第 5 關 · 改一個初值</summary><div class="prose discovery" data-discovery="q20-transfer"><p><strong>5. 換一個高度。</strong> 右側寬度仍是 1，把高度 2 改為 <span class="math-inline" data-tex="a&gt;1">a&gt;1</span>。先分別寫右震波和扇的右界，再求它們第一次追上的時間。</p><label>我的兩條路徑與時間 <input type="text" data-prediction autocomplete="off"></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>右波路徑是 <span class="math-inline" data-tex="x=1+at/2">x=1+at/2</span>，扇界為 <span class="math-inline" data-tex="x=at">x=at</span>。相等得 <span class="math-inline" data-tex="t=2/a">t=2/a</span>。因 <span class="math-inline" data-tex="a&gt;1">a&gt;1</span>，此事早於左震波到 <span class="math-inline" data-tex="x=0">x=0</span> 的 <span class="math-inline" data-tex="t=2">t=2</span>，所以相遇之前的右側計算不必改。</p></details></div></details>
+<details class="exercise-lab" id="q20-timeline"><summary>完整動畫 · 三次交互作用</summary>
 <figure class="experiment" id="q20-lab" data-lab="20">
 <div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.02" max="18" step="0.01" value="0.9" data-knob="t"></label><label>鎖定震波<select data-knob="focus"><option value="left">左震波</option><option value="right">右震波</option><option value="joined">合併後震波</option></select></label><button type="button" class="ex-button" data-jump="1">右波入扇</button><button type="button" class="ex-button" data-jump="2">左波入扇</button><button type="button" class="ex-button" data-jump="11.65685424949238">兩道震波合併</button><label>前往任意正時間 <input aria-label="任意正時間" type="number" min="0" step="any" value="1" data-exact-time></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>

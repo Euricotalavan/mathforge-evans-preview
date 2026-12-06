@@ -1,5 +1,13 @@
 # MathForge Evans 交接
 
+## V28 教學改造交接
+
+discovery-first-v28 由 V27 5f310b2b18bd34fb873e334db3be0bc5c9124ae0 開枝。用 git rev-parse HEAD 取得目前提交，代入下方全書預覽模板。Chapter 2–3 仍有 53 篇教材、44 題、36 個明列小題。正式證明可從本篇目錄直接跳轉。共用猜想元件位於 src/lessons/discovery.js，原生揭示可獨立使用。
+
+[V28 報告](AUDIT/V28-REPORT.md) · [逐項狀態](AUDIT/V28-ISSUE-STATUS.csv) · [改造前後](AUDIT/V28-BEFORE-AFTER.md) · [學習任務](AUDIT/V28-LEARNING-TASKS.md) · [工程回歸](AUDIT/V28-REGRESSION.md)
+
+V29 可從六項延後清單安排小題狀態遷移、進階面板控制和真人閱讀任務。V27 的數學證明與回歸保護範圍仍有效。
+
 ## V27 數學修復交接
 
 目前發布分支為 `mathematical-repairs-v27`，父提交為 V26 `d81745b4bd0189b7543e61386320f37d899161d9`，修復前正式教材基準為 V25 `0bf2c6a09f58bc85ad9ca11836f21c29f05fe035`。在該分支的 checkout 以 `git rev-parse HEAD` 取得發布 SHA，代入下方的全書預覽網址模板。仍以 Chapter 2–3 的 53 篇、44 題與 36 個明列小題為工作範圍。

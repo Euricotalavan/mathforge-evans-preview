@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼我們要從未來建造測試函數？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-topvsBAItbqrJApXRM4ewSJMvNGLDz+r1StgWAAbTlg=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>怎麼量出兩個解的差異？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-uQUCU+O/W2ogUh64x9PE2R2BefERc3cgYDjcO8Zsxhw=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -259,6 +259,32 @@ main #observers { margin-block-start: 1.15rem; }
   .nl-pair svg { max-width: 27rem; margin-inline: auto; }
   .nl-controls label { flex-basis: 8rem; }
 }
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
@@ -317,6 +343,53 @@ const m=(key,v)=>[key+'='+texNumber(v,6)];
       m('\\|v_x\\|_\\infty',s.slopeBound),' · ',m('\\text{支撐寬度}',s.width));
   });
 }
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -341,7 +414,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
 <body data-layout="preview" data-lesson="entropy-duality"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span></header>
-<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.3(b) · 定理 3，證明第 1–5 步</p><h1>為什麼我們要從未來建造測試函數？</h1><p>兩個粗糙的解可能各有跳躍，要逐點追蹤差值並不容易。換成讓測試函數沿著平滑速度場行走，就能透過積分去問兩個解，到底在哪裡、差了多少。</p></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.3(b) · 定理 3，證明第 1–5 步</p><h1>怎麼量出兩個解的差異？</h1><p>兩個解可能在震波上跳躍。要證明它們相同，先設計一種能量出差異的測量。<a href="#theorem">直接看定理與七步證明</a>。</p></header>
+<div class="prose discovery" data-discovery="adjoint-measure"><p>令 <span class="math-inline" data-tex="w=u-\tilde u">w=u-\tilde u</span>。如果某一小塊時空的正差沒有被別處的負差抵消，用什麼去量？已知弱式只告訴你 <span class="math-inline" data-tex="\iint w(v_t+bv_x)=0">\iint w(v_t+bv_x)=0</span>。試寫出你想測的量，並比較兩個乘上 <span class="math-inline" data-tex="w">w</span> 的函數。</p><details data-check><summary>略過猜想，查看核對</summary><p>選光滑緊支撐的 <span class="math-inline" data-tex="\psi">\psi</span> 來量 <span class="math-inline" data-tex="\iint w\psi">\iint w\psi</span>。要用到手上的等式，試讓 <span class="math-inline" data-tex="v_t+bv_x=\psi">v_t+bv_x=\psi</span>。任意 <span class="math-inline" data-tex="\psi">\psi</span> 都測得零時，<span class="math-inline" data-tex="w">w</span> 是零分布，局部可積的 <span class="math-inline" data-tex="w">w</span> 因此幾乎處處為零。</p></details></div><details class="discovery-step"><summary>試常速度模型</summary><div class="prose discovery" data-discovery="adjoint-endpoint"><p>從常速度 <span class="math-inline" data-tex="b=c">b=c</span> 開始。沿 <span class="math-inline" data-tex="X(s)=x+c(s-t)">X(s)=x+c(s-t)</span>，<span class="math-inline" data-tex="v">v</span> 的改變率就是 <span class="math-inline" data-tex="\psi">\psi</span>。如果 <span class="math-inline" data-tex="\psi">\psi</span> 在中間一小塊時間為正，選 <span class="math-inline" data-tex="v(x,0)=0">v(x,0)=0</span> 或 <span class="math-inline" data-tex="v(x,T)=0">v(x,T)=0</span>，哪種能讓 <span class="math-inline" data-tex="v">v</span> 在最後一段時間整段消失？選好後，猜較早的 <span class="math-inline" data-tex="v">v</span> 是正或負。</p><label>我的端點 <select data-choice><option value="">先想想</option><option data-reply="正來源通過後，從初時零值出發的讀數會留在路徑上。">初時</option><option data-reply="從終時往前算，留意積分方向與負號。">終時</option></select></label><label>較早的值與理由 <input type="text" data-prediction autocomplete="off"></label><button type="button" data-predict hidden>提交預測並核對</button><p data-feedback aria-live="polite"></p><details data-check><summary>略過猜想，查看核對</summary><p>選末端零值。沿特徵若從零初值出發，過了正的來源後仍可能留下一個正值。末端為零、沿路累加正值時，較早的值須為負。</p><div class="math-block" data-tex="v(x,t)=-\int_t^T\psi(X(s),s)\,ds.">v(x,t)=-\int_t^T\psi(X(s),s)\,ds.</div><p>有界速度給共同空間支撐，來源離開末端後 <span class="math-inline" data-tex="v">v</span> 已為零。早期可以非零，因兩解具有相同初值，相減後對應的項抵消。<a href="#source-test-lab">用原有特徵動畫核對負號</a>。</p></details></div></details>
+<details class="discovery-step"><summary>回到可能不光滑的速度</summary><div class="prose discovery" data-discovery="adjoint-rough"><p>回到原來的係數 <span class="math-inline" data-tex="b">b</span>，它是從有震波的兩個解算來的。上一步靠什麼保證特徵線和初始位置的導數存在？試把 <span class="math-inline" data-tex="b">b</span> 換成平滑近似 <span class="math-inline" data-tex="b_\varepsilon">b_\varepsilon</span>，在弱式加減同一項，寫下你還欠的誤差。</p><details data-check><summary>略過猜想，查看核對</summary><p>平滑兩個解再用 <span class="math-inline" data-tex="F'">F'</span> 組合，可得有界 <span class="math-inline" data-tex="C^1">C^1</span> 的係數 <span class="math-inline" data-tex="b_\varepsilon">b_\varepsilon</span>。在修正速度下解終值問題，代回原式後仍須估 <span class="math-inline" data-tex="\iint w(b_\varepsilon-b)v_x^\varepsilon">\iint w(b_\varepsilon-b)v_x^\varepsilon</span>。</p></details></div><div class="prose discovery" data-discovery="adjoint-product"><p>第一個因子 <span class="math-inline" data-tex="b_\varepsilon-b">b_\varepsilon-b</span> 趨零就夠了嗎？把它想成整段都等於 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span>，斜率想成 <span class="math-inline" data-tex="1/\varepsilon">1/\varepsilon</span>。試算乘積。若正時間 <span class="math-inline" data-tex="t\ge\tau">t\ge\tau</span> 的斜率界隨 <span class="math-inline" data-tex="\tau">\tau</span> 縮小而惡化，下一篇還得處理哪一段？</p><details data-check><summary>略過猜想，查看核對</summary><p>乘積仍是 1。固定 <span class="math-inline" data-tex="\tau&gt;0">\tau&gt;0</span> 可以用流映射控制斜率，在共同支撐上取極限。靠近初時的薄層需要另一種估計。<a href="#gradient">查看流映射怎麼給梯度界</a>。</p></details></div>
+</details>
 <section class="prose" id="theorem"><h2 id="toc-50b645f5d7">定理 3 · 熵解唯一性</h2>
 <p>若 <span class="math-inline" data-tex="F\in C^2(\mathbb R)">F\in C^2(\mathbb R)</span> 且凸，則 (37) 在<a href="./entropy-estimate.html#definition">本節的有界熵解類別</a>中至多有一個解，以時空幾乎處處相等為準。Evans 定理 3 原寫光滑凸通量。這裡以 <span class="math-inline" data-tex="C^1">C^1</span> 特徵流補足 <span class="math-inline" data-tex="C^2">C^2</span> 情況，供 <a href="./riemann-problem.html#theorem4">Riemann 定理 4</a> 引用。一致凸性用於前面 Lax–Oleinik 的存在性結果。</p>
 <nav class="hj-dependency" aria-label="定理 3 證明路線"><p><a href="#linear">1. 兩解相減</a> → <a href="#smooth">2. 平滑解</a> → <a href="#field">3. 平滑速度與誤差</a> → <a href="#terminal">4. 從終值找測試函數</a>。</p><p><a href="#gradient">5. 控制測試梯度</a> → <a href="./entropy-uniqueness.html#variation-proof">6. 把總變差界傳回初始時間</a> → <a href="./entropy-uniqueness.html#limit">7. 消除誤差</a>。</p></nav>
@@ -410,5 +486,5 @@ v^\varepsilon(x,T)=0 .
 <p>由空間緊支撐，<span class="math-inline" data-tex="a">a</span> 取得非負最大值。終時的值為零。若最大值發生在 <span class="math-inline" data-tex="t_0\in[\tau,T)">t_0\in[\tau,T)</span>，則 <span class="math-inline" data-tex="a_x=0">a_x=0</span>，且 <span class="math-inline" data-tex="a_t\le0">a_t\le0</span>，在左端用右時間導數。因此</p>
 <div class="math-block" data-tex="(\lambda-b_{\varepsilon,x})a+e^{\lambda t_0}\psi_x\le0 .\tag{51}">(\lambda-b_{\varepsilon,x})a+e^{\lambda t_0}\psi_x\le0 .\tag{51}</div>
 <p>因 <span class="math-inline" data-tex="\lambda-b_{\varepsilon,x}\ge1">\lambda-b_{\varepsilon,x}\ge1</span>，得 <span class="math-inline" data-tex="a_{\max}\le e^{\lambda T}\|\psi_x\|_\infty">a_{\max}\le e^{\lambda T}\|\psi_x\|_\infty</span>。對最小點，<span class="math-inline" data-tex="a_x=0">a_x=0</span>、<span class="math-inline" data-tex="a_t\ge0">a_t\ge0</span>，同理得 <span class="math-inline" data-tex="a_{\min}\ge-e^{\lambda T}\|\psi_x\|_\infty">a_{\min}\ge-e^{\lambda T}\|\psi_x\|_\infty</span>。除以權重也得 (46)。上方的流映射估計只微分一次，適用僅有 <span class="math-inline" data-tex="C^2">C^2</span> 的通量。</p>
-<p>下圖用局部模型 <span class="math-inline" data-tex="b(x)=kx">b(x)=kx</span>。<span class="math-inline" data-tex="X(s)=xe^{k(s-t)}">X(s)=xe^{k(s-t)}</span>，所以給定末端形狀 <span class="math-inline" data-tex="f">f</span> 時，<span class="math-inline" data-tex="v(x,t)=f(xe^{k(T-t)})">v(x,t)=f(xe^{k(T-t)})</span>，其梯度乘上 <span class="math-inline" data-tex="e^{k(T-t)}">e^{k(T-t)}</span>。<span class="math-inline" data-tex="k">k</span> 控制向未來的擴張，因此正上界正好控制往早期讀回的斜率。此線性場在全線未必有界。</p></section><figure id="deform-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>速度梯度 k <output data-k></output></span><input type="range" id="deform-k" min="-0.65" max="0.95" step="0.05" value="0.4"></label><label><span>較早時間 t <output data-t></output></span><input type="range" id="deform-t" min="0" max="2" step="0.05" value="0.2"></label></div><figcaption><span data-formula></span><strong data-status></strong> 藍色虛線是原本的終值形狀。綠線是較早切片，兩者高度相同，但寬度和最大斜率隨 k 改變。</figcaption></figure>
+<p>先猜終值圖形高度固定但橫向縮半時，最大斜率如何變，再問整段上升和下降的量是否改變。下圖用局部模型 <span class="math-inline" data-tex="b(x)=kx">b(x)=kx</span>。<span class="math-inline" data-tex="X(s)=xe^{k(s-t)}">X(s)=xe^{k(s-t)}</span>，所以給定末端形狀 <span class="math-inline" data-tex="f">f</span> 時，<span class="math-inline" data-tex="v(x,t)=f(xe^{k(T-t)})">v(x,t)=f(xe^{k(T-t)})</span>，其梯度乘上 <span class="math-inline" data-tex="e^{k(T-t)}">e^{k(T-t)}</span>。<span class="math-inline" data-tex="k">k</span> 控制向未來的擴張，因此正上界正好控制往早期讀回的斜率。此線性場在全線未必有界。對終值 <span class="math-inline" data-tex="f">f</span> 取三角形，高度不變時總變差仍是 2。若 <span class="math-inline" data-tex="k&gt;0">k&gt;0</span>，從早到晚的特徵流擴張，但把末端形狀讀回早期會縮窄。這區分了梯度界與下一頁的總變差界。</p></section><figure id="deform-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>速度梯度 k <output data-k></output></span><input type="range" id="deform-k" min="-0.65" max="0.95" step="0.05" value="0.4"></label><label><span>較早時間 t <output data-t></output></span><input type="range" id="deform-t" min="0" max="2" step="0.05" value="0.2"></label></div><figcaption><span data-formula></span><strong data-status></strong> 藍色虛線是原本的終值形狀。綠線是較早切片，兩者高度相同，但寬度和最大斜率隨 k 改變。</figcaption></figure>
 <footer class="foot prose"><p><a href="./entropy-estimate.html">上一篇 · 為什麼大自然只接受某些震波？</a></p><p><a href="./entropy-uniqueness.html">下一篇 · 山可以變得更陡，總爬升量卻不變</a></p><p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 143–145，定理 3 與式 (38)–(51)。</p></footer></main></body></html>

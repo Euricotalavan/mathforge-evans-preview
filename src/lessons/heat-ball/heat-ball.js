@@ -166,9 +166,10 @@ function grid(x, y, xTicks, yTicks, bounds, heading, timeName = 's', spaceName =
     };
     const wt = (z, _s, age) => z * z / (4 * r * age * age);
     const u = (z, s) => profile(kind, x0 + z, s, k);
-    f.draw(drawDensity('時空讀數 u', 'value-disc', u, false),
-      drawDensity('權重密度 w', 'weight-disc', wt, true),
-      drawDensity('積分貢獻 u × w', 'product-disc', (z, s, age) => u(z, s) * wt(z, s, age), true));
+    const weight = drawDensity('權重密度 w', 'weight-disc', wt, true);
+    f.draw(...(f.control('view').value === 'weight' ? [weight] : [weight,
+      drawDensity('時空讀數 u', 'value-disc', u, false),
+      drawDensity('積分貢獻 u × w', 'product-disc', (z, s, age) => u(z, s) * wt(z, s, age), true)]));
     f.values({x: show(x0), r: small(r), k});
     f.control('k').disabled = kind !== 'wave';
     f.math([`u(y,s)=${modes[kind]}`], '；普通平均約 ', [fmt(result.ordinary, 8)], '，加權約 ',

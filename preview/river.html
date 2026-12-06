@@ -6,7 +6,7 @@
   <meta name="description" content="跟著一團染料漂流，親手找出傳輸方程的特徵線與解公式。">
   <title>站在正確的地方，時間就停止了。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-BGAuoc7mjZs8kgIKxSmqKfXsMVgjjTewLagXWhqBhF8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-A0dNWrYOyBnC6utGLYNcw0zgF3HNWE5QroWZQArOY2Q=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -61,7 +61,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -241,6 +241,32 @@ main #observers { margin-block-start: 1.15rem; }
   .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
 }
 
+
+.discovery {
+  margin-block: 1.25rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid var(--line);
+  min-inline-size: 0;
+}
+.discovery > :first-child { margin-block-start: 0; }
+.discovery > :last-child { margin-block-end: 0; }
+.discovery label { display: block; margin-block: .55rem; }
+.discovery input, .discovery select { max-inline-size: 100%; }
+.discovery [data-predict] {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  font: inherit;
+  cursor: pointer;
+}
+.discovery summary { cursor: pointer; margin-block: .5rem; }
+.discovery figure { margin-inline: 0; }
+.discovery svg { display: block; max-inline-size: 100%; height: auto; }
+.discovery :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.discovery-step { margin-block: .75rem; }
+.discovery-step > summary { cursor: pointer; }
 </style>
 <script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
 <script type="module">import {characteristic, concentration} from 'data:text/javascript;base64,LyoqCiAqIEV4YWN0IDFEIHRyYW5zcG9ydCBvbiB0aGUgd2hvbGUgcmVhbCBsaW5lOiB1X3QgKyBiIHVfeCA9IDAgd2l0aAogKiBjb25zdGFudCBiIGFuZCBubyBzb3VyY2UvZGlmZnVzaW9uLiBDb29yZGluYXRlcyBhbmQgY29uY2VudHJhdGlvbnMKICogYXJlIGRpbWVuc2lvbmxlc3MuIEEgcGxvdCdzIHZpc2libGUgeCByYW5nZSBpcyBub3QgYSBib3VuZGFyeS4KICovCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKCi8qKiBQb3NpdGlvbiBhdCB0aW1lIHQgb2YgdGhlIHBhcmNlbCBzdGFydGluZyBhdCBmb290LiAqLwpleHBvcnQgZnVuY3Rpb24gY2hhcmFjdGVyaXN0aWMoZm9vdCAgICAgICAgLCBiICAgICAgICAsIHQgICAgICAgICkgICAgICAgICB7CiAgcmV0dXJuIGZvb3QgKyBiICogdDsKfQoKLyoqIHUoeCx0KT1nKHgtYnQpOyB0aGUgY2xvc2VkIGludGVydmFsIGlzIG91ciByZXByZXNlbnRhdGl2ZSBhdCB0aGUganVtcHMuICovCmV4cG9ydCBmdW5jdGlvbiBjb25jZW50cmF0aW9uKHByb2ZpbGUgICAgICAgICAsIHggICAgICAgICwgYiAgICAgICAgLCB0ICAgICAgICApICAgICAgICAgewogIGlmIChwcm9maWxlID09PSAnc3RlcCcpIHsKICAgIC8vIENvbXBhcmUgd2l0aCB0aGUgc2FtZSBtYXBwZWQgZWRnZXMgYXMgdGhlIGRyYXdpbmcsIGluY2x1ZGluZyBhdCBkZWNpbWFsIHRpbWVzLgogICAgcmV0dXJuIHggPj0gY2hhcmFjdGVyaXN0aWMoLTEsIGIsIHQpICYmIHggPD0gY2hhcmFjdGVyaXN0aWMoMSwgYiwgdCkgPyAxIDogMDsKICB9CiAgY29uc3QgZm9vdCA9IHggLSBiICogdDsKICByZXR1cm4gTWF0aC5leHAoLWZvb3QgKiBmb290KTsKfQoKLyoqIFRoZSBvYnNlcnZlcnMgc2hhcmUgYW4gb3JpZ2luLCBidXQgb25seSB0aGUgYm9hdCBmb2xsb3dzIHRoYXQgb3JpZ2luJ3MgcGFyY2VsLiAqLwpleHBvcnQgZnVuY3Rpb24gc2FtcGxlKHByb2ZpbGUgICAgICAgICAsIGIgICAgICAgICwgdCAgICAgICAgKSB7CiAgY29uc3QgYXQgPSAoeCAgICAgICAgKSA9PiAoe3gsIGM6IGNvbmNlbnRyYXRpb24ocHJvZmlsZSwgeCwgYiwgdCl9KTsKICByZXR1cm4ge3Nob3JlOiBhdCgwKSwgYm9hdDogYXQoY2hhcmFjdGVyaXN0aWMoMCwgYiwgdCkpfTsKfQo=';
@@ -588,6 +614,53 @@ trace();
 jump();
 sources();
 collision();
+
+// Enhancement for optional predictions. The answer stays usable as native details.
+for (const activity of document.querySelectorAll('[data-discovery]')) {
+  const check = activity.querySelector('[data-check]');
+  const predict = activity.querySelector('[data-predict]');
+  const feedback = activity.querySelector('[data-feedback]');
+  const inputs = [...activity.querySelectorAll('[data-choice], [data-prediction]')];
+  const closeOnOpen = check.dataset.closeOnOpen;
+
+  if (predict) {
+    predict.hidden = false;
+    predict.addEventListener('click', () => {
+      const choice = activity.querySelector('select[data-choice] option:checked');
+      const answers = inputs.filter(input => input.value.trim() !== '');
+      if (feedback) {
+        feedback.textContent = choice?.dataset.reply ?? (answers.length
+          ? '用展開的核對比對你的推導。'
+          : '可以先從下面的核對開始。');
+      }
+      check.open = true;
+      check.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  if (closeOnOpen) {
+    check.addEventListener('toggle', () => {
+      if (check.open) {
+        for (const item of document.querySelectorAll(closeOnOpen)) item.open = false;
+      }
+    });
+  }
+  if (activity.hasAttribute('data-weight')) {
+    const n = activity.querySelector('[data-dimension]');
+    const alpha = activity.querySelector('[data-power]');
+    const show = () => {
+      const exponent = Number(alpha.value);
+      activity.querySelector('[data-power-value]').value = exponent;
+      activity.querySelector('[data-derivative-coefficient]').value = Number(n.value) - 1 - 2 * exponent;
+      activity.querySelector('[data-value-coefficient]').value = exponent === 0 || exponent === 1 ? 0 : -exponent * (exponent - 1);
+    };
+    for (const parameter of [n, alpha]) parameter.addEventListener('input', () => {
+      show();
+      check.open = false;
+      if (feedback) feedback.textContent = '';
+    });
+    show();
+  }
+}
 </script>
 <!-- The MIT License (MIT)
 
@@ -695,7 +768,8 @@ SOFTWARE.
           <h2 id="jump-title">染料有一條切得很齊的邊</h2>
           <p>現在換一種放染料的方法。只在 <span class="math-inline" data-tex="-1\le x\le 1">-1\le x\le 1</span> 這一段倒入染料，段內濃度是 1，段外是 0。把時間往前拉，看看那條邊有沒有被水抹平。</p>
         </div>
-        <figure class="experiment" id="jump-lab" aria-labelledby="jump-title">
+        <div class="prose discovery" data-discovery="transport-weak"><p>染料的邊緣在跳，還能用測試函數檢查傳輸嗎？沿著哪個移動座標固定初始染料的標籤？試把測試函數的 <span class="math-inline" data-tex="\varphi_t+b\cdot D\varphi">\varphi_t+b\cdot D\varphi</span> 湊成一個全導數。</p><details data-check><summary>略過猜想，查看核對</summary><p>令 <span class="math-inline" data-tex="x=y+tb,\ u(x,t)=g(y)">x=y+tb,\ u(x,t)=g(y)</span>。平移的行列式為 1，而且 <span class="math-inline" data-tex="d_t\varphi(y+tb,t)=\varphi_t+b\cdot D\varphi">d_t\varphi(y+tb,t)=\varphi_t+b\cdot D\varphi</span>。若 <span class="math-inline" data-tex="\varphi">\varphi</span> 光滑、在閉半空間緊支撐，Fubini 後沿每條線積到無窮遠，得到</p><div class="math-block" data-tex="\int_0^\infty\!\int u(\varphi_t+b\cdot D\varphi)\,dx\,dt=-\int g(y)\varphi(y,0)\,dy.">\int_0^\infty\!\int u(\varphi_t+b\cdot D\varphi)\,dx\,dt=-\int g(y)\varphi(y,0)\,dy.</div><p>測試區域有限，<span class="math-inline" data-tex="g\in L^1_{\mathrm{loc}}">g\in L^1_{\mathrm{loc}}</span> 即可使積分合法。跳躍面上的任意取值不改變積分。</p></details></div>
+<figure class="experiment" id="jump-lab" aria-labelledby="jump-title">
           <div data-drawing></div>
           <div class="controls">
             <label for="jump-time"><span>階梯前進時間 <span class="math-inline" data-tex="t">t</span> <output data-time for="jump-time"></output></span><input id="jump-time" type="range" min="0" max="3" step="0.05" value="1"></label>

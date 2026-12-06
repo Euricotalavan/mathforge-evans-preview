@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熱可以瞬間傳遍宇宙嗎？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-nSgG+037+azSbejwVjSIDOOJBvLRK8ovKIr1WYElsWQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-nSgG+037+azSbejwVjSIDOOJBvLRK8ovKIr1WYElsWQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -59,7 +59,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-d5MwuNj/SJmNMyzHVVNBiYrDvGwGkGRaBoSC44bEFEc="></script>
+<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -837,7 +837,7 @@ SOFTWARE.
         &amp;\quad\Phi(x-y,t-s)f(y,s)\,dy\,ds .
         \end{aligned}</div>
         <h3 id="toc-dd7d5a9065">Theorem 2 · 非齊次初值問題</h3>
-        <p>依原書，假設 <span class="math-inline" data-tex="f\in C^2_1(\mathbb R^n\times[0,\infty))">f\in C^2_1(\mathbb R^n\times[0,\infty))</span> 且對空間變數有緊支撐。<span class="math-inline" data-tex="C^2_1">C^2_1</span> 指函數、至二階的空間導數和一階時間導數連續。上式定義的 <span class="math-inline" data-tex="u">u</span> 屬 <span class="math-inline" data-tex="C^2_1(\mathbb R^n\times(0,\infty))">C^2_1(\mathbb R^n\times(0,\infty))</span>，滿足 <span class="math-inline" data-tex="u_t-\Delta u=f">u_t-\Delta u=f</span>，且當 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時 <span class="math-inline" data-tex="u(x,t)\to0">u(x,t)\to0</span>，對每個 <span class="math-inline" data-tex="x_0">x_0</span> 成立。</p>
+        <p>依原書，假設 <span class="math-inline" data-tex="f\in C^2_1(\mathbb R^n\times[0,\infty))">f\in C^2_1(\mathbb R^n\times[0,\infty))</span> 且對每個 <span class="math-inline" data-tex="T&gt;0">T&gt;0</span> 都有同一緊集 <span class="math-inline" data-tex="K_T">K_T</span>，使所有 <span class="math-inline" data-tex="0\le s\le T">0\le s\le T</span> 的 <span class="math-inline" data-tex="\operatorname{supp}f(\cdot,s)\subset K_T">\operatorname{supp}f(\cdot,s)\subset K_T</span>。這是下方證明使用的空間緊支撐條件。若每個時刻的支撐各自緊，卻沒有共同 <span class="math-inline" data-tex="K_T">K_T</span>，不能從這個條件推出有限時間帶上的一致界。<span class="math-inline" data-tex="C^2_1">C^2_1</span> 指函數、至二階的空間導數和一階時間導數連續。上式定義的 <span class="math-inline" data-tex="u">u</span> 屬 <span class="math-inline" data-tex="C^2_1(\mathbb R^n\times(0,\infty))">C^2_1(\mathbb R^n\times(0,\infty))</span>，滿足 <span class="math-inline" data-tex="u_t-\Delta u=f">u_t-\Delta u=f</span>，且當 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時 <span class="math-inline" data-tex="u(x,t)\to0">u(x,t)\to0</span>，對每個 <span class="math-inline" data-tex="x_0">x_0</span> 成立。</p>
         <p>當 <span class="math-inline" data-tex="s\uparrow t">s\uparrow t</span> 時，核的年齡趨近零，不能把核的時間導數直接塞進原式。先把積分變數換成年齡 <span class="math-inline" data-tex="h=t-s">h=t-s</span> 與空間位移 <span class="math-inline" data-tex="z=x-y">z=x-y</span>。令</p>
         <div class="math-block" data-tex="\begin{aligned}
         F(x,t,h)&amp;=\int_{\mathbb R^n}\Phi(z,h)f(x-z,t-h)\,dz,\\

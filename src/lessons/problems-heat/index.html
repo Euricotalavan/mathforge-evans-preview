@@ -102,7 +102,7 @@ u(x,t)&=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q15" data-question="15" data-parts="">
 <p class="reference">Evans 第 84 頁 · 15</p>
 <h2>15. 牆壁的哪個時刻，熱傳到這裡？</h2>
-<p>\(g:[0,\infty)\to\mathbb R\) 且 \(g(0)=0\)。依變數替換、奇反射及熱核推導半直線上 \(u_t-u_{xx}=0\)、\(u(x,0)=0\)（\(x>0\)）、\(u(0,t)=g(t)\) 的下列解。</p>
+<p>\(g:[0,\infty)\to\mathbb R\) 且 \(g(0)=0\)。推導半直線上 \(u_t-u_{xx}=0\)、\(u(x,0)=0\)（\(x>0\)）、\(u(0,t)=g(t)\) 的下列解。</p>
 \[u(x,t)=\frac{x}{\sqrt{4\pi}}\int_0^t \frac{e^{-x^2/[4(t-s)]}}{(t-s)^{3/2}}\,g(s)\,ds.\]
 
 <div class="ex-row"><a class="ex-reference" href="@lesson:heat@#duhamel">回到相關正文</a>
@@ -111,8 +111,9 @@ u(x,t)&=e^{-ct}S_tg(x)\\
 <div class="controls ex-controls"><label><span>邊界歷史</span><select data-knob="kind"><option value="pulse">先升後降</option><option value="step">持續加熱</option></select></label><label><span>開始加熱時刻 <output data-s></output></span><input type="range" min="0.2" max="2" step="0.05" value="0.7" data-knob="s"></label><label><span>加熱長度 <output data-w></output></span><input type="range" min="0.2" max="1.5" step="0.05" value="0.9" data-knob="w"></label><label><span>牆面溫度 <output data-a></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="a"></label><label><span>觀察時刻 <output data-t></output></span><input type="range" min="0" max="4" step="0.05" value="2" data-knob="t"></label><label><span>觀察深度 <output data-x></output></span><input type="range" min="0.05" max="3" step="0.05" value="0.65" data-knob="x"></label></div><figcaption><span data-formula></span>可用牆面的一次跳升或先升後降做教學示例。室內曲線與每段的貢獻用 erfc 的解析表示計算，顯示數值為近似。</figcaption></figure></details>
 <div class="ex-steps">
 <button class="ex-button" data-next type="button">看方向提示</button>
-<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>奇反射最適合邊界值為零的函數。先減去什麼？
-</p></div></details>
+<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div>
+<p>原書提示：先用變數替換把牆的值化為零，再試奇反射及熱核。在牆壁處減掉什麼能做到第一步？</p>
+</div></details>
 <details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>減去 \(g(t)\) 後，右半線的源為 \(-g'(t)\)。整線上的奇延拓是 \(-g'(t)\operatorname{sgn}x\)。
 </p></div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先算熱核與 \(\operatorname{sgn}\) 的卷積，再對時間分部積分。用核的質量與遠離端點的衰減查邊界。</p></div></details>
@@ -134,7 +135,7 @@ u(x,t)&=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q16" data-question="16" data-parts="">
 <p class="reference">Evans 第 84 頁 · 16</p>
 <h2>16. 把時間方向稍微往下壓</h2>
-<p>\(U\) 有界。若 \(u\in C^2_1(U_T)\cap C(\overline{U_T})\) 解熱方程，用 \(u_\varepsilon=u-\varepsilon t\) 直接證明 \(\max_{\overline{U_T}}u=\max_{\Gamma_T}u\)。</p>
+<p>\(U\) 有界。若 \(u\in C^2_1(U_T)\cap C(\overline{U_T})\) 解熱方程，直接證明 \(\max_{\overline{U_T}}u=\max_{\Gamma_T}u\)。</p>
 
 <div class="ex-row"><a class="ex-reference" href="@lesson:heat-maximum@#maximum">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 16 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
@@ -143,7 +144,7 @@ u(x,t)&=e^{-ct}S_tg(x)\\
 <button class="ex-button" data-next type="button">看方向提示</button>
 <details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>若最大值在時間頂面，雖然不能往未來看，從過去往這一點看得到什麼時間導數資訊？
 </p></div></details>
-<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>最大點空間 Hessian 半負定。不論時間在內部或頂面，都有足夠的符號資訊檢查 \((\partial_t-\Delta)u_\varepsilon\)。
+<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>原書提示取 \(u_\varepsilon=u-\varepsilon t\)。最大點空間 Hessian 半負定。在內部或頂面分別判斷時間導數的符號，再檢查 \((\partial_t-\Delta)u_\varepsilon\)。
 </p></div></details>
 <details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>找出算子的矛盾符號，再用 \(0\le t\le T\) 讓擾動一致消失。</p></div></details>
 <details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>\(U_T=U\times(0,T]\)，\(\Gamma_T=\overline{U_T}\setminus U_T\)。\((\partial_t-\Delta)u_\varepsilon=-\varepsilon<0\)。若 \(u_\varepsilon\) 在 \(U_T\) 取得全域最大值，空間有 \(\Delta u_\varepsilon\le0\)。在 \(0<t<T\) 有 \((u_\varepsilon)_t=0\)，在 \(t=T\) 由 \([u_\varepsilon(x,T)-u_\varepsilon(x,T-h)]/h\ge0\) 得左導數非負。因此在兩種情形熱算子都非負，矛盾。連續性與緊性讓最大值落在 \(\Gamma_T\)，於是 \(u(x,t)\le\max_{\Gamma_T}u+\varepsilon T\)，送 \(\varepsilon\downarrow0\) 得等號。</p>
@@ -156,7 +157,7 @@ u(x,t)&=e^{-ct}S_tg(x)\\
 <article class="prose exercise" id="q17" data-question="17" data-parts="a,b,c,d">
 <p class="reference">Evans 第 84 頁 · 17（a、b、c、d）</p>
 <h2>17. 熱的次解：平均只能往哪一邊偏？</h2>
-<p>稱 \(v\in C^2_1(U_T)\) 為熱方程次解，若 \(v_t-\Delta v\le0\)。</p>
+<p>稱 \(v\in C^2_1(U_T)\) 為熱方程次解，若 \(v_t-\Delta v\le0\)。第 (b) 小題沿用正文的假設 \(U\) 有界且 \(v\in C(\overline{U_T})\)，使封閉柱與拋物邊界上的最大值有意義。</p>
 <ol type="a"><li>證明對每個 \(E(x,t;r)\subset U_T\)，有 \(v(x,t)\le(4r^n)^{-1}\iint_{E(x,t;r)}v(y,s)|x-y|^2/(t-s)^2\,dy\,ds\)。</li><li>由此證明 \(\max_{\overline{U_T}}v=\max_{\Gamma_T}v\)。</li><li>若 \(u\) 解熱方程且 \(\phi\) 光滑凸，證明 \(\phi(u)\) 是次解。</li><li>對熱方程解 \(u\)，證明 \(|Du|^2+u_t^2\) 是次解。</li></ol>
 
 <div class="ex-row"><a class="ex-reference" href="@lesson:heat-ball@#proof">回到相關正文</a>
