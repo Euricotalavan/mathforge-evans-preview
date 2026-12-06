@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>為什麼聲音需要時間才能抵達？｜MathForge Evans</title>
+  <!-- lesson assets -->
+</head>
+<body>
+  <a class="skip" href="#lesson">跳到正文</a>
+  <header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+  <main id="lesson">
+    <header class="prose opening">
+      <p class="reference">Evans §2.4、§2.4.1(a) · 一維波動方程</p>
+      <h1>為什麼聲音需要時間才能抵達？</h1>
+      <p>煙火已經亮了，你還沒聽到聲音。等了一下，爆炸聲才傳到腳下。那段等待的時間，聲波還在路上。</p>
+      <p>上一章的<a href="@lesson:heat@#far">熱核</a>卻給出一個截然不同的世界。只要等過任何正的時間，再遙遠的地方也能出現微小的溫度變化。先讓兩個方程從同一個形狀出發，看看這段差異是怎麼長出來的。</p>
+    </header>
+
+    <section id="two-fates" class="wv-first">
+      <div class="prose"><h2>同一座小丘的兩種命運</h2><p>按下播放。熱方程裡，小丘會往兩側攤開。繩子一開始靜止，放手後卻會分成兩座各自移動的小丘。圖上兩支短線會跟著它們走。</p></div>
+      <figure class="experiment wv-plate" id="compare-lab">
+        <div class="wv-pair" data-drawing></div>
+        <div class="controls wv-controls">
+          <label><span>經過時間 <output data-t></output></span><input id="compare-t" type="range" min="0" max="4" step="0.01" value="0"></label>
+        </div>
+        <div class="wv-buttons"><button type="button" data-play>播放</button><button type="button" class="wv-secondary" data-reset>從頭重播</button></div>
+        <figcaption><span data-formula></span> 虛線是共同初形 \(g(x)=e^{-x^2}\)。熱圖的寬度是從中心到高度降為峰值 \(1/e\) 的距離。波圖的短線標的是兩個分量的中心。</figcaption>
+      </figure>
+      <div class="prose">
+        \[\begin{aligned}
+          u_H(x,t)&=\frac{e^{-x^2/(1+4t)}}{\sqrt{1+4t}},\\
+          u_W(x,t)&=\tfrac12[g(x-t)+g(x+t)] .
+        \end{aligned}\]
+        <p>兩條曲線都是精確解。熱的公式由 Gaussian 與熱核相卷積得到，波的公式稍後從特徵線推導。初始 Gaussian 到任意有限位置都還是正的，所以這個實驗只用來比較形狀。要觀察影響何時抵達，稍後會<a href="#front">把初始訊號裁成一小段</a>。</p>
+        <p>用 Evans 的記號，對開集 \(U\subset\mathbb R^n\)、\(x\in U\)、\(t>0\)，考慮位移 \(u:\overline U\times[0,\infty)\to\mathbb R\)。\(\Delta\) 只作用在空間變數 \(x=(x_1,\ldots,x_n)\)。齊次與有外力的方程分別為</p>
+        \[u_{tt}-\Delta u=0,\tag{1}\]
+        \[u_{tt}-\Delta u=f.\tag{2}\]
+        <p>\(f:U\times[0,\infty)\to\mathbb R\) 是給定的源項，兩式各配上適當的初始及邊界條件。方框算子常寫成 \(\Box u=u_{tt}-\Delta u\)。熱方程的一階時間導數描述溫度正在怎麼變；這裡的二階時間導數描述位移的加速度，由局部的力決定。</p>
+      </div>
+    </section>
+
+    <section id="string">
+      <div class="prose"><h2>繩子彎在哪裡，力就往哪裡拉</h2><p>把小段繩子移到山頂。左邊的人沿著繩子往左下拉，右邊的人往右下拉。再移到谷底，看兩支箭頭的垂直分量怎麼改變。</p></div>
+      <figure class="experiment wv-plate" id="string-lab">
+        <div class="wv-single" data-drawing></div>
+        <div class="controls wv-controls">
+          <label>繩形<select id="string-shape"><option value="cos">單一彎曲</option><option value="ripple">加上一道細波</option></select></label>
+          <label><span>取樣位置 <output data-x></output></span><input id="string-x" type="range" min="-2.8" max="2.8" step="0.02" value="0"></label>
+          <label><span>張力 <output data-tension></output></span><input id="string-tension" type="range" min="0.5" max="4" step="0.05" value="1.6"></label>
+          <label><span>線密度 <output data-density></output></span><input id="string-density" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+        </div>
+        
+        <figcaption><span data-formula></span> 橘、藍箭頭是切線方向的兩股張力，綠箭頭是垂直合力。圖使用一致的橫直座標比例，合力另以較大的箭頭尺度顯示。取段讀數採連續曲線的端點切線與單位水平長度質量。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>令水平參數為 \(x\)，位移為 \(u(x,t)\)，張力大小 \(S>0\)，線密度 \(\rho>0\)。對一段 \([a,b]\) 的繩子，端點外拉方向沿曲線的切線，垂直合力為</p>
+        \[\begin{aligned}
+          F_{\mathrm{net},y}
+          &=S\left[\frac{u_x}{\sqrt{1+u_x^2}}\right]_a^b\\
+          &\approx S[u_x]_a^b
+          =S\int_a^b u_{xx}\,dx .
+        \end{aligned}\]
+        <p>第一行使用均勻張力；第二行需要小斜率 \(|u_x|\ll1\)。在這個近似下弧長可用水平長度替代，忽略縱向位移與張力的高階變化。Newton 第二定律給 \(\rho\int_a^b u_{tt}\,dx=S\int_a^b u_{xx}\,dx\)。縮小區間，或用任意區間上連續函數的積分相等，得到 \(u_{tt}=c^2u_{xx}\)，其中 \(c^2=S/\rho\)。嚴格而言曲率為 \(u_{xx}/(1+u_x^2)^{3/2}\)，小斜率下才約為 \(u_{xx}\)。</p>
+        <p>Evans 把同一個論證寫給一般光滑子區域 \(V\subset U\)。固定單位質量密度，以 \(-\int_{\partial V}\mathbf F\cdot\nu\,dS\) 表示邊界的淨接觸力，\(\nu\) 取外法向量。把力與總加速度配對，再用散度定理：</p>
+        \[\begin{aligned}
+          \frac{d^2}{dt^2}\int_V u\,dx
+          &=\int_V u_{tt}\,dx\\
+          &=-\int_{\partial V}\mathbf F\cdot\nu\,dS\\
+          &=-\int_V\operatorname{div}\mathbf F\,dx .
+        \end{aligned}\]
+        <p>因為 \(V\) 可任選，得到 \(u_{tt}=-\operatorname{div}\mathbf F\)。彈性模型令 \(\mathbf F=\mathbf F(Du)\)，故 \(u_{tt}+\operatorname{div}\mathbf F(Du)=0\)。在小梯度時用 \(\mathbf F(Du)\approx-aDu\) 線性化，便得到 \(u_{tt}=a\Delta u\)。一維繩、二維膜與三維彈性介質的純量位移都可以用這類理想化模型；實際聲學還要看介質、邊界與所採的近似。</p>
+        <p>取 \(c=\sqrt a>0\)，令 \(\tau=ct\)，\(u(x,t)=v(x,\tau)\)。於是 \(u_{tt}=c^2v_{\tau\tau}\)，\(\Delta u=\Delta v\)，可把波速寫成 1。用新時間算的初速是 \(v_\tau(x,0)=u_t(x,0)/c\)。Evans 以下採用這個單位。</p>
+      </div>
+    </section>
+
+    <section id="two-data">
+      <div class="prose"><h2>照片一樣，放手那一刻卻不一樣</h2><p>把滑桿拉回零。兩條繩子的照片完全相同。現在讓其中一條在某處向上踢一下，再往後拖一點時間。把踢的方向反轉，同一個初始形狀會走上另一條路。</p></div>
+      <figure class="experiment wv-plate" id="launch-lab">
+        <div class="wv-pair" data-drawing></div>
+        <div class="controls wv-controls">
+          <label><span>初速（正負是方向） <output data-a></output></span><input id="launch-a" type="range" min="-1.5" max="1.5" step="0.05" value="0.85"></label>
+          <label><span>經過時間 <output data-t></output></span><input id="launch-t" type="range" min="0" max="3" step="0.01" value="0"></label>
+        </div>
+        <div class="wv-buttons"><button type="button" data-play>播放</button><button type="button" class="wv-secondary" data-reset>從頭重播</button></div>
+        <figcaption><span data-formula></span> 綠線是有初速的繩子，深色虛線是零初速，兩者秤在同一組座標上。初速圖中橘線的正負表示放手時往上或往下的速度。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>初始位移 \(g\) 告訴我們每一點現在在哪裡。初始速度 \(h\) 告訴我們放手當下各點已經朝哪裡動。熱方程可以從 \(g\) 的空間二階導數直接算出起始變化率；在波動方程裡，空間二階導數決定的是速度接下來怎麼改變，所以還得交代速度原本是多少。</p>
+        <p>有別於先找尺度不變解的 Laplace 與熱方程，Evans 在 §2.4.1 先直接解一維問題。到高維再研究球面平均。先給定整條實線上的 \(g,h\)：</p>
+        \[\begin{cases}
+          u_{tt}-u_{xx}=0 & \mathbb R\times(0,\infty),\\
+          u=g,\quad u_t=h & \mathbb R\times\{0\}.
+        \end{cases}\tag{3}\]
+      </div>
+    </section>
+
+    <section id="characteristics">
+      <div class="prose"><h2>把二階方程拆成兩段熟悉的路</h2><p>在圖上拖一個觀察點。兩條斜線各自回到初始時間，落在兩個不同位置。灰色網格把這兩種追法延伸到整張時空圖。先保持修改關閉，讀出兩個端點。</p></div>
+      <figure class="experiment wv-plate" id="past-lab">
+        <div class="wv-dependence" data-drawing></div>
+        <div class="controls wv-controls">
+          <label><span>觀察位置 <output data-x></output></span><input id="past-x" type="range" min="-2.8" max="2.8" step="0.02" value="0.42"></label>
+          <label><span>觀察時間 <output data-t></output></span><input id="past-t" type="range" min="0.18" max="2.4" step="0.01" value="1.15"></label>
+          <label>改哪一塊初值<select id="past-edit"><option value="none">不修改</option><option value="inside-g">只改區間內的位移</option><option value="end-g">改左端的位移</option><option value="inside-h">只改區間內的速度</option><option value="outside">改區間外的位移與速度</option></select></label>
+          <label><span>修改振幅 <output data-gain></output></span><input id="past-gain" type="range" min="-1.1" max="1.1" step="0.05" value="0.7"></label>
+        </div>
+        <div class="wv-toggles"><label><input type="checkbox" id="past-displacement" checked> 納入初始位移</label><label><input type="checkbox" id="past-velocity" checked> 納入初始速度</label></div>
+        <figcaption><span data-formula></span> 陰影落在兩條回溯特徵線之間，兩個橘、藍端點標出位移取樣。初速圖的綠色區塊是帶正負號的積分，橘虛線表示修改前的初值。拖拉只移動觀察點，底下的滑桿也能操作。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>假設 \(u\) 有連續二階導數，兩個混合偏導可交換。Evans 先用以下次序做因式分解：</p>
+        \[\begin{aligned}
+          (\partial_t+\partial_x)(\partial_t-\partial_x)u
+          &=u_{tt}-u_{xx}\\
+          &=0 .
+        \end{aligned}\tag{4}\]
+        \[v(x,t)=(\partial_t-\partial_x)u(x,t).\tag{5}\]
+        <p>那麼 \(v_t+v_x=0\)。沿斜率 \(dx/dt=+1\) 的特徵線，\(v\) 保持不變，正如 <a href="@lesson:river@">Transport Equation</a>。令 \(a(x)=v(x,0)\)，再從 (5) 解出 \(u\) 要滿足的第二條方程。</p>
+        \[v(x,t)=a(x-t).\tag{6}\]
+        <p>第二條是有源項的運輸方程 \(u_t-u_x=a(x-t)\)。沿 \(dx/dt=-1\) 的特徵線，穿過 \((x,t)\) 的路徑在時刻 \(s\) 位於 \(x+t-s\)。因此它在當下累積的源項是 \(a(x+t-2s)\)。寫 \(b(x)=u(x,0)\)，再換元 \(y=x+t-2s\)：</p>
+        \[\begin{aligned}
+          u(x,t)&=b(x+t)+\int_0^t a(x+t-2s)\,ds\\
+                &=b(x+t)+\tfrac12\int_{x-t}^{x+t}a(y)\,dy .
+        \end{aligned}\tag{7}\]
+        <p>初始條件給 \(b=g\)、\(a=h-g'\)。把 \(a,b\) 代進去，\(\int g'=g(x+t)-g(x-t)\)。右端初位移先進來一整份，又被扣回半份；左端初位移從這次扣除得到另一半。這就是 d’Alembert 公式：</p>
+        \[\begin{aligned}
+          u(x,t)&=\tfrac12[g(x+t)+g(x-t)]\\
+                &\quad+\tfrac12\int_{x-t}^{x+t}h(y)\,dy .
+        \end{aligned}\tag{8}\]
+        <p>回到圖上，把初速度關掉，再把修改方式切到「只改區間內的位移」。你可以在陰影正中間加一座山，觀察點的讀數卻完全不動。把山搬到左端，讀數就會變。切換成「只改區間內的速度」則會讓積分變大或變小。兩個端點加上一段區間，同時把你需要知道的過去畫出來。區間外的修改不會影響這個觀察點。</p>
+        <p>圖中的初位移與初速由縮放、平移的緊支撐多項式 \(B(z)=(1-z^2)^3\)（\(|z|<1\)，其餘為 0）組成。\(h\) 的貢獻由原函數在兩端相減精確計算。對 \(B\)，原函數可取 \(z-z^3+\tfrac35z^5-\tfrac17z^7\)，其中 \(z\) 先限制在 \([-1,1]\)。</p>
+      </div>
+    </section>
+
+    <section id="proof" class="prose">
+      <h2>這個公式確實能解方程</h2>
+      <h3>Theorem 1 · 一維波動方程的解</h3>
+      <p>設 \(g\in C^2(\mathbb R)\)、\(h\in C^1(\mathbb R)\)，用 (8) 定義 \(u\)。則 \(u\in C^2(\mathbb R\times[0,\infty))\)，在 \(\mathbb R\times(0,\infty)\) 滿足 \(u_{tt}-u_{xx}=0\)。對每個 \(x_0\in\mathbb R\)，當 \((x,t)\to(x_0,0)\) 而 \(t>0\) 時，\(u(x,t)\to g(x_0)\)、\(u_t(x,t)\to h(x_0)\)。</p>
+      <p>記 \(p=x+t\)、\(q=x-t\)。微分積分項時，用 Leibniz 法則 \(\partial_z\int_q^p h=h(p)\partial_zp-h(q)\partial_zq\)。對 \(x\) 微分時兩端一起右移，對 \(t\) 微分時兩端朝相反方向移動。</p>
+      \[\begin{aligned}
+        2u_x&=g'(p)+g'(q)+h(p)-h(q),\\
+        2u_t&=g'(p)-g'(q)+h(p)+h(q).
+      \end{aligned}\]
+      <p>現在兩個公式都只剩端點取值，再用鏈鎖律。第一次裡有符號差異，第二次由相同端點規則得到同一個結果：</p>
+      \[\begin{aligned}
+        2u_{xx}&=g''(p)+g''(q)+h'(p)-h'(q),\\
+        2u_{tt}&=g''(p)+g''(q)+h'(p)-h'(q),\\
+        2u_{xt}&=g''(p)-g''(q)+h'(p)+h'(q).
+      \end{aligned}\]
+      <p>這些項連續到 \(t=0\)，事實上 (8) 配上有向積分還能定義整個 \(t\in\mathbb R\) 的 \(C^2\) 延伸。由 \(u_{tt}=u_{xx}\) 得到方程。取 \(t=0\) 時 \(p=q=x\)，積分消失，\(u=g\)。在 \(u_t\) 中兩項 \(g'\) 互消，兩項 \(h\) 合起來給 \(u_t=h\)。由連續性得到定理的聯合極限。反過來，任何 (3) 的 \(C^2\) 古典解都得服從 (4)–(7)，所以也只能是 (8)。</p>
+    </section>
+
+    <section id="collision">
+      <div class="prose"><h2>兩個波迎面相遇，過後依然各走各的</h2><p>正負振幅分別是向上與向下的小丘。試著讓兩個同號小丘撞在一起，再按「瞬間抵消」看反號的情形。第二張圖畫的是繩子當下還在怎麼動。</p></div>
+      <figure class="experiment wv-plate" id="packets-lab">
+        <div class="wv-pair" data-drawing></div>
+        <div class="controls wv-controls">
+          <label><span>左行振幅 <output data-a></output></span><input id="packets-a" type="range" min="-1.2" max="1.2" step="0.05" value="0.9"></label>
+          <label><span>右行振幅 <output data-b></output></span><input id="packets-b" type="range" min="-1.2" max="1.2" step="0.05" value="0.9"></label>
+          <label><span>左包寬度 <output data-lw></output></span><input id="packets-lw" type="range" min="0.3" max="1.5" step="0.05" value="0.85"></label>
+          <label><span>右包寬度 <output data-rw></output></span><input id="packets-rw" type="range" min="0.3" max="1.5" step="0.05" value="0.85"></label>
+          <label><span>左包起點 <output data-lx></output></span><input id="packets-lx" type="range" min="-2.2" max="2.2" step="0.05" value="1.6"></label>
+          <label><span>右包起點 <output data-rx></output></span><input id="packets-rx" type="range" min="-2.2" max="2.2" step="0.05" value="-1.6"></label>
+          <label><span>經過時間 <output data-t></output></span><input id="packets-t" type="range" min="0" max="3.5" step="0.01" value="0"></label>
+        </div>
+        <div class="wv-buttons"><button type="button" data-play>播放</button><button type="button" class="wv-secondary" data-reset>從頭重播</button></div><button type="button" class="wv-preset" data-preset>瞬間抵消</button>
+        <figcaption><span data-formula></span> 橘虛線標左行，藍點線標右行，綠實線標疊加。碰撞圖是精確線性解，兩個分量吻合成零時，速度仍由兩個移動中的分量求出。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>取 \(H' = h\)。按 Evans 的第一則備註，(8) 可以重排成 \(u(x,t)=F(x+t)+G(x-t)\)，其中</p>
+        \[\begin{aligned}
+          F(z)&=\tfrac12[g(z)+H(z)],\\
+          G(z)&=\tfrac12[g(z)-H(z)] .
+        \end{aligned}\]
+        <p>反過來，看初始資料就能決定分量。\(F+G=g\)、\(F'-G'=h\)，積分後得到上式，兩個分量最多可以交換一個互消的常數。對 \(F(x+t)\) 而言，固定值的位置滿足 \(x+t=\text{常數}\)，所以向左；\(G(x-t)\) 則向右。各自的 \(u_{tt}\) 和 \(u_{xx}\) 都等於同一個二階導數。相加仍解波動方程，這就是兩個一階齊次運輸方程的解相疊的形式（Evans 也在第 19 題回到這個關係）。</p>
+        <p>也可以用特徵座標看同一件事。取 \(\xi=x+t\)、\(\eta=x-t\)，令 \(u(x,t)=W(\xi,\eta)\)。則 \(\partial_x=\partial_\xi+\partial_\eta\)、\(\partial_t=\partial_\xi-\partial_\eta\)，因此 \(u_{tt}-u_{xx}=-4W_{\xi\eta}\)。\(W_\xi\) 在每條固定 \(\xi\) 的線上不隨 \(\eta\) 改變，積分便留下分別依賴 \(\xi\) 與 \(\eta\) 的兩部分。</p>
+        <p>設兩個波原先形狀相同、正負相反。到重合時刻，整條繩的位移可以恰好為零，而 \(u_t\) 是兩個速度貢獻之和，通常有地方不為零。繼續播放便會看到它們重新分開。這是線性模型的疊加性質，對非線性波則需重新分析。</p>
+        <p>Evans 的第二則備註指出，若 \(g\in C^k\)、\(h\in C^{k-1}\)，(8) 給 \(u\in C^k\)，一般無法再多一階。例取 \(k\ge2\)、\(g(x)=|x|^{k+1/2}\)、\(h=0\)。在每個 \(t>0\) 的 \(x=t\) 附近，\(g(x-t)\) 仍保留原點的粗糙，而 \(g(x+t)\) 在那裡是光滑的。波可以把粗糙搬走，<a href="@lesson:heat-regularity@">熱擴散</a>才會把它變光滑。</p>
+      </div>
+    </section>
+
+    <section id="front">
+      <div class="prose"><h2>遠處的人，何時第一次收到訊號？</h2><p>這次小丘只佔 \([-1,1]\)，外面一開始完全是零。把觀察者搬到遠處，慢慢拉時間。波的外緣還在路上時，試著調低儀器的偵測門檻，再讀熱方程的數字。</p></div>
+      <figure class="experiment wv-plate" id="front-lab">
+        <div class="wv-pair" data-drawing></div>
+        <div class="controls wv-controls">
+          <label><span>觀察者位置 <output data-x></output></span><input id="front-x" type="range" min="1.1" max="10" step="0.05" value="3.5"></label>
+          <label><span>經過時間 <output data-t></output></span><input id="front-t" type="range" min="0" max="3" step="0.005" value="0.18"></label>
+          <label><span>波速 <output data-c></output></span><input id="front-c" type="range" min="0.45" max="3" step="0.05" value="1"></label>
+          <label><span>儀器精度的負指數 <output data-p></output></span><input id="front-p" type="range" min="0" max="80" step="1" value="5"></label>
+        </div>
+        <div class="wv-buttons"><button type="button" data-play>播放</button><button type="button" class="wv-secondary" data-reset>從頭重播</button></div>
+        <figcaption><span data-formula></span> 灰底是初始支撐，橘虛線是波外緣，藍線標觀察者。熱曲線是數值取樣，探針另有相對誤差界。若在外緣以內仍量到零，可能是兩個位移波包通過後留下的空檔。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>使用剛才的 \(B\) 當初位移，初速取零。若波速為 \(c\)，用 \(\tau=ct\) 的換元把 (8) 寫回原來的時間：</p>
+        \[\begin{aligned}
+          u(x,t)&=\tfrac12[g(x+ct)+g(x-ct)]\\
+                &\quad+\frac1{2c}\int_{x-ct}^{x+ct}h(y)\,dy .
+        \end{aligned}\]
+        <p>當初值支撐在 \([-R,R]\) 內且 \(|x|>R+ct\)，整個依賴區間 \([x-ct,x+ct]\) 與該支撐不相交，兩項都精確等於零。本圖中 \(R=1\)，且 \(B\) 在端點也等於零。右側觀察者首次抵達外緣的時間是 \((x-1)/c\)，波值從再晚一點的時刻開始為正，直到右行波包完全通過。外緣給的是最遠可能受影響的位置。</p>
+        <p>熱圖用 <a href="@lesson:heat@#convolution">一維熱核卷積</a>。在任意 \(t>0\) 時，核對每個有限 \(x,y\) 都嚴格為正，\(B\) 又在一小段區間嚴格為正，所以觀察者當下就有極小的正值。數值計算會先把指數很小的公共因子移出積分，最後用對數與科學記號讀出。儀器門檻只決定能不能量到。</p>
+        <details>
+          <summary>探針的數值誤差怎麼控制？</summary>
+          <p>令 \(d=|x|-1\ge0\)，\(q=\max(1,d/(2t),1/(2\sqrt t))\)，用 \(s=q(1-y)\)（依對稱性先取 \(x\ge1\)）。移出 \((4\pi t)^{-1/2}e^{-d^2/(4t)}q^{-4}\) 後，被積式為</p>
+          \[s^3(2-s/q)^3 e^{-as-bs^2},\quad 0\le s\le 2q,\]
+          <p>其中 \(a=d/(2tq)\)、\(b=1/(4tq^2)\)。對數導數嚴格遞減，可把積分分成遞增及遞減兩段，用左右矩形總和夾積分；定位峰頂的小區間另外取上下界。若 \(2q>46\)，\(a=1\) 或 \(b=1\)，餘尾上界可積分 \(8s^3e^{-s}\) 得到。探針報上下界中點、相對誤差上界（不包含浮點捨入）；門檻落在這段區間時會顯示「接近門檻」。背景曲線用較稀的 Simpson 取樣，只為顯示形狀。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="prose"><h2>撞到固定端，波為什麼翻面？</h2><p>繩子的左端固定在牆上。按播放，看看左行的小丘遇牆後，怎麼變成向右移動的凹谷。切到「看牆後的奇延拓」，就能看到是哪一個分量在牆上幫忙抵消。</p></div>
+      <figure class="experiment wv-plate" id="mirror-lab">
+        <div class="wv-single" data-drawing></div>
+        <div class="controls wv-controls">
+          <label>觀察範圍<select id="mirror-view"><option value="half">只看實際繩子</option><option value="odd">看牆後的奇延拓</option></select></label>
+          <label><span>經過時間 <output data-t></output></span><input id="mirror-t" type="range" min="0" max="4.3" step="0.01" value="0"></label>
+        </div>
+        <div class="wv-buttons"><button type="button" data-play>播放</button><button type="button" class="wv-secondary" data-reset>從頭重播</button></div>
+        <figcaption><span data-formula></span> 這裡初速為零，點線標奇延拓的另一半。豎線是 \(x=0\) 的固定端。牆後的圖是求解的延拓資料。</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Evans 最後把 (8) 用到半直線 \(\mathbb R_+=\{x>0\}\)，端點固定，資料滿足 \(g(0)=h(0)=0\)：</p>
+        \[\begin{cases}
+          u_{tt}-u_{xx}=0 & x>0,\ t>0,\\
+          u=g,\quad u_t=h & x>0,\ t=0,\\
+          u=0 & x=0,\ t>0 .
+        \end{cases}\tag{9}\]
+        <p>把 \(g,h\) 奇延拓到整條線。對 \(x\ge0\) 保留原值，對 \(x<0\) 取 \(\tilde g(x)=-g(-x)\)、\(\tilde h(x)=-h(-x)\)。同樣把位移寫成 \(\tilde u(x,t)=u(x,t)\)（\(x\ge0\)）與 \(-u(-x,t)\)（\(x<0\)）。全線公式用 \(\tilde g,\tilde h\) 得到奇函數，因為把 \(x\) 換成 \(-x\) 時，兩個位移端點交換並變號，初速的有向換元也令積分變號。所以 \(\tilde u(0,t)=0\)。</p>
+        <p>如果 \(x\ge t\)，兩個端點都在右側，公式直接套用 \(g,h\)。如果 \(0\le x\le t\)，負端點寫成 \(-(t-x)\)。積分中從 \(-(t-x)\) 到 \(t-x\) 的對稱部分相消，只留右側超出的那一段。把 \(p=x+t\)、\(q=|x-t|\) 代入，Evans 的 (10) 就是：</p>
+        \[\begin{aligned}
+          2u&=g(p)+g(q)+\int_q^p h(y)\,dy
+             &&(x\ge t),\\
+          2u&=g(p)-g(q)+\int_q^p h(y)\,dy
+             &&(0\le x\le t).
+        \end{aligned}\tag{10}\]
+        <p>兩式在 \(x=t\) 接上，因為 \(g(0)=0\)。當 \(h=0\)，原形分成左右行的兩半。左行波到 \(x=0\) 之後，回到右半線的是反號的右行波。固定端的反射與前面全線上的碰撞，可分別由奇延拓和線性疊加解釋。</p>
+        <p>最後注意古典正則性。若 \(g\in C^2([0,\infty))\)、\(h\in C^1([0,\infty))\)，\(\tilde h\) 的一階導數在零點能接合，\(\tilde g\) 的一階導數也能接合。但其二階導數一側是 \(g''(0)\)，另一側是 \(-g''(0)\)，只有 \(g''(0)=0\) 才能套全線的 \(C^2\) 結論。若 \(g''(0)\ne0\)，在 \(t>0\) 跨過 \(x=t\) 時，式 (10) 的 \(u_{xx}\) 兩側極限相差 \(g''(0)\)，所以反射解一般僅分片 \(C^2\)。圖裡的小丘遠離牆，因而滿足這個相容條件。</p>
+      </div>
+    </section>
+
+    <section id="next" class="prose">
+      <p class="reference">下篇 · Evans §2.4.1(b)，p. 67</p>
+      <h2>如果宇宙是二維的，聲音會有什麼不同？</h2>
+      <p>一維繩子只有左右兩個方向。到了高維，觀察點的過去可以沿無數個方向去找。要從哪一圈資料開始平均？如果在只有兩個空間維度的宇宙拍一下手，波前通過後，聲音會立即結束嗎？下一篇從球面平均出發，看看維度如何改變答案。</p>
+    </section>
+    <footer class="foot prose" id="contents">
+      <h2>本篇路線</h2>
+      <nav aria-label="本篇路線"><a href="#two-fates">熱與波</a><a href="#string">繩子受力</a><a href="#two-data">兩種初值</a><a href="#characteristics">特徵線與公式</a><a href="#proof">定理 1</a><a href="#collision">波包碰撞</a><a href="#front">傳播前沿</a><a href="#reflection">固定端反射</a></nav>
+      <p><a href="@lesson:heat-energy@">上一篇 · 時間能倒流嗎？</a></p>
+      <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 63–67，§2.4 導入、§2.4.1(a)、公式 (1)–(10)、定理 1 及備註。章末習題另計。</p>
+    </footer>
+  </main>
+</body>
+</html>

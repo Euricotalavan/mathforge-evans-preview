@@ -23,7 +23,7 @@ npm run build
 
 熱方程教材位於 `dist/heat/index.html`、`dist/heat-ball/index.html`、`dist/heat-maximum/index.html`、`dist/heat-cauchy/index.html`、`dist/heat-regularity/index.html` 與 `dist/heat-energy/index.html`。所有教材的右上角可選淺色、深色或跟隨系統；同源網站內以 localStorage 保留偏好。
 
-目前完成 Evans §2.1、§2.2 與 §2.3 的正文。第 12 篇〈時間能倒流嗎？〉涵蓋 §2.3.4 Energy Methods（定理 10–11），並以全章依賴圖銜接既有教材。下一篇從第 63 頁 §2.4 Wave Equation 開始。章末習題另計。
+Evans §2.1、§2.2 與 §2.3 正文已完成。第 13 篇〈為什麼聲音需要時間才能抵達？〉位於 `dist/wave/index.html`，涵蓋波動方程導入與 §2.4.1(a)（第 63–67 頁）。下篇從第 67 頁 §2.4.1(b) Spherical means 開始。章末習題另計。
 
 ## 從哪裡開始讀程式
 
