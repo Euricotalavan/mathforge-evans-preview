@@ -17,7 +17,8 @@ const numbered=targets(exercises('3.5')).filter(target=>target.question&&!target
 assert.deepEqual(numbered.map(target=>Number(target.question)),Array.from({length:20},(_,i)=>i+1));
 assert.deepEqual(targets(exercises('3.5')).filter(target=>target.part).map(target=>target.id),
   ['q3-a','q3-b','q4-a','q4-b','q5-a','q5-b','q5-c','q6-a','q6-b','q9-a','q9-b','q9-c','q10-a','q10-b']);
-assert.equal(targets(exercises('2.5')).filter(target=>target.question).length,24);
+assert.equal(targets(exercises('2.5')).filter(target=>target.question&&!target.part).length,24);
+assert.equal(targets(exercises('2.5')).filter(target=>target.part).length,22);
 const integrity='sha256-'+createHash('sha256').update(preview).digest('base64');
 let anchors=0,questions=0,links=0;
 const routes=new Map();

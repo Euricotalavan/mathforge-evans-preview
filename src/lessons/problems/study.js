@@ -1,9 +1,22 @@
+export function migrateStudy(saved, splitQuestions) {
+  const source=saved && typeof saved==='object'?saved:{};
+  const state={...source,status:{...source.status},steps:{...source.steps},
+    legacyParts:{...source.legacyParts},last:source.last??null};
+  for(const key of splitQuestions){
+    if(!Object.hasOwn(state.legacyParts,key)){
+      state.legacyParts[key]={status:state.status[key]??'',steps:state.steps[key]??0};
+    }
+  }
+  if(splitQuestions.length)state.schema=2;
+  return state;
+}
+
 export function installStudy({storageKey, topics, questions, advance, legacy=false, progress}) {
   const read=()=>{
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey));
-      return {status:saved?.status??{},steps:saved?.steps??{},last:saved?.last??null};
-    } catch { return {status:{},steps:{},last:null}; }
+      return migrateStudy(saved,splitQuestions);
+    } catch { return migrateStudy(null,splitQuestions); }
   };
   const change=update=>{
     const state=read();
@@ -12,14 +25,15 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
     return state;
   };
   const articles=[...document.querySelectorAll('[data-question]')];
+  const splitQuestions=legacy?articles.filter(q=>q.querySelector('[data-part-summary]')).map(q=>q.dataset.question):[];
   const ids=articles.flatMap(q=>[q,...q.querySelectorAll('[data-part]')]);
   const resume=document.querySelector('[data-resume]');
   const topic=document.body.dataset.lesson;
   const announce=document.querySelector('[data-announcement]');
   const mark=(state,id)=>{if(topic)state.last={topic,id};};
   const refresh=()=>{
-    const {last,status}=read();
-    if(last&&topics.includes(last.topic)&&/^q[1-9][0-9]?(?:-[a-c])?$/.test(last.id)){
+    const {last,status,legacyParts}=read();
+    if(last&&topics.includes(last.topic)&&/^q[1-9][0-9]?(?:-[a-d])?$/.test(last.id)){
       const base=document.body.dataset.layout==='preview'?'./'+last.topic+'.html':'../'+last.topic+'/index.html';
       const [number,part]=last.id.slice(1).split('-');
       resume.href=base+'#'+last.id;
@@ -30,8 +44,18 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
       const complete=questions.filter(group=>group.every(id=>status[id]==='done')).length;
       progress.textContent='第三章已完成 '+complete+'／'+questions.length+' 題';
     }
+    for(const q of articles){
+      const summary=q.querySelector('[data-part-summary]');
+      if(!summary)continue;
+      const parts=[...q.querySelectorAll('[data-part]')];
+      const completed=parts.filter(part=>status[part.id]==='done').length;
+      const history=legacyParts[q.dataset.question];
+      summary.textContent='小題已完成 '+completed+'／'+parts.length+'。'+
+        (history?.status==='done'?'舊版整題曾標為完成，各小題的學習紀錄由這版開始。':'');
+    }
   };
-  const stagesOf=q=>[...q.querySelectorAll('[data-stage]')];
+  const stagesOf=q=>[...q.querySelectorAll('[data-stage]')].filter(stage=>stage.closest('[data-part],[data-question]')===q);
+  const partAdvance=['先自己想想','看方向提示','看關鍵觀察','看證明骨架','看完整解答'];
   function updateSteps(q,amount,{open=false,close=false}={}){
     const stages=stagesOf(q);
     const reached=Math.max(0,Math.min(stages.length,Number(amount)||0));
@@ -42,11 +66,11 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
     if(open&&reached)stages[reached-1].open=true;
     const next=q.querySelector('[data-next]');
     next.hidden=reached===stages.length;
-    if(!next.hidden)next.textContent=advance[reached];
+    if(!next.hidden)next.textContent=(legacy&&q.matches('[data-part]')?partAdvance:advance)[reached];
     return stages[reached-1];
   }
-  const keyOf=q=>legacy?q.dataset.question:q.id;
-  const initial=read();
+  const keyOf=q=>legacy&&q.matches('[data-question]')?q.dataset.question:q.id;
+  const initial=splitQuestions.length?change(()=>{}):read();
   for(const q of ids){
     const id=keyOf(q);
     const control=[...q.querySelectorAll('[data-status]')].find(input=>input.closest('[data-part],[data-question]')===q);
@@ -56,9 +80,10 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
       refresh();
     });
   }
-  for(const q of articles){
+  const ladders=ids.filter(q=>stagesOf(q).length);
+  for(const q of ladders){
     const id=keyOf(q), total=stagesOf(q).length;
-    updateSteps(q,initial.steps[id],{open:legacy});
+    updateSteps(q,initial.steps[id],{open:legacy&&q.matches('[data-question]')});
     q.querySelector('[data-next]').addEventListener('click',()=>{
       const state=change(s=>{
         s.steps[id]=Math.min(total,(Number(s.steps[id])||0)+1);
@@ -68,7 +93,7 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
       refresh();
     });
     q.querySelector('[data-reveal]')?.addEventListener('click',()=>{
-      const full=total-1;
+      const full=legacy&&q.matches('[data-part]')?total:total-1;
       const state=change(s=>{s.steps[id]=Math.max(full,Number(s.steps[id])||0);mark(s,q.id);});
       updateSteps(q,state.steps[id]);
       const stage=stagesOf(q)[full-1];
@@ -80,9 +105,13 @@ export function installStudy({storageKey, topics, questions, advance, legacy=fal
   document.querySelector('[data-hide]').addEventListener('click',()=>{
     const cap=legacy?3:4;
     const state=change(s=>{
-      for(const id of Object.keys(s.steps))s.steps[id]=Math.min(cap,s.steps[id]);
+      for(const id of Object.keys(s.steps)){
+        if(legacy&&/^\d+$/.test(id)&&s.legacyParts[id])continue;
+        const limit=legacy&&id.includes('-')?4:cap;
+        s.steps[id]=Math.min(limit,s.steps[id]);
+      }
     });
-    for(const q of articles)updateSteps(q,state.steps[keyOf(q)],{close:!legacy});
+    for(const q of ladders)updateSteps(q,state.steps[keyOf(q)],{close:!legacy||q.matches('[data-part]')});
     const spoiler=document.querySelector('[data-lab="diamond"] [data-knob="show"]');
     if(spoiler&&spoiler.value!=='hide'){
       spoiler.value='hide';

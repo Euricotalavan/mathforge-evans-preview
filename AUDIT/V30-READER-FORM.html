@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MathForge Evans · V30 試讀紀錄</title>
+<style>
+:root{color-scheme:light dark}
+body{font:1rem/1.65 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem}
+fieldset{margin-block:1rem;padding:1rem;min-inline-size:0}
+label{display:block;margin-block:.6rem}
+textarea{display:block;width:100%;box-sizing:border-box;min-height:4rem}
+select,input,button,textarea{font:inherit}
+button{margin-block:.5rem;min-height:44px;padding-inline:.6rem}
+table{border-collapse:collapse}td,th{border:1px solid;padding:.4rem;text-align:left}
+.table{overflow:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>MathForge Evans 試讀紀錄</h1>
+<p>每做完一題，加入一筆。完成後下載 CSV。輸入僅保存在目前頁面，關閉前請下載。</p>
+<form>
+<fieldset><legend>受試者與版本</legend>
+<label>匿名代碼 <input name="reader" required maxlength="30" autocomplete="off"></label>
+<label>讀者組別 <select name="group"><option>A 初學</option><option>B 複習</option><option>C 嚴謹證明</option><option>創作者</option></select></label>
+<label>版本 <select name="version"><option>V25</option><option>V28</option><option>V29</option></select></label>
+<label>版本順序、裝置及先備 <input name="setup" size="24"></label>
+</fieldset>
+<fieldset><legend>本題記錄</legend>
+<label>任務 <select name="task">
+<option value="A1">A1 小球通量</option><option value="A2">A2 熱球權重</option><option value="A3">A3 震波割線</option><option value="A4">A4 高維波動</option>
+<option value="B1">B1 第二章第 23 題</option><option value="B2">B2 第三章第 20 題</option><option value="B3">B3 半凹反例</option><option value="B4">B4 波動依賴域</option>
+<option value="C1">C1 Green 表示</option><option value="C2">C2 第 13 題</option><option value="C3">C3 熵唯一性</option><option value="C4">C4 小題及證明跳轉</option>
+<option>創作者 1 河流</option><option>創作者 2 高維波動</option><option>創作者 3 熵對偶</option><option>創作者 4 N-wave</option><option>創作者 5 第 20 題</option>
+</select></label>
+<label>完成度 <select name="finished"><option value="">未填</option><option>完成</option><option>部分</option><option>未完成</option></select></label>
+<label>使用提示數 <input name="hints" type="number" min="0" step="1"></label>
+<label>答案與數學理由 <textarea name="reason"></textarea></label>
+<label>數學分數 <select name="math"><option value="">未評</option><option>0</option><option>1</option><option>2</option></select></label>
+<label>遷移分數 <select name="transfer"><option value="">未評</option><option>0</option><option>1</option><option>2</option></select></label>
+<label>遷移回答 <textarea name="transfer_notes"></textarea></label>
+<label>操作卡點、缺少的先備及疲倦位置 <textarea name="obstacles"></textarea></label>
+<label>興趣 <select name="interest"><option value="">未填</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>願意繼續閱讀 <select name="continue"><option value="">未填</option><option>是</option><option>不確定</option><option>否</option></select></label>
+<label>介面比較、想保留及可省略之處 <textarea name="notes"></textarea></label>
+</fieldset>
+<button type="submit">加入紀錄</button>
+<button type="button" id="export" disabled>下載 CSV</button>
+</form>
+<p id="count" role="status">目前 0 筆。</p>
+<div class="table" tabindex="0" aria-label="試讀紀錄摘要"><table><thead><tr><th>代碼</th><th>版本</th><th>任務</th><th>完成度</th><th>數學分數</th></tr></thead><tbody></tbody></table></div>
+</main>
+<script>
+const form=document.querySelector('form'),rows=[],keys=[...new FormData(form).keys()];
+const body=document.querySelector('tbody'),save=document.querySelector('#export');
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const record=Object.fromEntries(new FormData(form));
+  rows.push(record);
+  const tr=body.insertRow();
+  for(const key of ['reader','version','task','finished','math'])tr.insertCell().textContent=record[key];
+  document.querySelector('#count').textContent='目前 '+rows.length+' 筆。';
+  save.disabled=false;
+  for(const item of form.querySelectorAll('fieldset:nth-child(2) input,fieldset:nth-child(2) textarea,fieldset:nth-child(2) select')){
+    if(item.name!=='task')item.value='';
+  }
+});
+const csvCell=value=>{
+  const trimmed=value.trimStart();
+  const literal=/^[=+@\-\t\r\n]/.test(trimmed)?String.fromCharCode(39)+value:value;
+  const mark=String.fromCharCode(34);
+  return mark+literal.replaceAll(mark,mark+mark)+mark;
+};
+save.addEventListener('click',()=>{
+  const csv=[keys,...rows.map(row=>keys.map(key=>row[key]))].map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='mathforge-v30-reader.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>
+</body></html>

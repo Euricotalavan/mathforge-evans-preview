@@ -6,7 +6,7 @@
   <meta name="description" content="從一圈溫度計讀出中心，接著用平均值證明最大值原理、唯一性與光滑性。">
   <title>知道一圈，就知道中心。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-00U1PLyjPRRtxq9Wwto53G5rsd2mYrx+Ejqdx/ntbcA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-TBoEDJP4lbzO/IZL45/f5giSsA46LS8JPmJiiHkKDOE=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -61,7 +61,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -368,27 +368,17 @@ function balance() {
 }
 
 function shape() {
-  const p = plate('shape'), peak = p.el('peak'), saddle = p.el('saddle');
-  function draw() {
-    const a = p.number('a'), b = p.number('b');
-    const project = (x,y) => [290 + 107*(x-y), 139 + 21*(x+y) - 11*(a*x*x+b*y*y)];
-    const samples = seq(-1,1,32);
-    const trace = (fn,color,w) => path(samples.map(fn),stroke(color,w));
-    const mesh = seq(-1,1,10).map(v => trace(s=>project(s,v),gray,1)+trace(s=>project(v,s),gray,1)).join('');
-    const x = project(1,0), y = project(0,1);
-    p.draw(svg(580,277,'綠線為 x 向剖面，橘線為 y 向剖面',mesh +
-      trace(s=>project(s,0),teal,3.5)+trace(s=>project(0,s),warm,3.5) +
-      dot(290,139,4,`fill="${ink}"`)+text(x[0]+13,x[1]+4,'x 向')+text(y[0]-13,y[1]+4,'y 向','text-anchor="end"')));
-    peak.setAttribute('aria-pressed', String(a===-2 && b===-2));
-    saddle.setAttribute('aria-pressed', String(a===2 && b===-2));
-    p.values({a:show(a),b:show(b)});
-    p.math(['u(x,y)=\\tfrac{A}{2}x^2+\\tfrac{B}{2}y^2'], '，',
-      ['\\Delta u=A+B=' + tnum(a+b)], '。');
-  }
-  function preset(a,b) { p.control('a').value = a; p.control('b').value = b; draw(); }
-  peak.addEventListener('click',()=>preset(-2,-2));
-  saddle.addEventListener('click',()=>preset(2,-2));
-  p.watch(draw);
+  const p=plate('shape');
+  p.watch(()=>{
+    const r=p.number('r'),bowl=p.control('kind').value==='bowl';
+    const average=bowl?r*r:0;
+    p.draw(graph({heading:'同一半徑沿圓周取樣',xDomain:[0,tau],yDomain:[-1.1,1.1],
+      xticks:[[0,'0'],[Math.PI,'π'],[tau,'2π']],yticks:[-1,0,1],
+      samples:seq(0,tau,125),curves:[[angle=>bowl?r*r:r*r*Math.cos(2*angle),teal],[()=>average,warm,true]]}));
+    p.values({r:show(r)});
+    p.math('中心值 0，圓周平均 ',[tnum(average)],'，平均減中心值 ',[tnum(average)],
+      '。虛線是平均。',bowl?'圓周每一點都等於 r²。':'相隔四分之一圈的兩值互消。');
+  });
 }
 
 function spread() {
@@ -642,14 +632,13 @@ SOFTWARE.
           <h2 id="maximum-title">最高溫一旦出現在裡面，會發生什麼？</h2>
           <p>一座普通山峰往兩個方向都向下彎。切到馬鞍之後，沿一條線下坡，沿另一條線上坡。試調兩個曲率，讓它們的總和變成零。</p>
         </div>
-        <figure class="experiment" id="shape-lab" aria-label="山峰與馬鞍的曲率">
+        <figure class="experiment" id="shape-lab" aria-label="圓周平均和中心值">
           <div data-drawing></div>
-          <div class="controls preset-row"><button type="button" data-peak>孤立山峰</button><button type="button" data-saddle>調和馬鞍</button></div>
           <div class="controls mv-controls">
-            <label for="shape-a"><span><span class="math-inline" data-tex="x">x</span> 向曲率 <output data-a></output></span><input id="shape-a" type="range" min="-4" max="4" step=".5" value="-2"></label>
-            <label for="shape-b"><span><span class="math-inline" data-tex="y">y</span> 向曲率 <output data-b></output></span><input id="shape-b" type="range" min="-4" max="4" step=".5" value="-2"></label>
+            <label>比較函數 <select id="shape-kind"><option value="saddle">x² − y²</option><option value="bowl">x² + y²</option></select></label>
+            <label><span>取樣半徑 r <output data-r></output></span><input id="shape-r" type="range" min=".2" max="1" step=".02" value=".6"></label>
           </div>
-          <figcaption data-formula></figcaption>
+          <figcaption><span data-formula></span> 圖中為沿圓周取樣的值。比較二次型的局部曲率可回到<a href="./laplace.html#curvature-lab">Laplace 曲率圖</a>。</figcaption>
         </figure>
         <div class="prose">
           <p>光看二階導數，還排除不了 Hessian 恰好是零的平坦峰頂。換一種想法。假如某個室內點已經是整間房間最熱的地方，把它附近每個位置的溫度取平均。只要有一個地方更冷，連續性就保證它周圍有一小塊也更冷。這一塊足以拉低平均。平均卻必須等於中心的最高溫，所以附近只能全都一樣熱。</p>

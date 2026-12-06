@@ -131,7 +131,20 @@ function scaleCylinder(r, name) {
   f.watch(()=>{
     const r=10**f.number('r'), n=Number(f.control('n').value), k=f.number('k'), ell=f.number('l');
     const scales=derivativeScale(r,n,k,ell);
-    f.draw(scaleCylinder(r,'原尺度的三個柱體'),scaleCylinder(1,'換到單位柱體'));
+    const mode=f.control('mode').value;
+    f.el('advanced').hidden=mode!=='advanced';
+    const raw=scaleCylinder(r,'原尺度：空間半徑 r、時間深度 r²');
+    f.draw(...(mode==='geometry'?[raw]:[raw,scaleCylinder(1,'單位柱體')]));
+    f.values({r:num(r,4),k,l:ell});
+    if(mode==='geometry'){
+      f.math('半徑 ',[fmt(r)],'，時間深度 ',[fmt(r*r)],'。先只比較空間和時間的尺度。');
+      return;
+    }
+    if(mode==='derivatives'){
+      f.math('取 caloric 函數 u=x₁+x₁²+2t。在縮放座標的原點，三個導數依次是 ',
+        [fmt(r)],[',\\quad '+fmt(2*r*r)],[',\\quad '+fmt(2*r*r)],'。一階空間導數乘 r，二階空間和一階時間導數皆乘 r²。');
+      return;
+    }
     f.values({r:num(r,4),k,l:ell});
     f.math('外柱全寬 ', [fmt(2*r)], '、深度 ', [fmt(r*r)], '。尺度因子相乘 ',
       [String.raw`r^{-${k}}\cdot r^{-${2*ell}}\cdot r^{-${n+2}}`], '，即 ',

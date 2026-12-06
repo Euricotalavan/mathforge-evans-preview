@@ -34,14 +34,19 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
     const costs=targets.map((z,i)=>quadraticCandidate(data,z,t,origins[i]));
     const optima=targets.map(z=>absoluteSolution(data,z,t).value);
     const delta=values=>values[0]-2*values[1]+values[2];
-    const domain=[x-1.2*h,x+1.2*h];
-    f.draw(chart({heading:'時刻 s · 三條比較路線',domain:[0,t],series:targets.map((z,i)=>({
+    const domain=[x-1.2*h,x+1.2*h],check=f.control('result').value==='score';
+    const travel=chart({heading:'時刻 s · 三條比較路線',domain:[0,t],series:targets.map((z,i)=>({
       points:[[0,origins[i]],[t,z]],color:i===1?warm:blue,ghost:i!==1})),
-      marks:[...origins.map(o=>[0,o,blue]),...targets.map(z=>[t,z,warm])]}),
-    chart({heading:'終點位置 · 候選成本與最優值',domain,xticks:targets,
+      marks:[...origins.map(o=>[0,o,blue]),...targets.map(z=>[t,z,warm])]});
+    const values=()=>chart({heading:'終點位置 · 候選成本與最優值',domain,xticks:targets,
       series:[curve(domain,z=>absoluteSolution(data,z,t).value,teal)],
-      marks:[...targets.map((z,i)=>[z,costs[i],blue]),...targets.map((z,i)=>[z,optima[i],warm])]}));
+      marks:[...targets.map((z,i)=>[z,costs[i],blue]),...targets.map((z,i)=>[z,optima[i],warm])]});
+    f.draw(...(check?[travel,values()]:[travel]));
     f.values({x:show(x),t:show(t),h:show(h)});
+    if(!check){
+      f.math('先比較起點與位移。哪一類成本在二階差分裡會相消？核對後改用另一種搬法，x、t 與間距維持原值。');
+      return;
+    }
     f.math(m('y',y),' · ',m('\\text{最優值二階差分}',delta(optima)),
       ' ≤ ',m('\\text{候選值二階差分}',delta(costs)),' ≤ ',m('\\text{引理上界}',shift?0:h*h/t),
       '。',shift?'此圖的移動成本相消。':'此圖的初始成本相消。');

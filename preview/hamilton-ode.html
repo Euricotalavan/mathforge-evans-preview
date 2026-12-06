@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼物理學家要發明 Hamiltonian？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Y3OoI1Um8tmU17fk1KAWOuZpFUbQHXccdDPVR6tCLSI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼物理學家要發明 Hamiltonian？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-2ig8fqiMMnt7kOXh/ZvCyf5BpUb63SIT3Dze4z0xypc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -355,7 +355,9 @@ for (const id of ['osc','phase']) {
             path(ellipse(rx,rp),stroke(teal,2.6));
         }}));
     }
-    f.draw(...diagrams);
+    if(!phase)f.draw(...diagrams);
+    else if(f.control('view').value==='timeline')f.draw(diagrams[1],diagrams[2],diagrams.at(-1));
+    else f.draw(diagrams.at(-1));
     f.values({m:show(m),k:show(k),x:show(x0),initial:show(f.number('initial')),t:show(t)});
     f.math(value('x',point.x),' · ',value('v',point.v),' · ',value('p',point.p),' · ',value('F',point.force),
       ' ｜ ',value('K',point.kinetic),' · ',value('U',point.potential),' · ',value('L',point.lagrangian),' · ',value('H',point.hamiltonian),'。');
@@ -401,6 +403,7 @@ for (const id of ['osc','phase']) {
     draw();
   });
   time.addEventListener('input', () => { stop(); draw(); });
+  if(phase)f.control('view').addEventListener('input',draw);
   for (const key of ['m','k','x','initial']) f.control(key).addEventListener('input', () => { stop(); updateSettings(); });
   updateSettings();
 }
@@ -498,8 +501,8 @@ H_{p_i}&amp;=v_i+\sum_j p_j\,\partial_{p_i}v_j
 <section id="phase"><div class="prose"><h2 id="toc-00b474e9f1">把每一刻的兩個數字，畫成一個點</h2>
 <p>彈簧的 (10) 給 <span class="math-inline" data-tex="\dot x=p/m,\ \dot p=-kx">\dot x=p/m,\ \dot p=-kx</span>。在相空間中，橫軸放位置，縱軸放動量。把初速度換成 <span class="math-inline" data-tex="p_0/m">p_0/m</span> 代入先前的解析解，就能看到整條相軌跡沿著 <span class="math-inline" data-tex="p^2/(2m)+kx^2/2=H(p_0,x_0)">p^2/(2m)+kx^2/2=H(p_0,x_0)</span> 的橢圓走。靜止在原點的軌道縮成一點。</p></div>
 <figure class="experiment nl-lab" id="phase-lab"><div class="nl-pair" data-drawing></div>
-<div class="controls nl-controls"><label><span>質量 m <output data-m></output></span><input id="phase-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="phase-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="phase-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始動量 <output data-initial></output></span><input id="phase-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="phase-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
-<figcaption><span data-formula></span>可同步比較橫向振動、位置與動量時間圖，以及相空間的能量等值線。橘點標出同一時刻。</figcaption></figure>
+<div class="controls nl-controls"><label>觀察方式 <select id="phase-view"><option value="orbit">相空間等能量軌道</option><option value="timeline">同步看 x(t)、p(t)</option></select></label><label><span>質量 m <output data-m></output></span><input id="phase-m" type="range" min="0.5" max="3" step="0.05" value="1"></label><label><span>彈簧常數 k <output data-k></output></span><input id="phase-k" type="range" min="0.5" max="4" step="0.05" value="1.5"></label><label><span>初始位置 <output data-x></output></span><input id="phase-x" type="range" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>初始動量 <output data-initial></output></span><input id="phase-initial" type="range" min="-2" max="2" step="0.05" value="0.5"></label><label><span>經過時間 <output data-t></output></span><input id="phase-t" type="range" min="0" max="12" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放</button><button type="button" data-zero>回到起點</button></div>
+<figcaption><span data-formula></span>移動時間，追蹤相空間中的同一狀態。切到時間圖，各點維持同一時刻。彈簧本身的位移圖在上方的振子實驗。</figcaption></figure>
 <div class="prose"><p>算得 <span class="math-inline" data-tex="dH/ds=kx(p/m)+(p/m)(-kx)=0">dH/ds=kx(p/m)+(p/m)(-kx)=0</span>。<a href="./wave-energy.html#unique">V13 的波動能量</a>也來自微分後的相消，當時透過空間分部積分，兩項化成通量並在適當條件下沒有淨流失。彈簧的能量只依賴一個點的 <span class="math-inline" data-tex="x,p">x,p</span>，波的能量則把整個空間的密度積分起來。</p></div></section>
 <section class="prose" id="characteristics"><h2 id="toc-0b6c03ef3c">為什麼這兩條 ODE 早就在 PDE 裡了？</h2>
 <p>回到 <a href="./characteristic-odes.html">V16 的特徵系統</a>與 <a href="./characteristic-local.html#fold">V17 的例 6</a>。設 <span class="math-inline" data-tex="u_t+H(D_xu,x)=0">u_t+H(D_xu,x)=0</span> 有局部 <span class="math-inline" data-tex="C^2">C^2</span> 解，令 <span class="math-inline" data-tex="\tau">\tau</span> 為 PDE 的時間座標、<span class="math-inline" data-tex="s">s</span> 是特徵參數。完整梯度分成空間的 <span class="math-inline" data-tex="p=D_xu">p=D_xu</span> 與時間的 <span class="math-inline" data-tex="r=u_t">r=u_t</span>。把方程寫成 <span class="math-inline" data-tex="F(p,r,z,x,\tau)=r+H(p,x)=0">F(p,r,z,x,\tau)=r+H(p,x)=0</span>。</p>

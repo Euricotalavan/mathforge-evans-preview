@@ -6,7 +6,7 @@
   <meta name="description" content="從一圈溫度的震盪，推導調和函數的導數估計、解析性與 Harnack 不等式。">
   <title>一個函數，究竟能藏多少秘密？｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-+uZUQ9p9i+4yYRnVdB2vinBJWrwrQekS8qT2vwzH/RY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-p1AjpYGJaoO95Wm5PeESMpRhiwp9/d35octhTw7cU9E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -61,7 +61,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -346,11 +346,18 @@ function modes() {
 
 function estimates() {
   const p = lab('estimate');
-  const [cx,cy,R] = [176,135,96];
+  const [cx,cy] = [176,135];
   const drawing = p.el('drawing');
   let pointer = null;
   function draw() {
-    const k = p.number('k'), angle = p.number('angle'), stage = p.control('step').value;
+    const k=p.number('k'), n=Number(p.control('dim').value), r=p.number('r'), R=48*r;
+    const angle=p.number('angle'), stage=p.control('step').value, mode=p.control('mode').value;
+    const alpha=[1,2,Math.PI,4*Math.PI/3,Math.PI**2/2,8*Math.PI**2/15];
+    const unitMass=2*alpha[n-1]/(n+1);
+    const mass=unitMass*(mode==='mass'?1:r**(n+(mode==='fixed'?1:0)));
+    const power=r**(-n-k);
+    const bound=(2**(n+1)*n*k)**k/alpha[n]*mass*power;
+    p.el('scale').textContent='r = '+show(r)+'，r^(−n−k) = '+tex(power)+'，L¹ = '+tex(mass)+'，完整上界 = '+tex(bound);
     const params = estimateGeometry(k), {inner, shifted, surfaceFactor2D, constant2D} = params;
     const [px,py] = polar(cx,cy,R*inner,angle*Math.PI/180);
     const focused = stage === 'surface' ? teal : warm;
@@ -358,11 +365,11 @@ function estimates() {
       dot(px,py,R*shifted,'fill="var(--shore)" fill-opacity=".24" ' + dashed(warm)) +
       dot(cx,cy,R*inner,'fill="none" ' + stroke(teal,stage==='surface'?4:2.2)) +
       line(cx,cy,px,py,dashed(gray)) + at(cx,cy,ink,4) + at(px,py,focused,6);
-    const labels = title(316,'二維截面示意') + text(316,76,'外球半徑 r') +
+    const labels = title(316,'球的共同比例截面') + text(316,76,'外球半徑 '+show(r)) +
       text(316,109,'綠圈是內球球面') + text(316,142,'橘色球以取樣點為中心') +
       text(316,187,'可拖曳或調角度');
     p.draw(svg(580,253,'外球、內球與沿內球球面移動的取樣球',main + labels));
-    p.values({k,angle:angle+'°'});
+    p.values({r:show(r),k,angle:angle+'°'});
     const s = k === 1 ? 'r/2' : 'r/k', t = k === 1 ? 'r/2' : '(k-1)r/k';
     if (stage === 'inclusion') p.math(['s=' + s], '，取樣球半徑 ', ['t=' + t],
       '。兩段相加為 ', ['s+t=r'], '，所以取樣球留在外球內。');
@@ -442,14 +449,16 @@ function series() {
 }
 
 function remainders() {
-  const p = lab('remainder');
-  p.watch(() => {
-    const n = p.number('n'), ratio = remainderFraction(n);
-    p.draw(graph({width:570,height:205,xDomain:[0,50],yDomain:[-52,2],xticks:[[0,'0'],[25,'25'],[50,'50']],yticks:[-50,-25,0],
-      heading:'各階的餘項上界比例（以 2 為底取對數）',curves:[[x=>-x,teal]],marks:[[n,-n,warm]]}));
-    p.values({n});
-    p.math('保留到 ', [String(n-1)], ' 階時，', ['|R_N|\\le M\\,2^{-N}'], '。此刻理論比例 ',
-      ['2^{-' + n + '}\\approx' + tex(ratio)], '。');
+  const p=lab('remainder');
+  p.watch(()=>{
+    const n=p.number('n'),r=p.number('r'),f=x=>1/(1-x),partial=x=>(1-x**n)/(1-x);
+    const actual=r**n/(1+r), bound=r**n/(1-r);
+    p.draw(graph({width:570,height:205,xDomain:[-r,r],yDomain:[0,1.1*f(r)],
+      xticks:[[-r,show(-r)],[0,'0'],[r,show(r)]],yticks:[0,1,f(r)],
+      heading:'實線原函數，虛線 Taylor 多項式',curves:[[f,teal],[partial,warm,true]]}));
+    p.values({n,r:show(r)});
+    p.math('左端 x=−r 的實際誤差 ',[tex(actual)],'。整段的幾何級數上界 ',
+      [tex(bound)],'。這只核對該調和例；下方 Evans 的一般界另由導數估計得到。');
   });
 }
 
@@ -645,10 +654,16 @@ SOFTWARE.
         </div>
         <div class="prose discovery" data-discovery="rigidity-scale"><p>先固定 <span class="math-inline" data-tex="n=2">n=2</span>、導數階數 <span class="math-inline" data-tex="k=1">k=1</span>，並固定 <span class="math-inline" data-tex="L=\int_B|u|">L=\int_B|u|</span> 在估計式中的值。若可用半徑加倍，光從尺度看，導數上界乘多少？然後只改成 <span class="math-inline" data-tex="k=2">k=2</span> 再算一次。</p><details data-check><summary>略過猜想，查看核對</summary><p>體積倒數給 <span class="math-inline" data-tex="r^{-2}">r^{-2}</span>，每做一次導數再付 <span class="math-inline" data-tex="r^{-1}">r^{-1}</span>。第一階得到 <span class="math-inline" data-tex="1/8">1/8</span>，第二階 <span class="math-inline" data-tex="1/16">1/16</span>。這比較的是估計式在同一 <span class="math-inline" data-tex="L">L</span> 下的尺度因子。若真的換大球，<span class="math-inline" data-tex="L">L</span> 還須重新計算。</p></details></div>
 <figure class="experiment" id="estimate-lab" aria-labelledby="derivatives-title">
+          <p>先固定二維、一階，只改變 r。圖的比例固定。固定 <span class="math-inline" data-tex="u=x_1">u=x_1</span> 的積分為 <span class="math-inline" data-tex="2\alpha(n-1)r^{n+1}/(n+1)">2\alpha(n-1)r^{n+1}/(n+1)</span>。固定積分量模式鎖定 <span class="math-inline" data-tex="r=1">r=1</span> 的積分值，只比較上界。縮放函數 <span class="math-inline" data-tex="u(x/r)=x_1/r">u(x/r)=x_1/r</span> 的積分按 <span class="math-inline" data-tex="r^n">r^n</span> 改變。</p>
+          <p data-scale></p>
           <div data-drawing></div>
           <div class="controls rg-controls">
+            <label>實際半徑 r <output data-r></output><input id="estimate-r" type="range" min=".4" max="2" step=".05" value="1"></label>
+            <label>比較方式 <select id="estimate-mode"><option value="fixed">固定函數 u(x)=x₁</option><option value="mass">固定 L¹ 積分量</option><option value="scaled">縮放函數 u(x/r)</option></select></label>
+            <details><summary>比較階數、維度和方向</summary>
+            <label>維度 <select id="estimate-dim"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
             <label for="estimate-k"><span>導數階數 <span class="math-inline" data-tex="k">k</span> <output data-k></output></span><input id="estimate-k" type="range" min="1" max="12" value="1"></label>
-            <details><summary>展開方向與證明步驟</summary><label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
+            <label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
             <label class="rg-select">證明中的位置<select id="estimate-step"><option value="inclusion">球的包含關係</option><option value="surface">從導數到球面</option><option value="bound">整理估計常數</option></select></label></details>
           </div>
           <figcaption data-formula></figcaption>
@@ -830,12 +845,13 @@ SOFTWARE.
           <p>同一個界也控制 Taylor 級數各階的絕對值總和，故級數絕對收斂，且和等於 <span class="math-inline" data-tex="u(x_0+h)">u(x_0+h)</span>。這對每個 <span class="math-inline" data-tex="x_0">x_0</span> 成立，證明了實解析性。</p>
           <p>Evans 在定理後指向 §4.6.2，那裡會從更一般的角度看解析性與偏微分方程的關係。</p>
         </div>
-        <figure class="experiment" id="remainder-lab" aria-label="Evans 的 Taylor 餘項理論上界">
+        <figure class="experiment" id="remainder-lab" aria-label="Taylor 多項式和餘項的實際比較">
+          <p>固定調和函數 <span class="math-inline" data-tex="\operatorname{Re}(1/(1-z))">\operatorname{Re}(1/(1-z))</span> 與中心 <span class="math-inline" data-tex="z=0">z=0</span>，沿實數軸比較。先只增加首個省略階數 <span class="math-inline" data-tex="N">N</span>。</p>
           <div data-drawing></div>
-          <div class="controls rg-controls"><label for="remainder-n"><span>首個省略階數 <span class="math-inline" data-tex="N">N</span> <output data-n></output></span><input id="remainder-n" type="range" min="1" max="50" value="6"></label></div>
+          <div class="controls rg-controls"><label for="remainder-n"><span>首個省略階數 <span class="math-inline" data-tex="N">N</span> <output data-n></output></span><input id="remainder-n" type="range" min="1" max="50" value="6"></label><details><summary>選擇較大的觀察區</summary><label>半徑 r <output data-r></output><input id="remainder-r" type="range" min=".2" max=".8" step=".02" value=".5"></label></details></div>
           <figcaption data-formula></figcaption>
         </figure>
-        <div class="prose"><p>上圖畫的是理論比例 <span class="math-inline" data-tex="2^{-N}">2^{-N}</span>，和前面探針讀到的實際誤差不同。光滑性讓我們有資格展開到任意一階，階乘型的估計則讓這些展開真正收斂回函數。</p></div>
+        <div class="prose"><p>上圖只比較這個例子的誤差和幾何級數上界。前面證明中的一般界 <span class="math-inline" data-tex="M2^{-N}">M2^{-N}</span> 來自調和函數的導數估計，適用於證明指定的半徑內。光滑性讓我們可以展開到任意階，階乘型的估計則保證 Taylor 級數收斂回函數。</p></div>
       </section>
 
       <section id="harnack" aria-labelledby="harnack-title">

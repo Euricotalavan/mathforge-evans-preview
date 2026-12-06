@@ -96,6 +96,15 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
   f.el('half').addEventListener('click',()=>set(f,{delta:Math.max(.01,Math.round(f.number('delta')*50)/100)}));
   f.watch(()=>{
     const delta=f.number('delta'),M=f.number('m'),C=f.number('c'),r=f.number('end');
+    const isRepair=f.control('view').value==='repair';
+    f.el('repair').hidden=!isRepair;
+    f.el('half').hidden=!isRepair;
+    if(!isRepair){
+      f.draw(chart({heading:'e(t)=t：在零時為零，後來卻上升',domain:[0,2],ylim:[0,2.1],
+        series:[curve([0,2],t=>t,teal)],marks:[[0,0,warm]]}));
+      f.math('取 C=1，對 t>0 有 e′=e/t。係數 1/t 在零附近不可積，不能用普通 Gronwall 從零初值推出恆零。');
+      return;
+    }
     const {threshold,exponent}=cutoffData(delta,M,C,r),range=[-3.2,3.2];
     f.draw(chart({heading:'e(t)=t · 從正時間 δ 起算',domain:[0,r],series:[
       curve([0,r],x=>x,gray,true),curve([delta,r],()=>0,teal)],

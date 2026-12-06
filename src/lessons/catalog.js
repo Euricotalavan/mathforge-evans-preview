@@ -67,7 +67,7 @@
         let hits=0;
         for(const group of chapter.groups){
           const info=group.entries.map(item=>{
-            const qualified=query.match(/^(?:chapter\s*([23])\s*problem\s*|第\s*([二三23])\s*章\s*第\s*)(\d+)(?:\s*\(?([a-c])\)?)?\s*題?$/);
+            const qualified=query.match(/^(?:chapter\s*([23])\s*problem\s*|第\s*([二三23])\s*章\s*第\s*)(\d+)(?:\s*\(?([a-d])\)?)?\s*題?$/);
             const chapterNumber=qualified?.[1]??({二:'2',三:'3'})[qualified?.[2]]??qualified?.[2];
             const targets=query?item.targets.filter(t=>{
               if(qualified)return chapter.chapter===chapterNumber&&t.question===qualified[3]&&(!qualified[4]||t.part===qualified[4]);
@@ -186,14 +186,74 @@
       if(!frame&&dialog.open&&mode==='page')frame=requestAnimationFrame(()=>{frame=0;syncSection();});
     },{passive:true});
     const initial=()=>{
-      if(location.hash){reveal(targetOf(location.hash));return;}
+      if(location.hash){reveal(targetOf(location.hash),true);return;}
       if(slug&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
         try{const saved=sessionStorage.getItem(positionKey);if(saved!=null)scrollTo(0,Number(saved));}catch{}
       }
     };
     if(document.readyState==='complete')initial();
     else addEventListener('load',initial,{once:true});
-    addEventListener('hashchange',()=>{if(slug&&location.hash)reveal(targetOf(location.hash));});
+    addEventListener('hashchange',()=>{if(slug&&location.hash)reveal(targetOf(location.hash),true);});
+    addEventListener('pageshow',event=>{
+      if(event.persisted&&location.hash&&document.activeElement===body)reveal(targetOf(location.hash),true);
+    });
+
+    const mathBlocks=[...document.querySelectorAll('.math-block')];
+    const scrollHints=new WeakMap();
+    let measuring=0;
+    function updateMathHints(){
+      cancelAnimationFrame(measuring);
+      measuring=requestAnimationFrame(()=>{
+        for(const block of mathBlocks){
+          const overflow=block.clientWidth>0&&block.scrollWidth>block.clientWidth+3;
+          let hint=scrollHints.get(block);
+          if(overflow&&!hint){
+            hint=make('div','長公式可左右滑動，鍵盤可用方向鍵。',{class:'mf-scroll-hint'});
+            block.before(hint);
+            scrollHints.set(block,hint);
+            if(!block.hasAttribute('aria-label'))block.setAttribute('aria-label','可橫向捲動的數學式');
+          }
+          if(hint)hint.hidden=!overflow;
+          if(overflow&&!block.hasAttribute('tabindex')){
+            block.tabIndex=0;
+            block.dataset.mathTab='true';
+          }else if(!overflow&&block.dataset.mathTab){
+            block.removeAttribute('tabindex');
+            delete block.dataset.mathTab;
+          }
+        }
+      });
+    }
+    if(mathBlocks.length){
+      updateMathHints();
+      document.fonts?.ready.then(updateMathHints);
+      addEventListener('resize',updateMathHints,{passive:true});
+      document.addEventListener('toggle',updateMathHints,true);
+    }
+
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const play=[...document.querySelectorAll('button[data-play]')];
+    const playing=button=>button.getAttribute('aria-pressed')==='true'||/暫停|停止/.test(button.textContent);
+    const pauseOthers=button=>{
+      for(const candidate of play)if(candidate!==button&&playing(candidate))candidate.click();
+    };
+    document.addEventListener('click',event=>{
+      const playButton=event.target.closest('button[data-play]');
+      if(playButton&&!playing(playButton))pauseOthers(playButton);
+    },true);
+    const updateMotion=()=>{
+      if(motion.matches)pauseOthers(null);
+      for(const button of play){
+        button.disabled=motion.matches;
+        if(motion.matches){
+          const hint=make('span','已減少動態效果。仍可手動調整時間。',{class:'mf-motion-hint'});
+          button.after(hint);
+        }else if(button.nextElementSibling?.matches('.mf-motion-hint')){
+          button.nextElementSibling.remove();
+        }
+      }
+    };
+    if(play.length){updateMotion();motion.addEventListener('change',updateMotion);}
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();

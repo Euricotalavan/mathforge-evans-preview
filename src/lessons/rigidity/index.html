@@ -68,10 +68,16 @@
         </div>
         <div class="prose discovery" data-discovery="rigidity-scale"><p>先固定 \(n=2\)、導數階數 \(k=1\)，並固定 \(L=\int_B|u|\) 在估計式中的值。若可用半徑加倍，光從尺度看，導數上界乘多少？然後只改成 \(k=2\) 再算一次。</p><details data-check><summary>略過猜想，查看核對</summary><p>體積倒數給 \(r^{-2}\)，每做一次導數再付 \(r^{-1}\)。第一階得到 \(1/8\)，第二階 \(1/16\)。這比較的是估計式在同一 \(L\) 下的尺度因子。若真的換大球，\(L\) 還須重新計算。</p></details></div>
 <figure class="experiment" id="estimate-lab" aria-labelledby="derivatives-title">
+          <p>先固定二維、一階，只改變 r。圖的比例固定。固定 \(u=x_1\) 的積分為 \(2\alpha(n-1)r^{n+1}/(n+1)\)。固定積分量模式鎖定 \(r=1\) 的積分值，只比較上界。縮放函數 \(u(x/r)=x_1/r\) 的積分按 \(r^n\) 改變。</p>
+          <p data-scale></p>
           <div data-drawing></div>
           <div class="controls rg-controls">
+            <label>實際半徑 r <output data-r></output><input id="estimate-r" type="range" min=".4" max="2" step=".05" value="1"></label>
+            <label>比較方式 <select id="estimate-mode"><option value="fixed">固定函數 u(x)=x₁</option><option value="mass">固定 L¹ 積分量</option><option value="scaled">縮放函數 u(x/r)</option></select></label>
+            <details><summary>比較階數、維度和方向</summary>
+            <label>維度 <select id="estimate-dim"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
             <label for="estimate-k"><span>導數階數 \(k\) <output data-k></output></span><input id="estimate-k" type="range" min="1" max="12" value="1"></label>
-            <details><summary>展開方向與證明步驟</summary><label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
+            <label for="estimate-angle"><span>取樣點角度 <output data-angle></output></span><input id="estimate-angle" type="range" min="0" max="359" value="40"></label>
             <label class="rg-select">證明中的位置<select id="estimate-step"><option value="inclusion">球的包含關係</option><option value="surface">從導數到球面</option><option value="bound">整理估計常數</option></select></label></details>
           </div>
           <figcaption data-formula></figcaption>
@@ -240,12 +246,13 @@
           <p>同一個界也控制 Taylor 級數各階的絕對值總和，故級數絕對收斂，且和等於 \(u(x_0+h)\)。這對每個 \(x_0\) 成立，證明了實解析性。</p>
           <p>Evans 在定理後指向 §4.6.2，那裡會從更一般的角度看解析性與偏微分方程的關係。</p>
         </div>
-        <figure class="experiment" id="remainder-lab" aria-label="Evans 的 Taylor 餘項理論上界">
+        <figure class="experiment" id="remainder-lab" aria-label="Taylor 多項式和餘項的實際比較">
+          <p>固定調和函數 \(\operatorname{Re}(1/(1-z))\) 與中心 \(z=0\)，沿實數軸比較。先只增加首個省略階數 \(N\)。</p>
           <div data-drawing></div>
-          <div class="controls rg-controls"><label for="remainder-n"><span>首個省略階數 \(N\) <output data-n></output></span><input id="remainder-n" type="range" min="1" max="50" value="6"></label></div>
+          <div class="controls rg-controls"><label for="remainder-n"><span>首個省略階數 \(N\) <output data-n></output></span><input id="remainder-n" type="range" min="1" max="50" value="6"></label><details><summary>選擇較大的觀察區</summary><label>半徑 r <output data-r></output><input id="remainder-r" type="range" min=".2" max=".8" step=".02" value=".5"></label></details></div>
           <figcaption data-formula></figcaption>
         </figure>
-        <div class="prose"><p>上圖畫的是理論比例 \(2^{-N}\)，和前面探針讀到的實際誤差不同。光滑性讓我們有資格展開到任意一階，階乘型的估計則讓這些展開真正收斂回函數。</p></div>
+        <div class="prose"><p>上圖只比較這個例子的誤差和幾何級數上界。前面證明中的一般界 \(M2^{-N}\) 來自調和函數的導數估計，適用於證明指定的半徑內。光滑性讓我們可以展開到任意階，階乘型的估計則保證 Taylor 級數收斂回函數。</p></div>
       </section>
 
       <section id="harnack" aria-labelledby="harnack-title">

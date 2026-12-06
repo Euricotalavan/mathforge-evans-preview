@@ -282,7 +282,9 @@ function surgeryLab() {
   const view = lab('surgery');
   const cut = view.input('cut');
   watch(() => {
-    const e = cut.valueAsNumber, center = [290, 132], R = 94 * e;
+    const e = cutoff(cut.valueAsNumber).epsilon, center = [290, 132];
+    const zoom = e < .25 ? .45/e : 1;
+    const R=94*e*zoom;
     const arrows = range(0, Math.PI * 2, 8).slice(0, -1).map(angle => {
       const p = distance => center.map((v, i) => v + distance * (i ? Math.sin(angle) : Math.cos(angle)));
       return arrow(...p(R + 23), ...p(R - Math.min(4, .4 * R)), teal);
@@ -295,8 +297,8 @@ function surgeryLab() {
       ${text(72, 48, '球外')}
       ${text(512, 233, '外法向量朝洞內', 'text-anchor="end"')}
     `);
-    view.read({epsilon: num(e)});
-    view.caption(['|y|=\\varepsilon=' + texNumber(e)], '。球外區域的外單位法向量 ', ['\\nu=-y/\\varepsilon'], '。');
+    view.read({epsilon: e.toExponential(2)});
+    view.caption(['|y|=\\varepsilon=' + texNumber(e)], '。球外區域的外單位法向量 ', ['\\nu=-y/\\varepsilon'], '。', zoom>1?'洞太小時放大孔口示意，讀值仍是實際半徑。':'外框與洞使用同一線性尺度。');
   }, cut);
 }
 
@@ -304,9 +306,9 @@ function limitLab() {
   const view = lab('limit'), cut = view.input('cut');
   const X = scale(2, 3, 272, 520);
   watch(() => {
-    const e = cut.valueAsNumber;
+    const e = cutoff(cut.valueAsNumber).epsilon;
     const {average, inner, boundary, kernel} = boundaryTerms(e);
-    const R = 91 * e, [cx, cy] = [135, 124];
+    const R = 91 * Math.max(.16,e), [cx, cy] = [135, 124];
     const rings = range(0, 2 * Math.PI, 65).slice(0, -1).map((angle, i, angles) => {
       const samples = range(angle, angle + 2 * Math.PI / angles.length + .005, 3);
       const c = blend([242, 221, 178], warm, (1 + e * Math.cos(angle) + e * e) / 3);
@@ -327,7 +329,7 @@ function limitLab() {
       ${dot(X(2), 158, teal, 7)}
       ${dot(X(average), 158, ochre, 5)}
     `);
-    view.read({epsilon: num(e), inner: round(inner, 4), boundary: round(boundary, 4).replace('-', '−'),
+    view.read({epsilon: e.toExponential(2), inner: round(inner, 4), boundary: round(boundary, 4).replace('-', '−'),
       average: round(kernel, 4).replace('-', '−')});
     view.caption('球面平均 ', ['2+\\varepsilon^2=' + texNumber(average, 4)],
       '。三項相加 ', ['I_\\varepsilon+L_\\varepsilon+K_\\varepsilon=-2'], '。');
@@ -343,3 +345,15 @@ pointsLab();
 singularLab();
 surgeryLab();
 limitLab();
+const cuts=['singular','surgery','limit'].map(name=>document.getElementById(name+'-cut'));
+let settingCut=false;
+for(const control of cuts)control.addEventListener('input',()=>{
+  if(settingCut)return;
+  settingCut=true;
+  for(const other of cuts){
+    if(other===control)continue;
+    other.value=control.value;
+    other.dispatchEvent(new Event('input'));
+  }
+  settingCut=false;
+});

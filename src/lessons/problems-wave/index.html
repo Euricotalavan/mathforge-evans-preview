@@ -37,31 +37,22 @@
 <p class="reference">Evans 第 85 頁 · 19（a、b、c、d）</p>
 <h2>19. 兩個方向，可以各自走</h2>
 <p>用特徵座標研究一維波動方程。</p>
-<ol type="a"><li>證明 \(u_{xy}=0\) 的一般解是 \(u(x,y)=F(x)+G(y)\)。</li><li>令 \(\xi=x+t,\eta=x-t\)，證明 \(u_{tt}-u_{xx}=0\) 等價於新座標中的 \(u_{\xi\eta}=0\)。</li><li>用 (a)、(b) 重推 d’Alembert 公式。</li><li>指出初資料 \(g,h\) 何時只產生右行波，何時只產生左行波。</li></ol>
-
 <div class="ex-row"><a class="ex-reference" href="@lesson:wave@#characteristics">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 19 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
 
-<div class="ex-steps">
-<button class="ex-button" data-next type="button">看方向提示</button>
-<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>如果 \(u_x\) 對 \(y\) 的導數為零，\(u_x\) 能依賴哪些變數？
-</p></div></details>
-<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>在新座標中，\(\partial_x=\partial_\xi+\partial_\eta\)，而 \(\partial_t\) 只把第二項換成負號。
-</p></div></details>
-<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>先寫 \(F+G=g\)、\(F'-G'=h\)。若只剩單一方向，另一個函數的導數必須恆零。</p></div></details>
-<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 在整個平面，對每個 \(x\)，\(u_{xy}=0\) 令 \(u_x(x,y)=u_x(x,0)\)。沿 \(x\) 積分，得 \(u(x,y)=u(x,0)+u(0,y)-u(0,0)\)。反之任意此形式都滿足方程。</p>
-<p><strong>(b)</strong> 寫 \(V(\xi,\eta)=u((\xi+\eta)/2,(\xi-\eta)/2)\)。鏈鎖律給 \(\partial_x=\partial_\xi+\partial_\eta\)、\(\partial_t=\partial_\xi-\partial_\eta\)。展開平方後 \(u_{tt}-u_{xx}=-4V_{\xi\eta}\)，所以等價。</p>
-<p><strong>(c)</strong> \(t>0\) 對應 \(\xi>\eta\)。在這個半平面，固定 \(\xi\) 的 \(\eta\) 截線連通，所以 \(V_\xi\) 只依 \(\xi\)。取它的原函數 \(F\) 並減掉後，固定 \(\eta\) 的截線也連通，餘項只依 \(\eta\)，得到 \(u=F(x+t)+G(x-t)\)。取初始值得 \(F+G=g\)、\(F'-G'=h\)，並有 \(F'+G'=g'\)。於是 \(F'=(g'+h)/2\)、\(G'=(g'-h)/2\)，相加後積分常數由 \(F+G=g\) 決定，得到</p>
+<p data-part-summary aria-live="polite"></p><section class="ex-subquestion" id="q19-a" data-part="a" aria-labelledby="q19-a-title"><h3 id="q19-a-title">第 19 題（a）</h3><p>證明 \(u_{xy}=0\) 的一般解是 \(u(x,y)=F(x)+G(y)\)。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>固定 x，哪一個導數沿著 y 保持常數？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>先看 u_x，再積回 u。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>兩個只依單一座標的成分可各從一條軸讀到。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>選一個基準點整理加法常數，最後微分反查。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>在整個平面，對每個 \(x\)，\(u_{xy}=0\) 令 \(u_x(x,y)=u_x(x,0)\)。沿 \(x\) 積分，得 \(u(x,y)=u(x,0)+u(0,y)-u(0,0)\)。反之任意此形式都滿足方程。</p>
+</div></details></section>
+<section class="ex-subquestion" id="q19-b" data-part="b" aria-labelledby="q19-b-title"><h3 id="q19-b-title">第 19 題（b）</h3><p>令 \(\xi=x+t,\eta=x-t\)，證明 \(u_{tt}-u_{xx}=0\) 等價於新座標中的 \(u_{\xi\eta}=0\)。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>沿 x 方向走一步，ξ、η 分別變多少？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>把 ∂x、∂t 寫成兩個新方向的線性組合。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>平方相減時純二階項都抵消。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>展開兩個平方，留下混合項並檢查係數。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>寫 \(V(\xi,\eta)=u((\xi+\eta)/2,(\xi-\eta)/2)\)。鏈鎖律給 \(\partial_x=\partial_\xi+\partial_\eta\)、\(\partial_t=\partial_\xi-\partial_\eta\)。展開平方後 \(u_{tt}-u_{xx}=-4V_{\xi\eta}\)，所以等價。</p>
+</div></details></section>
+<section class="ex-subquestion" id="q19-c" data-part="c" aria-labelledby="q19-c-title"><h3 id="q19-c-title">第 19 題（c）</h3><p>用 (a)、(b) 重推 d’Alembert 公式。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>在 t=0，兩個座標如何重合？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>合用<a href="#q19-a">分離</a>及<a href="#q19-b">新座標</a>。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>g 給 F+G，h 給兩者導數之差。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>解出 F′、G′ 再把積分端點寫回原座標。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>\(t>0\) 對應 \(\xi>\eta\)。在這個半平面，固定 \(\xi\) 的 \(\eta\) 截線連通，所以 \(V_\xi\) 只依 \(\xi\)。取它的原函數 \(F\) 並減掉後，固定 \(\eta\) 的截線也連通，餘項只依 \(\eta\)，得到 \(u=F(x+t)+G(x-t)\)。取初始值得 \(F+G=g\)、\(F'-G'=h\)，並有 \(F'+G'=g'\)。於是 \(F'=(g'+h)/2\)、\(G'=(g'-h)/2\)，相加後積分常數由 \(F+G=g\) 決定，得到</p>
 \[\begin{aligned}
 u(x,t)&=\tfrac12[g(x+t)+g(x-t)]\\
 &\quad+\tfrac12\int_{x-t}^{x+t}h(s)\,ds.
 \end{aligned}\]
 <p>若直接查公式，Leibniz 法則給 \(u(x,0)=g(x)\)、\(u_t(x,0)=h(x)\)，且各行波滿足 PDE。前面的分離也證明所有古典解都受此式決定。</p>
-<p><strong>(d)</strong> 純右行的 \(x-t\) 分量允許把常數併入，故恰當且僅當 \(F'\equiv0\)，即 \(h=-g'\)。純左行同理 \(G'\equiv0\)，即 \(h=g'\)。常數解同時符合兩種條件。</p>
-</div></details>
-<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>變數替換把波算子拆成混合偏導。正負速度的初始條件來自「同一形狀往哪邊平移」的鏈鎖律。
-</p></div></details>
-</div>
+</div></details></section>
+<section class="ex-subquestion" id="q19-d" data-part="d" aria-labelledby="q19-d-title"><h3 id="q19-d-title">第 19 題（d）</h3><p>指出初資料 \(g,h\) 何時只產生右行波，何時只產生左行波。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>往右走的是 x+t 還是 x−t 不變的波？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>從<a href="#q19-c">兩個成分</a>去掉一個變化。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>要消掉的是一個導數，該成分的常數仍可保留。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>代入初始資料導出的 F′、G′，分別令它們為零。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>純右行的 \(x-t\) 分量允許把常數併入，故恰當且僅當 \(F'\equiv0\)，即 \(h=-g'\)。純左行同理 \(G'\equiv0\)，即 \(h=g'\)。常數解同時符合兩種條件。</p>
+</div></details></section>
 
 </article>
 <article class="prose exercise" id="q20" data-question="20" data-parts="">
@@ -96,31 +87,19 @@ u(x,t)&=\tfrac12[g(x+t)+g(x-t)]\\
 <article class="prose exercise" id="q21" data-question="21" data-parts="a,b">
 <p class="reference">Evans 第 85 頁 · 21（a、b）</p>
 <h2>21. 同一種物質，兩種傳播速度</h2>
-<p><strong>(a)</strong> 若三維向量場滿足 \(E_t=\operatorname{curl}B\)、\(B_t=-\operatorname{curl}E\)、\(\operatorname{div}E=\operatorname{div}B=0\)，證明 \(E_{tt}-\Delta E=B_{tt}-\Delta B=0\)。</p>
-<p><strong>(b)</strong> 若彈性位移 \(u\) 解 \(u_{tt}-\mu\Delta u-(\lambda+\mu)D(\operatorname{div}u)=0\)，證明 \(\operatorname{div}u\) 與 \(\operatorname{curl}u\) 分別滿足波動方程，並求傳播速度。</p>
-
 <div class="ex-row"><a class="ex-reference" href="@lesson:wave-spheres@#epd">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 21 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
 <details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="elastic"><div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>剪切係數 μ <output data-m></output></span><input type="range" min="0.4" max="2" step="0.05" value="1" data-knob="m"></label><label><span>Lamé 係數 λ <output data-l></output></span><input type="range" min="0" max="2" step="0.05" value="1" data-knob="l"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2" step="0.025" value="0.5" data-knob="t"></label></div><figcaption><span data-formula></span>兩張圖是平面波的位移方向示意。箭頭沿傳播方向表示縱波，垂直於傳播方向表示橫波。</figcaption></figure></details>
-<div class="ex-steps">
-<button class="ex-button" data-next type="button">看方向提示</button>
-<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>先找哪個向量運算可以消去梯度，哪個會把梯度變成 Laplacian。
-</p></div></details>
-<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>對 Maxwell 系統微分時間後會得到兩次 curl。用分量公式比較它和 \(\nabla\operatorname{div}\)、\(\Delta\)。
-</p></div></details>
-<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>對彈性方程分別施加 div、curl，讓它們穿過時間微分與 \(\Delta\)，最後讀出波速平方。</p></div></details>
-<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p><strong>(a)</strong> 以交替張量展開兩個 curl 的第 \(i\) 分量得到 \(\sum_j\partial_i\partial_j E_j-\sum_j\partial_j^2E_i\)；故 \(\operatorname{curl}\operatorname{curl}E=D\operatorname{div}E-\Delta E\)，對 \(B\) 同理。\(E_{tt}=\operatorname{curl}B_t=-\operatorname{curl}\operatorname{curl}E=\Delta E\)，而 \(B_{tt}=-\operatorname{curl}E_t=\Delta B\)。</p>
-<p><strong>(b)</strong> 設 \(w=\operatorname{div}u,\ W=\operatorname{curl}u\)。由混合偏導交換，\(\operatorname{div}Dw=\Delta w\)、\(\operatorname{curl}Dw=0\)，兩個運算皆和 \(\Delta\) 交換。故</p>
+<p data-part-summary aria-live="polite"></p><section class="ex-subquestion" id="q21-a" data-part="a" aria-labelledby="q21-a-title"><h3 id="q21-a-title">第 21 題（a）</h3><p>若三維向量場滿足 \(E_t=\operatorname{curl}B\)、\(B_t=-\operatorname{curl}E\)、\(\operatorname{div}E=\operatorname{div}B=0\)，證明 \(E_{tt}-\Delta E=B_{tt}-\Delta B=0\)。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>把第一條 Maxwell 方程再對時間微分，會出現一次 curl 還是兩次？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>以另一條方程消去時間導數。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>雙 curl 含梯度散度和 Laplacian，散度條件去掉前者。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>先做 E 再做 B，追蹤負號及散度。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>以交替張量展開兩個 curl 的第 \(i\) 分量得到 \(\sum_j\partial_i\partial_j E_j-\sum_j\partial_j^2E_i\)；故 \(\operatorname{curl}\operatorname{curl}E=D\operatorname{div}E-\Delta E\)，對 \(B\) 同理。\(E_{tt}=\operatorname{curl}B_t=-\operatorname{curl}\operatorname{curl}E=\Delta E\)，而 \(B_{tt}=-\operatorname{curl}E_t=\Delta B\)。</p>
+</div></details></section>
+<section class="ex-subquestion" id="q21-b" data-part="b" aria-labelledby="q21-b-title"><h3 id="q21-b-title">第 21 題（b）</h3><p>若彈性位移 \(u\) 解 \(u_{tt}-\mu\Delta u-(\lambda+\mu)D(\operatorname{div}u)=0\)，證明 \(\operatorname{div}u\) 與 \(\operatorname{curl}u\) 分別滿足波動方程，並求傳播速度。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>一個梯度場的 curl 和 div 分別是多少？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>對原方程分別作用散度與旋度。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>同一個梯度項，只在散度方程留下 Laplacian。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>分別整理兩個係數，再由波算子讀速度。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>設 \(w=\operatorname{div}u,\ W=\operatorname{curl}u\)。由混合偏導交換，\(\operatorname{div}Dw=\Delta w\)、\(\operatorname{curl}Dw=0\)，兩個運算皆和 \(\Delta\) 交換。故</p>
 \[\begin{aligned}
 w_{tt}-(\lambda+2\mu)\Delta w&=0,\\
 W_{tt}-\mu\Delta W&=0.
 \end{aligned}\]
 <p>在物理參數 \(\mu>0,\ \lambda+2\mu>0\) 下，縱波與橫波速度為 \(\sqrt{\lambda+2\mu}\)、\(\sqrt\mu\)。當 \(\lambda+\mu\ne0\) 它們不同；若允許 \(\lambda+\mu=0\) 就退化成同速。圖取平面波：位移方向與傳播方向平行時 curl 零，垂直時 div 零。</p>
-</div></details>
-<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>散度挑出壓縮，旋度挑出剪切，兩者讓同一組向量方程分解成各自可辨認的波速。
-</p></div></details>
-</div>
+</div></details></section>
 
 </article>
 <article class="prose exercise" id="q22" data-question="22" data-parts="">
@@ -184,25 +163,17 @@ W_{tt}-\mu\Delta W&=0.
 <article class="prose exercise" id="q24" data-question="24" data-parts="a,b">
 <p class="reference">Evans 第 86 頁 · 24（a、b）</p>
 <h2>24. 兩個波包分開之後，能量如何均分？</h2>
-<p>\(u\) 是一維整線波方程解，初位移為 \(g\)、初速為 \(h\)，兩者皆緊支撐。令 \(k(t)=\tfrac12\int_{\mathbb R}u_t^2\,dx\)、\(p(t)=\tfrac12\int_{\mathbb R}u_x^2\,dx\)。證明 (a) \(k(t)+p(t)\) 恆定，(b) \(k(t)=p(t)\) 在所有充分大的時間成立。</p>
-
+<p>\(u\) 是一維整線波方程解，初位移為 \(g\)、初速為 \(h\)，兩者皆緊支撐。令 \(k(t)=\tfrac12\int_{\mathbb R}u_t^2\,dx\)、\(p(t)=\tfrac12\int_{\mathbb R}u_x^2\,dx\)。</p>
 <div class="ex-row"><a class="ex-reference" href="@lesson:wave-energy@#unique">回到相關正文</a>
 <label class="ex-status"><span>學習狀態</span><select aria-label="第 24 題學習狀態" data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label></div>
 <details class="exercise-lab"><summary>打開互動探索</summary><figure class="experiment" data-lab="split"><div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>右行波包權重 <output data-a></output></span><input type="range" min="-1" max="1.6" step="0.05" value="1" data-knob="a"></label><label><span>時間 <output data-t></output></span><input type="range" min="0" max="2.5" step="0.025" value="0.3" data-knob="t"></label></div><figcaption><span data-formula></span>單位速度、緊支撐的左右導數波包。右圖以分段多項式精確積分能量；兩包分開後交叉積分為零。</figcaption></figure></details>
-<div class="ex-steps">
-<button class="ex-button" data-next type="button">看方向提示</button>
-<details class="ex-stage" data-stage="1" hidden><summary>方向提示</summary><div><p>一維解可拆左右行波。能量依賴位移的導數，還是非零的位移平台也會有貢獻？
-</p></div></details>
-<details class="ex-stage" data-stage="2" hidden><summary>關鍵觀察</summary><div><p>總和相加會讓交叉項消掉；相減時，恰好只剩交叉項。
-</p></div></details>
-<details class="ex-stage" data-stage="3" hidden><summary>證明骨架</summary><div><p>用導數波包的緊支撐找出它們分開的時間。在那之後讓交叉項逐點為零。</p></div></details>
-<details class="ex-stage" data-stage="4" hidden><summary>完整解答</summary><div><p>由 <a href="#q19">第 19 題的推導</a>，\(u=F(x+t)+G(x-t)\)，\(F'=(g'+h)/2\)，\(G'=(g'-h)/2\)。令 \(A=F'(x+t)\)、\(B=G'(x-t)\)，則 \(u_t=A-B\)、\(u_x=A+B\)。取 \(R\) 使兩個導數的支撐都在 \([-R,R]\)。原函數可能在遠方有常值平台；能量只計入導數。</p>
-<p><strong>(a)</strong> \(k+p=\int(A^2+B^2)\,dx=\int((F')^2+(G')^2)\,dx\)，由平移不變恆定，有限性來自緊支撐。</p>
-<p><strong>(b)</strong> \(k-p=-2\int AB\,dx\)。當 \(t>R\)，\(A,B\) 的支撐分別落在 \([-R-t,R-t]\)、\([-R+t,R+t]\)，兩者不相交，故 \(AB=0\) 處處。因此 \(k=p\) 從有限時間起恆成立。初期有重疊時可不相等，例如 \(h=0\) 且 \(g\) 非常數，\(k(0)=0<p(0)\)。</p>
-</div></details>
-<details class="ex-stage" data-stage="5" hidden><summary>解題後回顧</summary><div><p>守恆來自平方交叉項在加法中消去，均分則來自波包分離。兩個結論靠的是不同的計算。</p></div></details>
-</div>
+<p data-part-summary aria-live="polite"></p><section class="ex-subquestion" id="q24-a" data-part="a" aria-labelledby="q24-a-title"><h3 id="q24-a-title">第 24 題（a）</h3><p>證明 \(k(t)+p(t)\) 恆定。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>把 A−B 與 A+B 各平方再相加，交叉項還在嗎？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>用 d’Alembert 分出左右行波。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>相加後只有兩個各自平移的平方。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>依初值求兩導數，再用平移不改變整線積分。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>由 <a href="#q19">第 19 題的推導</a>，\(u=F(x+t)+G(x-t)\)，\(F'=(g'+h)/2\)，\(G'=(g'-h)/2\)。令 \(A=F'(x+t)\)、\(B=G'(x-t)\)，則 \(u_t=A-B\)、\(u_x=A+B\)。取 \(R\) 使兩個導數的支撐都在 \([-R,R]\)。原函數可能在遠方有常值平台；能量只計入導數。</p>
+<p>\(k+p=\int(A^2+B^2)\,dx=\int((F')^2+(G')^2)\,dx\)，由平移不變恆定，有限性來自緊支撐。</p>
+</div></details></section>
+<section class="ex-subquestion" id="q24-b" data-part="b" aria-labelledby="q24-b-title"><h3 id="q24-b-title">第 24 題（b）</h3><p>證明 \(k(t)=p(t)\) 對所有充分大的時間成立。</p><div class="ex-row"><label>小題狀態 <select data-status><option value="">尚未開始</option><option value="thinking">正在思考</option><option value="done">已完成</option><option value="review">需要複習</option></select></label><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">本小題完整解答</button></div><details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div><p>如果兩個波包支持區間不相交，哪個乘積會逐點零？</p></div></details><details class="ex-stage" data-stage="2" hidden><summary>方向提示</summary><div><p>從<a href="#q24-a">兩個波包</a>改算能量差。</p></div></details><details class="ex-stage" data-stage="3" hidden><summary>關鍵觀察</summary><div><p>交叉項只在支撐重疊時貢獻。</p></div></details><details class="ex-stage" data-stage="4" hidden><summary>證明骨架</summary><div><p>比較兩個平移後的支撐區間，求一個足夠大的時間。</p></div></details><details class="ex-stage" data-stage="5" hidden><summary>完整解答</summary><div><p>由 <a href="#q19">第 19 題的推導</a>，\(u=F(x+t)+G(x-t)\)，\(F'=(g'+h)/2\)，\(G'=(g'-h)/2\)。令 \(A=F'(x+t)\)、\(B=G'(x-t)\)，則 \(u_t=A-B\)、\(u_x=A+B\)。取 \(R\) 使兩個導數的支撐都在 \([-R,R]\)。原函數可能在遠方有常值平台；能量只計入導數。</p>
+<p>\(k-p=-2\int AB\,dx\)。當 \(t>R\)，\(A,B\) 的支撐分別落在 \([-R-t,R-t]\)、\([-R+t,R+t]\)，兩者不相交，故 \(AB=0\) 處處。因此 \(k=p\) 從有限時間起恆成立。初期有重疊時可不相等，例如 \(h=0\) 且 \(g\) 非常數，\(k(0)=0<p(0)\)。</p>
+</div></details></section>
 
 </article><section class="prose" id="beyond"><h2>當疊加原理失效，我們還能組裝解嗎？</h2>
 <p>第二章的傳輸、Laplace、熱與波動方程允許我們疊加解。回到<a href="@lesson:river@#collision">河流上相撞的 Burgers 特徵線</a>，當速度由解自己決定，兩條路線可以到同一位置卻攜帶不同的值。接著讀 Evans 第三章 §3.1，看在這種非線性世界還能如何建造解。</p><a class="next-lesson" href="@lesson:complete-integrals@">接著讀 · 當疊加原理失效，我們還能組裝解嗎？</a></section>

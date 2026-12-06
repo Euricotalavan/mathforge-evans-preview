@@ -23,5 +23,19 @@ body > .mf-menu { position:fixed; top:1rem; left:1rem; z-index:5; }
 #mf-catalog li,[data-catalog-landing] li { margin:.22rem 0; }
 #mf-catalog .mf-indent { margin-inline-start:.8rem; }
 #mf-catalog small,[data-catalog-landing] small { display:block; font-size:.8em; margin:.03rem .37rem .3rem; opacity:.82; }
-main :is(h2,h3,h4,figure,article)[id] { scroll-margin-top:5.3rem; }
+main :is(h2,h3,h4,figure,article,section)[id] { scroll-margin-top:5.3rem; }
+main [tabindex="-1"]:focus-visible,.math-block:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.mf-scroll-hint,.mf-motion-hint { color:var(--muted); font-size:.83rem; }
+.mf-scroll-hint { margin-block-end:-.45rem; }
+.mf-motion-hint { margin-inline-start:.3rem; }
+.controls select,.controls button { min-block-size:2.5rem; }
+.controls input[type="range"] { min-block-size:1.75rem; }
+.controls details { min-inline-size:0; }
+.controls summary,.discovery-step summary { cursor:pointer; }
+.ex-subquestion { padding-block:1rem; border-top:1px solid var(--line); }
+.ex-subquestion [data-status] { font:inherit; }
+@media(pointer:coarse) {
+  .controls select,.controls button,.mf-menu,.ex-subquestion button { min-block-size:44px; }
+  .controls input[type="range"] { min-block-size:36px; }
+}
 @media (max-width:767px) { #mf-catalog { width:min(25rem,100vw); } }

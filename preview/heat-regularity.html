@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熱擴散如何消除粗糙？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-WorNoqou0t7TeHAyQ1G4LHRg+6PLNRfdmUU7QTbA59E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-t8FFa0s8WmFdKZ3BYWx/QFnilbyjqr7/h6s1eRV7Kdc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -59,7 +59,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -393,7 +393,20 @@ function scaleCylinder(r, name) {
   f.watch(()=>{
     const r=10**f.number('r'), n=Number(f.control('n').value), k=f.number('k'), ell=f.number('l');
     const scales=derivativeScale(r,n,k,ell);
-    f.draw(scaleCylinder(r,'原尺度的三個柱體'),scaleCylinder(1,'換到單位柱體'));
+    const mode=f.control('mode').value;
+    f.el('advanced').hidden=mode!=='advanced';
+    const raw=scaleCylinder(r,'原尺度：空間半徑 r、時間深度 r²');
+    f.draw(...(mode==='geometry'?[raw]:[raw,scaleCylinder(1,'單位柱體')]));
+    f.values({r:num(r,4),k,l:ell});
+    if(mode==='geometry'){
+      f.math('半徑 ',[fmt(r)],'，時間深度 ',[fmt(r*r)],'。先只比較空間和時間的尺度。');
+      return;
+    }
+    if(mode==='derivatives'){
+      f.math('取 caloric 函數 u=x₁+x₁²+2t。在縮放座標的原點，三個導數依次是 ',
+        [fmt(r)],[',\\quad '+fmt(2*r*r)],[',\\quad '+fmt(2*r*r)],'。一階空間導數乘 r，二階空間和一階時間導數皆乘 r²。');
+      return;
+    }
     f.values({r:num(r,4),k,l:ell});
     f.math('外柱全寬 ', [fmt(2*r)], '、深度 ', [fmt(r*r)], '。尺度因子相乘 ',
       [String.raw`r^{-${k}}\cdot r^{-${2*ell}}\cdot r^{-${n+2}}`], '，即 ',
@@ -529,13 +542,13 @@ SOFTWARE.
       <div class="prose"><h2 id="toc-9cb17d0334">時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 <span class="math-inline" data-tex="r&lt;1">r&lt;1</span>，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 <span class="math-inline" data-tex="r^{-1}">r^{-1}</span>，以及為什麼積分的尺度也要算進來。</p></div>
       <figure class="experiment" id="scale-lab">
         <div class="hr-pair" data-drawing></div>
-        <div class="controls hr-controls">
+        <div class="controls hr-controls"><label>顯示與比較 <select id="scale-mode"><option value="geometry">只看實際空間與時間尺度</option><option value="derivatives">比較一階、二階及時間導數</option><option value="advanced">一般 k、l 與維度</option></select></label>
           <label><span>局部半徑（對數刻度） <output data-r></output></span><input id="scale-r" type="range" min="-2" max=".6" step=".02" value="-.42"></label>
-          <label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
+          <div data-advanced hidden><label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
           <label><span>時間微分階數 <output data-l></output></span><input id="scale-l" type="range" min="0" max="6" step="1" value="1"></label>
-          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label></div>
         </div>
-        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。左圖標實際尺度，右圖標正規化尺度。</figcaption>
+        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。實際時間深度是空間半徑的平方。在進階模式，上界另包含積分體積因子。</figcaption>
       </figure>
       <div class="prose">
         <h3 id="toc-08d0f224d5">Theorem 9 · 導數估計</h3>

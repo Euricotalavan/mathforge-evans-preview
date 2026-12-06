@@ -13,34 +13,37 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
   const params=()=>({data:f.control('g').value,t:f.number('t'),x:f.number('x')});
   f.el('origin').addEventListener('click',()=>set(f,{x:0}));
   f.el('best').addEventListener('click',()=>{
-    const {data,x,t}=params(),state=absoluteSolution(data,x,t);
-    if(state.p===null) set(f,{dir:'backward',v:(x-state.winners[0])/t});
-    else set(f,{v:state.p});
+    set(f,{dir:'backward'});
   });
   f.watch(()=>{
     const {data,x,t}=params(),direction=f.control('dir').value;
     const step=f.control('h');
     step.max=Math.min(.8,t-.01).toFixed(2);
-    const h=f.number('h'),v=f.number('v');
+    const h=f.number('h'),forward=direction==='forward';
+    const selected=absoluteSolution(data,x,t).winners[0];
+    const v=forward?f.number('v'):(x-selected)/t;
+    f.el('trial').hidden=!forward;
     const model=shortComparison(data,direction,x,t,h,v),{z,time,state}=model;
     const end=Math.max(t,time)+.12;
     const best=state.winners[0];
     const valueDomain=[Math.min(x,z)-.34,Math.max(x,z)+.34];
-    f.draw(chart({heading:'時空圖 · 一小段路往哪走？',domain:[0,end],xticks:[0,Math.min(t,time),end],
-      series:[...state.winners.map(y=>({points:[[0,y],[t,x]],color:warm,ghost:y!==best})),
-        {points:[[t,x],[time,z]],color:blue}],
-      marks:[[t,x,warm],[time,z,blue]]}),
-    chart({heading:direction==='forward'?'下一刻的 u · 比較一條短路':'上一刻的 u · 比較起步位置',
+    const travel=chart({heading:'時空圖 · 一小段路往哪走？',domain:[0,end],xticks:[0,Math.min(t,time),end],
+      series:[...(!forward?state.winners.map(y=>({points:[[0,y],[t,x]],color:warm,ghost:y!==best})):[]),
+        {points:[[t,x],[time,z]],color:blue,ghost:forward}],
+      marks:[[t,x,warm],[time,z,blue]]});
+    const values=()=>chart({heading:'上一刻的 u · 真正的起步點',
       domain:valueDomain,series:[curve(valueDomain,y=>absoluteSolution(data,y,time).value,teal)],
-      marks:[[z,absoluteSolution(data,z,time).value,blue]],decorate:p=>({behind:cursor(z,p,gray)})}));
+      marks:[[z,absoluteSolution(data,z,time).value,blue]],decorate:p=>({behind:cursor(z,p,gray)})});
+    f.draw(...(forward?[travel]:[travel,values()]));
     f.values({x:show(x),t:show(t),h:show(h),v:show(v,4)});
-    f.math(m('hL(v)',model.expense),' · ',m('\\text{比較值}',model.comparison),' · ',m('\\text{差商}',model.quotient),
-      ' · ',m('L(v)',kinetic(v)),' ｜ ',
+    f.math(forward?'任選候選速度，差商 ≤ L(v)。':'沿真正的最小化路徑，差商 = L(v)。',
+      m('v',v),' · ',m('\\text{有限差商}',model.quotient),' · ',m('L(v)',kinetic(v)),' ｜ ',
+      ...(!forward?[
       state.p===null?'此處無古典空間導數，古典 PDE 殘差未定義。':
         m('u_t',state.ut),' ',
       state.p===null?'':m('u_x',state.p),' ',
       model.gap===null?'':m('\\text{Fenchel–Young 差值}',model.gap),' ',
-      model.residual===null?'':m('u_t+H(u_x)',model.residual));
+      model.residual===null?'':m('u_t+H(u_x)',model.residual)]:[]));
   });
 }
 

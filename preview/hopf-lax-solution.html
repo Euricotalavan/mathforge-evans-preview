@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>特徵線相撞之後，數學還能繼續嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-MWCOwPtAHxPwjzkzf898fHSXYTy9q+yoCi6uPai9weg=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>特徵線相撞之後，數學還能繼續嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-oiCwb7RgjOT1ni68IU4UrGtfhmpC/CYsaIgLHNw9DfA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -308,34 +308,37 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
   const params=()=>({data:f.control('g').value,t:f.number('t'),x:f.number('x')});
   f.el('origin').addEventListener('click',()=>set(f,{x:0}));
   f.el('best').addEventListener('click',()=>{
-    const {data,x,t}=params(),state=absoluteSolution(data,x,t);
-    if(state.p===null) set(f,{dir:'backward',v:(x-state.winners[0])/t});
-    else set(f,{v:state.p});
+    set(f,{dir:'backward'});
   });
   f.watch(()=>{
     const {data,x,t}=params(),direction=f.control('dir').value;
     const step=f.control('h');
     step.max=Math.min(.8,t-.01).toFixed(2);
-    const h=f.number('h'),v=f.number('v');
+    const h=f.number('h'),forward=direction==='forward';
+    const selected=absoluteSolution(data,x,t).winners[0];
+    const v=forward?f.number('v'):(x-selected)/t;
+    f.el('trial').hidden=!forward;
     const model=shortComparison(data,direction,x,t,h,v),{z,time,state}=model;
     const end=Math.max(t,time)+.12;
     const best=state.winners[0];
     const valueDomain=[Math.min(x,z)-.34,Math.max(x,z)+.34];
-    f.draw(chart({heading:'時空圖 · 一小段路往哪走？',domain:[0,end],xticks:[0,Math.min(t,time),end],
-      series:[...state.winners.map(y=>({points:[[0,y],[t,x]],color:warm,ghost:y!==best})),
-        {points:[[t,x],[time,z]],color:blue}],
-      marks:[[t,x,warm],[time,z,blue]]}),
-    chart({heading:direction==='forward'?'下一刻的 u · 比較一條短路':'上一刻的 u · 比較起步位置',
+    const travel=chart({heading:'時空圖 · 一小段路往哪走？',domain:[0,end],xticks:[0,Math.min(t,time),end],
+      series:[...(!forward?state.winners.map(y=>({points:[[0,y],[t,x]],color:warm,ghost:y!==best})):[]),
+        {points:[[t,x],[time,z]],color:blue,ghost:forward}],
+      marks:[[t,x,warm],[time,z,blue]]});
+    const values=()=>chart({heading:'上一刻的 u · 真正的起步點',
       domain:valueDomain,series:[curve(valueDomain,y=>absoluteSolution(data,y,time).value,teal)],
-      marks:[[z,absoluteSolution(data,z,time).value,blue]],decorate:p=>({behind:cursor(z,p,gray)})}));
+      marks:[[z,absoluteSolution(data,z,time).value,blue]],decorate:p=>({behind:cursor(z,p,gray)})});
+    f.draw(...(forward?[travel]:[travel,values()]));
     f.values({x:show(x),t:show(t),h:show(h),v:show(v,4)});
-    f.math(m('hL(v)',model.expense),' · ',m('\\text{比較值}',model.comparison),' · ',m('\\text{差商}',model.quotient),
-      ' · ',m('L(v)',kinetic(v)),' ｜ ',
+    f.math(forward?'任選候選速度，差商 ≤ L(v)。':'沿真正的最小化路徑，差商 = L(v)。',
+      m('v',v),' · ',m('\\text{有限差商}',model.quotient),' · ',m('L(v)',kinetic(v)),' ｜ ',
+      ...(!forward?[
       state.p===null?'此處無古典空間導數，古典 PDE 殘差未定義。':
         m('u_t',state.ut),' ',
       state.p===null?'':m('u_x',state.p),' ',
       model.gap===null?'':m('\\text{Fenchel–Young 差值}',model.gap),' ',
-      model.residual===null?'':m('u_t+H(u_x)',model.residual));
+      model.residual===null?'':m('u_t+H(u_x)',model.residual)]:[]));
   });
 }
 
@@ -509,8 +512,8 @@ SOFTWARE.
 <section id="short"><div class="prose"><h2 id="toc-200e8614a9">從眼前出發，只走一小步</h2><p>定理 5（<strong>Solving the Hamilton–Jacobi equation</strong>）說，若 (21) 的 <span class="math-inline" data-tex="u">u</span> 在 <span class="math-inline" data-tex="(x,t)">(x,t)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 可微，就有 <span class="math-inline" data-tex="u_t(x,t)+H(D_xu(x,t))=0">u_t(x,t)+H(D_xu(x,t))=0</span>。下面先看任選一條短路與最佳短路的差距，再分別證明兩個方向。</p></div>
 <div class="prose discovery" data-discovery="hopf-short-choice"><p>先選向前比較，固定一段短時間和一個任意速度，寫出它給的單側不等式。要證另一方向時，還能任選速度嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>任選路給上界。倒過來要用到達目前點的最優路，才能得到比較的等號，再用微分夾住 PDE 所需的一側。此時才切到向後。</p></details></div>
 <figure class="experiment nl-lab" id="short-lab"><div class="nl-pair hl-plots" data-drawing></div>
-<div class="controls nl-controls"><label>初值<select id="short-g"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option></select></label><label>比較方向<select id="short-dir"><option value="forward">向前 · 原書第一步</option><option value="backward">向後 · 從終點回看</option></select></label><label><span>觀察點 x <output data-x></output></span><input id="short-x" type="range" min="-2.5" max="2.5" step="0.01" value="0.55"></label><label><span>觀察時間 t <output data-t></output></span><input id="short-t" type="range" min="0.3" max="2.5" step="0.01" value="1"></label><label><span>短時間 h <output data-h></output></span><input id="short-h" type="range" min="0.01" max="0.8" step="0.01" value="0.14"></label><label><span>候選速度 v <output data-v></output></span><input id="short-v" type="range" min="-2" max="2" step="any" value="0"></label></div><div class="nl-actions"><button type="button" data-best>選擇最佳速度</button><button type="button" data-origin>移到 x = 0</button></div>
-<figcaption><span data-formula></span>藍線是你選的短路，橘線從目前的最佳出發點走到觀察點。移動速度會改變短時間差商，但只有在古典導數存在時才顯示 PDE 殘差與 Fenchel–Young 差值。</figcaption></figure>
+<div class="controls nl-controls"><details><summary>調整兩步共用的樣本</summary><label>初值<select id="short-g"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option></select></label></details><label>步驟<select id="short-dir"><option value="forward">一 · 任選速度</option><option value="backward">二 · 回查最小化點</option></select></label><details><summary>調整共用位置與時間</summary><label><span>觀察點 x <output data-x></output></span><input id="short-x" type="range" min="-2.5" max="2.5" step="0.01" value="0.55"></label><label><span>觀察時間 t <output data-t></output></span><input id="short-t" type="range" min="0.3" max="2.5" step="0.01" value="1"></label><label><span>短時間 h <output data-h></output></span><input id="short-h" type="range" min="0.01" max="0.8" step="0.01" value="0.14"></label></details><div data-trial><label><span>候選速度 v <output data-v></output></span><input id="short-v" type="range" min="-2" max="2" step="any" value="0"></label></div></div><div class="nl-actions"><button type="button" data-best>選擇最佳速度</button><button type="button" data-origin>移到 x = 0</button></div>
+<figcaption><span data-formula></span>虛線是任選的短路，第二步的橘線是從真正最小化點出發的路。兩步共用位置與時間，讀值是有限差商。移動速度會改變短時間差商，但只有在古典導數存在時才顯示 PDE 殘差與 Fenchel–Young 差值。</figcaption></figure>
 </section>
 <section class="prose" id="upper"><h2 id="toc-547b554752">上界 · 任意速度都能當候選</h2>
 <p>原書先任取 <span class="math-inline" data-tex="v\in\mathbb R^n">v\in\mathbb R^n</span> 與 <span class="math-inline" data-tex="h&gt;0">h&gt;0</span>，比較從 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 出發，到 <span class="math-inline" data-tex="(x+hv,t+h)">(x+hv,t+h)</span> 的短路。在 (22) 以 <span class="math-inline" data-tex="x">x</span> 為候選中繼點，</p>

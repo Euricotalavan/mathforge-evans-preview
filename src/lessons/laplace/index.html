@@ -187,6 +187,7 @@
           <p>把截斷半徑縮小一個十倍、再縮小一個十倍。橫軸每往右移一格，就多納入一層更靠近原點的薄殼。這些殼變小了，但各自新增的積分竟然一樣多。</p>
         </div>
         <figure class="experiment" id="singular-lab" aria-labelledby="singularity-title">
+          <p>先截斷奇異核，再看<a href="#surgery-lab">同一半徑挖洞</a>與<a href="#limit-lab">邊界項的極限</a>。三個滑桿同步。截斷讀數的取樣點在原點之外。</p>
           <div data-drawing></div>
           <div class="controls"><label for="singular-cut"><span>截斷半徑 \(\varepsilon=10^{-k}\) <output data-epsilon for="singular-cut"></output></span><input id="singular-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
@@ -248,7 +249,7 @@
           <ul class="region-key">
             <li>淺藍是球內 \(I_\varepsilon\)</li><li>淺綠是球外 \(J_\varepsilon\)</li><li>橘線是球面 \(\partial B_\varepsilon\)</li>
           </ul>
-          <div class="controls"><label for="surgery-cut"><span>挖除半徑 \(\varepsilon\) <output data-epsilon for="surgery-cut"></output></span><input id="surgery-cut" type="range" min=".06" max="1" step=".01" value=".55"></label></div>
+          <div class="controls"><label for="surgery-cut"><span>同步半徑 \(\varepsilon=10^{-k}\) <output data-epsilon for="surgery-cut"></output></span><input id="surgery-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
         </figure>
         <div class="prose">
@@ -307,9 +308,10 @@
           <p>用一個可以精確積分的例子看看這三項。在三維、\(x=0\)，取光滑緊支撐的 \(f\)，讓它在單位球內等於 \(2+y_1+|y|^2\)。這可以用一個在單位球上恆等於 1 的光滑截斷乘上多項式。圖上的球面是截面示意，平均值算的是整個三維球面。</p>
         </div>
         <figure class="experiment" id="limit-lab" aria-labelledby="limit-title">
+          <p>球面截面在很小的半徑下採放大示意，底下的積分仍用同一個實際半徑。</p>
           <div data-drawing></div>
           <dl class="readouts three"><div><dt>\(I_\varepsilon\)</dt><dd data-inner></dd></div><div class="shore"><dt>\(L_\varepsilon\)</dt><dd data-boundary></dd></div><div class="boat"><dt>\(K_\varepsilon\)</dt><dd data-average></dd></div></dl>
-          <div class="controls"><label for="limit-cut"><span>球面半徑 \(\varepsilon\) <output data-epsilon for="limit-cut"></output></span><input id="limit-cut" type="range" min=".02" max="1" step=".01" value=".8"></label></div>
+          <div class="controls"><label for="limit-cut"><span>同步半徑 \(\varepsilon=10^{-k}\) <output data-epsilon for="limit-cut"></output></span><input id="limit-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
         </figure>
         <div class="prose">
@@ -325,7 +327,8 @@
           \]
           <p>同一個證明也說清楚 \(-\Delta\Phi=\delta_0\) 的意思。取 \(f(z)=\psi(-z)\)，其中 \(\psi\in C_c^\infty(\mathbb R^n)\)，將定理用在 \(x=0\)。利用已證明的卷積微分公式，可得 \(\int_{\mathbb R^n}\Phi(y)(-\Delta\psi(y))\,dy=\psi(0)\)。這就是分布意義下的等式。原點的資訊在第二次分部積分時，透過球面的邊界項被保留下來。</p>
         </div>
-      </section>
+      <p class="prose">Evans 第 24 頁在定理 1 證明之後指出，對 \(f\) 可以放寬光滑性，並轉介 Gilbarg–Trudinger 的 <cite>Elliptic Partial Differential Equations of Second Order</cite>（Newtonian potential 一節）。本篇的直接微分證明在 \(f\in C_c^2\) 的條件下完成。</p>
+</section>
 
       <section id="next" class="prose" aria-labelledby="next-title">
         <h2 id="next-title">再回到那間進不去的房間</h2>

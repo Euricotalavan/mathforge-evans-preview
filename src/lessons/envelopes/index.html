@@ -83,15 +83,15 @@ D_a^2w &= -s\big(d^{-1}I_n+d^{-3}qq^{\mathsf T}\big).
 <div class="prose discovery" data-discovery="envelope-branch"><p>先只找參數圖上的水平切線。看到多個候選時，挑一個根，再到空間圖追它附近的小段。哪一條判斷在左右候選切換時仍成立？</p><details data-check><summary>略過猜想，查看核對</summary><p>每個候選都先檢查 \(w_\theta=0\)。支線的穩定性則另外檢查 \(w_{\theta\theta}\ne0\)，後者才能用隱函數定理追一條局部分支。依序看下方的參數側與空間側。</p></details></div>
 <figure class="experiment nl-lab" id="branches-lab">
 <div class="nl-pair" data-drawing></div>
-<div class="controls nl-controls">
-<label><span>選擇高度函數</span><select id="branches-kind"><option value="zero">零高度</option><option value="constant">固定高度</option><option value="shift">線性正弦、餘弦</option><option value="fold">二倍角</option></select></label>
+<div class="controls nl-controls"><label>閱讀階段 <select id="branches-stage"><option value="geometry">先看幾何族</option><option value="stationary">求駐點並選分支</option></select></label>
+<details><summary>調整共同樣本</summary><label><span>選擇高度函數</span><select id="branches-kind"><option value="zero">零高度</option><option value="constant">固定高度</option><option value="shift">線性正弦、餘弦</option><option value="fold">二倍角</option></select></label>
 <label><span>觀察位置 x <output data-x></output></span><input id="branches-x" type="range" min="-1.6" max="1.6" step="0.01" value="0.34"></label>
 <label><span>觀察位置 y <output data-y></output></span><input id="branches-y" type="range" min="-1.6" max="1.6" step="0.01" value="0.22"></label>
 <label><span>高度或振幅 <output data-e></output></span><input id="branches-e" type="range" min="-0.5" max="0.5" step="0.01" value="0.3"></label>
-<label><span>查看駐點</span><select id="branches-pick"></select></label>
-<label><span>右圖</span><select id="branches-view"><option value="parameters">參數高度曲線</option><option value="slice">局部包絡剖面</option></select></label>
+</details><div data-stationary hidden><label><span>查看駐點</span><select id="branches-pick"></select></label>
+<label><span>右圖</span><select id="branches-view"><option value="parameters">參數高度曲線</option><option value="slice">局部包絡剖面</option></select></label></div>
 </div>
-<figcaption><span data-formula></span> 左圖藍色高度線是從原先任意高度的平面族挑出的子族，右圖預設畫各角度的高度；切換到剖面，可以比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
+<figcaption><span data-formula></span> 幾何階段先看藍色子族。駐點階段改看同一樣本的參數方程。再選局部剖面時，可比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
 </figure>
 <div class="prose">
 <h3>原書的一般積分（general integral）</h3>

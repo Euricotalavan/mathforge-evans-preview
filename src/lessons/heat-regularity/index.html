@@ -97,13 +97,13 @@
       <div class="prose"><h2>時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 \(r<1\)，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 \(r^{-1}\)，以及為什麼積分的尺度也要算進來。</p></div>
       <figure class="experiment" id="scale-lab">
         <div class="hr-pair" data-drawing></div>
-        <div class="controls hr-controls">
+        <div class="controls hr-controls"><label>顯示與比較 <select id="scale-mode"><option value="geometry">只看實際空間與時間尺度</option><option value="derivatives">比較一階、二階及時間導數</option><option value="advanced">一般 k、l 與維度</option></select></label>
           <label><span>局部半徑（對數刻度） <output data-r></output></span><input id="scale-r" type="range" min="-2" max=".6" step=".02" value="-.42"></label>
-          <label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
+          <div data-advanced hidden><label><span>空間微分階數 <output data-k></output></span><input id="scale-k" type="range" min="0" max="8" step="1" value="2"></label>
           <label><span>時間微分階數 <output data-l></output></span><input id="scale-l" type="range" min="0" max="6" step="1" value="1"></label>
-          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label>
+          <label>空間維度<select id="scale-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="4">四維</option><option value="5">五維</option></select></label></div>
         </div>
-        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。左圖標實際尺度，右圖標正規化尺度。</figcaption>
+        <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。實際時間深度是空間半徑的平方。在進階模式，上界另包含積分體積因子。</figcaption>
       </figure>
       <div class="prose">
         <h3>Theorem 9 · 導數估計</h3>

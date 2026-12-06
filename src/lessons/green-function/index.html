@@ -150,14 +150,15 @@
         \[\partial_{y_n}G=-\frac1{\sigma}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-x^*|^n}\right).\]
         <p>令 \(y_n=0\)，兩個分母相等，兩個分子相差 \(-2x_n\)。因此</p>
         \[P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.\]
-        <p>觀察點 \((x_0,h)\) 在二維時，牆面位置 \(s\) 的權重是 \(P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]\)。上圖兩個解析溫度可用同一個 Fourier 算式核對。對 \(\xi\in\mathbb R\)，\(\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}\)（\(\xi>0\) 在上半平面取 \(ih\) 的留數，\(\xi<0\) 取共軛，零頻率直接積分）。它立即給出餘弦模態的衰減。對局部暖峰，另用 \(1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt\)，絕對可積性允許交換 \(t,s\)，暖峰的寬度就由 \(1\) 變成 \(1+h\)。這是互動模型的解析核對。</p>
+        <p>二維模型把半空間核化成一條直線上的正權重。接著只用實變方法驗證公式。</p>
         <h3>Theorem 14 · 半空間的 Poisson 公式</h3>
         <p>設 \(g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})\)，定義 \(u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)\)。則 \(u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)\)，內部 \(\Delta u=0\)，而 \(x\) 從半空間以任意方式趨近邊界點 \(x^0\) 時，\(u(x)\to g(x^0)\)。有界區域的表示公式不能直接代到無界半空間；在這裡核算出的積分需要逐項驗證。</p>
         <p>先核對權重總和。代換 \(s=(y'-x')/x_n\)，得到 \(\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds\)。映射 \(s\mapsto(s,1)/\sqrt{1+|s|^2}\) 正好走遍上半單位球面。它的 Gram 矩陣在垂直於 \(s\) 的方向上有特徵值 \((1+|s|^2)^{-1}\)，沿 \(s\) 的方向上是 \((1+|s|^2)^{-2}\)，取行列式的平方根就是積分中的密度（在 \(s=0\) 由連續性也成立）。因此積分是半球面積 \(\sigma/2\)，權重總和為 \(1\)。由非負性，積分絕對存在且 \(|u|\le\|g\|_\infty\)。</p>
         <p>固定牆面點 \(y\)，有 \(P(x,y)=-2\partial_{x_n}\Phi(x-y)\)，所以它對 \(x\) 光滑且調和。每個內部緊集上，\(x_n\) 有正下界，任意固定階的 \(x\) 導數在有界 \(y\) 上一致有界，在遠處則由 \(C(1+|y'|)^{-n}\) 控制。這個界在 \(\mathbb R^{n-1}\) 可積，故可在積分內微分任意次並得到 \(\Delta u=0\)。</p>
         <p>最後令 \(x\to x^0\in\partial\mathbb R^n_+\)。利用 \(\int P=1\)，把 \(u(x)-g(x^0)\) 寫成 \(P(x,y)(g(y)-g(x^0))\) 的積分。固定任意 \(\eta>0\)，由連續性取 \(\delta>0\)，讓 \(|y-x^0|<\delta\) 時溫差小於 \(\eta\)。近區域的貢獻至多 \(\eta\)。若 \(|x-x^0|<\delta/2\)，遠區域有 \(|x-y|\ge |y-x^0|/2\)，故另一項由下式控制。</p>
         \[C\|g\|_\infty x_n\int_\delta^\infty r^{-2}\,dr=C\|g\|_\infty x_n/\delta.\]
-        <p>先令 \(x\to x^0\)，再令 \(\eta\downarrow0\)。牆面極限成立。同樣是加權平均，這個核在整面牆上都為正；上一章的標準 mollifier 則只讀取有限半徑之內。</p>
+        <p>先令 \(x\to x^0\)，再令 \(\eta\downarrow0\)。牆面極限成立。同樣是加權平均，這個核在整面牆上都為正；<a href="@lesson:mean-value@#mollify">本章 §2.2.3 的標準平滑核</a>只讀取有限半徑之內。</p>
+      <details><summary>選讀 · 複分析與 Fourier 核對實驗</summary><p>以下需要 Fourier 積分的基本概念及留數定理。Fourier 變換可參考 Evans §4.3.1 的開頭，留數法可查複分析教材的實軸積分章節。</p><p>觀察點 \((x_0,h)\) 在二維時，牆面位置 \(s\) 的權重是 \(P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]\)。上圖兩個解析溫度可用同一個 Fourier 算式核對。對 \(\xi\in\mathbb R\)，\(\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}\)（\(\xi>0\) 在上半平面取 \(ih\) 的留數，\(\xi<0\) 取共軛，零頻率直接積分）。它立即給出餘弦模態的衰減。對局部暖峰，另用 \(1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt\)，絕對可積性允許交換 \(t,s\)，暖峰的寬度就由 \(1\) 變成 \(1+h\)。這是互動模型的解析核對。</p></details>
       </div>
     </section>
     <section id="inversion">

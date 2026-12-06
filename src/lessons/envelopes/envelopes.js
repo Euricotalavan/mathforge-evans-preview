@@ -124,6 +124,8 @@ const rad=Math.PI/180;
   });
   f.watch(()=>{
     const kind=f.control('kind').value,x=f.number('x'),y=f.number('y'),e=f.number('e');
+    const solving=f.control('stage').value==='stationary';
+    f.el('stationary').hidden=!solving;
     const candidates=branches(x,y,kind,e);
     f.control('e').disabled=kind==='zero';
     records=candidates.roots;
@@ -164,12 +166,17 @@ const rad=Math.PI/180;
         text(29,102,'請回到參數高度曲線查看候選點，')+
         text(29,127,'或將觀察點移離近退化的位置。'));
     }
-    f.draw(graph({height:248,heading:'從所有高度挑出一條子族',xDomain:[0,360],yDomain:[-.76,.76],xticks:ticks(0,90,180,270,360),yticks:[-.5,0,.5],
+    const geometry=graph({height:248,heading:'從所有高度挑出一條子族',xDomain:[0,360],yDomain:[-.76,.76],xticks:ticks(0,90,180,270,360),yticks:[-.5,0,.5],
       samples:heights,curves:[[()=>-.5,gray,true],[()=>0,gray,true],[()=>.5,gray,true],[sample,blue]],
-      extras:(X,Y,T,B)=>selected?line(X(selected.angle/rad),T,X(selected.angle/rad),B,dashed(warm))+highlight(X,Y,selected.angle/rad,sample(selected.angle/rad)):''}),right);
+      extras:(X,Y,T,B)=>solving&&selected?line(X(selected.angle/rad),T,X(selected.angle/rad),B,dashed(warm))+highlight(X,Y,selected.angle/rad,sample(selected.angle/rad)):''});
+    f.draw(solving?right:geometry);
     f.values({x:show(x),y:show(y),e:kind==='zero'?'—':show(e)});
     const forms={zero:'0',constant:'e',shift:'e(\\cos\\theta-\\tfrac12\\sin\\theta)',fold:'e\\cos(2\\theta)'};
     const family=['h(\\theta)='+forms[kind]];
+    if(!solving){
+      f.math(family,'。先辨認藍色子族如何從灰色的高度範圍選出。切到駐點視圖會保留同一個 x、y 與高度函數。');
+      return;
+    }
     if(!selected){
       f.math(family,'。',candidates.all?'所有參數都是駐點，二階參數導數也為零。此點沒有由隱函數定理選出的分支。':'在目前的數值容差內未分辨出駐點。');
       return;

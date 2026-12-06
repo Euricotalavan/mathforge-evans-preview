@@ -121,12 +121,12 @@ e'(s)&=\int_{B_s}u_t(u_{tt}-\Delta u)\,dx\\
 <div class="prose"><h2>只搬動初始擾動，就能下結論</h2><p>把橘色擾動搬到初始依賴球之外。即使換到高維，錐內也安靜。再把它搬回球內，這次能量法只回答「可能影響」，要知道實際讀值還得知道資料的形狀。</p></div>
 <figure class="experiment we-plate" id="depend-lab">
 <div class="we-pair" data-drawing></div>
-<div class="controls we-controls"><label>維度<select id="depend-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維（截面）</option></select></label>
-<label><span>未來觀察位置 <output data-x></output></span><input id="depend-x" type="range" min="-1.4" max="1.4" step="0.05" value="0.25"></label>
+<div class="controls we-controls"><label><span>未來觀察位置 <output data-x></output></span><input id="depend-x" type="range" min="-1.4" max="1.4" step="0.05" value="0.25"></label>
 <label><span>終止時間 <output data-t></output></span><input id="depend-t" type="range" min="0.4" max="3.1" step="0.025" value="1.5"></label>
 <label><span>初始擾動中心 <output data-y></output></span><input id="depend-y" type="range" min="-4.1" max="4.1" step="0.05" value="2.1"></label>
-<label><span>初始擾動半徑 <output data-r></output></span><input id="depend-r" type="range" min="0.2" max="1.1" step="0.05" value="0.45"></label></div>
-<figcaption><span data-formula></span> 初始擾動盒只表示位置與支撐。綠色是依賴球截面。高維按通過兩中心的平面示意，圖中不求解或假設振幅。</figcaption></figure>
+<details><summary>進階 · 維度與擾動寬度</summary><label>維度<select id="depend-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維（截面）</option></select></label>
+<label><span>初始擾動半徑 <output data-r></output></span><input id="depend-r" type="range" min="0.2" max="1.1" step="0.05" value="0.45"></label></details></div>
+<figcaption><span data-formula></span> 先移動觀察位置、時間或初始擾動。綠色實線是依賴球截面，橘色虛線是擾動支撐。高維採通過兩中心的截面。相交只代表可能影響。即使相交，解也可能因初值抵消，或在具 Huygens 性質時因波前未碰到擾動而為零。</figcaption></figure>
 <div class="prose">
 <p>有限傳播速度限制訊號不能超出特徵錐。至於波前走過後還有沒有尾部，則是<a href="@lesson:wave-dimensions@#huygens">Huygens 原理</a>所問的更強問題。這裡不必先知道二維或三維的解，就能排除錐外訊號。</p>
 <a class="next-lesson" href="@lesson:chapter-two@">接著讀 · 同一個擾動，四種命運</a>

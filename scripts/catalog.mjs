@@ -49,7 +49,7 @@ function indexPage(slug, source) {
       for(const m of main.matchAll(/<article\b([^>]*\bdata-question="(\d+)"[^>]*)>([\s\S]*?)<\/article>/g)){
         const question=m[2],title=plain(m[3].match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1]);
         targets.push({id:attribute(m[1],'id'),title,question,keywords:attribute(m[1],'data-keywords')});
-        for(const [,attrs,part] of m[3].matchAll(/<section\b([^>]*\bdata-part="([a-c])"[^>]*)>/g))
+        for(const [,attrs,part] of m[3].matchAll(/<section\b([^>]*\bdata-part="([a-d])"[^>]*)>/g))
           targets.push({id:attribute(attrs,'id'),title:'第 '+question+'('+part+') 題',question,part,level:3});
       }
       return main;

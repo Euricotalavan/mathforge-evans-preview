@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-B/KPUfGnNmC7g0walQPlpXkGALm/AfONXfEwIuU4DD4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-XL1/rDbwOWlWALNeaHA2U60wxzsor8/UwOIaNPDUv2E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -401,6 +401,8 @@ const rad=Math.PI/180;
   });
   f.watch(()=>{
     const kind=f.control('kind').value,x=f.number('x'),y=f.number('y'),e=f.number('e');
+    const solving=f.control('stage').value==='stationary';
+    f.el('stationary').hidden=!solving;
     const candidates=branches(x,y,kind,e);
     f.control('e').disabled=kind==='zero';
     records=candidates.roots;
@@ -441,12 +443,17 @@ const rad=Math.PI/180;
         text(29,102,'請回到參數高度曲線查看候選點，')+
         text(29,127,'或將觀察點移離近退化的位置。'));
     }
-    f.draw(graph({height:248,heading:'從所有高度挑出一條子族',xDomain:[0,360],yDomain:[-.76,.76],xticks:ticks(0,90,180,270,360),yticks:[-.5,0,.5],
+    const geometry=graph({height:248,heading:'從所有高度挑出一條子族',xDomain:[0,360],yDomain:[-.76,.76],xticks:ticks(0,90,180,270,360),yticks:[-.5,0,.5],
       samples:heights,curves:[[()=>-.5,gray,true],[()=>0,gray,true],[()=>.5,gray,true],[sample,blue]],
-      extras:(X,Y,T,B)=>selected?line(X(selected.angle/rad),T,X(selected.angle/rad),B,dashed(warm))+highlight(X,Y,selected.angle/rad,sample(selected.angle/rad)):''}),right);
+      extras:(X,Y,T,B)=>solving&&selected?line(X(selected.angle/rad),T,X(selected.angle/rad),B,dashed(warm))+highlight(X,Y,selected.angle/rad,sample(selected.angle/rad)):''});
+    f.draw(solving?right:geometry);
     f.values({x:show(x),y:show(y),e:kind==='zero'?'—':show(e)});
     const forms={zero:'0',constant:'e',shift:'e(\\cos\\theta-\\tfrac12\\sin\\theta)',fold:'e\\cos(2\\theta)'};
     const family=['h(\\theta)='+forms[kind]];
+    if(!solving){
+      f.math(family,'。先辨認藍色子族如何從灰色的高度範圍選出。切到駐點視圖會保留同一個 x、y 與高度函數。');
+      return;
+    }
     if(!selected){
       f.math(family,'。',candidates.all?'所有參數都是駐點，二階參數導數也為零。此點沒有由隱函數定理選出的分支。':'在目前的數值容差內未分辨出駐點。');
       return;
@@ -614,15 +621,15 @@ D_a^2w &amp;= -s\big(d^{-1}I_n+d^{-3}qq^{\mathsf T}\big).
 <div class="prose discovery" data-discovery="envelope-branch"><p>先只找參數圖上的水平切線。看到多個候選時，挑一個根，再到空間圖追它附近的小段。哪一條判斷在左右候選切換時仍成立？</p><details data-check><summary>略過猜想，查看核對</summary><p>每個候選都先檢查 <span class="math-inline" data-tex="w_\theta=0">w_\theta=0</span>。支線的穩定性則另外檢查 <span class="math-inline" data-tex="w_{\theta\theta}\ne0">w_{\theta\theta}\ne0</span>，後者才能用隱函數定理追一條局部分支。依序看下方的參數側與空間側。</p></details></div>
 <figure class="experiment nl-lab" id="branches-lab">
 <div class="nl-pair" data-drawing></div>
-<div class="controls nl-controls">
-<label><span>選擇高度函數</span><select id="branches-kind"><option value="zero">零高度</option><option value="constant">固定高度</option><option value="shift">線性正弦、餘弦</option><option value="fold">二倍角</option></select></label>
+<div class="controls nl-controls"><label>閱讀階段 <select id="branches-stage"><option value="geometry">先看幾何族</option><option value="stationary">求駐點並選分支</option></select></label>
+<details><summary>調整共同樣本</summary><label><span>選擇高度函數</span><select id="branches-kind"><option value="zero">零高度</option><option value="constant">固定高度</option><option value="shift">線性正弦、餘弦</option><option value="fold">二倍角</option></select></label>
 <label><span>觀察位置 x <output data-x></output></span><input id="branches-x" type="range" min="-1.6" max="1.6" step="0.01" value="0.34"></label>
 <label><span>觀察位置 y <output data-y></output></span><input id="branches-y" type="range" min="-1.6" max="1.6" step="0.01" value="0.22"></label>
 <label><span>高度或振幅 <output data-e></output></span><input id="branches-e" type="range" min="-0.5" max="0.5" step="0.01" value="0.3"></label>
-<label><span>查看駐點</span><select id="branches-pick"></select></label>
-<label><span>右圖</span><select id="branches-view"><option value="parameters">參數高度曲線</option><option value="slice">局部包絡剖面</option></select></label>
+</details><div data-stationary hidden><label><span>查看駐點</span><select id="branches-pick"></select></label>
+<label><span>右圖</span><select id="branches-view"><option value="parameters">參數高度曲線</option><option value="slice">局部包絡剖面</option></select></label></div>
 </div>
-<figcaption><span data-formula></span> 左圖藍色高度線是從原先任意高度的平面族挑出的子族，右圖預設畫各角度的高度；切換到剖面，可以比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
+<figcaption><span data-formula></span> 幾何階段先看藍色子族。駐點階段改看同一樣本的參數方程。再選局部剖面時，可比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
 </figure>
 <div class="prose">
 <h3 id="toc-bcc9b19f64">原書的一般積分（general integral）</h3>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼某些尖角可以存在？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ZP7q6yBCJzT6RFVg1JYDadcPuYumxXjG2DcMhHKesOk=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼某些尖角可以存在？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-k9+B+VlAzrxz5tTEG5mRc80nR5xbqjeKnMxJ09akzSU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -54,7 +54,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -323,14 +323,19 @@ const m=(key,value)=>[key+'='+texNumber(value,5)];
     const costs=targets.map((z,i)=>quadraticCandidate(data,z,t,origins[i]));
     const optima=targets.map(z=>absoluteSolution(data,z,t).value);
     const delta=values=>values[0]-2*values[1]+values[2];
-    const domain=[x-1.2*h,x+1.2*h];
-    f.draw(chart({heading:'時刻 s · 三條比較路線',domain:[0,t],series:targets.map((z,i)=>({
+    const domain=[x-1.2*h,x+1.2*h],check=f.control('result').value==='score';
+    const travel=chart({heading:'時刻 s · 三條比較路線',domain:[0,t],series:targets.map((z,i)=>({
       points:[[0,origins[i]],[t,z]],color:i===1?warm:blue,ghost:i!==1})),
-      marks:[...origins.map(o=>[0,o,blue]),...targets.map(z=>[t,z,warm])]}),
-    chart({heading:'終點位置 · 候選成本與最優值',domain,xticks:targets,
+      marks:[...origins.map(o=>[0,o,blue]),...targets.map(z=>[t,z,warm])]});
+    const values=()=>chart({heading:'終點位置 · 候選成本與最優值',domain,xticks:targets,
       series:[curve(domain,z=>absoluteSolution(data,z,t).value,teal)],
-      marks:[...targets.map((z,i)=>[z,costs[i],blue]),...targets.map((z,i)=>[z,optima[i],warm])]}));
+      marks:[...targets.map((z,i)=>[z,costs[i],blue]),...targets.map((z,i)=>[z,optima[i],warm])]});
+    f.draw(...(check?[travel,values()]:[travel]));
     f.values({x:show(x),t:show(t),h:show(h)});
+    if(!check){
+      f.math('先比較起點與位移。哪一類成本在二階差分裡會相消？核對後改用另一種搬法，x、t 與間距維持原值。');
+      return;
+    }
     f.math(m('y',y),' · ',m('\\text{最優值二階差分}',delta(optima)),
       ' ≤ ',m('\\text{候選值二階差分}',delta(costs)),' ≤ ',m('\\text{引理上界}',shift?0:h*h/t),
       '。',shift?'此圖的移動成本相消。':'此圖的初始成本相消。');
@@ -460,7 +465,7 @@ SOFTWARE.
 \end{aligned}</div>
 <p>用式 (37) 才得到第二個不等號。切換下圖看看 <a href="./semiconcavity.html#inherit">引理 3</a> 的平移候選與引理 4 的固定候選。前者讓移動費抵消，後者讓起點費抵消。</p></div>
 <div class="prose discovery" data-discovery="hj-two-cancellations"><p>比較 <span class="math-inline" data-tex="x-h,x,x+h">x-h,x,x+h</span>。先固定三條路用同一起點，猜初始成本與移動成本中，哪一個在二階差中完全抵消？再把三個起點和終點一起各移同樣距離。</p><details data-check><summary>略過猜想，查看核對</summary><p>同起點時初始成本相同，所以抵消，移動成本由 <span class="math-inline" data-tex="L">L</span> 的二階上界處理。同步平移時各條路的位移相同，移動成本抵消。下圖可分別切換兩種方法。</p></details></div>
-<figure class="experiment nl-lab" id="routes-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>比較方法<select id="routes-kind"><option value="shift">引理 3 · 三個起點一起平移</option><option value="fixed">引理 4 · 三條路用同一個起點</option></select></label><label><span>中央終點 x <output data-x></output></span><input id="routes-x" type="range" min="-1.5" max="1.5" step="0.01" value="0.65"></label><label><span>抵達時間 t <output data-t></output></span><input id="routes-t" type="range" min="0.2" max="2" step="0.01" value="1.05"></label><label><span>兩側偏移 z <output data-h></output></span><input id="routes-h" type="range" min="0.05" max="1" step="0.01" value="0.55"></label></div><figcaption><span data-formula></span>固定同一組示例 H(p)=p²/2、g(y)=−|y|，才能直接比較兩種證明。左圖藍線是候選路，右圖橘點是各自真正的最小成本，藍點是用候選路得到的上界。</figcaption></figure></section>
+<figure class="experiment nl-lab" id="routes-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>顯示 <select id="routes-result"><option value="path">先看候選點怎麼搬</option><option value="score">核對候選成本及上界</option></select></label><label>比較方法<select id="routes-kind"><option value="shift">引理 3 · 三個起點一起平移</option><option value="fixed">引理 4 · 三條路用同一個起點</option></select></label><label><span>中央終點 x <output data-x></output></span><input id="routes-x" type="range" min="-1.5" max="1.5" step="0.01" value="0.65"></label><label><span>抵達時間 t <output data-t></output></span><input id="routes-t" type="range" min="0.2" max="2" step="0.01" value="1.05"></label><label><span>兩側偏移 z <output data-h></output></span><input id="routes-h" type="range" min="0.05" max="1" step="0.01" value="0.55"></label></div><figcaption><span data-formula></span>固定同一組示例 H(p)=p²/2、g(y)=−|y|，才能直接比較兩種證明。左圖藍線是候選路，右圖橘點是各自真正的最小成本，藍點是用候選路得到的上界。</figcaption></figure></section>
 <section id="regularize"><div class="prose"><h2 id="toc-94a6f044c4">正時間可以創造半凹性</h2>
 <p>取 <span class="math-inline" data-tex="H(p)=p^2/2">H(p)=p^2/2</span>，此時 <span class="math-inline" data-tex="\theta=1">\theta=1</span>。從 <span class="math-inline" data-tex="g(x)=|x|">g(x)=|x|</span> 出發，<a href="./hopf-lax-dynamic.html#corners">V19 的一維解</a>在 <span class="math-inline" data-tex="|x|\le t">|x|\le t</span> 是 <span class="math-inline" data-tex="x^2/(2t)">x^2/(2t)</span>，外側是 <span class="math-inline" data-tex="|x|-t/2">|x|-t/2</span>。三個取樣點都在二次區內時，正規化差分恰等於 <span class="math-inline" data-tex="1/t">1/t</span>。換成 <span class="math-inline" data-tex="-|x|">-|x|</span>，解仍有向下的尖角，卻仍服從半凹上界。兩個 <span class="math-inline" data-tex="n">n</span> 維證明會在下一篇收錄。</p></div>
 <figure class="experiment nl-lab" id="regularize-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>初始尖角<select id="regularize-kind"><option value="up">向上 · |x|</option><option value="down">向下 · −|x|</option></select></label><label><span>正時間 t <output data-t></output></span><input id="regularize-t" type="range" min="0.05" max="2.5" step="0.01" value="1"></label><label><span>觀察點 x <output data-x></output></span><input id="regularize-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>取樣間距 h <output data-h></output></span><input id="regularize-h" type="range" min="0.005" max="1" step="0.005" value="0.25"></label></div><div class="nl-actions"><button type="button" data-origin>把取樣移回尖角中心</button></div><figcaption><span data-formula></span>左圖虛線是初值，實線是正時間解。右圖放大弦與中點。差分比在二次區內可剛好等於 1/t。</figcaption></figure>

@@ -97,27 +97,17 @@ function balance() {
 }
 
 function shape() {
-  const p = plate('shape'), peak = p.el('peak'), saddle = p.el('saddle');
-  function draw() {
-    const a = p.number('a'), b = p.number('b');
-    const project = (x,y) => [290 + 107*(x-y), 139 + 21*(x+y) - 11*(a*x*x+b*y*y)];
-    const samples = seq(-1,1,32);
-    const trace = (fn,color,w) => path(samples.map(fn),stroke(color,w));
-    const mesh = seq(-1,1,10).map(v => trace(s=>project(s,v),gray,1)+trace(s=>project(v,s),gray,1)).join('');
-    const x = project(1,0), y = project(0,1);
-    p.draw(svg(580,277,'綠線為 x 向剖面，橘線為 y 向剖面',mesh +
-      trace(s=>project(s,0),teal,3.5)+trace(s=>project(0,s),warm,3.5) +
-      dot(290,139,4,`fill="${ink}"`)+text(x[0]+13,x[1]+4,'x 向')+text(y[0]-13,y[1]+4,'y 向','text-anchor="end"')));
-    peak.setAttribute('aria-pressed', String(a===-2 && b===-2));
-    saddle.setAttribute('aria-pressed', String(a===2 && b===-2));
-    p.values({a:show(a),b:show(b)});
-    p.math(['u(x,y)=\\tfrac{A}{2}x^2+\\tfrac{B}{2}y^2'], '，',
-      ['\\Delta u=A+B=' + tnum(a+b)], '。');
-  }
-  function preset(a,b) { p.control('a').value = a; p.control('b').value = b; draw(); }
-  peak.addEventListener('click',()=>preset(-2,-2));
-  saddle.addEventListener('click',()=>preset(2,-2));
-  p.watch(draw);
+  const p=plate('shape');
+  p.watch(()=>{
+    const r=p.number('r'),bowl=p.control('kind').value==='bowl';
+    const average=bowl?r*r:0;
+    p.draw(graph({heading:'同一半徑沿圓周取樣',xDomain:[0,tau],yDomain:[-1.1,1.1],
+      xticks:[[0,'0'],[Math.PI,'π'],[tau,'2π']],yticks:[-1,0,1],
+      samples:seq(0,tau,125),curves:[[angle=>bowl?r*r:r*r*Math.cos(2*angle),teal],[()=>average,warm,true]]}));
+    p.values({r:show(r)});
+    p.math('中心值 0，圓周平均 ',[tnum(average)],'，平均減中心值 ',[tnum(average)],
+      '。虛線是平均。',bowl?'圓周每一點都等於 r²。':'相隔四分之一圈的兩值互消。');
+  });
 }
 
 function spread() {

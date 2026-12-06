@@ -53,11 +53,18 @@ function modes() {
 
 function estimates() {
   const p = lab('estimate');
-  const [cx,cy,R] = [176,135,96];
+  const [cx,cy] = [176,135];
   const drawing = p.el('drawing');
   let pointer = null;
   function draw() {
-    const k = p.number('k'), angle = p.number('angle'), stage = p.control('step').value;
+    const k=p.number('k'), n=Number(p.control('dim').value), r=p.number('r'), R=48*r;
+    const angle=p.number('angle'), stage=p.control('step').value, mode=p.control('mode').value;
+    const alpha=[1,2,Math.PI,4*Math.PI/3,Math.PI**2/2,8*Math.PI**2/15];
+    const unitMass=2*alpha[n-1]/(n+1);
+    const mass=unitMass*(mode==='mass'?1:r**(n+(mode==='fixed'?1:0)));
+    const power=r**(-n-k);
+    const bound=(2**(n+1)*n*k)**k/alpha[n]*mass*power;
+    p.el('scale').textContent='r = '+show(r)+'，r^(−n−k) = '+tex(power)+'，L¹ = '+tex(mass)+'，完整上界 = '+tex(bound);
     const params = estimateGeometry(k), {inner, shifted, surfaceFactor2D, constant2D} = params;
     const [px,py] = polar(cx,cy,R*inner,angle*Math.PI/180);
     const focused = stage === 'surface' ? teal : warm;
@@ -65,11 +72,11 @@ function estimates() {
       dot(px,py,R*shifted,'fill="var(--shore)" fill-opacity=".24" ' + dashed(warm)) +
       dot(cx,cy,R*inner,'fill="none" ' + stroke(teal,stage==='surface'?4:2.2)) +
       line(cx,cy,px,py,dashed(gray)) + at(cx,cy,ink,4) + at(px,py,focused,6);
-    const labels = title(316,'二維截面示意') + text(316,76,'外球半徑 r') +
+    const labels = title(316,'球的共同比例截面') + text(316,76,'外球半徑 '+show(r)) +
       text(316,109,'綠圈是內球球面') + text(316,142,'橘色球以取樣點為中心') +
       text(316,187,'可拖曳或調角度');
     p.draw(svg(580,253,'外球、內球與沿內球球面移動的取樣球',main + labels));
-    p.values({k,angle:angle+'°'});
+    p.values({r:show(r),k,angle:angle+'°'});
     const s = k === 1 ? 'r/2' : 'r/k', t = k === 1 ? 'r/2' : '(k-1)r/k';
     if (stage === 'inclusion') p.math(['s=' + s], '，取樣球半徑 ', ['t=' + t],
       '。兩段相加為 ', ['s+t=r'], '，所以取樣球留在外球內。');
@@ -149,14 +156,16 @@ function series() {
 }
 
 function remainders() {
-  const p = lab('remainder');
-  p.watch(() => {
-    const n = p.number('n'), ratio = remainderFraction(n);
-    p.draw(graph({width:570,height:205,xDomain:[0,50],yDomain:[-52,2],xticks:[[0,'0'],[25,'25'],[50,'50']],yticks:[-50,-25,0],
-      heading:'各階的餘項上界比例（以 2 為底取對數）',curves:[[x=>-x,teal]],marks:[[n,-n,warm]]}));
-    p.values({n});
-    p.math('保留到 ', [String(n-1)], ' 階時，', ['|R_N|\\le M\\,2^{-N}'], '。此刻理論比例 ',
-      ['2^{-' + n + '}\\approx' + tex(ratio)], '。');
+  const p=lab('remainder');
+  p.watch(()=>{
+    const n=p.number('n'),r=p.number('r'),f=x=>1/(1-x),partial=x=>(1-x**n)/(1-x);
+    const actual=r**n/(1+r), bound=r**n/(1-r);
+    p.draw(graph({width:570,height:205,xDomain:[-r,r],yDomain:[0,1.1*f(r)],
+      xticks:[[-r,show(-r)],[0,'0'],[r,show(r)]],yticks:[0,1,f(r)],
+      heading:'實線原函數，虛線 Taylor 多項式',curves:[[f,teal],[partial,warm,true]]}));
+    p.values({n,r:show(r)});
+    p.math('左端 x=−r 的實際誤差 ',[tex(actual)],'。整段的幾何級數上界 ',
+      [tex(bound)],'。這只核對該調和例；下方 Evans 的一般界另由導數估計得到。');
   });
 }
 

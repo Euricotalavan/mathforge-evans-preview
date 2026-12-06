@@ -92,7 +92,9 @@ for (const id of ['osc','phase']) {
             path(ellipse(rx,rp),stroke(teal,2.6));
         }}));
     }
-    f.draw(...diagrams);
+    if(!phase)f.draw(...diagrams);
+    else if(f.control('view').value==='timeline')f.draw(diagrams[1],diagrams[2],diagrams.at(-1));
+    else f.draw(diagrams.at(-1));
     f.values({m:show(m),k:show(k),x:show(x0),initial:show(f.number('initial')),t:show(t)});
     f.math(value('x',point.x),' · ',value('v',point.v),' · ',value('p',point.p),' · ',value('F',point.force),
       ' ｜ ',value('K',point.kinetic),' · ',value('U',point.potential),' · ',value('L',point.lagrangian),' · ',value('H',point.hamiltonian),'。');
@@ -138,6 +140,7 @@ for (const id of ['osc','phase']) {
     draw();
   });
   time.addEventListener('input', () => { stop(); draw(); });
+  if(phase)f.control('view').addEventListener('input',draw);
   for (const key of ['m','k','x','initial']) f.control(key).addEventListener('input', () => { stop(); updateSettings(); });
   updateSettings();
 }

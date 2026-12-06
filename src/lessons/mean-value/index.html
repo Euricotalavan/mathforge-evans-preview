@@ -133,14 +133,13 @@
           <h2 id="maximum-title">最高溫一旦出現在裡面，會發生什麼？</h2>
           <p>一座普通山峰往兩個方向都向下彎。切到馬鞍之後，沿一條線下坡，沿另一條線上坡。試調兩個曲率，讓它們的總和變成零。</p>
         </div>
-        <figure class="experiment" id="shape-lab" aria-label="山峰與馬鞍的曲率">
+        <figure class="experiment" id="shape-lab" aria-label="圓周平均和中心值">
           <div data-drawing></div>
-          <div class="controls preset-row"><button type="button" data-peak>孤立山峰</button><button type="button" data-saddle>調和馬鞍</button></div>
           <div class="controls mv-controls">
-            <label for="shape-a"><span>\(x\) 向曲率 <output data-a></output></span><input id="shape-a" type="range" min="-4" max="4" step=".5" value="-2"></label>
-            <label for="shape-b"><span>\(y\) 向曲率 <output data-b></output></span><input id="shape-b" type="range" min="-4" max="4" step=".5" value="-2"></label>
+            <label>比較函數 <select id="shape-kind"><option value="saddle">x² − y²</option><option value="bowl">x² + y²</option></select></label>
+            <label><span>取樣半徑 r <output data-r></output></span><input id="shape-r" type="range" min=".2" max="1" step=".02" value=".6"></label>
           </div>
-          <figcaption data-formula></figcaption>
+          <figcaption><span data-formula></span> 圖中為沿圓周取樣的值。比較二次型的局部曲率可回到<a href="@lesson:laplace@#curvature-lab">Laplace 曲率圖</a>。</figcaption>
         </figure>
         <div class="prose">
           <p>光看二階導數，還排除不了 Hessian 恰好是零的平坦峰頂。換一種想法。假如某個室內點已經是整間房間最熱的地方，把它附近每個位置的溫度取平均。只要有一個地方更冷，連續性就保證它周圍有一小塊也更冷。這一塊足以拉低平均。平均卻必須等於中心的最高溫，所以附近只能全都一樣熱。</p>

@@ -1,5 +1,19 @@
 # MathForge Evans 交接
 
+## V29 互動與試讀交接
+
+分支 focused-interactions-v29 由 V28 99c6476cbb2ed72fa46bab87e8185283acbf96d3 建立。用 git rev-parse HEAD 取得當前完整提交，代入全書預覽網址。課程仍涵蓋 Chapter 2–3 的 53 篇教材、44 題、36 個明列小題及 42 個探索活動。
+
+| 接手內容 | 入口 |
+| --- | --- |
+| 範圍、差異及缺陷 | [V29 報告](AUDIT/V29-REPORT.md)、[前後比較](AUDIT/V29-BEFORE-AFTER.md)、[狀態表](AUDIT/V29-ISSUE-STATUS.csv) |
+| 面板及閱讀 | [188 個原面板對照](AUDIT/V29-INTERACTION-INVENTORY.csv)、[可及性](AUDIT/V29-ACCESSIBILITY.md)、[工程回歸](AUDIT/V29-REGRESSION.md) |
+| V30 真人與創作者試讀 | [固定任務、評分和 25 分鐘路線](AUDIT/V29-READER-TEST-PROTOCOL.md)、[離線紀錄表](AUDIT/V30-READER-FORM.html) |
+
+共用提示和遷移在 src/lessons/problems/study.js。第二章八個整題節點保留原本數字 ID，22 個小題採用 qN-a 到 qN-d。legacyParts 保留首次進入時的歷史整題狀態與揭露指標，小題完成數獨立計算。Chapter 2 和 Chapter 3 依舊以不同鍵保存。導航焦點、公式內捲動、同時播放限制與減少動態由 src/lessons/catalog.js 和 catalog.css 處理。
+
+後續在 V30 收集真人閱讀、實機觸控與輔助技術證據。先沿既有工作範圍進行獨立複審。
+
 ## V28 教學改造交接
 
 discovery-first-v28 由 V27 5f310b2b18bd34fb873e334db3be0bc5c9124ae0 開枝。用 git rev-parse HEAD 取得目前提交，代入下方全書預覽模板。Chapter 2–3 仍有 53 篇教材、44 題、36 個明列小題。正式證明可從本篇目錄直接跳轉。共用猜想元件位於 src/lessons/discovery.js，原生揭示可獨立使用。

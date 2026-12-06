@@ -1,0 +1,1659 @@
+{
+  "browser": "158.0.8127.108",
+  "checks": {
+    "shared-cutoff": [
+      0.001,
+      0.1
+    ],
+    "mean-value": "pass",
+    "rigidity-scale-and-remainder": {
+      "masses": [
+        10.666666666666666,
+        1.3333333333333333,
+        5.333333333333333
+      ],
+      "error": 0.08333333333333333,
+      "bound": 0.25
+    },
+    "Poisson-optional-proof": "pass",
+    "heat-and-wave-scales": "pass",
+    "envelopes-and-phase": {
+      "stationaryRoots": 4,
+      "energy": 0.875
+    },
+    "short-path-and-two-moves": "pass",
+    "Gronwall-two-views": "pass",
+    "legacy-and-new-study": {
+      "legacy": "done",
+      "from": "0/4",
+      "partial": "1/4",
+      "completed": "4/4",
+      "afterReload": true,
+      "resume": "q17-d"
+    },
+    "cross-page-keyboard-and-history": {
+      "target": "q5-d",
+      "top": 111.84375,
+      "history": true,
+      "react": "q5-c"
+    },
+    "motion-and-scroll": "pass",
+    "source-crossreferences": "pass",
+    "reader-record-export": "pass",
+    "panel-census": 188
+  },
+  "panels": {
+    "river": [
+      {
+        "id": "observers-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "trace-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "jump-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "source-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "collision-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "laplace": [
+      {
+        "id": "rod-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "curvature-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "radial-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "flux-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "points-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "singular-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "surgery-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "limit-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "mean-value": [
+      {
+        "id": "room-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "balance-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "shape-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "spread-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "unique-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "mollify-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "fixed-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "rigidity": [
+      {
+        "id": "modes-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "estimate-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "universe-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "potential-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "series-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "remainder-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "ratio-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "chain-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "green-function": [
+      {
+        "id": "wall-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "assembly-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "swap-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "mirror-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "half-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "invert-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "ball-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 4,
+        "play": false,
+        "reset": true
+      }
+    ],
+    "energy-methods": [
+      {
+        "id": "uniqueness-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "energy-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "heat": [
+      {
+        "id": "rod-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "scale-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "kernel-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "far-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "mix-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "initial-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "source-lab",
+        "fields": 9,
+        "visible": 8,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "heat-ball": [
+      {
+        "id": "snapshot-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "scale-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "geometry-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "weight-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "proof-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "heat-maximum": [
+      {
+        "id": "boundary-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "maximum-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "past-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "heat-cauchy": [
+      {
+        "id": "walls-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "barrier-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "limits-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "unique-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "heat-regularity": [
+      {
+        "id": "rough-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "cutoff-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "separation-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "scale-lab",
+        "fields": 5,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "heat-energy": [
+      {
+        "id": "histories-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "energy-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "decrease-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "spectrum-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "chord-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "inverse-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "wave": [
+      {
+        "id": "compare-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 3,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "string-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "launch-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "past-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "packets-lab",
+        "fields": 10,
+        "visible": 10,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "front-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "mirror-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "wave-spheres": [
+      {
+        "id": "cone-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "mean-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "flux-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "wave-descent": [
+      {
+        "id": "lift-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "shell-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "project-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "clap-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 3,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "wave-dimensions": [
+      {
+        "id": "steps-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "reach-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "wave-duhamel": [
+      {
+        "id": "pulses-lab",
+        "fields": 10,
+        "visible": 10,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "source-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "wave-energy": [
+      {
+        "id": "stand-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "flux-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "shrink-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "ineq-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "depend-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "chapter-two": [
+      {
+        "id": "compare-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-transport": [
+      {
+        "id": "q1",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-laplace": [
+      {
+        "id": "q4",
+        "fields": 2,
+        "visible": 2,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q7",
+        "fields": 1,
+        "visible": 1,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q9",
+        "fields": 1,
+        "visible": 1,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q11",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-heat": [
+      {
+        "id": "q13",
+        "fields": 1,
+        "visible": 1,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q15",
+        "fields": 6,
+        "visible": 6,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-wave": [
+      {
+        "id": "q21",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q22",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q23",
+        "fields": 4,
+        "visible": 4,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q24",
+        "fields": 2,
+        "visible": 2,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "complete-integrals": [
+      {
+        "id": "mix-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "family-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "envelopes": [
+      {
+        "id": "lines-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "cone-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "branches-lab",
+        "fields": 7,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "characteristic-collision": [
+      {
+        "id": "roads-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "crash-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "characteristic-odes": [
+      {
+        "id": "state-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "rotate-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "normal-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "book-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "characteristic-boundary": [
+      {
+        "id": "road-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "roots-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "cross-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "characteristic-local": [
+      {
+        "id": "grid-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "error-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "inflow-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "fold-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "path-action": [
+      {
+        "id": "route-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "variation-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": true
+      },
+      {
+        "id": "critical-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hamilton-ode": [
+      {
+        "id": "osc-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 3,
+        "play": true,
+        "reset": true
+      },
+      {
+        "id": "momentum-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "phase-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 1,
+        "play": true,
+        "reset": true
+      }
+    ],
+    "legendre-transform": [
+      {
+        "id": "support-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "dual-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "well-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hopf-lax": [
+      {
+        "id": "departure-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "straight-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "coercive-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hopf-lax-dynamic": [
+      {
+        "id": "stages-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "corners-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "switch-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hopf-lax-solution": [
+      {
+        "id": "short-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "collision-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 6,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "semiconcavity": [
+      {
+        "id": "counter-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "difference-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "correct-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hj-weak-solutions": [
+      {
+        "id": "curvature-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "routes-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "regularize-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "hj-uniqueness": [
+      {
+        "id": "linearize-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "divergence-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "cone-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "cutoff-lab",
+        "fields": 6,
+        "visible": 1,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "conservation-integral": [
+      {
+        "id": "traffic-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 4,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "weak-probe-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "rankine-hugoniot": [
+      {
+        "id": "secant-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "formation-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "shock-entropy": [
+      {
+        "id": "alternatives-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "entropy-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 1,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "fan-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "interaction-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "lax-oleinik": [
+      {
+        "id": "primitive-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 2,
+        "play": false,
+        "reset": true
+      },
+      {
+        "id": "pipeline-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "velocity-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "pairing-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 2,
+        "play": false,
+        "reset": true
+      }
+    ],
+    "lax-oleinik-integral": [
+      {
+        "id": "minimizers-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "pulse-cost-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 6,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "test-proof-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "entropy-estimate": [
+      {
+        "id": "ruler-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "order-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "subtract-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "entropy-duality": [
+      {
+        "id": "source-test-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 3,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "deform-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "entropy-uniqueness": [
+      {
+        "id": "variation-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "split-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "riemann-problem": [
+      {
+        "id": "riemann-lab",
+        "fields": 9,
+        "visible": 9,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "fan-shape-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 4,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "riemann-cost-lab",
+        "fields": 8,
+        "visible": 8,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "decay-sup": [
+      {
+        "id": "drift-lab",
+        "fields": 5,
+        "visible": 5,
+        "plots": 4,
+        "play": true,
+        "reset": true
+      },
+      {
+        "id": "square-root-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "n-wave": [
+      {
+        "id": "memory-lab",
+        "fields": 11,
+        "visible": 11,
+        "plots": 3,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "rescale-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "bands-lab",
+        "fields": 6,
+        "visible": 6,
+        "plots": 2,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "converge-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 4,
+        "play": true,
+        "reset": false
+      }
+    ],
+    "problems-geometry": [
+      {
+        "id": "q2-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-characteristics": [
+      {
+        "id": "q5-lab",
+        "fields": 5,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q6-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-variational": [
+      {
+        "id": "q9-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q10-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q11-lab",
+        "fields": 1,
+        "visible": 1,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q13-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q14-lab",
+        "fields": 4,
+        "visible": 4,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      },
+      {
+        "id": "q16-lab",
+        "fields": 3,
+        "visible": 3,
+        "plots": 0,
+        "play": false,
+        "reset": false
+      }
+    ],
+    "problems-conservation": [
+      {
+        "id": "q17-lab",
+        "fields": 2,
+        "visible": 2,
+        "plots": 0,
+        "play": true,
+        "reset": false
+      },
+      {
+        "id": "q20-lab",
+        "fields": 7,
+        "visible": 7,
+        "plots": 0,
+        "play": true,
+        "reset": false
+      }
+    ]
+  },
+  "errors": [],
+  "failures": []
+}

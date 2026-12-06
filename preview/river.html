@@ -6,7 +6,7 @@
   <meta name="description" content="跟著一團染料漂流，親手找出傳輸方程的特徵線與解公式。">
   <title>站在正確的地方，時間就停止了。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-A0dNWrYOyBnC6utGLYNcw0zgF3HNWE5QroWZQArOY2Q=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-A0dNWrYOyBnC6utGLYNcw0zgF3HNWE5QroWZQArOY2Q=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -61,7 +61,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -821,7 +821,8 @@ SOFTWARE.
           <p>空間導數可移入積分，固定 <span class="math-inline" data-tex="a">a</span> 的時間導數由微積分基本定理給出 <span class="math-inline" data-tex="U_t(a,t)=f(a+t\mathbf b,t)">U_t(a,t)=f(a+t\mathbf b,t)</span>。所以 <span class="math-inline" data-tex="U">U</span> 是 <span class="math-inline" data-tex="C^1">C^1</span>。</p>
           <p>現在令 <span class="math-inline" data-tex="u(x,t)=U(x-t\mathbf b,t)">u(x,t)=U(x-t\mathbf b,t)</span>。鏈鎖律給 <span class="math-inline" data-tex="u_t=U_t-\mathbf b\cdot\nabla_aU">u_t=U_t-\mathbf b\cdot\nabla_aU</span>，且 <span class="math-inline" data-tex="\nabla_xu=\nabla_aU">\nabla_xu=\nabla_aU</span>，因此左式相加就是 <span class="math-inline" data-tex="U_t=f(x,t)">U_t=f(x,t)</span>。在 <span class="math-inline" data-tex="t=0">t=0</span> 時積分長度為零，初值也對上了。把 PDE 拉到特徵線上，變成一條只對時間微分的 ODE，就是特徵線法（method of characteristics）。</p>
         </div>
-      </section>
+      <p class="prose">沿線積分的式 (5) 也就是 <a href="./problems-characteristics.html#q4">第三章第 4 題</a>所求的非齊次傳輸公式。可從 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 回到 <span class="math-inline" data-tex="x-bt">x-bt</span>，再沿同一條線核對題目的源項積分。</p>
+</section>
 
       <section id="collision" aria-labelledby="collision-title">
         <div class="prose">

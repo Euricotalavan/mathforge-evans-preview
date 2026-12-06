@@ -6,7 +6,7 @@
   <meta name="description" content="從牆溫、馬鞍和一個縮小的球，走到 Evans 的 Poisson 方程與基本解。">
   <title>一個被邊界操控的世界｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Ehw/qXjpPXjZIw74usevlCA9oDwOp6PBtkyvnxBiI7w=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-EahreHC0NGQDQcHnUyuXSmDYlbAIn2mmqW3razf6Fug=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -61,7 +61,7 @@
 })();
 </script>
 <link rel="stylesheet" href="./catalog.css">
-<script defer src="./catalog.js" integrity="sha256-CdwraYci+4KjESVEIgtiNWFHBdUH5FVgOlk/HxSig88="></script>
+<script defer src="./catalog.js" integrity="sha256-Evk/ff35/mpDTevrmE4ICwGdTmPKIYJXpSASBvf0v/I="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -553,7 +553,9 @@ function surgeryLab() {
   const view = lab('surgery');
   const cut = view.input('cut');
   watch(() => {
-    const e = cut.valueAsNumber, center = [290, 132], R = 94 * e;
+    const e = cutoff(cut.valueAsNumber).epsilon, center = [290, 132];
+    const zoom = e < .25 ? .45/e : 1;
+    const R=94*e*zoom;
     const arrows = range(0, Math.PI * 2, 8).slice(0, -1).map(angle => {
       const p = distance => center.map((v, i) => v + distance * (i ? Math.sin(angle) : Math.cos(angle)));
       return arrow(...p(R + 23), ...p(R - Math.min(4, .4 * R)), teal);
@@ -566,8 +568,8 @@ function surgeryLab() {
       ${text(72, 48, '球外')}
       ${text(512, 233, '外法向量朝洞內', 'text-anchor="end"')}
     `);
-    view.read({epsilon: num(e)});
-    view.caption(['|y|=\\varepsilon=' + texNumber(e)], '。球外區域的外單位法向量 ', ['\\nu=-y/\\varepsilon'], '。');
+    view.read({epsilon: e.toExponential(2)});
+    view.caption(['|y|=\\varepsilon=' + texNumber(e)], '。球外區域的外單位法向量 ', ['\\nu=-y/\\varepsilon'], '。', zoom>1?'洞太小時放大孔口示意，讀值仍是實際半徑。':'外框與洞使用同一線性尺度。');
   }, cut);
 }
 
@@ -575,9 +577,9 @@ function limitLab() {
   const view = lab('limit'), cut = view.input('cut');
   const X = scale(2, 3, 272, 520);
   watch(() => {
-    const e = cut.valueAsNumber;
+    const e = cutoff(cut.valueAsNumber).epsilon;
     const {average, inner, boundary, kernel} = boundaryTerms(e);
-    const R = 91 * e, [cx, cy] = [135, 124];
+    const R = 91 * Math.max(.16,e), [cx, cy] = [135, 124];
     const rings = range(0, 2 * Math.PI, 65).slice(0, -1).map((angle, i, angles) => {
       const samples = range(angle, angle + 2 * Math.PI / angles.length + .005, 3);
       const c = blend([242, 221, 178], warm, (1 + e * Math.cos(angle) + e * e) / 3);
@@ -598,7 +600,7 @@ function limitLab() {
       ${dot(X(2), 158, teal, 7)}
       ${dot(X(average), 158, ochre, 5)}
     `);
-    view.read({epsilon: num(e), inner: round(inner, 4), boundary: round(boundary, 4).replace('-', '−'),
+    view.read({epsilon: e.toExponential(2), inner: round(inner, 4), boundary: round(boundary, 4).replace('-', '−'),
       average: round(kernel, 4).replace('-', '−')});
     view.caption('球面平均 ', ['2+\\varepsilon^2=' + texNumber(average, 4)],
       '。三項相加 ', ['I_\\varepsilon+L_\\varepsilon+K_\\varepsilon=-2'], '。');
@@ -614,6 +616,18 @@ pointsLab();
 singularLab();
 surgeryLab();
 limitLab();
+const cuts=['singular','surgery','limit'].map(name=>document.getElementById(name+'-cut'));
+let settingCut=false;
+for(const control of cuts)control.addEventListener('input',()=>{
+  if(settingCut)return;
+  settingCut=true;
+  for(const other of cuts){
+    if(other===control)continue;
+    other.value=control.value;
+    other.dispatchEvent(new Event('input'));
+  }
+  settingCut=false;
+});
 </script>
 <!-- The MIT License (MIT)
 
@@ -821,6 +835,7 @@ SOFTWARE.
           <p>把截斷半徑縮小一個十倍、再縮小一個十倍。橫軸每往右移一格，就多納入一層更靠近原點的薄殼。這些殼變小了，但各自新增的積分竟然一樣多。</p>
         </div>
         <figure class="experiment" id="singular-lab" aria-labelledby="singularity-title">
+          <p>先截斷奇異核，再看<a href="#surgery-lab">同一半徑挖洞</a>與<a href="#limit-lab">邊界項的極限</a>。三個滑桿同步。截斷讀數的取樣點在原點之外。</p>
           <div data-drawing></div>
           <div class="controls"><label for="singular-cut"><span>截斷半徑 <span class="math-inline" data-tex="\varepsilon=10^{-k}">\varepsilon=10^{-k}</span> <output data-epsilon for="singular-cut"></output></span><input id="singular-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
@@ -885,7 +900,7 @@ SOFTWARE.
           <ul class="region-key">
             <li>淺藍是球內 <span class="math-inline" data-tex="I_\varepsilon">I_\varepsilon</span></li><li>淺綠是球外 <span class="math-inline" data-tex="J_\varepsilon">J_\varepsilon</span></li><li>橘線是球面 <span class="math-inline" data-tex="\partial B_\varepsilon">\partial B_\varepsilon</span></li>
           </ul>
-          <div class="controls"><label for="surgery-cut"><span>挖除半徑 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> <output data-epsilon for="surgery-cut"></output></span><input id="surgery-cut" type="range" min=".06" max="1" step=".01" value=".55"></label></div>
+          <div class="controls"><label for="surgery-cut"><span>同步半徑 <span class="math-inline" data-tex="\varepsilon=10^{-k}">\varepsilon=10^{-k}</span> <output data-epsilon for="surgery-cut"></output></span><input id="surgery-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
         </figure>
         <div class="prose">
@@ -959,9 +974,10 @@ SOFTWARE.
           <p>用一個可以精確積分的例子看看這三項。在三維、<span class="math-inline" data-tex="x=0">x=0</span>，取光滑緊支撐的 <span class="math-inline" data-tex="f">f</span>，讓它在單位球內等於 <span class="math-inline" data-tex="2+y_1+|y|^2">2+y_1+|y|^2</span>。這可以用一個在單位球上恆等於 1 的光滑截斷乘上多項式。圖上的球面是截面示意，平均值算的是整個三維球面。</p>
         </div>
         <figure class="experiment" id="limit-lab" aria-labelledby="limit-title">
+          <p>球面截面在很小的半徑下採放大示意，底下的積分仍用同一個實際半徑。</p>
           <div data-drawing></div>
           <dl class="readouts three"><div><dt><span class="math-inline" data-tex="I_\varepsilon">I_\varepsilon</span></dt><dd data-inner></dd></div><div class="shore"><dt><span class="math-inline" data-tex="L_\varepsilon">L_\varepsilon</span></dt><dd data-boundary></dd></div><div class="boat"><dt><span class="math-inline" data-tex="K_\varepsilon">K_\varepsilon</span></dt><dd data-average></dd></div></dl>
-          <div class="controls"><label for="limit-cut"><span>球面半徑 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> <output data-epsilon for="limit-cut"></output></span><input id="limit-cut" type="range" min=".02" max="1" step=".01" value=".8"></label></div>
+          <div class="controls"><label for="limit-cut"><span>同步半徑 <span class="math-inline" data-tex="\varepsilon=10^{-k}">\varepsilon=10^{-k}</span> <output data-epsilon for="limit-cut"></output></span><input id="limit-cut" type="range" min="0" max="7" step=".1" value="2"></label></div>
           <figcaption data-formula></figcaption>
         </figure>
         <div class="prose">
@@ -980,7 +996,8 @@ SOFTWARE.
           \end{aligned}</div>
           <p>同一個證明也說清楚 <span class="math-inline" data-tex="-\Delta\Phi=\delta_0">-\Delta\Phi=\delta_0</span> 的意思。取 <span class="math-inline" data-tex="f(z)=\psi(-z)">f(z)=\psi(-z)</span>，其中 <span class="math-inline" data-tex="\psi\in C_c^\infty(\mathbb R^n)">\psi\in C_c^\infty(\mathbb R^n)</span>，將定理用在 <span class="math-inline" data-tex="x=0">x=0</span>。利用已證明的卷積微分公式，可得 <span class="math-inline" data-tex="\int_{\mathbb R^n}\Phi(y)(-\Delta\psi(y))\,dy=\psi(0)">\int_{\mathbb R^n}\Phi(y)(-\Delta\psi(y))\,dy=\psi(0)</span>。這就是分布意義下的等式。原點的資訊在第二次分部積分時，透過球面的邊界項被保留下來。</p>
         </div>
-      </section>
+      <p class="prose">Evans 第 24 頁在定理 1 證明之後指出，對 <span class="math-inline" data-tex="f">f</span> 可以放寬光滑性，並轉介 Gilbarg–Trudinger 的 <cite>Elliptic Partial Differential Equations of Second Order</cite>（Newtonian potential 一節）。本篇的直接微分證明在 <span class="math-inline" data-tex="f\in C_c^2">f\in C_c^2</span> 的條件下完成。</p>
+</section>
 
       <section id="next" class="prose" aria-labelledby="next-title">
         <h2 id="next-title">再回到那間進不去的房間</h2>
