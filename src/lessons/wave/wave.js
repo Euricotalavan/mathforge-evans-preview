@@ -21,7 +21,6 @@ const ball = (x,y,c) => dot(x,y,4.8,'fill="'+c+'" stroke="var(--chart)" stroke-w
 const rect = (x,y,w,h,color) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
 const dp = (d,c,width=2) => path(d,stroke(c,width)+' stroke-dasharray="2 4"');
 const plot = (opts) => graph({height:219,left:42,rightInset:16, ...opts});
-const gaussianProfile = {value:gaussian};
 
 let activePlayer;
 function player(f,{speed=1}={}) {
@@ -75,7 +74,7 @@ function player(f,{speed=1}={}) {
   const range=[-5.7,5.7], xx=xs(...range);
   f.watch(()=>{
     const t=f.number('t'), width=Math.sqrt(1+4*t), heat=x=>gaussianHeat(x,t);
-    const wave=x=>dalembert(x,t,gaussianProfile).value;
+    const wave=x=>dalembert(x,t,gaussian).value;
     const base={xDomain:range, yDomain:[-.075,1.13], xticks:ticks([-5,-2.5,0,2.5,5]), yticks:[0,.5,1], samples:xx};
     f.draw(
       plot({...base,heading:'熱｜小丘逐漸攤開',curves:[[gaussian,ink,true],[heat,teal]],
