@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何把無限多個方向壓縮成一條線？｜MathForge Evans</title>
+<!-- lesson assets -->
+</head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(b) · 球面平均與 Euler–Poisson–Darboux 方程</p>
+<h1>如何把無限多個方向壓縮成一條線？</h1><p>想像兩個宇宙同時有人拍手。一個宇宙和我們一樣有三個空間方向，另一個宇宙裡的人全都住在平面上。聲音從圓或球的中心往外傳。等波前通過，兩邊會在同一刻安靜下來嗎？</p><p>在一維，沿著繩子往左、往右追，就能找到兩個初始位置。現在光是想像所有來路，就有數也數不完的方向。我們先試試看，能不能把這些方向收成一個數字。</p></header>
+<section id="cone" class="wd-first">
+<div class="prose"><h2>回到過去，先知道要往哪裡找</h2><p>把觀察點往右移，把時間往後拉。左圖追蹤時空中的邊界，右圖攤開初始時間的截面。換一個維度，看兩個端點如何變成一整圈。</p></div>
+<figure class="experiment wd-plate" id="cone-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>空間維度<select id="cone-n"><option value="1">一維</option><option value="2" selected>二維</option><option value="3">三維</option></select></label>
+<label><span>觀察位置 <output data-x></output></span><input id="cone-x" type="range" min="-2" max="2" step="0.05" value="0.4"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="cone-t" type="range" min="0" max="2.7" step="0.05" value="1.6"></label></div>
+
+<figcaption><span data-formula></span> 左圖只畫一個空間座標及時間。右圖是初始時間的可能依賴範圍，三維用球的示意投影。邊界和內部各起什麼作用，要等解公式才能判斷。</figcaption></figure>
+<div class="prose"><p><a href="@lesson:wave@#characteristics">d’Alembert 公式</a>告訴我們，在一維，初位移由兩端讀出，初速度則由整段區間積分。接下來先處理全空間的初值問題。Evans 設 \(n\ge2\)、\(m\ge2\)，並假設 \(u\in C^m(\mathbb R^n\times[0,\infty))\) 滿足</p>
+\[\begin{cases}
+u_{tt}-\Delta_xu=0 & t>0,\ x\in\mathbb R^n,\\
+u=g,\quad u_t=h & t=0 .
+\end{cases}\tag{11}\]
+<p>波速已在上一篇正規化成 1。先固定一個中心 \(x\)，把相同距離的資料收成平均，再研究平均本身如何隨半徑與時間變化。</p></div>
+</section>
+<section id="average">
+<div class="prose"><h2>把一整圈的讀數，放到半徑軸上</h2><p>移動球心。圈上的顏色變了，右圖仍能把每個半徑對應的平均收成一條線。把半徑拉到 0，平均就回到中心值。</p></div>
+<figure class="experiment wd-plate" id="mean-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>空間維度<select id="mean-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option></select></label>
+<label>分布<select id="mean-shape"><option value="round">各向二次曲面</option><option value="axis">沿一軸更陡</option></select></label>
+<label><span>球心第一座標 <output data-x></output></span><input id="mean-x" type="range" min="-1.65" max="1.65" step="0.05" value="0.6"></label>
+<label><span>球面半徑 <output data-r></output></span><input id="mean-r" type="range" min="0" max="1.8" step="0.025" value="1.05"></label>
+<label><span>時間 <output data-t></output></span><input id="mean-t" type="range" min="0" max="1.5" step="0.05" value="0.4"></label></div>
+
+<figcaption><span data-formula></span> 左圖畫前兩座標平面的截面，顏色越亮表示位移越大。右圖的綠線是全維度精確平均。三維以上的彩色圓周只是球面與這個平面的交線。</figcaption></figure>
+<div class="prose"><p>寫 \(\alpha(n)=|B(0,1)|\)，用 \(M_{\partial B}f\) 表示球面積分除以面積，用 \(M_B f\) 表示球內積分除以體積。球面面積為 \(n\alpha(n)r^{n-1}\)。Evans 定義</p>
+\[U(x;r,t)=M_{\partial B(x,r)}u(\cdot,t).\tag{12}\]
+\[\begin{aligned}
+G(x;r)&=M_{\partial B(x,r)}g,\\
+H(x;r)&=M_{\partial B(x,r)}h .
+\end{aligned}\tag{13}\]
+<p>左圖的解析例子是 \(u(y,t)=a y_1^2+b\sum_{i=2}^n y_i^2+\ell y_1+A t^2\)，其中 \(A=a+(n-1)b\)。選第一種分布時 \(a=b=1,\ell=0\)，就是 \(|y|^2+nt^2\)。兩種分布皆有 \(u_{tt}=\Delta u=2A\)。把 \(y=x+r\omega\) 代入，球面上每個 \(\omega_i\) 的平均為 0，每個 \(\omega_i^2\) 的平均是 \(1/n\)，所以 \(U=u(x,t)+Ar^2/n\)。這裡的平均會隨半徑變化。在<a href="@lesson:mean-value@">調和函數的平均值定理</a>中，\(\Delta u=0\) 才使球面平均留在中心值。</p>
+<div class="wd-note"><p>平均只是對 \(u\) 做一道操作。原本的 \(u\) 可以朝不同方向變化，球面平均照樣能用。</p></div></div>
+</section>
+<section id="epd" class="prose">
+<h2>球面越大，多出來的那一項從哪裡來？</h2>
+<h3>Lemma 1 · Euler–Poisson–Darboux 方程</h3>
+<p>固定 \(x\)，令 \(u\) 滿足 (11) 與上述 \(C^m\) 假設。則 \(U\in C^m([0,\infty)\times[0,\infty))\)，且</p>
+\[\begin{cases}
+U_{tt}=U_{rr}+\frac{n-1}{r}U_r & r,t>0,\\
+U=G,\quad U_t=H & r>0,\ t=0 .
+\end{cases}\tag{14}\]
+<p>先把移動的球面拉回單位球面。令 \(y=x+r\omega\)，因 \(dS_y=r^{n-1}dS_\omega\)，分子分母的面積縮放互相抵消：</p>
+\[U(x;r,t)=M_{\partial B(0,1)}u(x+r\omega,t).\]
+<p>在固定、緊緻的單位球面上，任一階數不超過 \(m\) 的微分都可移入積分。這也給出偶的 \(C^m\) 延伸到有號的 \(r\)，因為 \(r\) 換成 \(-r\) 可用 \(\omega\mapsto-\omega\) 抵消。於是 \(U(x;0,t)=u(x,t)\)、\(U_r(x;0,t)=0\)，而 \(t=0\) 的資料正是 \(G,H\)。</p>
+<p>對 \(r\) 微分，積分下得到 \(\nabla u(x+r\omega,t)\cdot\omega\)，也就是外法向導數的平均。散度定理把球面通量變成球內 Laplacian 的積分：</p>
+\[\begin{aligned}
+U_r&=M_{\partial B(x,r)}(\partial_\nu u)\\
+&=\frac{1}{n\alpha(n)r^{n-1}}
+       \int_{B(x,r)}\Delta u\,dy\\
+&=\frac rn M_{B(x,r)}\Delta u .
+\end{aligned}\tag{15}\]
+<p>將球內積分用同心球面分層，可微分上限 \(r\)，其導數是 \(\int_{\partial B(x,r)}\Delta u\,dS\)。再微分前面的 \(r^{-(n-1)}\) 得到</p>
+\[\begin{aligned}
+U_{rr}&=M_{\partial B(x,r)}\Delta u\\
+      &\quad+\left(\frac1n-1\right)M_{B(x,r)}\Delta u .
+\end{aligned}\tag{16}\]
+<p>當 \(r\downarrow0\)，兩種平均都趨近 \(\Delta u(x,t)\)。因此 \(U_{rr}(x;0,t)=\Delta u(x,t)/n\)；由 (15)，\(U_r/r\) 也趨近同一數字。原點的商用這個極限解讀。</p>
+<p>現在在 (15) 用 \(u_{tt}=\Delta u\)，再對半徑微分一次。因時間微分可直接移入固定球面平均，</p>
+\[\begin{aligned}
+r^{n-1}U_r&=\frac1{n\alpha(n)}\int_{B(x,r)}u_{tt}\,dy,\\
+(r^{n-1}U_r)_r&=r^{n-1}M_{\partial B(x,r)}u_{tt}\\
+              &=r^{n-1}U_{tt}.
+\end{aligned}\]
+<p>展開左邊，再除以 \(r^{n-1}\)，就得到 (14)。在這裡 \((n-1)/r\) 來自 \(r^{n-1}\) 的乘積微分，也是球面面積的相對變化率。球越大，同一個徑向斜率對應的總通量越大。</p>
+</section>
+<section id="geometry">
+<div class="prose"><h2>把曲率和球面的擴張分開看</h2><p>下面用同一個解析模型。半徑拉大後，球面面積和總通量都改變，右邊兩段相加卻一直等於 \(U_{tt}\)。半徑拉到零時，讀數用前面證好的極限。</p></div>
+<figure class="experiment wd-plate" id="flux-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>空間維度<select id="flux-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option><option value="7">七維</option></select></label>
+<label><span>半徑 <output data-r></output></span><input id="flux-r" type="range" min="0" max="2" step="0.025" value="1"></label>
+<label>分布<select id="flux-shape"><option value="round">各向二次曲面</option><option value="axis">沿一軸更陡</option></select></label></div>
+
+<figcaption><span data-formula></span> 左圖為徑向截面與少量法線示意。右圖分解 \(U_{tt}=U_{rr}+(n-1)U_r/r\)，條長是兩項對總和的比例。</figcaption></figure>
+<div class="prose"><p>一維的兩個端點不會隨半徑增加而增加面積，所以相應的幾何項消失。三維雖然多出 \(2U_r/r\)，卻有一個簡單乘法能把它收回普通的一維方程。</p><a class="next-lesson" href="@lesson:wave-descent@">接著讀 · 如果宇宙是二維的，聲音會有什麼不同？</a></div>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#cone">特徵錐</a><a href="#average">球面平均</a><a href="#epd">Lemma 1</a><a href="#geometry">曲率與面積</a></nav>
+<p><a href="@lesson:wave@">上一篇 · 為什麼聲音需要時間才能抵達？</a></p><p>§2.4.1(b)，pp. 67–68，(11)–(16)。依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed. 改寫與補證。章末習題另計。</p></footer>
+</main></body></html>

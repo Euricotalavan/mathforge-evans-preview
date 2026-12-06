@@ -7,6 +7,8 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const vendor = 'vendor/katex/';
+const sphericalStyles = 'src/lessons/wave-spheres/shared.css';
+const sphericalModels = 'src/lessons/wave-spheres/model.js';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
@@ -21,6 +23,14 @@ const chapters = {
   'heat-regularity': {'./model.js': 'src/lessons/heat-regularity/model.js', '../heat/model.js': 'src/lessons/heat/model.js', '../figures.js': 'src/lessons/figures.js'},
   'heat-energy': {'./model.js': 'src/lessons/heat-energy/model.js', '../figures.js': 'src/lessons/figures.js'},
   wave: {'./model.js': 'src/lessons/wave/model.js', '../figures.js': 'src/lessons/figures.js'},
+  'wave-spheres': {'./model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
+  'wave-descent': {'../wave-spheres/model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
+  'wave-dimensions': {'../wave-spheres/model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
+};
+const sharedStyles = {
+  'wave-spheres': sphericalStyles,
+  'wave-descent': sphericalStyles,
+  'wave-dimensions': sphericalStyles,
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
@@ -59,7 +69,7 @@ async function buildChapter(chapter, context) {
   const {katex, css, license, engine, theme, preview} = context;
   const [source, entry, extraCss] = await Promise.all([
     read(dir + 'index.html'), read(dir + chapter + '.js'),
-    chapter === 'river' ? '' : read(dir + chapter + '.css'),
+    chapter === 'river' ? '' : read(sharedStyles[chapter] ?? dir + chapter + '.css'),
   ]);
   const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
   const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {

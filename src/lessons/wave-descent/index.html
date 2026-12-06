@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果宇宙是二維的，聲音會有什麼不同？｜MathForge Evans</title>
+<!-- lesson assets -->
+</head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(c) · Kirchhoff、Poisson 與降維法</p>
+<h1>如果宇宙是二維的，聲音會有什麼不同？</h1><p>兩個宇宙同時響起短促的一聲拍手。波前分別是一個圓和一個球，兩者都需要時間抵達。等它們通過你身邊，三維的讀值可以回到精確的零，二維的讀值卻還在慢慢衰減。</p><p>差別藏在我們要讀哪一塊初始資料。先回到剛剛得到的球面平均，試著用上一章已經會解的一維方程來讀它。</p></header>
+<section id="transform" class="wd-first">
+<div class="prose"><h2>三維剛好能把幾何項收進乘積微分</h2><p>把時間拉大，看左邊的 \(U\) 和右邊的 \(rU\) 怎麼長。選三維時，右圖可拆成兩個形狀不變的行波。換維度，看看同一個乘法留下多少殘差。</p></div>
+<figure class="experiment wd-plate" id="lift-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>空間維度<select id="lift-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option></select></label>
+<label><span>時間 <output data-t></output></span><input id="lift-t" type="range" min="0" max="1.4" step="0.025" value="0.5"></label>
+<label><span>檢查半徑 <output data-r></output></span><input id="lift-r" type="range" min="0" max="1.65" step="0.025" value="0.7"></label></div>
+
+<figcaption><span data-formula></span> 示例 \(U=1+r^2+nt^2\)，球心固定。右圖使用有號半徑；三維的橘虛線、藍點線為兩個行波貢獻。原點以導數恢復 \(U\)。</figcaption></figure>
+<div class="prose"><p>固定 \(x\)，先按照原書假設 \(n=3\) 且 \(u\in C^2\) 已解 (11)。沿用上一篇 \(U,G,H\)，令</p>
+\[\widetilde U=rU,\tag{17}\]
+\[\widetilde G=rG,\qquad \widetilde H=rH.\tag{18}\]
+<p>\(U\) 在有號半徑上為偶函數，乘 \(r\) 後變成奇函數。由乘積微分，\(\widetilde U_{tt}=rU_{tt}\)，而 \(\widetilde U_{rr}=rU_{rr}+2U_r\)。將 \(n=3\) 代入 (14)，兩式相等。一般維度的殘差是 \((n-3)U_r\)，因此這個單一步驟只在三維普遍奏效。</p>
+\[\begin{cases}
+\widetilde U_{tt}-\widetilde U_{rr}=0 & r,t>0,\\
+\widetilde U=\widetilde G,\quad
+\widetilde U_t=\widetilde H & t=0,\\
+\widetilde U=0 & r=0 .
+\end{cases}\tag{19}\]
+<p>由 \(\widetilde G\) 的奇性，\(\widetilde G''(0)=0\)，符合<a href="@lesson:wave@#reflection">固定端奇延拓</a>的相容條件。對 \(0\le r\le t\) 用半直線公式 (10)，兩個初位移端點出現一個負號，初速只留下對稱抵消後的一段：</p>
+\[\begin{aligned}
+\widetilde U(r,t)
+&=\tfrac12[\widetilde G(t+r)-\widetilde G(t-r)]\\
+&\quad+\tfrac12\int_{t-r}^{t+r}\widetilde H(y)\,dy .
+\end{aligned}\tag{20}\]
+<p>除以 \(r>0\) 後，第一項是中心差商，第二項是窄區間的平均。讓 \(r\downarrow0\)，由球面平均的連續性，左側趨近 \(u(x,t)\)，右側趨近 \(\widetilde G'(t)+\widetilde H(t)\)。因此</p>
+\[\begin{aligned}
+u(x,t)&=\partial_t\big[t M_{\partial B(x,t)}g\big]\\
+      &\quad+tM_{\partial B(x,t)}h .
+\end{aligned}\tag{21}\]
+<p>對球面平均做 \(y=x+t\omega\) 的代換。平均測度固定在單位球面上，故 \(\partial_t M_{\partial B(x,t)}g=M_{\partial B(0,1)}[Dg(x+t\omega)\cdot\omega]\)。乘上 \(t\) 並回到 \(y\)，再用乘積法則就得到 Kirchhoff 公式的另一個形式：</p>
+\[\begin{aligned}
+Q(y)&=th(y)+g(y)+Dg(y)\cdot(y-x),\\
+u(x,t)&=M_{\partial B(x,t)}Q .
+\end{aligned}\tag{22}\]
+<p>初位移 \(g\) 項帶了一階微分。當球面上 \(g\) 有值時，移動球面還可能讀到 \(g\) 如何改變。驗證初值時，設 \(A_f(t)=M_{\partial B(0,1)}f(x+t\omega)\)。它是偶函數，\(A_f(0)=f(x)\)、\(A_f'(0)=0\)（在 \(f\in C^1\) 時）。於是 \(u=A_g+tA_g'+tA_h\) 連續趨近 \(g\)，\(u_t=2A_g'+tA_g''+A_h+tA_h'\) 連續趨近 \(h\)。這些極限在 \(x\) 的任一局部緊集也成立。從已存在的 \(C^2\) 解推出公式是本節的做法；下一篇 Theorem 2 在 \(g\in C^3,h\in C^2\) 的條件下完整驗證公式產生 \(C^2\) 解。</p>
+</div></section>
+<section id="kirchhoff">
+<div class="prose"><h2>球面走出那一小塊，訊號就結束了</h2><p>把時間從零慢慢拉大。當右側觀察者的反向球面第一次碰到支撐，才開始讀得到訊號。預設初位移為零。打開初位移後，留意它可能對最後讀值提供負的貢獻。</p></div>
+<figure class="experiment wd-plate" id="shell-lab"><div class="wd-wide" data-drawing></div>
+<div class="controls wd-controls"><label><span>觀察者距離 <output data-d></output></span><input id="shell-d" type="range" min="2" max="5" step="0.05" value="2.65"></label>
+<label><span>擾動半徑 <output data-r></output></span><input id="shell-r" type="range" min="0.55" max="1.5" step="0.05" value="0.9"></label>
+<label><span>時間 <output data-t></output></span><input id="shell-t" type="range" min="0" max="7" step="0.025" value="2.25"></label>
+<label>初位移<select id="shell-g"><option value="zero">零初位移</option><option value="bump">加入平滑小丘</option></select></label></div>
+
+<figcaption><span data-formula></span> 畫的是通過兩中心的平面截面。原始擾動是三維球內的小丘，綠色粗弧標示反向球面與支撐相交在截面中的部分。位移項採解析端點公式，初速積分以單調上下和給誤差界。</figcaption></figure>
+<div class="prose">
+<p>圖中的徑向小丘用 \(b_R(s)=\exp[-s/(R^2-s)]\)（\(0\le s<R^2\)），其餘為零，取 \(h(y)=b_R(|y|^2)\)，並可選 \(g=h\)。它在球邊界所有階導數都平坦地接到零。觀察者離原點 \(d>R\)，令 \(v\) 為球面單位方向在兩中心連線上的分量。三維的球面平均換成 \(\tfrac12\int_{-1}^1\,dv\)，而半徑 \(t\) 上的取樣點距源心平方為 \(s=d^2+t^2+2dtv\)。因此初速貢獻為</p>
+\[\frac1{4d}\int_{(d-t)^2}^{(d+t)^2} b_R(s)\,ds.\]
+<p>初位移若也用同一小丘，便對這個式子做時間微分，得到 \([(d+t)b_R((d+t)^2)+(d-t)b_R((d-t)^2)]/(2d)\)。未相交、剛相切，以及球面完全走過之後，初速項都精確為零。這描述自由空間的線性、常係數模型；帶牆的房間還會有反射。</p></div>
+</section>
+<section id="projection">
+<div class="prose"><h2>把球面投到平面上，會蓋住整張圓盤</h2><p>想像三維的資料沿 \(z\) 軸向上、向下複製，每一層平面讀到同樣的值。把兩個半球投影到平面，再把取樣點移向邊緣。剖面上的切線越接近垂直，投影壓掉的面積越多。</p></div>
+<figure class="experiment wd-plate" id="project-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>幾何視角<select id="project-view"><option value="cross">通過球心的剖面</option><option value="oblique">斜看投影</option></select></label>
+<label><span>離中心的相對半徑 <output data-q></output></span><input id="project-q" type="range" min="0" max="0.995" step="0.005" value="0.63"></label>
+<label><span>球面半徑 <output data-t></output></span><input id="project-t" type="range" min="0.5" max="3" step="0.025" value="1.5"></label>
+<label><span>投影面積元素 <output data-a></output></span><input id="project-a" type="range" min="0.01" max="0.16" step="0.005" value="0.045"></label></div>
+
+<figcaption><span data-formula></span> 兩個圓點分別在上、下半球，連線落到同一個平面位置。面積讀值使用局部面積元素 \(dS=J\,dy\)。右圖畫從中心累積到該半徑的正規化權重。</figcaption></figure>
+<div class="prose">
+<p>若 \(u\in C^2(\mathbb R^2\times[0,\infty))\) 已解二維的 (11)，令</p>
+\[\bar u(x_1,x_2,x_3,t)=u(x_1,x_2,t).\tag{23}\]
+<p>新增座標的二階導數為零；時間導數與原本相同，所以</p>
+\[\begin{cases}
+\bar u_{tt}-\Delta_3\bar u=0 & \mathbb R^3,\ t>0,\\
+\bar u=\bar g,\quad\bar u_t=\bar h & t=0 .
+\end{cases}\tag{24}\]
+<p>\(\bar g,\bar h\) 也沿新增座標保持常值。反過來說，若三維解沿這個座標保持常值，限制到 \(x_3=0\) 就得到二維解。令 \(\bar x=(x_1,x_2,0)\)、\(\bar S=\partial B_{\mathbb R^3}(\bar x,t)\)，用 (21) 得</p>
+\[u=\partial_t[tM_{\bar S}\bar g]+tM_{\bar S}\bar h.\tag{25}\]
+<p>將半球寫成平面點 \(y\in B_{\mathbb R^2}(x,t)\) 上方和下方的兩張圖。上半球高度 \(\gamma(y)=\sqrt{t^2-|y-x|^2}\)，下半球是 \(-\gamma(y)\)。微分高度得 \(\nabla\gamma=-(y-x)/\gamma\)。曲面圖的誘導度量是 \(I+\nabla\gamma(\nabla\gamma)^{\mathsf T}\)，行列式為 \(1+|\nabla\gamma|^2\)，所以每張圖都有</p>
+\[d\bar S=J\,dy,\qquad J=\frac{t}{\sqrt{t^2-|y-x|^2}}.\]
+<p>同一平面位置的資料在上下半球各讀一次。再除以球面面積 \(4\pi t^2\)，得到 \(M_{\bar S}\bar f=\frac1{2\pi t}\int_B f(y)/\sqrt{t^2-|y-x|^2}\,dy\)。用 \(\pi t^2\) 換成球內平均後是 \((t/2)M_B(f/\sqrt{t^2-|y-x|^2})\)。令 \(\lambda=|y-x|/t\)；常數資料的徑向權重是 \(\lambda\,d\lambda/\sqrt{1-\lambda^2}\)。取 \(w=\sqrt{1-\lambda^2}\) 後就是 \(-dw\)，可見總質量是 1，奇異邊緣也可積。曲線所畫的累積質量為 \(1-\sqrt{1-\lambda^2}\)。</p>
+</div></section>
+<section id="poisson" class="prose">
+<h2>二維要讀整張圓盤</h2>
+<p>令 \(W_t(y)=1/\sqrt{t^2-|y-x|^2}\)，以下 \(B=B_{\mathbb R^2}(x,t)\)。把投影代回 (25)，保留 Evans 的球內平均寫法：</p>
+\[\begin{aligned}
+u(x,t)&=\tfrac12\partial_t[t^2M_B(gW_t)]\\
+      &\quad+\tfrac12t^2 M_B(hW_t).
+\end{aligned}\tag{26}\]
+<p>等價地，把兩個球內平均的 \(1/(\pi t^2)\) 吸收進去：</p>
+\[\begin{aligned}
+u(x,t)&=\frac1{2\pi}\partial_t\int_B g(y)W_t(y)\,dy\\
+      &\quad+\frac1{2\pi}\int_B h(y)W_t(y)\,dy.
+\end{aligned}\]
+<p>要算初位移那項，先換 \(y=x+tz\)，將 \(t^2M_B(gW_t)\) 寫成 \(tM_{B(0,1)}[g(x+tz)/\sqrt{1-|z|^2}]\)。此時積分區域與奇異的權重都固定，局部有界的 \(g,Dg\) 乘上可積權重，允許移入微分。微分 \(t\) 得一份 \(g(x+tz)\)，微分被積式又得 \(tDg(x+tz)\cdot z\)。換回原座標，得到原書另一個形式：</p>
+\[\begin{aligned}
+Q_t(y)&=tg(y)+t^2h(y)+tDg(y)\cdot(y-x),\\
+u(x,t)&=\tfrac12 M_B(Q_t W_t).
+\end{aligned}\tag{27}\]
+<p>再用 \(y=x+tz\) 看初值，正規化後的單位圓盤權重是 \(d\mu(z)=dz/(2\pi\sqrt{1-|z|^2})\)。它的總質量為 1、各座標一階矩為 0。寫 \(A_f(t)=\int f(x+tz)\,d\mu(z)\)，解仍為 \(\partial_t(t A_g)+t A_h\)，且 \(A_g(0)=g(x)\)、\(A'_g(0)=0\)、\(A_h(0)=h(x)\)。同樣可由局部支配與連續性得到 \(u,u_t\) 的聯合初值極限。取 \(g\in C^3,h\in C^2\) 時，三維定理提供的 \(C^2\) 解沿第三座標保持常值，限制到平面便驗證了這個公式。</p>
+<p>這就是降維法。三維公式的球面測度，變成二維圓盤上帶權重的測度。兩邊的 Poisson 名字相同，這裡讀的是波的初值，<a href="@lesson:green-function@">Laplace 方程的 Poisson 核</a>讀的則是邊界資料。</p></section>
+<section id="clap">
+<div class="prose"><h2>同一次拍手，哪個宇宙先安靜？</h2><p>按下播放。注意三維的橘線何時回到零，再試著用對數刻度看二維剩下多少。三維反向球面越過初始擾動以後，二維的反向圓盤還把整塊擾動包在裡面。</p></div>
+<figure class="experiment wd-plate" id="clap-lab"><div class="wd-trio" data-drawing></div>
+<div class="controls wd-controls"><label><span>觀察者距離 <output data-d></output></span><input id="clap-d" type="range" min="2.2" max="5.4" step="0.05" value="3"></label>
+<label><span>擾動半徑 <output data-r></output></span><input id="clap-r" type="range" min="0.55" max="1.6" step="0.05" value="1.05"></label>
+<label><span>波速 <output data-c></output></span><input id="clap-c" type="range" min="0.55" max="1.7" step="0.05" value="1"></label>
+<label><span>時間 <output data-t></output></span><input id="clap-t" type="range" min="0" max="12" step="0.025" value="4.5"></label>
+<label>訊號刻度<select id="clap-scale"><option value="linear">線性</option><option value="log">對數（標示下限）</option></select></label></div>
+<div class="wd-buttons"><button type="button" data-play>播放</button><button type="button" data-pause>暫停</button><button type="button" data-reset>從頭重播</button></div>
+<figcaption><span data-formula></span> 兩宇宙都取零初位移與同型平滑初速，三維為球形擾動、二維為圓盤擾動。上方是幾何截面，底下是連續積分的數值取樣。對數圖上，精確零不連線；低於圖面下限的正值會靠在下緣。</figcaption></figure>
+<div class="prose">
+<p>波速為 \(c\) 時，半徑是 \(\tau=ct\)，用歸一化時間後的初速是 \(h/c\)。所以兩個讀值都是 \(t\) 乘以各自的歸一化平均，抵達時間為 \((d-R)/c\)。三維在 \(t\ge(d+R)/c\) 恢復精確零。二維在第一個相切時刻之後總有一塊正面積的交集，積分權重和初速都為正，因此任何有限的較晚時刻仍有正值。當圓盤包住整個支撐且 \(t\) 很大時，權重分母近似 \(ct\)，於是讀值以 \(1/t\) 的量級衰減。這裡用的是光滑資料的解。</p>
+<details><summary>數值讀值與誤差界</summary>
+<p>三維使用單調小丘的左右矩形和。二維將奇異圓盤積分搬回球面，以 \(v=\omega_1\)、\(\varphi\in[0,\pi/2]\) 取四折對稱後的規範平均 \(dv\,d\varphi/\pi\)，其中 \(v\in[-1,1]\)。被積式是 \(b_R(q)\)，</p>
+\[q=(d+\tau v)^2+\tau^2(1-v^2)\cos^2\varphi.\]
+<p>對固定 \(v\)，\(q\) 隨 \(\varphi\) 遞減；對固定角度，它是 \(v\) 的凸二次式。先略去已知超出支撐的角度，再對剩下的區域分格。各小矩形的最大值用端點、最小值用端點或落在區間內的頂點求出。因 \(b_R\) 遞減，這給出逐格積分的上下界。探針顯示兩界中點與半差上界（不含浮點捨入），並移出最大指數避免很小的正數下溢。時間曲線使用較稀的積分取樣呈現趨勢。</p></details>
+<a class="next-lesson" href="@lesson:wave-dimensions@">接著讀 · 為什麼奇數與偶數維度的宇宙如此不同？</a></div></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#transform">三維到一維</a><a href="#kirchhoff">Kirchhoff</a><a href="#projection">降維投影</a><a href="#poisson">Poisson</a><a href="#clap">兩個宇宙</a></nav>
+<p><a href="@lesson:wave-spheres@">上一篇 · 如何把無限多個方向壓縮成一條線？</a></p><p>§2.4.1(c)，pp. 68–71，(17)–(27)。依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed. 改寫與補證。章末習題另計。</p></footer>
+</main></body></html>

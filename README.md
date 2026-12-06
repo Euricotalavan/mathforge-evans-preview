@@ -23,7 +23,7 @@ npm run build
 
 熱方程教材位於 `dist/heat/index.html`、`dist/heat-ball/index.html`、`dist/heat-maximum/index.html`、`dist/heat-cauchy/index.html`、`dist/heat-regularity/index.html` 與 `dist/heat-energy/index.html`。所有教材的右上角可選淺色、深色或跟隨系統；同源網站內以 localStorage 保留偏好。
 
-Evans §2.1、§2.2 與 §2.3 正文已完成。第 13 篇〈為什麼聲音需要時間才能抵達？〉位於 `dist/wave/index.html`，涵蓋波動方程導入與 §2.4.1(a)（第 63–67 頁）。下篇從第 67 頁 §2.4.1(b) Spherical means 開始。章末習題另計。
+Evans §2.1、§2.2 與 §2.3 正文已完成。第 13 篇〈為什麼聲音需要時間才能抵達？〉位於 `dist/wave/index.html`，涵蓋波動方程導入與 §2.4.1(a)（第 63–67 頁）。第 14–16 篇分別位於 `dist/wave-spheres/index.html`、`dist/wave-descent/index.html`、`dist/wave-dimensions/index.html`，完成 §2.4.1(b)–(e)（第 67–77 頁）。下篇從第 77 頁 §2.4.2 Nonhomogeneous Problem 開始。章末習題另計。
 
 ## 從哪裡開始讀程式
 

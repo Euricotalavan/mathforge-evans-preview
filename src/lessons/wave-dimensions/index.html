@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼奇數與偶數維度的宇宙如此不同？｜MathForge Evans</title>
+<!-- lesson assets -->
+</head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理</p>
+<h1>為什麼奇數與偶數維度的宇宙如此不同？</h1><p>三維的球面把訊號帶走，二維的圓盤把一部分訊號留下來。要知道五維或六維是哪一種，得先找出三維為什麼能乘上一個半徑，就變回一維。</p><p>接下來每做一次 \(r^{-1}\partial_r\)，主要的半徑冪次就降兩階。這個規律一路走到底時，會再遇到 d’Alembert 的兩條特徵線。</p></header>
+<section id="machine" class="wd-first">
+<div class="prose"><h2>把多出來的半徑冪次逐步削掉</h2><p>切到五維、七維或九維，數一數從起始多項式走到最後的奇函數需要幾次微分。把半徑拉到零，程式會直接讀多項式。每次換維度會從第零步開始。</p></div>
+<figure class="experiment wd-plate" id="steps-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>奇數維度<select id="steps-n"><option value="3">三維</option><option value="5">五維</option><option value="7" selected>七維</option><option value="9">九維</option></select></label>
+<label><span>已作用次數 <output data-j></output></span><input id="steps-j" type="range" min="0" max="3" step="1" value="0"></label>
+<label><span>取樣半徑 <output data-r></output></span><input id="steps-r" type="range" min="0" max="1.4" step="0.025" value="0.65"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="steps-t" type="range" min="0" max="1.25" step="0.025" value="0.45"></label></div>
+
+<figcaption><span data-formula></span> 使用精確多項式 \(U=1+r^2+nt^2\)。圖上的 \(r\) 是有號半徑，正規化只影響顯示高度，讀數仍使用原係數。</figcaption></figure>
+<div class="prose">
+<p>令 \(D=r^{-1}\partial_r\)、\(T_k\phi=D^{k-1}(r^{2k-1}\phi)\)。圖中用 \(r^p[a(1+nt^2)+br^2]\) 表示目前一步；再做一次 \(D\) 時，\(a\) 乘 \(p\)，\(b\) 乘 \(p+2\)，而 \(p\) 減二。起始是 \(p=n-2,a=b=1\)。最後 \(p=1\)，函數是奇的。對這組資料，最後的 \(V_{tt}=V_{rr}\) 也可直接由係數驗證。</p>
+</div></section>
+<section id="lemma2" class="prose">
+<h2>為什麼這些微分能消去幾何項？</h2>
+<h3>Lemma 2 · 三個微分恆等式</h3>
+<p>設 \(k\ge1\)，\(\phi\in C^{k+1}(\mathbb R)\)。含 \(D\) 的表達式先在 \(r>0\) 計算（同樣適用 \(r<0\)）。Evans 留下的歸納證明如下補齊。</p>
+\[\begin{aligned}
+\text{(i)}\quad (T_k\phi)''&=D^k(r^{2k}\phi'),\\
+\text{(ii)}\quad T_k\phi&=\sum_{j=0}^{k-1}\beta_j^k
+                      r^{j+1}\phi^{(j)},\\
+\text{(iii)}\quad \beta_0^k&=1\cdot3\cdot5\cdots(2k-1).
+\end{aligned}\]
+<p>證 (i) 時，記 \(L_n\phi=\phi''+(n-1)\phi'/r\)。因為 \(D(r^{2k}\phi')=r^{2k-1}L_{2k+1}\phi\)，要證的就是 \(\partial_r^2 T_k=T_k L_{2k+1}\)。當 \(k=1\)，\((r\phi)''=r\phi''+2\phi'=rL_3\phi\)。</p>
+<p>對一般整數 \(d\ge5\)，令 \(A_d=(d-2)+r\partial_r\)。一次乘積微分給 \(D(r^{d-2}\phi)=r^{d-4}A_d\phi\)，所以 \(T_{k+1}=T_k A_{2k+3}\)。關鍵是 \(L_{d-2}A_d=A_dL_d\)。為了核對係數，先算 \((A_d\phi)'=(d-1)\phi'+r\phi''\) 及 \((A_d\phi)''=d\phi''+r\phi'''\)，於是</p>
+\[\begin{aligned}
+L_{d-2}A_d\phi&=r\phi'''+(2d-3)\phi''\\
+ &\quad+(d-3)(d-1)\phi'/r.
+\end{aligned}\]
+<p>另一側是 \((d-2)L_d\phi+r(L_d\phi)'\)，展開得到同三個係數。用歸納假設先將二階微分穿過 \(T_k\)，再穿過 \(A_{2k+3}\)，就有</p>
+\[\begin{aligned}
+\partial_r^2 T_{k+1}
+&=T_k L_{2k+1} A_{2k+3}\\
+&=T_k A_{2k+3}L_{2k+3}
+ =T_{k+1}L_{2k+3}.
+\end{aligned}\]
+<p>證 (ii)–(iii) 時，從 \(T_1\phi=r\phi\) 得 \(\beta_0^1=1\)。又 \((A_{2k+3}\phi)^{(j)}=(2k+1+j)\phi^{(j)}+r\phi^{(j+1)}\)。代入 (ii) 的歸納假設，逐項收集相同階數，得到 \(\beta_j^{k+1}=(2k+1+j)\beta_j^k+\beta_{j-1}^k\)，索引超界的係數視為零。於是係數和 \(\phi\) 無關，而第零項每步乘 \(2k+1\)，正好得到 (iii)。</p>
+</section>
+<section id="lemma3" class="prose">
+<h2>高維平均，最後變成一條固定端的繩</h2>
+<p>取奇數 \(n=2k+1\)、\(k\ge1\)，並按原書先假設 \(u\in C^{k+1}\) 已解 (11)。固定觀察中心，用 (12)–(13) 的平均定義</p>
+\[\begin{aligned}
+\widetilde U(r,t)&=D^{k-1}(r^{2k-1}U(x;r,t)),\\
+\widetilde G(r)&=D^{k-1}(r^{2k-1}G(x;r)),\\
+\widetilde H(r)&=D^{k-1}(r^{2k-1}H(x;r)).
+\end{aligned}\tag{28}\]
+<p>每個式子都先乘 \(r^{2k-1}\)，再依序做 \(k-1\) 次徑向微分。由 (14) 的初值及時間微分可交換，</p>
+\[\widetilde U(r,0)=\widetilde G(r),\quad
+  \widetilde U_t(r,0)=\widetilde H(r).\tag{29}\]
+<h3>Lemma 3 · 轉換後的一維波動方程</h3>
+<p>由 Lemma 2(i) 與 (14) 依序計算：</p>
+\[\begin{aligned}
+\widetilde U_{rr}
+&=D^k(r^{2k}U_r)\\
+&=D^{k-1}(r^{2k-1}U_{rr}+2k r^{2k-2}U_r)\\
+&=D^{k-1}(r^{2k-1}L_nU)\\
+&=D^{k-1}(r^{2k-1}U_{tt})
+ =\widetilde U_{tt}.
+\end{aligned}\]
+<p>所以在 \(r,t>0\) 滿足一維波動方程，\(t=0\) 有 (29)。還要檢查固定端 \(r=0\)：Lemma 2(ii) 每一項 \(r^{j+1}\partial_r^j U\) 都是有號 \(r\) 上的奇函數，因為 \(U\) 是偶的。每項至少是 \(C^2\)，故 \(\widetilde U(0,t)=0\)，可以直接作奇延拓。\(\widetilde G\in C^2,\widetilde H\in C^1\)，而奇性給 \(\widetilde G''(0)=0\)。完整的固定端條件因此成立。</p>
+<p>用 (10) 在 \(0\le r\le t\) 解這條方程：</p>
+\[\begin{aligned}
+\widetilde U(r,t)&=\tfrac12[\widetilde G(t+r)-\widetilde G(t-r)]\\
+&\quad+\tfrac12\int_{t-r}^{t+r}\widetilde H(y)\,dy .
+\end{aligned}\tag{30}\]
+<p>由 Lemma 2(ii)–(iii)，\(\widetilde U/r=\beta_0^k U+\sum_{j\ge1}\beta_j^k r^j\partial_r^jU\)，所以 \(r\downarrow0\) 時 \(\widetilde U/(\beta_0^k r)\to u(x,t)\)。式 (30) 除以同一因子後，取中心差商及區間平均的極限，便得到 \((\widetilde G'(t)+\widetilde H(t))/\beta_0^k\)。</p>
+</section>
+<section id="odd" class="prose">
+<h2>奇數維的解，只沿球面讀資料</h2>
+<p>寫 \(D_t=t^{-1}\partial_t\)，\(M_f(t)=M_{\partial B(x,t)}f\)，\(\gamma_n=(n-2)!!=1\cdot3\cdots(n-2)\)。用 \(\beta_0^k=\gamma_n\)、\(k-1=(n-3)/2\) 將剛才的極限展開：</p>
+\[\begin{aligned}
+P_f(x,t)&=\gamma_n^{-1}D_t^{(n-3)/2}
+               [t^{n-2}M_f(t)],\\
+u(x,t)&=\partial_t P_g(x,t)+P_h(x,t).
+\end{aligned}\tag{31}\]
+<p>這就是 Evans 的奇數維表示式。\(n=3\) 時 \(\gamma_3=1\)，算子作用零次，\(P_f=tM_f(t)\) 恰是 Kirchhoff 的 (21)。</p>
+<h3>Theorem 2 · 奇數維的波動方程解</h3>
+<p>設奇數 \(n\ge3\)，\(m=(n+1)/2\)，\(g\in C^{m+1}(\mathbb R^n)\)、\(h\in C^m(\mathbb R^n)\)。由 (31) 定義 \(u\)，則 \(u\in C^2(\mathbb R^n\times[0,\infty))\)，在 \(t>0\) 滿足 \(u_{tt}-\Delta u=0\)，且對每個 \(x_0\) 有 \((x,t)\to(x_0,0)\)、\(t>0\) 時的聯合極限 \(u\to g(x_0)\)、\(u_t\to h(x_0)\)。</p>
+<p>前面先假設已有解來推導公式。現在反過來，直接證明公式產生的函數確實是解。當 \(g=0\)，</p>
+\[u=P_h=\gamma_n^{-1}D_t^{(n-3)/2}(t^{n-2}H).\tag{32}\]
+<p>這裡 \(H=M_h(t)\)。Lemma 2(i) 給 \(u_{tt}=\gamma_n^{-1}D_t^{(n-1)/2}(t^{n-1}H_t)\)。把 (15) 的球面通量計算用在資料 \(h\)，有 \(t^{n-1}H_t=(n\alpha(n))^{-1}\int_{B(x,t)}\Delta h\,dy\)。對半徑微分球內積分一次即成球面積分，於是</p>
+\[\begin{aligned}
+u_{tt}
+&=\frac{D_t^{(n-1)/2}}{n\alpha(n)\gamma_n}
+             \int_{B(x,t)}\Delta h\,dy\\
+&=\gamma_n^{-1}D_t^{(n-3)/2}
+                       [t^{n-2} M_{\Delta h}(t)] .
+\end{aligned}\]
+<p>第二行把最內層的 \(D_t\) 用掉，並用球面面積 \(n\alpha(n)t^{n-1}\) 正規化。另一方面，在移回中心為零的球面後，\(\Delta_x H=M_{\Delta h}(t)\)。所以右端等於 \(\Delta P_h\)。同樣的計算證 \(P_g\) 滿足波動方程；其額外的一階正則性允許對方程做時間微分，故 \(u=\partial_tP_g+P_h\) 也滿足方程。</p>
+<p>最後檢查正則性與初值。將 \(M_f\) 以固定單位球面的積分表示，對 \(x,t\) 光滑到 \(f\) 所允許的階數，並在 \(t\) 上為偶。套 Lemma 2(ii)，\(P_f\) 為有限和，其中最高階只用到 \(k-1\) 次微分。因 \(h\in C^{k+1}\)、\(g\in C^{k+2}\)，所以 \(P_h\in C^2\)、\(P_g\in C^3\)，連 \(t=0\) 都成立。由奇性與第零項係數，\(P_f(x,0)=0\)、\(\partial_t P_f(x,0)=f(x)\)、\(\partial_t^2P_f(x,0)=0\)。代回 (31) 即得 \(u(x,0)=g(x)\)、\(u_t(x,0)=h(x)\)，聯合極限由連續性得到。</p>
+<p>Evans 在此補充四點。球面上讀到的不只 \(g,h\) 的值，也包含相應導數。相比一維公式，初位移的導數可能被讀進解裡，資料的不規則可以在日後聚焦，解的點態正則性未必和初位移一樣好；後續能量範數則不會因時間惡化。公式也再次給出有限傳播速度。原書 §4.3.3 還有一條以熱方程出發的推導。</p>
+</section>
+<section id="even" class="prose">
+<h2>偶數維，用新增一個座標來降維</h2>
+<p>令 \(n\ge2\) 為偶數，先依原書假設 \(u\in C^{(n+2)/2}\) 已解 (11)，沿最後一個座標把解複製：</p>
+\[\bar u(x,x_{n+1},t)=u(x,t).\tag{33}\]
+\[\bar g(x,x_{n+1})=g(x),\qquad
+  \bar h(x,x_{n+1})=h(x).\tag{34}\]
+<p>由於最後一個座標不影響 \(\bar u\)，在 \(\mathbb R^{n+1}\) 中仍解波動方程，初資料是 \(\bar g,\bar h\)。令 \(\bar x=(x,0)\)、\(\bar S=\partial B_{\mathbb R^{n+1}}(\bar x,t)\)。在奇數維 \(n+1\) 套 (31)：</p>
+\[\begin{aligned}
+Q_f&=\gamma_{n+1}^{-1}D_t^{(n-2)/2}
+          [t^{n-1}M_{\bar S}\bar f],\\
+u&=\partial_t Q_g+Q_h .
+\end{aligned}\tag{35}\]
+<p>高一維球面面積為 \(S_{n+1}(t)=(n+1)\alpha(n+1)t^n\)，故</p>
+\[M_{\bar S}\bar f=\frac1{S_{n+1}(t)}
+                         \int_{\bar S}\bar f\,d\bar S.\tag{36}\]
+<p>上下兩半球分別是高度 \(\pm\gamma(y)=\pm\sqrt{t^2-|y-x|^2}\) 的圖，投影到 \(B=B_{\mathbb R^n}(x,t)\)。用同一個秩一矩陣行列式計算面積因子 \(\sqrt{1+|D\gamma|^2}\)。兩張圖各讀一份 \(f\)，所以</p>
+\[M_{\bar S}\bar f=\frac{2}{S_{n+1}(t)}
+          \int_B f(y)\sqrt{1+|D\gamma|^2}\,dy.\tag{37}\]
+<p>代入 \(\sqrt{1+|D\gamma|^2}=t/\sqrt{t^2-|y-x|^2}\)。記 \(W_t=1/\sqrt{t^2-|y-x|^2}\)，再把積分寫成球內平均，可得 \(M_{\bar S}\bar f=2t\alpha(n)M_B(fW_t)/[(n+1)\alpha(n+1)]\)。這個邊緣奇異性在任意 \(n\ge2\) 都可積；用 \(\rho=t\sin\theta\) 時，徑向測度 \(\rho^{n-1}d\rho/\sqrt{t^2-\rho^2}\) 化為 \(t^{n-1}\sin^{n-1}\theta\,d\theta\)。</p>
+<p>代回 (35)，常數的倒數是 \(\gamma_{n+1}(n+1)\alpha(n+1)/(2\alpha(n))\)。用 \(\alpha(n)=\pi^{n/2}/\Gamma(n/2+1)\) 與 \((n-1)!!=2^{n/2}\Gamma((n+1)/2)/\sqrt\pi\) 化簡，得到 \(2^{n/2}\Gamma(n/2+1)=2\cdot4\cdots n\)。因此取 \(\gamma_n=n!!\)，有</p>
+\[\begin{aligned}
+Q_f&=\gamma_n^{-1}D_t^{(n-2)/2}
+                  [t^nM_B(fW_t)],\\
+u(x,t)&=\partial_t Q_g+Q_h .
+\end{aligned}\tag{38}\]
+<p>\(n=2\) 時 \(\gamma_2=2\)，微分算子的冪為零，立刻得到 (26)。把初位移的時間導數移入固定單位圓盤，也就得到 (27)。</p>
+<h3>Theorem 3 · 偶數維的波動方程解</h3>
+<p>設偶數 \(n\ge2\)，\(m=(n+2)/2\)，\(g\in C^{m+1}(\mathbb R^n)\)、\(h\in C^m(\mathbb R^n)\)。由 (38) 定義 \(u\)。則 \(u\in C^2(\mathbb R^n\times[0,\infty))\)，在 \(t>0\) 解齊次波動方程，對每個 \(x_0\)，\((x,t)\to(x_0,0)\)、\(t>0\) 時 \(u\to g(x_0)\)、\(u_t\to h(x_0)\)。</p>
+<p>證明是用 (34) 延拓資料，直接套 \(n+1\) 維的 Theorem 2，因為正則性所用的 \(m=((n+1)+1)/2\) 恰好相同。球面平均寫成固定球面後，新增座標不出現在任何被積式，故所造的解對最後一軸保持常值。限制到 \(x_{n+1}=0\)，掉了零的二階偏導，並繼承 \(C^2\) 和初值聯合極限。式 (36)–(38) 已把這個限制寫成低一維的公式。原書最後指出，偶數維一般要知道整個球內的資料。</p>
+</section>
+<section id="huygens">
+<div class="prose"><h2>一個訊號能走多遠，和它走過後還留不留下來</h2>
+<p>切換維度，再把半徑拉到擾動區域之外。看幾何圖還剩哪一塊讀得到，以及右側箭頭對應哪種初始資料。</p></div>
+<figure class="experiment wd-plate" id="reach-lab"><div class="wd-wide" data-drawing></div>
+<div class="controls wd-controls"><label>維度<select id="reach-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="5" selected>一般奇數維（示例五維）</option><option value="4">一般偶數維（示例四維）</option></select></label>
+<label><span>觀察時間 <output data-t></output></span><input id="reach-t" type="range" min="0" max="6" step="0.05" value="3.8"></label></div>
+
+<figcaption><span data-formula></span> 高維一律只畫徑向截面。標有「初速」的綠底代表積分可能讀到的區域，圈在外側的線代表殼上的資訊。擾動在遠離觀察點的橘色小區域，圖形只比較依賴關係。</figcaption></figure>
+<div class="prose">
+<p>固定初始擾動點 \(x\)。波速 1 時，前向錐內是 \(t>0,\ |y-x|<t\)，錐面是 \(|y-x|=t\)。反過來固定觀察者 \((y,t)\)，初始時間的截面是以 \(y\) 為中心、半徑 \(t\) 的球。有限傳播速度先把錐外排除；Huygens 原理再問訊號能否只由錐面傳到觀察者。</p>
+<p>奇數維 \(n\ge3\) 的自由波由 (31) 讀取球面上的資料與導數。對緊支撐的光滑擾動，只要整個球面和支撐分離，這一刻的解就精確為零。偶數維的 (38) 積分讀取整個球體，時間微分也不會一般性地消去球內的貢獻。<a href="@lesson:wave-descent@#clap">二維拍手的尾部</a>是明確的正值例子。對任意偶數 \(n=2k\)，取 \(g=0\)、\(h\ge0\) 緊支撐且非零。當球已把支撐完全包住，式 (38) 中的 \(t^n M_B(hW_t)\) 等於 \(\alpha(n)^{-1}\int hW_t\,dy\)。固定支撐上，\(D_t^{k-1}W_t=(-1)^{k-1}(2k-3)!!(t^2-|y-x|^2)^{-(k-1/2)}\)，空乘積為 1。故這個尾部有固定符號且非零。</p>
+<p>\(n=1\) 另外看 d’Alembert。初位移只讀兩端，初速度卻讀整個區間；區間包住初速支撐以後，仍可能留下初速總積分的一半。這是為什麼 Huygens 的奇數維敘述從 \(n=3\) 開始。</p>
+</div></section>
+<section id="next" class="prose"><p class="reference">下篇 · Evans §2.4.2，p. 77</p><h2>聲音的能量究竟去了哪裡？</h2>
+<p>目前的聲音都由初始位移或初始速度出發。如果音源一直在發聲，一開始的資料就只說了故事的第一秒。下一篇從 Duhamel 原理的外力響應開始，再問熱擴散消散的能量，在自由波裡如何移動。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#machine">微分機器</a><a href="#lemma2">Lemma 2</a><a href="#lemma3">Lemma 3</a><a href="#odd">Theorem 2</a><a href="#even">Theorem 3</a><a href="#huygens">Huygens 原理</a></nav>
+<p><a href="@lesson:wave-descent@">上一篇 · 如果宇宙是二維的，聲音會有什麼不同？</a></p><p>§2.4.1(d)–(e)，pp. 71–77，(28)–(38)。依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed. 改寫與補證。章末習題另計。</p></footer>
+</main></body></html>

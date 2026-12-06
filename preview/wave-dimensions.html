@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>為什麼奇數與偶數維度的宇宙如此不同？｜MathForge Evans</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-3615EZYHZF2D9EyDSdOSfM+5a8jSoaBctMgJZiYgBqA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+main .wd-first { margin-block-start:1.3rem; }
+.wd-pair,.wd-trio { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .9rem;align-items:center; }
+.wd-trio svg:last-child { grid-column:1/-1; }
+.wd-wide svg,.wd-trio svg:last-child { max-width:42rem;margin-inline:auto; }
+.wd-controls { padding-top:.6rem; }
+.wd-controls label { flex-basis:8.4rem; }
+.wd-controls select { display:block;width:100%;min-height:2rem;border:1px solid var(--track);border-radius:.25rem;color:var(--ink);background:var(--paper);font:inherit; }
+.wd-buttons { display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0; }
+.wd-buttons button { background:var(--paper);color:var(--boat);border:1px solid var(--boat);border-radius:.3rem;padding:.3rem .75rem;min-height:2.35rem;cursor:pointer; }
+.wd-buttons button:first-child { background:var(--boat);color:var(--action-ink); }
+.wd-buttons button:disabled { border-color:var(--line);color:var(--muted);background:var(--chart);cursor:default; }
+.wd-note { border-inline-start:3px solid var(--boat);padding-inline-start:1rem; }
+.wd-plate [data-formula] { display:block;margin:.1rem 0 .35rem; }
+#project-lab svg:first-child { cursor:ew-resize;touch-action:pan-y; }
+.mv-label { fill:var(--muted);font:14px var(--sans); }
+.mv-key { fill:var(--ink);font:600 16px var(--sans); }
+details { color:var(--muted);margin:1rem 0;padding:.3rem 0;border-bottom:1px solid var(--line); }
+summary { cursor:pointer;color:var(--boat); }
+@media(max-width:570px) {
+ .wd-pair,.wd-trio { grid-template-columns:1fr; }
+ .wd-pair svg,.wd-trio svg:not(:last-child) { max-width:24rem;margin-inline:auto; }
+ .mv-single .mv-label { font-size:19px; }
+ .mv-single .mv-key { font-size:22px; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal,warm,blue,ink,lin,seq,show,stroke,line,text,title,svg,graph,dashed,dot,plate} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {operatorStage,doubleFactorial} from 'data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIGJhbGxWb2x1bWUobikgewogIGlmIChuID09PSAwKSByZXR1cm4gMTsKICBpZiAobiA9PT0gMSkgcmV0dXJuIDI7CiAgcmV0dXJuIDIgKiBNYXRoLlBJICogYmFsbFZvbHVtZShuIC0gMikgLyBuOwp9CmV4cG9ydCBmdW5jdGlvbiB3YXZlUG9seW5vbWlhbChuLCBzaGFwZSwgeCwgciwgdCkgewogIGNvbnN0IGEgPSBzaGFwZSA9PT0gJ2F4aXMnID8gMiA6IDE7CiAgY29uc3QgYiA9IHNoYXBlID09PSAnYXhpcycgPyAuMjUgOiAxOwogIGNvbnN0IGwgPSBzaGFwZSA9PT0gJ2F4aXMnID8gLjcgOiAwOwogIGNvbnN0IHRyYWNlID0gYSArIGIgKiAobiAtIDEpOwogIGNvbnN0IGF0ID0gKHksIHopID0+IGEqeSp5ICsgYip6KnogKyBsKnkgKyB0cmFjZSp0KnQ7CiAgY29uc3QgY2VudGVyID0gYXQoeCwgMCk7CiAgcmV0dXJuIHsKICAgIGF0LCBjZW50ZXIsIHRyYWNlLCBhdmVyYWdlOiBjZW50ZXIgKyB0cmFjZSpyKnIvbiwKICAgIHJhZGlhbDogMip0cmFjZSpyL24sIHJhZGlhbDI6IDIqdHJhY2UvbiwgZ2VvbWV0cmljOiAyKnRyYWNlKihuLTEpL24sCiAgICBhcmVhOiBuKmJhbGxWb2x1bWUobikqcioqKG4tMSksCiAgfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHByb2plY3Rpb24odCwgcmFkaXVzUmF0aW8pIHsKICBjb25zdCBoZWlnaHRSYXRpbyA9IE1hdGguc3FydCgoMS1yYWRpdXNSYXRpbykqKDErcmFkaXVzUmF0aW8pKTsKICByZXR1cm4ge3JhZGl1czogdCpyYWRpdXNSYXRpbywgejogdCpoZWlnaHRSYXRpbywKICAgIHNsb3BlOiByYWRpdXNSYXRpby9oZWlnaHRSYXRpbywgamFjb2JpYW46IDEvaGVpZ2h0UmF0aW8sCiAgICBtYXNzOiByYWRpdXNSYXRpbyoqMi8oMStoZWlnaHRSYXRpbyl9Owp9CgpleHBvcnQgZnVuY3Rpb24gZG91YmxlRmFjdG9yaWFsKG4pIHsKICBsZXQgdmFsdWU9MTsKICBmb3IobGV0IGo9bjtqPjE7ai09MikgdmFsdWUqPWo7CiAgcmV0dXJuIHZhbHVlOwp9CgpleHBvcnQgZnVuY3Rpb24gb3BlcmF0b3JTdGFnZShuLCBqLCByLCB0KSB7CiAgbGV0IHA9bi0yLCBhPTEsIGI9MTsKICBmb3IobGV0IGk9MDtpPGo7aSsrKSB7CiAgICBhKj1wOwogICAgYio9cCsyOwogICAgcC09MjsKICB9CiAgcmV0dXJuIHtwLGEsYiwgdmFsdWU6YSooMStuKnQqdCkqcioqcCtiKnIqKihwKzIpLAogICAgZHQyOjIqbiphKnIqKnAsCiAgICBkcjI6KHA+PTIgPyBhKigxK24qdCp0KSpwKihwLTEpKnIqKihwLTIpIDogMCkrYioocCsyKSoocCsxKSpyKipwfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGxvZ0J1bXAocSwgUikgewogIGNvbnN0IHUgPSBxIC8gKFIgKiBSKTsKICByZXR1cm4gdSA+PSAxID8gLUluZmluaXR5IDogLXUgLyAoMS11KTsKfQpjb25zdCBlbXB0eSA9ICgpID0+ICh7cG9zaXRpdmU6ZmFsc2UsIGxvZzotSW5maW5pdHksIGxvZ0xvd2VyOi1JbmZpbml0eSwgbG9nVXBwZXI6LUluZmluaXR5fSk7CmNvbnN0IHdpdGhTY2FsZSA9IChsbywgaGksIHNjYWxlLCBhcHByb3g9KGxvK2hpKS8yKSA9PiAoewogIHBvc2l0aXZlOnRydWUsIGxvZzpzY2FsZStNYXRoLmxvZyhhcHByb3gpLCBsb2dMb3dlcjpzY2FsZStNYXRoLmxvZyhsbyksIGxvZ1VwcGVyOnNjYWxlK01hdGgubG9nKGhpKSwKfSk7CgpleHBvcnQgZnVuY3Rpb24gc3BoZXJlU2lnbmFsKGQsIFIsIGMsIHQsIGNvdW50PTMyMCkgewogIGNvbnN0IHJhZGl1cz1jKnQ7CiAgaWYgKHQ9PT0wIHx8IE1hdGguYWJzKGQtcmFkaXVzKT49UikgcmV0dXJuIGVtcHR5KCk7CiAgY29uc3QgbGVmdD0oZC1yYWRpdXMpKioyLCByaWdodD1NYXRoLm1pbihSKlIsKGQrcmFkaXVzKSoqMik7CiAgY29uc3Qgc3RlcD0ocmlnaHQtbGVmdCkvY291bnQsIHNoaWZ0PWxvZ0J1bXAobGVmdCxSKTsKICBsZXQgbG89MCwgaGk9MCwgcHJldmlvdXM9MTsKICBmb3IobGV0IGk9MTtpPD1jb3VudDtpKyspewogICAgY29uc3QgbmV4dD1NYXRoLmV4cChsb2dCdW1wKGxlZnQraSpzdGVwLFIpLXNoaWZ0KTsKICAgIGxvKz1uZXh0OwogICAgaGkrPXByZXZpb3VzOwogICAgcHJldmlvdXM9bmV4dDsKICB9CiAgcmV0dXJuIHdpdGhTY2FsZShsbyxoaSxzaGlmdCtNYXRoLmxvZyhzdGVwLyg0KmMqZCkpKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHNwaGVyZURpc3BsYWNlbWVudChkLFIsdGF1KXsKICBpZih0YXU9PT0wKSByZXR1cm4gTWF0aC5leHAobG9nQnVtcChkKmQsUikpOwogIHJldHVybiAoKGQrdGF1KSpNYXRoLmV4cChsb2dCdW1wKChkK3RhdSkqKjIsUikpKwogICAgICAgICAgKGQtdGF1KSpNYXRoLmV4cChsb2dCdW1wKChkLXRhdSkqKjIsUikpKS8oMipkKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHByb2plY3RlZERpc3RhbmNlU3F1YXJlZChkLCByYWRpdXMsIHYsIGNvc1NxdWFyZWQpIHsKICByZXR1cm4gKGQrcmFkaXVzKnYpKioyICsgcmFkaXVzKnJhZGl1cyooMS12KnYpKmNvc1NxdWFyZWQ7Cn0KCmZ1bmN0aW9uIGNoYXJ0SW50ZWdyYWwoZCxSLGMsdCxjb3VudCxjZXJ0aWZpZWQpewogIGNvbnN0IHJhZD1jKnQ7CiAgaWYodD09PTAgfHwgcmFkPD1kLVIpIHJldHVybiBlbXB0eSgpOwogIGNvbnN0IHYwPU1hdGgubWF4KC0xLCgtUi1kKS9yYWQpLCB2MT1NYXRoLm1pbigxLChSLWQpL3JhZCk7CiAgaWYodjA+PXYxKSByZXR1cm4gZW1wdHkoKTsKICBjb25zdCBzaGlmdD1sb2dCdW1wKE1hdGgubWF4KDAsZC1yYWQpKioyLFIpOwogIGNvbnN0IHN0ZXA9KHYxLXYwKS9jb3VudDsKICAvLyBCZWxvdyBhbmdsZVN0YXJ0IHRoZSB0cmFuc3ZlcnNlIGRpc3RhbmNlIGFsb25lIGV4Y2VlZHMgUiB0aHJvdWdob3V0IHRoaXMgc3RyaXAuCiAgY29uc3Qgc3E9cmFkKnJhZDsKICBjb25zdCBmYXJWPU1hdGgubWF4KE1hdGguYWJzKHYwKSxNYXRoLmFicyh2MSkpOwogIGNvbnN0IHRyYW5zdmVyc2VNaW49c3EqKDEtZmFyVikqKDErZmFyVik7CiAgY29uc3QgYW5nbGVTdGFydD10cmFuc3ZlcnNlTWluPlIqUiA/IE1hdGguYWNvcyhSL01hdGguc3FydCh0cmFuc3ZlcnNlTWluKSkgOiAwOwogIGNvbnN0IGFuZ2xlU3RlcD0oTWF0aC5QSS8yLWFuZ2xlU3RhcnQpL2NvdW50OwogIGNvbnN0IGNvc2luZXM9QXJyYXkuZnJvbSh7bGVuZ3RoOjIqY291bnQrMX0sKF8saSk9Pk1hdGguY29zKGFuZ2xlU3RhcnQraSphbmdsZVN0ZXAvMikqKjIpOwogIGNvbnN0IGJ1bXA9cT0+TWF0aC5leHAobG9nQnVtcChxLFIpLXNoaWZ0KTsKICBsZXQgbWlkPTAsIGxvPTAsIGhpPTA7CiAgZm9yKGxldCBpPTA7aTxjb3VudDtpKyspewogICAgY29uc3QgYT12MCtpKnN0ZXAsYj1hK3N0ZXA7CiAgICBmb3IobGV0IGo9MDtqPGNvdW50O2orKyl7CiAgICAgIGlmKCFjZXJ0aWZpZWQpIHsKICAgICAgICBtaWQrPWJ1bXAocHJvamVjdGVkRGlzdGFuY2VTcXVhcmVkKGQscmFkLChhK2IpLzIsY29zaW5lc1syKmorMV0pKTsKICAgICAgfSBlbHNlIHsKICAgICAgICBjb25zdCBhbmdsZUxvPWNvc2luZXNbMipqXSwgYW5nbGVIaT1jb3NpbmVzWzIqaisyXTsKICAgICAgICBjb25zdCBjdXJ2PXNxKigxLWFuZ2xlSGkpOwogICAgICAgIGNvbnN0IHZlcnRleD1jdXJ2PT09MCA/IGEgOiBNYXRoLm1pbihiLE1hdGgubWF4KGEsLWQqcmFkL2N1cnYpKTsKICAgICAgICBjb25zdCBxbWluPXByb2plY3RlZERpc3RhbmNlU3F1YXJlZChkLHJhZCx2ZXJ0ZXgsYW5nbGVIaSk7CiAgICAgICAgY29uc3QgcW1heD1NYXRoLm1heChwcm9qZWN0ZWREaXN0YW5jZVNxdWFyZWQoZCxyYWQsYSxhbmdsZUxvKSxwcm9qZWN0ZWREaXN0YW5jZVNxdWFyZWQoZCxyYWQsYixhbmdsZUxvKSk7CiAgICAgICAgaGkrPWJ1bXAocW1pbik7CiAgICAgICAgbG8rPWJ1bXAocW1heCk7CiAgICAgIH0KICAgIH0KICB9CiAgcmV0dXJuIHdpdGhTY2FsZShsbyxoaSxzaGlmdCtNYXRoLmxvZyh0KnN0ZXAqYW5nbGVTdGVwL01hdGguUEkpLGNlcnRpZmllZD8obG8raGkpLzI6bWlkKTsKfQoKZXhwb3J0IGNvbnN0IGRpc2tTaWduYWwgPSAoZCxSLGMsdCxjb3VudD0xMjApID0+IGNoYXJ0SW50ZWdyYWwoZCxSLGMsdCxjb3VudCx0cnVlKTsKZXhwb3J0IGNvbnN0IGRpc2tTYW1wbGUgPSAoZCxSLGMsdCxjb3VudD0zNikgPT4gY2hhcnRJbnRlZ3JhbChkLFIsYyx0LGNvdW50LGZhbHNlKTsK';
+
+renderDocumentMath();
+const lab=id=>plate(id,renderSegments);
+const eq=(name,x)=>[name+'='+texNumber(x,4)];
+const dotFill=(x,y,c,size=4.5)=>dot(x,y,size,'fill="'+c+'" stroke="var(--chart)" stroke-width="1.2"');
+{
+  const f=lab('steps');
+  let oldN;
+  f.watch(()=>{
+    const n=Number(f.control('n').value), limit=(n-3)/2, r=f.number('r'), t=f.number('t');
+    const input=f.control('j');
+    if(n!==oldN){input.value='0';input.max=String(limit);oldN=n;}
+    input.disabled=limit===0;
+    const j=f.number('j'), M=operatorStage(n,j,r,t), final=j===limit;
+    let ladder=title(28,'每做一次 D，主要冪次減二');
+    for(let i=0;i<=limit;i++){
+      const item=operatorStage(n,i,0,t),x=46+289*(i+.5)/(limit+1),y=100;
+      ladder+=dotFill(x,y,i===j?warm:teal,i===j?6.5:3.5)+text(x,y+31,i===0?'初式':'第 '+i+' 步','text-anchor="middle"')+
+        text(x,y+56,'冪次 '+item.p,'text-anchor="middle"');
+      if(i<limit)ladder+=line(x+9,y,x+289/(limit+1)-8,y,'class="axis"');
+    }
+    ladder+=text(31,213,final?'已轉成一維波動方程。':'繼續降低半徑冪次。');
+    const rate=operatorStage(n,j,1.4,t).value;
+    const fn=q=>operatorStage(n,j,q,t).value/rate;
+    f.draw(svg(360,230,'徑向算子逐步作用的冪次',ladder),
+      graph({heading:'該步的奇多項式（正規化）',xDomain:[-1.4,1.4],yDomain:[-1.1,1.1],
+        xticks:[[-1.4,'−1.4'],[0,'0'],[1.4,'1.4']],yticks:[-1,0,1],curves:[[fn,teal]],marks:[[r,fn(r),warm]]}));
+    const p=n-2;
+    f.values({j,r:show(r,3),t:show(t,3)});
+    const poly=['D^{'+j+'}(r^{'+p+'}U)= '+M.a+'(1+'+n+'t^2)r^{'+M.p+'}+'+M.b+'r^{'+(M.p+2)+'}'];
+    f.math(['U_{tt}=U_{rr}+'+(n-1)+'U_r/r'],'；共 ',[String(limit)],' 次，',eq('\\gamma_n',doubleFactorial(n-2)),'。 ',
+      poly,'。取樣值 ',[texNumber(M.value,4)],'。',...(final?[eq('\\widetilde U_{tt}',M.dt2),'，',eq('\\widetilde U_{rr}',M.dr2),'，兩者相等。']:[]));
+  });
+}
+{
+  const f=lab('reach'), W=552,H=238;
+  f.watch(()=>{
+    const n=Number(f.control('n').value),t=f.number('t'), source=2.7,R=.65,center=0,
+      axis=lin(-6.3,6.3,33,W-27),y=116;
+    const distance=source;
+    const outer=t<=distance-R;
+    const possible=n>1&&n%2===1?(!outer&&t<distance+R):!outer;
+    const circle=(x,y,r,style)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+style+'/>';
+    // Cap the height of the cross section in a way that preserves both coordinate scales.
+    const s=Math.min(39,73/Math.max(t,1)), p=x=>W/2+x*s;
+    const rad=t*s;
+    let art=title(25,n===1?'一維｜初位移與初速度各讀哪裡？':n%2===0?'偶數維｜整個球內都可能讀到':'奇數維 ≥ 3｜沿球面讀資料')+
+      line(axis(-6.3),y,axis(6.3),y,'class="axis"')+
+      circle(p(source),y,R*s,'fill="var(--fill-warm)" '+stroke(warm,1.25));
+    if(n===1)art+=line(p(-t),y,p(t),y,stroke(teal,6))+dotFill(p(-t),y,blue)+dotFill(p(t),y,blue);
+    else {
+      if(n%2===0)art+=circle(p(center),y,rad,'fill="var(--fill-green)" fill-opacity=".8" '+dashed(teal));
+      else art+=circle(p(center),y,rad,'fill="none" '+stroke(blue,2.1));
+      if(n%2===0)art+=circle(p(source),y,R*s,'fill="none" '+dashed(warm));
+    }
+    art+=dotFill(p(center),y,ink,4)+dotFill(p(source),y,warm,3)+
+      text(25,215,n===1?'藍點：位移。綠線：初速。':n%2===0?'綠底：加權積分的球體。':'藍圈：球面及由此讀到的導數。');
+    f.draw(svg(W,H,'不同維度的初值依賴範圍與橘色擾動位置',art));
+    f.values({t:show(t,2)});
+    let read;
+    if(n===1) read=possible?'區間已碰到擾動，初速積分可以留下訊號。':'兩端與區間還未穿進支撐。';
+    else if(possible)read=n%2===0?'圓盤／球體已讀到擾動。邊界走過後，內部仍會讀到它。':'球面正切進擾動範圍。';
+    else read=outer?'可能依賴的區域還未進入支撐。':'球面已越過支撐，此點不再受這塊資料影響。';
+    f.math(read,'　',['|y-x|\\le t'],' 是三種模型共同的可能範圍。');
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理</p>
+<h1>為什麼奇數與偶數維度的宇宙如此不同？</h1><p>三維的球面把訊號帶走，二維的圓盤把一部分訊號留下來。要知道五維或六維是哪一種，得先找出三維為什麼能乘上一個半徑，就變回一維。</p><p>接下來每做一次 <span class="math-inline" data-tex="r^{-1}\partial_r">r^{-1}\partial_r</span>，主要的半徑冪次就降兩階。這個規律一路走到底時，會再遇到 d’Alembert 的兩條特徵線。</p></header>
+<section id="machine" class="wd-first">
+<div class="prose"><h2>把多出來的半徑冪次逐步削掉</h2><p>切到五維、七維或九維，數一數從起始多項式走到最後的奇函數需要幾次微分。把半徑拉到零，程式會直接讀多項式。每次換維度會從第零步開始。</p></div>
+<figure class="experiment wd-plate" id="steps-lab"><div class="wd-pair" data-drawing></div>
+<div class="controls wd-controls"><label>奇數維度<select id="steps-n"><option value="3">三維</option><option value="5">五維</option><option value="7" selected>七維</option><option value="9">九維</option></select></label>
+<label><span>已作用次數 <output data-j></output></span><input id="steps-j" type="range" min="0" max="3" step="1" value="0"></label>
+<label><span>取樣半徑 <output data-r></output></span><input id="steps-r" type="range" min="0" max="1.4" step="0.025" value="0.65"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="steps-t" type="range" min="0" max="1.25" step="0.025" value="0.45"></label></div>
+
+<figcaption><span data-formula></span> 使用精確多項式 <span class="math-inline" data-tex="U=1+r^2+nt^2">U=1+r^2+nt^2</span>。圖上的 <span class="math-inline" data-tex="r">r</span> 是有號半徑，正規化只影響顯示高度，讀數仍使用原係數。</figcaption></figure>
+<div class="prose">
+<p>令 <span class="math-inline" data-tex="D=r^{-1}\partial_r">D=r^{-1}\partial_r</span>、<span class="math-inline" data-tex="T_k\phi=D^{k-1}(r^{2k-1}\phi)">T_k\phi=D^{k-1}(r^{2k-1}\phi)</span>。圖中用 <span class="math-inline" data-tex="r^p[a(1+nt^2)+br^2]">r^p[a(1+nt^2)+br^2]</span> 表示目前一步；再做一次 <span class="math-inline" data-tex="D">D</span> 時，<span class="math-inline" data-tex="a">a</span> 乘 <span class="math-inline" data-tex="p">p</span>，<span class="math-inline" data-tex="b">b</span> 乘 <span class="math-inline" data-tex="p+2">p+2</span>，而 <span class="math-inline" data-tex="p">p</span> 減二。起始是 <span class="math-inline" data-tex="p=n-2,a=b=1">p=n-2,a=b=1</span>。最後 <span class="math-inline" data-tex="p=1">p=1</span>，函數是奇的。對這組資料，最後的 <span class="math-inline" data-tex="V_{tt}=V_{rr}">V_{tt}=V_{rr}</span> 也可直接由係數驗證。</p>
+</div></section>
+<section id="lemma2" class="prose">
+<h2>為什麼這些微分能消去幾何項？</h2>
+<h3>Lemma 2 · 三個微分恆等式</h3>
+<p>設 <span class="math-inline" data-tex="k\ge1">k\ge1</span>，<span class="math-inline" data-tex="\phi\in C^{k+1}(\mathbb R)">\phi\in C^{k+1}(\mathbb R)</span>。含 <span class="math-inline" data-tex="D">D</span> 的表達式先在 <span class="math-inline" data-tex="r&gt;0">r&gt;0</span> 計算（同樣適用 <span class="math-inline" data-tex="r&lt;0">r&lt;0</span>）。Evans 留下的歸納證明如下補齊。</p>
+<div class="math-block" data-tex="\begin{aligned}
+\text{(i)}\quad (T_k\phi)''&amp;=D^k(r^{2k}\phi'),\\
+\text{(ii)}\quad T_k\phi&amp;=\sum_{j=0}^{k-1}\beta_j^k
+                      r^{j+1}\phi^{(j)},\\
+\text{(iii)}\quad \beta_0^k&amp;=1\cdot3\cdot5\cdots(2k-1).
+\end{aligned}">\begin{aligned}
+\text{(i)}\quad (T_k\phi)''&amp;=D^k(r^{2k}\phi'),\\
+\text{(ii)}\quad T_k\phi&amp;=\sum_{j=0}^{k-1}\beta_j^k
+                      r^{j+1}\phi^{(j)},\\
+\text{(iii)}\quad \beta_0^k&amp;=1\cdot3\cdot5\cdots(2k-1).
+\end{aligned}</div>
+<p>證 (i) 時，記 <span class="math-inline" data-tex="L_n\phi=\phi''+(n-1)\phi'/r">L_n\phi=\phi''+(n-1)\phi'/r</span>。因為 <span class="math-inline" data-tex="D(r^{2k}\phi')=r^{2k-1}L_{2k+1}\phi">D(r^{2k}\phi')=r^{2k-1}L_{2k+1}\phi</span>，要證的就是 <span class="math-inline" data-tex="\partial_r^2 T_k=T_k L_{2k+1}">\partial_r^2 T_k=T_k L_{2k+1}</span>。當 <span class="math-inline" data-tex="k=1">k=1</span>，<span class="math-inline" data-tex="(r\phi)''=r\phi''+2\phi'=rL_3\phi">(r\phi)''=r\phi''+2\phi'=rL_3\phi</span>。</p>
+<p>對一般整數 <span class="math-inline" data-tex="d\ge5">d\ge5</span>，令 <span class="math-inline" data-tex="A_d=(d-2)+r\partial_r">A_d=(d-2)+r\partial_r</span>。一次乘積微分給 <span class="math-inline" data-tex="D(r^{d-2}\phi)=r^{d-4}A_d\phi">D(r^{d-2}\phi)=r^{d-4}A_d\phi</span>，所以 <span class="math-inline" data-tex="T_{k+1}=T_k A_{2k+3}">T_{k+1}=T_k A_{2k+3}</span>。關鍵是 <span class="math-inline" data-tex="L_{d-2}A_d=A_dL_d">L_{d-2}A_d=A_dL_d</span>。為了核對係數，先算 <span class="math-inline" data-tex="(A_d\phi)'=(d-1)\phi'+r\phi''">(A_d\phi)'=(d-1)\phi'+r\phi''</span> 及 <span class="math-inline" data-tex="(A_d\phi)''=d\phi''+r\phi'''">(A_d\phi)''=d\phi''+r\phi'''</span>，於是</p>
+<div class="math-block" data-tex="\begin{aligned}
+L_{d-2}A_d\phi&amp;=r\phi'''+(2d-3)\phi''\\
+ &amp;\quad+(d-3)(d-1)\phi'/r.
+\end{aligned}">\begin{aligned}
+L_{d-2}A_d\phi&amp;=r\phi'''+(2d-3)\phi''\\
+ &amp;\quad+(d-3)(d-1)\phi'/r.
+\end{aligned}</div>
+<p>另一側是 <span class="math-inline" data-tex="(d-2)L_d\phi+r(L_d\phi)'">(d-2)L_d\phi+r(L_d\phi)'</span>，展開得到同三個係數。用歸納假設先將二階微分穿過 <span class="math-inline" data-tex="T_k">T_k</span>，再穿過 <span class="math-inline" data-tex="A_{2k+3}">A_{2k+3}</span>，就有</p>
+<div class="math-block" data-tex="\begin{aligned}
+\partial_r^2 T_{k+1}
+&amp;=T_k L_{2k+1} A_{2k+3}\\
+&amp;=T_k A_{2k+3}L_{2k+3}
+ =T_{k+1}L_{2k+3}.
+\end{aligned}">\begin{aligned}
+\partial_r^2 T_{k+1}
+&amp;=T_k L_{2k+1} A_{2k+3}\\
+&amp;=T_k A_{2k+3}L_{2k+3}
+ =T_{k+1}L_{2k+3}.
+\end{aligned}</div>
+<p>證 (ii)–(iii) 時，從 <span class="math-inline" data-tex="T_1\phi=r\phi">T_1\phi=r\phi</span> 得 <span class="math-inline" data-tex="\beta_0^1=1">\beta_0^1=1</span>。又 <span class="math-inline" data-tex="(A_{2k+3}\phi)^{(j)}=(2k+1+j)\phi^{(j)}+r\phi^{(j+1)}">(A_{2k+3}\phi)^{(j)}=(2k+1+j)\phi^{(j)}+r\phi^{(j+1)}</span>。代入 (ii) 的歸納假設，逐項收集相同階數，得到 <span class="math-inline" data-tex="\beta_j^{k+1}=(2k+1+j)\beta_j^k+\beta_{j-1}^k">\beta_j^{k+1}=(2k+1+j)\beta_j^k+\beta_{j-1}^k</span>，索引超界的係數視為零。於是係數和 <span class="math-inline" data-tex="\phi">\phi</span> 無關，而第零項每步乘 <span class="math-inline" data-tex="2k+1">2k+1</span>，正好得到 (iii)。</p>
+</section>
+<section id="lemma3" class="prose">
+<h2>高維平均，最後變成一條固定端的繩</h2>
+<p>取奇數 <span class="math-inline" data-tex="n=2k+1">n=2k+1</span>、<span class="math-inline" data-tex="k\ge1">k\ge1</span>，並按原書先假設 <span class="math-inline" data-tex="u\in C^{k+1}">u\in C^{k+1}</span> 已解 (11)。固定觀察中心，用 (12)–(13) 的平均定義</p>
+<div class="math-block" data-tex="\begin{aligned}
+\widetilde U(r,t)&amp;=D^{k-1}(r^{2k-1}U(x;r,t)),\\
+\widetilde G(r)&amp;=D^{k-1}(r^{2k-1}G(x;r)),\\
+\widetilde H(r)&amp;=D^{k-1}(r^{2k-1}H(x;r)).
+\end{aligned}\tag{28}">\begin{aligned}
+\widetilde U(r,t)&amp;=D^{k-1}(r^{2k-1}U(x;r,t)),\\
+\widetilde G(r)&amp;=D^{k-1}(r^{2k-1}G(x;r)),\\
+\widetilde H(r)&amp;=D^{k-1}(r^{2k-1}H(x;r)).
+\end{aligned}\tag{28}</div>
+<p>每個式子都先乘 <span class="math-inline" data-tex="r^{2k-1}">r^{2k-1}</span>，再依序做 <span class="math-inline" data-tex="k-1">k-1</span> 次徑向微分。由 (14) 的初值及時間微分可交換，</p>
+<div class="math-block" data-tex="\widetilde U(r,0)=\widetilde G(r),\quad
+  \widetilde U_t(r,0)=\widetilde H(r).\tag{29}">\widetilde U(r,0)=\widetilde G(r),\quad
+  \widetilde U_t(r,0)=\widetilde H(r).\tag{29}</div>
+<h3>Lemma 3 · 轉換後的一維波動方程</h3>
+<p>由 Lemma 2(i) 與 (14) 依序計算：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\widetilde U_{rr}
+&amp;=D^k(r^{2k}U_r)\\
+&amp;=D^{k-1}(r^{2k-1}U_{rr}+2k r^{2k-2}U_r)\\
+&amp;=D^{k-1}(r^{2k-1}L_nU)\\
+&amp;=D^{k-1}(r^{2k-1}U_{tt})
+ =\widetilde U_{tt}.
+\end{aligned}">\begin{aligned}
+\widetilde U_{rr}
+&amp;=D^k(r^{2k}U_r)\\
+&amp;=D^{k-1}(r^{2k-1}U_{rr}+2k r^{2k-2}U_r)\\
+&amp;=D^{k-1}(r^{2k-1}L_nU)\\
+&amp;=D^{k-1}(r^{2k-1}U_{tt})
+ =\widetilde U_{tt}.
+\end{aligned}</div>
+<p>所以在 <span class="math-inline" data-tex="r,t&gt;0">r,t&gt;0</span> 滿足一維波動方程，<span class="math-inline" data-tex="t=0">t=0</span> 有 (29)。還要檢查固定端 <span class="math-inline" data-tex="r=0">r=0</span>：Lemma 2(ii) 每一項 <span class="math-inline" data-tex="r^{j+1}\partial_r^j U">r^{j+1}\partial_r^j U</span> 都是有號 <span class="math-inline" data-tex="r">r</span> 上的奇函數，因為 <span class="math-inline" data-tex="U">U</span> 是偶的。每項至少是 <span class="math-inline" data-tex="C^2">C^2</span>，故 <span class="math-inline" data-tex="\widetilde U(0,t)=0">\widetilde U(0,t)=0</span>，可以直接作奇延拓。<span class="math-inline" data-tex="\widetilde G\in C^2,\widetilde H\in C^1">\widetilde G\in C^2,\widetilde H\in C^1</span>，而奇性給 <span class="math-inline" data-tex="\widetilde G''(0)=0">\widetilde G''(0)=0</span>。完整的固定端條件因此成立。</p>
+<p>用 (10) 在 <span class="math-inline" data-tex="0\le r\le t">0\le r\le t</span> 解這條方程：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\widetilde U(r,t)&amp;=\tfrac12[\widetilde G(t+r)-\widetilde G(t-r)]\\
+&amp;\quad+\tfrac12\int_{t-r}^{t+r}\widetilde H(y)\,dy .
+\end{aligned}\tag{30}">\begin{aligned}
+\widetilde U(r,t)&amp;=\tfrac12[\widetilde G(t+r)-\widetilde G(t-r)]\\
+&amp;\quad+\tfrac12\int_{t-r}^{t+r}\widetilde H(y)\,dy .
+\end{aligned}\tag{30}</div>
+<p>由 Lemma 2(ii)–(iii)，<span class="math-inline" data-tex="\widetilde U/r=\beta_0^k U+\sum_{j\ge1}\beta_j^k r^j\partial_r^jU">\widetilde U/r=\beta_0^k U+\sum_{j\ge1}\beta_j^k r^j\partial_r^jU</span>，所以 <span class="math-inline" data-tex="r\downarrow0">r\downarrow0</span> 時 <span class="math-inline" data-tex="\widetilde U/(\beta_0^k r)\to u(x,t)">\widetilde U/(\beta_0^k r)\to u(x,t)</span>。式 (30) 除以同一因子後，取中心差商及區間平均的極限，便得到 <span class="math-inline" data-tex="(\widetilde G'(t)+\widetilde H(t))/\beta_0^k">(\widetilde G'(t)+\widetilde H(t))/\beta_0^k</span>。</p>
+</section>
+<section id="odd" class="prose">
+<h2>奇數維的解，只沿球面讀資料</h2>
+<p>寫 <span class="math-inline" data-tex="D_t=t^{-1}\partial_t">D_t=t^{-1}\partial_t</span>，<span class="math-inline" data-tex="M_f(t)=M_{\partial B(x,t)}f">M_f(t)=M_{\partial B(x,t)}f</span>，<span class="math-inline" data-tex="\gamma_n=(n-2)!!=1\cdot3\cdots(n-2)">\gamma_n=(n-2)!!=1\cdot3\cdots(n-2)</span>。用 <span class="math-inline" data-tex="\beta_0^k=\gamma_n">\beta_0^k=\gamma_n</span>、<span class="math-inline" data-tex="k-1=(n-3)/2">k-1=(n-3)/2</span> 將剛才的極限展開：</p>
+<div class="math-block" data-tex="\begin{aligned}
+P_f(x,t)&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
+               [t^{n-2}M_f(t)],\\
+u(x,t)&amp;=\partial_t P_g(x,t)+P_h(x,t).
+\end{aligned}\tag{31}">\begin{aligned}
+P_f(x,t)&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
+               [t^{n-2}M_f(t)],\\
+u(x,t)&amp;=\partial_t P_g(x,t)+P_h(x,t).
+\end{aligned}\tag{31}</div>
+<p>這就是 Evans 的奇數維表示式。<span class="math-inline" data-tex="n=3">n=3</span> 時 <span class="math-inline" data-tex="\gamma_3=1">\gamma_3=1</span>，算子作用零次，<span class="math-inline" data-tex="P_f=tM_f(t)">P_f=tM_f(t)</span> 恰是 Kirchhoff 的 (21)。</p>
+<h3>Theorem 2 · 奇數維的波動方程解</h3>
+<p>設奇數 <span class="math-inline" data-tex="n\ge3">n\ge3</span>，<span class="math-inline" data-tex="m=(n+1)/2">m=(n+1)/2</span>，<span class="math-inline" data-tex="g\in C^{m+1}(\mathbb R^n)">g\in C^{m+1}(\mathbb R^n)</span>、<span class="math-inline" data-tex="h\in C^m(\mathbb R^n)">h\in C^m(\mathbb R^n)</span>。由 (31) 定義 <span class="math-inline" data-tex="u">u</span>，則 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n\times[0,\infty))">u\in C^2(\mathbb R^n\times[0,\infty))</span>，在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 滿足 <span class="math-inline" data-tex="u_{tt}-\Delta u=0">u_{tt}-\Delta u=0</span>，且對每個 <span class="math-inline" data-tex="x_0">x_0</span> 有 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時的聯合極限 <span class="math-inline" data-tex="u\to g(x_0)">u\to g(x_0)</span>、<span class="math-inline" data-tex="u_t\to h(x_0)">u_t\to h(x_0)</span>。</p>
+<p>前面先假設已有解來推導公式。現在反過來，直接證明公式產生的函數確實是解。當 <span class="math-inline" data-tex="g=0">g=0</span>，</p>
+<div class="math-block" data-tex="u=P_h=\gamma_n^{-1}D_t^{(n-3)/2}(t^{n-2}H).\tag{32}">u=P_h=\gamma_n^{-1}D_t^{(n-3)/2}(t^{n-2}H).\tag{32}</div>
+<p>這裡 <span class="math-inline" data-tex="H=M_h(t)">H=M_h(t)</span>。Lemma 2(i) 給 <span class="math-inline" data-tex="u_{tt}=\gamma_n^{-1}D_t^{(n-1)/2}(t^{n-1}H_t)">u_{tt}=\gamma_n^{-1}D_t^{(n-1)/2}(t^{n-1}H_t)</span>。把 (15) 的球面通量計算用在資料 <span class="math-inline" data-tex="h">h</span>，有 <span class="math-inline" data-tex="t^{n-1}H_t=(n\alpha(n))^{-1}\int_{B(x,t)}\Delta h\,dy">t^{n-1}H_t=(n\alpha(n))^{-1}\int_{B(x,t)}\Delta h\,dy</span>。對半徑微分球內積分一次即成球面積分，於是</p>
+<div class="math-block" data-tex="\begin{aligned}
+u_{tt}
+&amp;=\frac{D_t^{(n-1)/2}}{n\alpha(n)\gamma_n}
+             \int_{B(x,t)}\Delta h\,dy\\
+&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
+                       [t^{n-2} M_{\Delta h}(t)] .
+\end{aligned}">\begin{aligned}
+u_{tt}
+&amp;=\frac{D_t^{(n-1)/2}}{n\alpha(n)\gamma_n}
+             \int_{B(x,t)}\Delta h\,dy\\
+&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
+                       [t^{n-2} M_{\Delta h}(t)] .
+\end{aligned}</div>
+<p>第二行把最內層的 <span class="math-inline" data-tex="D_t">D_t</span> 用掉，並用球面面積 <span class="math-inline" data-tex="n\alpha(n)t^{n-1}">n\alpha(n)t^{n-1}</span> 正規化。另一方面，在移回中心為零的球面後，<span class="math-inline" data-tex="\Delta_x H=M_{\Delta h}(t)">\Delta_x H=M_{\Delta h}(t)</span>。所以右端等於 <span class="math-inline" data-tex="\Delta P_h">\Delta P_h</span>。同樣的計算證 <span class="math-inline" data-tex="P_g">P_g</span> 滿足波動方程；其額外的一階正則性允許對方程做時間微分，故 <span class="math-inline" data-tex="u=\partial_tP_g+P_h">u=\partial_tP_g+P_h</span> 也滿足方程。</p>
+<p>最後檢查正則性與初值。將 <span class="math-inline" data-tex="M_f">M_f</span> 以固定單位球面的積分表示，對 <span class="math-inline" data-tex="x,t">x,t</span> 光滑到 <span class="math-inline" data-tex="f">f</span> 所允許的階數，並在 <span class="math-inline" data-tex="t">t</span> 上為偶。套 Lemma 2(ii)，<span class="math-inline" data-tex="P_f">P_f</span> 為有限和，其中最高階只用到 <span class="math-inline" data-tex="k-1">k-1</span> 次微分。因 <span class="math-inline" data-tex="h\in C^{k+1}">h\in C^{k+1}</span>、<span class="math-inline" data-tex="g\in C^{k+2}">g\in C^{k+2}</span>，所以 <span class="math-inline" data-tex="P_h\in C^2">P_h\in C^2</span>、<span class="math-inline" data-tex="P_g\in C^3">P_g\in C^3</span>，連 <span class="math-inline" data-tex="t=0">t=0</span> 都成立。由奇性與第零項係數，<span class="math-inline" data-tex="P_f(x,0)=0">P_f(x,0)=0</span>、<span class="math-inline" data-tex="\partial_t P_f(x,0)=f(x)">\partial_t P_f(x,0)=f(x)</span>、<span class="math-inline" data-tex="\partial_t^2P_f(x,0)=0">\partial_t^2P_f(x,0)=0</span>。代回 (31) 即得 <span class="math-inline" data-tex="u(x,0)=g(x)">u(x,0)=g(x)</span>、<span class="math-inline" data-tex="u_t(x,0)=h(x)">u_t(x,0)=h(x)</span>，聯合極限由連續性得到。</p>
+<p>Evans 在此補充四點。球面上讀到的不只 <span class="math-inline" data-tex="g,h">g,h</span> 的值，也包含相應導數。相比一維公式，初位移的導數可能被讀進解裡，資料的不規則可以在日後聚焦，解的點態正則性未必和初位移一樣好；後續能量範數則不會因時間惡化。公式也再次給出有限傳播速度。原書 §4.3.3 還有一條以熱方程出發的推導。</p>
+</section>
+<section id="even" class="prose">
+<h2>偶數維，用新增一個座標來降維</h2>
+<p>令 <span class="math-inline" data-tex="n\ge2">n\ge2</span> 為偶數，先依原書假設 <span class="math-inline" data-tex="u\in C^{(n+2)/2}">u\in C^{(n+2)/2}</span> 已解 (11)，沿最後一個座標把解複製：</p>
+<div class="math-block" data-tex="\bar u(x,x_{n+1},t)=u(x,t).\tag{33}">\bar u(x,x_{n+1},t)=u(x,t).\tag{33}</div>
+<div class="math-block" data-tex="\bar g(x,x_{n+1})=g(x),\qquad
+  \bar h(x,x_{n+1})=h(x).\tag{34}">\bar g(x,x_{n+1})=g(x),\qquad
+  \bar h(x,x_{n+1})=h(x).\tag{34}</div>
+<p>由於最後一個座標不影響 <span class="math-inline" data-tex="\bar u">\bar u</span>，在 <span class="math-inline" data-tex="\mathbb R^{n+1}">\mathbb R^{n+1}</span> 中仍解波動方程，初資料是 <span class="math-inline" data-tex="\bar g,\bar h">\bar g,\bar h</span>。令 <span class="math-inline" data-tex="\bar x=(x,0)">\bar x=(x,0)</span>、<span class="math-inline" data-tex="\bar S=\partial B_{\mathbb R^{n+1}}(\bar x,t)">\bar S=\partial B_{\mathbb R^{n+1}}(\bar x,t)</span>。在奇數維 <span class="math-inline" data-tex="n+1">n+1</span> 套 (31)：</p>
+<div class="math-block" data-tex="\begin{aligned}
+Q_f&amp;=\gamma_{n+1}^{-1}D_t^{(n-2)/2}
+          [t^{n-1}M_{\bar S}\bar f],\\
+u&amp;=\partial_t Q_g+Q_h .
+\end{aligned}\tag{35}">\begin{aligned}
+Q_f&amp;=\gamma_{n+1}^{-1}D_t^{(n-2)/2}
+          [t^{n-1}M_{\bar S}\bar f],\\
+u&amp;=\partial_t Q_g+Q_h .
+\end{aligned}\tag{35}</div>
+<p>高一維球面面積為 <span class="math-inline" data-tex="S_{n+1}(t)=(n+1)\alpha(n+1)t^n">S_{n+1}(t)=(n+1)\alpha(n+1)t^n</span>，故</p>
+<div class="math-block" data-tex="M_{\bar S}\bar f=\frac1{S_{n+1}(t)}
+                         \int_{\bar S}\bar f\,d\bar S.\tag{36}">M_{\bar S}\bar f=\frac1{S_{n+1}(t)}
+                         \int_{\bar S}\bar f\,d\bar S.\tag{36}</div>
+<p>上下兩半球分別是高度 <span class="math-inline" data-tex="\pm\gamma(y)=\pm\sqrt{t^2-|y-x|^2}">\pm\gamma(y)=\pm\sqrt{t^2-|y-x|^2}</span> 的圖，投影到 <span class="math-inline" data-tex="B=B_{\mathbb R^n}(x,t)">B=B_{\mathbb R^n}(x,t)</span>。用同一個秩一矩陣行列式計算面積因子 <span class="math-inline" data-tex="\sqrt{1+|D\gamma|^2}">\sqrt{1+|D\gamma|^2}</span>。兩張圖各讀一份 <span class="math-inline" data-tex="f">f</span>，所以</p>
+<div class="math-block" data-tex="M_{\bar S}\bar f=\frac{2}{S_{n+1}(t)}
+          \int_B f(y)\sqrt{1+|D\gamma|^2}\,dy.\tag{37}">M_{\bar S}\bar f=\frac{2}{S_{n+1}(t)}
+          \int_B f(y)\sqrt{1+|D\gamma|^2}\,dy.\tag{37}</div>
+<p>代入 <span class="math-inline" data-tex="\sqrt{1+|D\gamma|^2}=t/\sqrt{t^2-|y-x|^2}">\sqrt{1+|D\gamma|^2}=t/\sqrt{t^2-|y-x|^2}</span>。記 <span class="math-inline" data-tex="W_t=1/\sqrt{t^2-|y-x|^2}">W_t=1/\sqrt{t^2-|y-x|^2}</span>，再把積分寫成球內平均，可得 <span class="math-inline" data-tex="M_{\bar S}\bar f=2t\alpha(n)M_B(fW_t)/[(n+1)\alpha(n+1)]">M_{\bar S}\bar f=2t\alpha(n)M_B(fW_t)/[(n+1)\alpha(n+1)]</span>。這個邊緣奇異性在任意 <span class="math-inline" data-tex="n\ge2">n\ge2</span> 都可積；用 <span class="math-inline" data-tex="\rho=t\sin\theta">\rho=t\sin\theta</span> 時，徑向測度 <span class="math-inline" data-tex="\rho^{n-1}d\rho/\sqrt{t^2-\rho^2}">\rho^{n-1}d\rho/\sqrt{t^2-\rho^2}</span> 化為 <span class="math-inline" data-tex="t^{n-1}\sin^{n-1}\theta\,d\theta">t^{n-1}\sin^{n-1}\theta\,d\theta</span>。</p>
+<p>代回 (35)，常數的倒數是 <span class="math-inline" data-tex="\gamma_{n+1}(n+1)\alpha(n+1)/(2\alpha(n))">\gamma_{n+1}(n+1)\alpha(n+1)/(2\alpha(n))</span>。用 <span class="math-inline" data-tex="\alpha(n)=\pi^{n/2}/\Gamma(n/2+1)">\alpha(n)=\pi^{n/2}/\Gamma(n/2+1)</span> 與 <span class="math-inline" data-tex="(n-1)!!=2^{n/2}\Gamma((n+1)/2)/\sqrt\pi">(n-1)!!=2^{n/2}\Gamma((n+1)/2)/\sqrt\pi</span> 化簡，得到 <span class="math-inline" data-tex="2^{n/2}\Gamma(n/2+1)=2\cdot4\cdots n">2^{n/2}\Gamma(n/2+1)=2\cdot4\cdots n</span>。因此取 <span class="math-inline" data-tex="\gamma_n=n!!">\gamma_n=n!!</span>，有</p>
+<div class="math-block" data-tex="\begin{aligned}
+Q_f&amp;=\gamma_n^{-1}D_t^{(n-2)/2}
+                  [t^nM_B(fW_t)],\\
+u(x,t)&amp;=\partial_t Q_g+Q_h .
+\end{aligned}\tag{38}">\begin{aligned}
+Q_f&amp;=\gamma_n^{-1}D_t^{(n-2)/2}
+                  [t^nM_B(fW_t)],\\
+u(x,t)&amp;=\partial_t Q_g+Q_h .
+\end{aligned}\tag{38}</div>
+<p><span class="math-inline" data-tex="n=2">n=2</span> 時 <span class="math-inline" data-tex="\gamma_2=2">\gamma_2=2</span>，微分算子的冪為零，立刻得到 (26)。把初位移的時間導數移入固定單位圓盤，也就得到 (27)。</p>
+<h3>Theorem 3 · 偶數維的波動方程解</h3>
+<p>設偶數 <span class="math-inline" data-tex="n\ge2">n\ge2</span>，<span class="math-inline" data-tex="m=(n+2)/2">m=(n+2)/2</span>，<span class="math-inline" data-tex="g\in C^{m+1}(\mathbb R^n)">g\in C^{m+1}(\mathbb R^n)</span>、<span class="math-inline" data-tex="h\in C^m(\mathbb R^n)">h\in C^m(\mathbb R^n)</span>。由 (38) 定義 <span class="math-inline" data-tex="u">u</span>。則 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n\times[0,\infty))">u\in C^2(\mathbb R^n\times[0,\infty))</span>，在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 解齊次波動方程，對每個 <span class="math-inline" data-tex="x_0">x_0</span>，<span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時 <span class="math-inline" data-tex="u\to g(x_0)">u\to g(x_0)</span>、<span class="math-inline" data-tex="u_t\to h(x_0)">u_t\to h(x_0)</span>。</p>
+<p>證明是用 (34) 延拓資料，直接套 <span class="math-inline" data-tex="n+1">n+1</span> 維的 Theorem 2，因為正則性所用的 <span class="math-inline" data-tex="m=((n+1)+1)/2">m=((n+1)+1)/2</span> 恰好相同。球面平均寫成固定球面後，新增座標不出現在任何被積式，故所造的解對最後一軸保持常值。限制到 <span class="math-inline" data-tex="x_{n+1}=0">x_{n+1}=0</span>，掉了零的二階偏導，並繼承 <span class="math-inline" data-tex="C^2">C^2</span> 和初值聯合極限。式 (36)–(38) 已把這個限制寫成低一維的公式。原書最後指出，偶數維一般要知道整個球內的資料。</p>
+</section>
+<section id="huygens">
+<div class="prose"><h2>一個訊號能走多遠，和它走過後還留不留下來</h2>
+<p>切換維度，再把半徑拉到擾動區域之外。看幾何圖還剩哪一塊讀得到，以及右側箭頭對應哪種初始資料。</p></div>
+<figure class="experiment wd-plate" id="reach-lab"><div class="wd-wide" data-drawing></div>
+<div class="controls wd-controls"><label>維度<select id="reach-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="5" selected>一般奇數維（示例五維）</option><option value="4">一般偶數維（示例四維）</option></select></label>
+<label><span>觀察時間 <output data-t></output></span><input id="reach-t" type="range" min="0" max="6" step="0.05" value="3.8"></label></div>
+
+<figcaption><span data-formula></span> 高維一律只畫徑向截面。標有「初速」的綠底代表積分可能讀到的區域，圈在外側的線代表殼上的資訊。擾動在遠離觀察點的橘色小區域，圖形只比較依賴關係。</figcaption></figure>
+<div class="prose">
+<p>固定初始擾動點 <span class="math-inline" data-tex="x">x</span>。波速 1 時，前向錐內是 <span class="math-inline" data-tex="t&gt;0,\ |y-x|&lt;t">t&gt;0,\ |y-x|&lt;t</span>，錐面是 <span class="math-inline" data-tex="|y-x|=t">|y-x|=t</span>。反過來固定觀察者 <span class="math-inline" data-tex="(y,t)">(y,t)</span>，初始時間的截面是以 <span class="math-inline" data-tex="y">y</span> 為中心、半徑 <span class="math-inline" data-tex="t">t</span> 的球。有限傳播速度先把錐外排除；Huygens 原理再問訊號能否只由錐面傳到觀察者。</p>
+<p>奇數維 <span class="math-inline" data-tex="n\ge3">n\ge3</span> 的自由波由 (31) 讀取球面上的資料與導數。對緊支撐的光滑擾動，只要整個球面和支撐分離，這一刻的解就精確為零。偶數維的 (38) 積分讀取整個球體，時間微分也不會一般性地消去球內的貢獻。<a href="./wave-descent.html#clap">二維拍手的尾部</a>是明確的正值例子。對任意偶數 <span class="math-inline" data-tex="n=2k">n=2k</span>，取 <span class="math-inline" data-tex="g=0">g=0</span>、<span class="math-inline" data-tex="h\ge0">h\ge0</span> 緊支撐且非零。當球已把支撐完全包住，式 (38) 中的 <span class="math-inline" data-tex="t^n M_B(hW_t)">t^n M_B(hW_t)</span> 等於 <span class="math-inline" data-tex="\alpha(n)^{-1}\int hW_t\,dy">\alpha(n)^{-1}\int hW_t\,dy</span>。固定支撐上，<span class="math-inline" data-tex="D_t^{k-1}W_t=(-1)^{k-1}(2k-3)!!(t^2-|y-x|^2)^{-(k-1/2)}">D_t^{k-1}W_t=(-1)^{k-1}(2k-3)!!(t^2-|y-x|^2)^{-(k-1/2)}</span>，空乘積為 1。故這個尾部有固定符號且非零。</p>
+<p><span class="math-inline" data-tex="n=1">n=1</span> 另外看 d’Alembert。初位移只讀兩端，初速度卻讀整個區間；區間包住初速支撐以後，仍可能留下初速總積分的一半。這是為什麼 Huygens 的奇數維敘述從 <span class="math-inline" data-tex="n=3">n=3</span> 開始。</p>
+</div></section>
+<section id="next" class="prose"><p class="reference">下篇 · Evans §2.4.2，p. 77</p><h2>聲音的能量究竟去了哪裡？</h2>
+<p>目前的聲音都由初始位移或初始速度出發。如果音源一直在發聲，一開始的資料就只說了故事的第一秒。下一篇從 Duhamel 原理的外力響應開始，再問熱擴散消散的能量，在自由波裡如何移動。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#machine">微分機器</a><a href="#lemma2">Lemma 2</a><a href="#lemma3">Lemma 3</a><a href="#odd">Theorem 2</a><a href="#even">Theorem 3</a><a href="#huygens">Huygens 原理</a></nav>
+<p><a href="./wave-descent.html">上一篇 · 如果宇宙是二維的，聲音會有什麼不同？</a></p><p>§2.4.1(d)–(e)，pp. 71–77，(28)–(38)。依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed. 改寫與補證。章末習題另計。</p></footer>
+</main></body></html>
