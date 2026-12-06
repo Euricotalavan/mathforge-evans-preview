@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩條命運線相撞的那一刻｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.2 · 從傳輸走向非線性特徵線</p>
+<h1>兩條命運線相撞的那一刻</h1>
+<p>想像你在高速公路上，前車和後車原本保持著一段距離。如果後車跑得更快，那段距離就會縮短。試著把這種場景畫成時空圖：兩條原本各走各的線，最後落在同一個位置、同一個時刻。</p>
+<p>在方程裡，事情比追撞奇怪一點。兩條線各攜帶一個函數值，撞在一起時，它們會堅持同一點應該有兩個不同的值。先滑動時間，看兩種河流有什麼差別。</p>
+</header>
+<section class="nl-opening" id="comparison">
+<figure class="experiment nl-lab" id="roads-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>初始函數<select id="roads-shape"><option value="sine">週期正弦型</option><option value="tanh">平滑下降型</option></select></label>
+<label><span>經過時間 <output data-t></output></span><input id="roads-t" type="range" min="0" max="1.8" step="0.01" value="0.62"></label>
+<label><span>初始觀察位置 <output data-a></output></span><input id="roads-a" type="range" min="-2.6" max="2.6" step="0.05" value="-0.8"></label>
+<label><span>特徵線數量 <output data-n></output></span><input id="roads-n" type="range" min="7" max="33" step="2" value="15"></label>
+</div><figcaption><span data-formula></span> 上排兩張是時空圖，縱軸往上是時間。下排是同一時刻的函數圖；灰虛線是初值，橘色標記追蹤同一個出發點。</figcaption></figure>
+<div class="prose">
+<h2>同一份初值，兩種速度規則</h2>
+<p>在<a href="@lesson:river@#trace">線性傳輸</a> \(u_t+bu_x=0\) 中，沿 \(x(0)=a\)、\(x'(t)=b\) 的線有 \(\tfrac{d}{dt}u(x(t),t)=u_t+bu_x=0\)。所以 \(x(t)=a+bt\)，並且 \(u(x,t)=g(x-bt)\)。圖中固定 \(b=0.75\)，每條線的水平速度都一樣。</p>
+<p>對無黏性 Burgers 方程 \(u_t+uu_x=0\)，選擇 \(X_t=u(X,t)\) 才能讓同一個鏈鎖律變成零。故 \(u(X(a,t),t)=g(a)\) 且</p>
+\[
+X(a,t)=a+t g(a).
+\]
+<p>一條線上的速度仍然恆定，但從不同 \(a\) 出發會有不同的速度。若 \(X_a\ne0\)，在該點附近先從 \(x=X(a,t)\) 反解 \(a=a(x,t)\)，再定義 \(u(x,t)=g(a(x,t))\)。隱式微分給 \(a_x=1/X_a\)、\(a_t=-g(a)/X_a\)。於是 \(u_t+uu_x=g'(a)(a_t+g(a)a_x)=0\)，也由 \(X(a,0)=a\) 恢復初值。這是由公式直接查得的局部古典解；若不同初始標籤在同一區域重疊，還得檢查這些局部枝能不能組成單值函數。</p>
+<p>高速公路只是幫我們讀圖的比喻。一般的特徵線由方程的微分結構決定，可以只是解曲面上的計算路線。</p>
+</div></section>
+<section id="collision">
+<div class="prose">
+<h2>數值沒有爆掉，斜率先爆掉了</h2>
+<p>將時間推到 \(T_*\)，再把標記移到原點。讀值還是零，出問題的是那附近的曲線幾乎站直了。接著選「完整狀態」並把時間推過交會時刻：在時空圖撞到的兩條線，被不同的高度分開。</p></div>
+<figure class="experiment nl-lab" id="crash-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>初值振幅 <output data-amplitude></output></span><input id="crash-A" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+<label><span>時間 \(t/T_*\) <output data-t></output></span><input id="crash-t" type="range" min="0" max="1.8" step="any" value="0.85"></label>
+<label><span>對稱出發點距離 <output data-d></output></span><input id="crash-d" type="range" min="0.3" max="1.7" step="0.05" value="0.7"></label>
+<label><span>檢查初始標籤 <output data-a></output></span><input id="crash-a" type="range" min="-2.5" max="2.5" step="0.01" value="0"></label>
+<label>右圖視角<select id="crash-view"><option value="map">初始標籤與當前位置</option><option value="jac">映射 Jacobian</option><option value="state">完整狀態 (x,t,u)</option><option value="projection">投影到物理時空</option></select></label>
+</div>
+<div class="nl-actions"><button data-play type="button">播放</button><button data-critical type="button">跳到首次失效</button><button data-meet type="button">跳到這兩線交會</button></div>
+<figcaption><span data-formula></span> 左圖總是顯示當前剖面。超過首次失效時，虛線只表示形式延拓。橘與藍是從 \(-d\) 與 \(d\) 出發的兩條線。</figcaption>
+</figure>
+
+<div class="prose">
+<p>取 \(g(a)=-A\sin a\)，\(A>0\)。將 \(X(a,t)\) 對標籤微分，並對 \(u(X(a,t),t)=g(a)\) 做同樣的事：</p>
+\[
+\begin{aligned}
+X_a&=1+t g'(a)=1-At\cos a,\\
+u_x(X(a,t),t)&=\frac{g'(a)}{1+t g'(a)}.
+\end{aligned}
+\]
+<p>後一式用在 \(X_a\ne0\) 的局部反解上。因為 \(\min g'=-A\)，第一個可能的零出現在 \(T_*=1/A\) 與 \(a=2k\pi\)。在 \(0\le t<T_*\) 時 \(X_a\ge 1-At>0\)，加上 \(X(a,t)-a\) 有界，\(X(\cdot,t)\) 是整條實線的光滑可逆映射。沿 \(a=0\)，\(u=0\)，但是 \(u_x=-A/(1-At)\to-\infty\)。所有函數值仍在 \([-A,A]\)。</p>
+<p>在 \(t=T_*\)，\(X(a,t)=a-\sin a\) 仍是嚴格遞增，反函數仍連續。失去的是光滑反解：在 \(a=0\) 附近 \(X\sim a^3/6\)，而 \(g(a)\sim-Aa\)，所以剖面在原點不可微。到了 \(t>T_*\)，\(X_a\) 在 \(a=0\) 附近變負，在別處仍為正，出現非單射與多值；不能把所有分支同時當成一個古典解。</p>
+<h2>投影先出事，ODE 還在走</h2>
+<p>選 \(0<d<\pi\)，標籤 \(-d,d\) 分別攜帶 \(A\sin d,-A\sin d\)。沿線位置分別是 \(-d+tA\sin d\) 與 \(d-tA\sin d\)，在 \(t_c=d/(A\sin d)>T_*\) 同時到達 \(x=0\)。\(T_*\) 是最先失去光滑反解的時間，不必等到任意指定的一對標籤碰面。</p>
+<p>在完整狀態 \((x,t,z)\)，這兩條軌跡遵循 \(\dot x=z,\ \dot t=1,\ \dot z=0\)。右側光滑，且線上高度 \(z\) 不同；在 \(t_c\) 時它們仍是不同的狀態。碰撞只出現在丟掉高度的投影 \((x,t)\) 上。因此 ODE 的唯一性沒有被破壞。這裡延續的是 Burgers 的位置與函數值系統，並沒有延續已爆破的 \(u_x\)。</p>
+<a class="next-lesson" href="@lesson:characteristic-odes@">接著讀 · 如何把非線性 PDE 變成一組 ODE？</a>
+</div></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#comparison">兩種速度規則</a><a href="#collision">首次失效與投影</a></nav><p><a href="@lesson:envelopes@">上一篇 · 從包絡建造新解</a></p><p>Burgers 碰撞是教學主線。原書 §3.2.1–3.2.2 的推導及例題見下一篇。</p></footer>
+</main></body></html>

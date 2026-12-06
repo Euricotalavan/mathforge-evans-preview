@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-JCiuMZH1pBeutHHnvv9MsWN7dNg8HdvA1rquc48/pOU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+.nl-opening { margin-block-start:1.5rem; }
+.nl-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:center; }
+.nl-controls label { flex-basis:8.4rem; }
+.nl-controls select { display:block;width:100%;min-height:2.1rem;padding:.16rem .4rem;background:var(--paper);color:var(--ink);border:1px solid var(--track);border-radius:.25rem;font:inherit; }
+.nl-lab [data-formula] { display:block;margin:.38rem 0; }
+.nl-actions { display:flex;gap:.5rem;flex-wrap:wrap;margin-block:.35rem; }
+.nl-actions button { border:1px solid var(--track);border-radius:.25rem;background:var(--paper);color:var(--boat);padding:.18rem .56rem;cursor:pointer; }
+.mv-label { fill:var(--muted);font:14px var(--sans); }
+.mv-key { fill:var(--ink);font:600 16px var(--sans); }
+@media(max-width:640px) {
+ .nl-pair { grid-template-columns:1fr; }
+ .nl-pair svg { max-width:26rem;margin-inline:auto; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,arrow,plate,graph} from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {stateAt,rotate,texture,normalState,bookState} from 'data:text/javascript;base64,Y29uc3Qgb25lTWludXNDb3M9YT0+MipNYXRoLnNpbihhLzIpKioyOwpmdW5jdGlvbiBhTWludXNTaW4oYSl7CiAgaWYoTWF0aC5hYnMoYSk+PS4wMTUpcmV0dXJuIGEtTWF0aC5zaW4oYSk7CiAgY29uc3QgYTI9YSphOwogIHJldHVybiBhKmEyKigxLzYrYTIqKC0xLzEyMCthMiooMS81MDQwLWEyLzM2Mjg4MCkpKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGJ1cmdlcnMoYSx0LEE9MSxraW5kPSdzaW5lJyl7CiAgY29uc3QgZWxhcHNlZD1BKnQ7CiAgY29uc3QgdGF1PU1hdGguYWJzKGVsYXBzZWQtMSk8PU51bWJlci5FUFNJTE9OPzE6ZWxhcHNlZDsKICBjb25zdCBzaW5lPWtpbmQ9PT0nc2luZSc7CiAgY29uc3Qgc2hhcGU9c2luZT9NYXRoLnNpbihhKTpNYXRoLnRhbmgoYSk7CiAgY29uc3QgZz0tQSpzaGFwZTsKICBjb25zdCBncD0tQSooc2luZT9NYXRoLmNvcyhhKToxLXNoYXBlKnNoYXBlKTsKICBjb25zdCBqYWM9MS10YXUrdGF1KihzaW5lP29uZU1pbnVzQ29zKGEpOnNoYXBlKnNoYXBlKTsKICBjb25zdCB4PXNpbmU/KDEtdGF1KSphK3RhdSphTWludXNTaW4oYSk6YS10YXUqc2hhcGU7CiAgcmV0dXJuIHt4LHU6ZyxqYWMsc2xvcGU6amFjPT09MD9udWxsOmdwL2phY307Cn0KCmV4cG9ydCBmdW5jdGlvbiBtZWV0aW5nKEEsZCl7CiAgY29uc3QgdGF1PWQvTWF0aC5zaW4oZCk7CiAgcmV0dXJuIHt0OnRhdS9BLHRhdSxoZWlnaHQ6QSpNYXRoLnNpbihkKX07Cn0KCmV4cG9ydCBmdW5jdGlvbiB0cmFuc3BvcnQoYSx0LGIsa2luZCl7CiAgcmV0dXJuIHt4OmErYip0LHU6YnVyZ2VycyhhLDAsMSxraW5kKS51fTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGNoYXJhY3RlcmlzdGljUmhzKGtpbmQseCx6LHApewogIGlmKGtpbmQ9PT0nbGluZWFyJylyZXR1cm4ge3g6MSx6OnAscDoxLXAsRjpwK3oteH07CiAgaWYoa2luZD09PSdxdWFzaScpcmV0dXJuIHt4Onosejp6KnAscDotcCpwLEY6eipwLTF9OwogIHJldHVybiB7eDpwLHo6cCpwLHA6MS1wLEY6cCpwLzIrei14fTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHN0YXRlQXQoa2luZCx2LGRlbHRhLHMpewogIGNvbnN0IHgwPTEuMzsKICBsZXQgeCx6LHA7CiAgaWYoa2luZD09PSdxdWFzaScpewogICAgY29uc3Qgaz0xK2RlbHRhOwogICAgY29uc3QgcDA9ay92OwogICAgeD14MCt2KnMraypzKnMvMjsKICAgIHo9ditrKnM7CiAgICBwPXAwLygxK3MqcDApOwogIH1lbHNlewogICAgY29uc3QgbGluZWFyPWtpbmQ9PT0nbGluZWFyJzsKICAgIGNvbnN0IHowPWxpbmVhcj92OngwLXYqdi8yK2RlbHRhOwogICAgY29uc3QgcDA9bGluZWFyP3gwLXYrZGVsdGE6djsKICAgIGNvbnN0IGI9cDAtMTsKICAgIGNvbnN0IGw9LU1hdGguZXhwbTEoLXMpOwogICAgcD0xK2IqTWF0aC5leHAoLXMpOwogICAgeD14MCtzKyhsaW5lYXI/MDpiKmwpOwogICAgej16MCtzK2IqbCoobGluZWFyPzE6MikrKGxpbmVhcj8wOmIqYiooLU1hdGguZXhwbTEoLTIqcykpLzIpOwogIH0KICBjb25zdCBmbG93PWNoYXJhY3RlcmlzdGljUmhzKGtpbmQseCx6LHApOwogIHJldHVybiB7eCx6LHAsRjpmbG93LkYsZmxvd307Cn0KCmV4cG9ydCBmdW5jdGlvbiByb3RhdGUoeCx5LGFuZ2xlKXsKICBjb25zdCBjPU1hdGguY29zKGFuZ2xlKSxzPU1hdGguc2luKGFuZ2xlKTsKICByZXR1cm4gW2MqeC1zKnkscyp4K2MqeV07Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXh0dXJlKHgseSxraW5kKXsKICBpZihraW5kPT09J3JpYmJvbicpcmV0dXJuIE1hdGguZXhwKC0oKHgteS0uNCkqKjIqMysoeCt5KSoqMiouNykpOwogIHJldHVybiBNYXRoLmV4cCgtKCh4LS42NSkqKjIrKHkrLjIzKSoqMikqMy42KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIG5vcm1hbFN0YXRlKGtpbmQsYSxzaWRlLHMpewogIGxldCB4LHksbngsbnksazsKICBpZihraW5kPT09J2NpcmNsZSd8fGtpbmQ9PT0nZWxsaXBzZScpewogICAgY29uc3Qgcj1raW5kPT09J2NpcmNsZSc/MToxLjQ1LGI9a2luZD09PSdjaXJjbGUnPzE6Ljg7CiAgICBjb25zdCBjPU1hdGguY29zKGEpLHc9TWF0aC5zaW4oYSk7CiAgICB4PXIqYzt5PWIqdzsKICAgIGNvbnN0IHY9TWF0aC5oeXBvdChiKmMscip3KTsKICAgIG54PWIqYy92O255PXIqdy92OwogICAgaz1raW5kPT09J2NpcmNsZSc/MTpyKmIvKHYqKjMpOwogIH1lbHNlewogICAgeD0uNTIqYTsKICAgIGNvbnN0IHdhdmU9a2luZD09PSd3YXZlJzsKICAgIGNvbnN0IGR5PXdhdmU/LjQ4Kk1hdGguY29zKGEpOjA7CiAgICBjb25zdCB2PU1hdGguaHlwb3QoLjUyLGR5KTsKICAgIHk9d2F2ZT8uNDgqTWF0aC5zaW4oYSk6LjE1OwogICAgbng9LWR5L3Y7bnk9LjUyL3Y7CiAgICBrPXdhdmU/LjUyKi40OCpNYXRoLnNpbihhKS8odioqMyk6MDsKICB9CiAgbngqPXNpZGU7bnkqPXNpZGU7CiAgY29uc3QgamFjPTErcypzaWRlKms7CiAgcmV0dXJuIHtiYXNlOlt4LHldLHBvaW50Olt4K3MqbngseStzKm55XSxwOltueCxueV0sejpzLGphYyxyYXRlOnNpZGUqa307Cn0KCmV4cG9ydCBmdW5jdGlvbiBib29rU3RhdGUoa2luZCxhLHByb2dyZXNzKXsKICBpZihraW5kPT09JzEnKXsKICAgIGNvbnN0IHM9cHJvZ3Jlc3MqTWF0aC5QSS8oMioxLjYpLGc9MSthLzMsej1nKk1hdGguZXhwKHMpOwogICAgY29uc3QgW3gseV09cm90YXRlKGEsMCxzKSxwPXJvdGF0ZShNYXRoLmV4cChzKS8zLHovYSxzKTsKICAgIHJldHVybiB7eCx5LHMscCx6LGcsRjoteSpwWzBdK3gqcFsxXS16fTsKICB9CiAgaWYoa2luZD09PScyJyl7CiAgICBjb25zdCBzPXByb2dyZXNzLGQ9MS1zKmEsIHg9YStzLHk9czsKICAgIGlmKGQ8PTFlLTEyKXJldHVybiB7eCx5LHMscDpudWxsLHo6bnVsbCxnOmEsRjpudWxsfTsKICAgIGNvbnN0IHo9YS9kLHA9WzEvKGQqZCksKGEqYS0xKS8oZCpkKV07CiAgICByZXR1cm4ge3gseSxzLHoscCxnOmEsRjpwWzBdK3BbMV0teip6fTsKICB9CiAgY29uc3Qgcz1NYXRoLnNpZ24oYSkqcHJvZ3Jlc3MsIGI9YSpNYXRoLmV4cChzKSx4PTIqYSpNYXRoLmV4cG0xKHMpLHk9KGErYikvMjsKICByZXR1cm4ge3gseSxzLHo6YipiLHA6W2IvMiwyKmJdLGc6YSphLEY6MH07Cn0K';
+
+renderDocumentMath();
+const ticks=(...xs)=>xs.map(x=>[x,show(x,2)]);
+const m=(key,x,digits=4)=>[key+'='+texNumber(x,digits)];
+const pair=(key,[x,y])=>[key+'=('+texNumber(x,3)+','+texNumber(y,3)+')'];
+const mark=(x,y,c=warm,r=4)=>dot(x,y,r,'fill="'+c+'" stroke="var(--chart)" stroke-width="1"');
+const rect=(x,y,w,h,attr)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+attr+'/>';
+const outline=(a,c)=>stroke(c,a);
+const axes=(X,Y,d)=>line(X(-d),Y(0),X(d),Y(0),'class="axis"')+line(X(0),Y(-d),X(0),Y(d),'class="axis"');
+
+function stateLog(samples,cursor,t){
+  const T=lin(0,2.4,65,332),read=[['位置 x','x',teal],['高度 z','z',warm],['坡度 p','p',blue],['餘量 F','F',ink]];
+  let art=title(28,'同一條線的四項讀值');
+  for(const [row,[name,key,color]] of read.entries()){
+    const y=66+row*43, values=samples.map(o=>o.state[key]), lo=Math.min(...values),hi=Math.max(...values);
+    const pad=Math.max(.12,(hi-lo)*.18),Y=lin(lo-pad,hi+pad,y+10,y-10);
+    art+=line(T(0),y,T(2.4),y,'class="grid"')+text(12,y+4,name)+
+      path(samples.map(o=>[T(o.s),Y(o.state[key])]),stroke(color,1.65))+mark(T(t),Y(cursor[key]),color,4);
+  }
+  art+=line(T(t),48,T(t),208,dashed(gray))+text(65,232,'0')+text(287,232,'s = 2.4');
+  return svg(360,247,'位置、函數值、坡度與餘量的演化',art);
+}
+{
+  const f=plate('state',renderSegments);
+  const models={linear:'p+z-x',quasi:'zp-1',full:'p^2/2+z-x'};
+  f.watch(()=>{
+    const kind=f.control('kind').value,v=f.number('v'),d=f.number('d'),s=f.number('s'),stage=f.control('proof').value;
+    const all=seq(0,2.4,110).map(t=>({s:t,state:stateAt(kind,v,d,t)}));
+    const state=stateAt(kind,v,d,s),initial=all[0].state;
+    const end=all.at(-1).state;
+    const tangentWidth=(end.x-initial.x)*.14;
+    const xrange=[initial.x-tangentWidth-.05,end.x+tangentWidth+.05];
+    const min=Math.min(initial.z,state.z-tangentWidth*Math.abs(state.p))-.25;
+    const max=Math.max(end.z,state.z+tangentWidth*Math.abs(state.p))+.3;
+    f.draw(graph({heading:'曲面剖面與當前切線',xDomain:xrange,yDomain:[min,max],
+      xticks:ticks(initial.x,end.x),yticks:[initial.z,end.z],curves:[],marks:[[state.x,state.z,warm]],
+      extras:(X,Y)=>path(all.map(o=>[X(o.state.x),Y(o.state.z)]),stroke(teal,2.4))+
+        line(X(state.x-tangentWidth),Y(state.z-state.p*tangentWidth),X(state.x+tangentWidth),Y(state.z+state.p*tangentWidth),dashed(warm))}),
+    stateLog(all,state,s));
+    f.values({v:show(v),d:show(d,3),s:show(s,3)});
+    const proof={
+      along:['沿路的二階部分 ',['\\dot p_i=\\boxed{\\sum_j u_{x_i x_j}\\dot x_j}'],'。'],
+      space:['從原方程拿到同樣的二階部分 ',['\\boxed{\\sum_jF_{p_j}u_{x_jx_i}}=-F_zp_i-F_{x_i}'],'。'],
+      match:['令 ',['\\dot x_j=F_{p_j}'],' 對齊盒內的係數，得到 ',['\\dot p_i=-F_zp_i-F_{x_i}'],'。'],
+    };
+    f.math(['F='+models[kind]],'。',m('x',state.x),'，',m('z',state.z),'，',m('p',state.p),'，',
+      m('\\dot x',state.flow.x),'。',m('F(0)',Math.round(initial.F*1e12)/1e12),'，',m('F(s)',Math.round(state.F*1e12)/1e12),'。',...proof[stage]);
+  });
+}
+
+function heatmap(heading,k,angle,start){
+  const span=1.54,X=lin(-span,span,51,307),Y=lin(-span,span,257,42);
+  const n=30,dx=2*span/n,w=256/n,h=215/n;
+  let art=title(34,heading);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const x=-span+(i+.5)*dx,y=span-(j+.5)*dx,g=texture(...rotate(x,y,-angle),k);
+    art+=rect(51+i*w,42+j*h,w+.23,h+.23,'fill="var(--boat)" opacity="'+(.045+.86*g).toFixed(3)+'"');
+  }
+  art+=axes(X,Y,span);
+  const p=rotate(...start,angle);
+  if(angle!==0){
+    art+=path(seq(0,angle,60).map(h=>{const [x,y]=rotate(...start,h);return [X(x),Y(y)];}),dashed(warm));
+    art+=mark(X(start[0]),Y(start[1]),gray,3.2);
+  }
+  art+=mark(X(p[0]),Y(p[1]),warm,5)+text(312,Y(0)+6,'x')+text(185,51,'y');
+  return svg(360,272,heading,art);
+}
+{
+  const f=plate('rotate',renderSegments);
+  f.watch(()=>{
+    const kind=f.control('kind').value,x=f.number('x'),y=f.number('y'),w=f.number('w'),t=f.number('t'),angle=w*t;
+    const pos=rotate(x,y,angle),initial=texture(x,y,kind),now=texture(...rotate(...pos,-angle),kind);
+    f.draw(heatmap('初始分布及出發點',kind,0,[x,y]),heatmap('旋轉後的分布與觀察點',kind,angle,[x,y]));
+    f.values({x:show(x),y:show(y),w:show(w),t:show(t,3)});
+    f.math(pair('\\mathbf x(t)',pos),'，',m('\\omega t',angle),'，',m('g(\\mathbf a)',initial),'，',m('u(\\mathbf x(t),t)',now),'。',w===0||x===0&&y===0?'位置保持不動。':'逆旋轉恰好回到原初值位置。');
+  });
+}
+
+{
+  const f=plate('normal',renderSegments);
+  f.watch(()=>{
+    const kind=f.control('kind').value,side=Number(f.control('side').value),a=f.number('a'),s=f.number('s');
+    const state=normalState(kind,a,side,s),ds=3.15,X=lin(-ds,ds,28,334),Y=lin(-ds,ds,248,45);
+    const map=([x,y])=>[X(x),Y(y)];
+    const set=seq(-Math.PI,Math.PI,100);
+    let art=title(24,'從初始曲線向法向推進')+axes(X,Y,ds);
+    for(const a0 of seq(-Math.PI,Math.PI,18)){
+      const q=normalState(kind,a0,side,s);
+      art+=line(...map(q.base),...map(q.point),dashed(gray));
+    }
+    art+=path(set.map(d=>map(normalState(kind,d,side,0).base)),stroke(gray,2));
+    art+=path(set.map(d=>map(normalState(kind,d,side,s).point)),stroke(teal,2.5));
+    art+=mark(...map(state.base),gray)+mark(...map(state.point),warm,5);
+    art+=arrow(map(state.point),map(state.point.map((x,i)=>x+.56*state.p[i])),warm);
+    art+=text(325,Y(0)+17,'x')+text(X(0)+6,62,'y');
+    const rate=state.rate,at=q=>1+q*rate;
+    const minimum=Math.min(at(1.55),0),maximum=Math.max(at(1.55),1);
+    const space=(maximum-minimum)*.07;
+    f.draw(svg(360,265,'初始曲線、法向直線與位移剖面',art),
+      graph({heading:'切向間距如何改變？',xDomain:[0,1.55],yDomain:[minimum-space,maximum+space],xticks:ticks(0,.5,1,1.5),
+        yticks:[0,1],curves:[[at,teal]],marks:[[s,state.jac,warm]],
+        extras:(X,Y)=>line(X(0),Y(0),X(1.55),Y(0),dashed(gray))}));
+    f.values({a:show(a),s:show(s)});
+    const singular=Math.abs(state.jac)<1e-10;
+    f.math(pair('X',state.point),'，',m('z',s),'，',pair('p',state.p),'，',m('|p|',Math.hypot(...state.p)),'。切向伸縮比例 ',[texNumber(state.jac,4)],'。',
+      singular?'在選中點失去局部光滑反解。':state.jac<0?'已越過這條法線的退化點，圖線只是延拓。':'這一點的局部 Jacobian 非零，不保證整張圖沒有重疊。');
+  });
+}
+
+function bookProjection(kind,a,s,end){
+  const sample=q=>bookState(kind,a,q);
+  const active=sample(s);
+  const c=kind==='1'?1.65:kind==='2'?2.95:10.2;
+  const X=kind==='1'?lin(0,c,58,330):kind==='3'?lin(0,c,59,330):lin(-1.4,c,46,335);
+  const Y=kind==='3'?lin(-3.8,3.8,228,44):lin(0,kind==='1'?c:1.65,219,42);
+  const d=kind==='1'?seq(.2,1.55,7):seq(-1.15,1.2,9);
+  const track=(a,limit)=>seq(0,limit,42).map(q=>{const p=bookState(kind,a,q);return [X(p.x),Y(p.y)];});
+  let art=title(24,'從邊界出發的投影');
+  const xb=kind==='3'?0:kind==='1'?0:-1.4;
+  const yb=kind==='3'?-3.8:0;
+  const ymax=kind==='3'?3.8:kind==='1'?c:1.65;
+  art+=line(X(xb),Y(0),X(c),Y(0),'class="axis"')+line(X(0),Y(yb),X(0),Y(ymax),'class="axis"');
+  if(kind==='3')for(const sign of [-1,1])art+=line(X(0),Y(0),X(c),Y(sign*c/4),dashed(blue));
+  art+='<defs><clipPath id="book-window"><rect x="'+X(xb)+'" y="'+Y(ymax)+'" width="'+(X(c)-X(xb))+'" height="'+(Y(yb)-Y(ymax))+'"/></clipPath></defs><g clip-path="url(#book-window)">';
+  for(const a0 of d)art+=path(track(a0,end),dashed(gray));
+  art+=path(track(a,end),stroke(teal,2.3));
+  if(active.x<=c)art+=mark(X(active.x),Y(active.y),warm,4.8);
+  art+='</g>'+text(335,Y(0)+14,'x₁')+text(X(0)+6,53,'x₂');
+  return svg(360,250,'原書例題的邊界與特徵線',art);
+}
+{
+  const f=plate('book',renderSegments);
+  const knob=f.control('a');
+  f.watch(()=>{
+    const kind=f.control('kind').value;
+    knob.min=kind==='1'?'.2':'-1.25';
+    knob.max=kind==='1'?'1.55':'1.25';
+    const a=f.number('a'),s=f.number('s'),z=bookState(kind,a,s);
+    const pole=kind==='2'&&a>0?1/a:Infinity;
+    const limit=Math.min(1.6,pole===Infinity?1.6:pole*.997);
+    const states=seq(0,limit,200).map(t=>[t,bookState(kind,a,t).z]);
+    const vals=states.map(p=>p[1]),gap=kind==='2'?0:Math.max(...vals)*.1;
+    const hi=kind==='2'?12:Math.max(1.05,Math.max(...vals)+gap);
+    const low=kind==='2'?-1.45:-.12;
+    f.draw(bookProjection(kind,a,s,1.6),
+      graph({heading:'所選路線上的高度',xDomain:[0,1.6],yDomain:[low,hi],xticks:ticks(0,.8,1.6),yticks:[0,hi*.45,hi*.88],
+        curves:[],marks:z.z!==null&&z.z<=hi?[[s,z.z,warm]]:[],
+        extras:(X,Y,T,B)=>{
+          const visible=states.filter(([,value])=>value!==null&&value<=hi);
+          return path(visible.map(([t,y])=>[X(t),Y(y)]),stroke(teal,2.4))+
+            (pole<=1.6?line(X(pole),T,X(pole),B,dashed(warm)):'');
+        }}));
+    f.values({a:show(a),s:show(z.s,3)});
+    f.math(pair('\\mathbf x',[z.x,z.y]),'。',...(z.z===null?['已到達或越過極點，此處不接出高度。']:
+      [m('z',z.z),'，',pair('p',z.p),'，',['F=0'],'。']),
+      ...(Number.isFinite(pole)?['極點時間 ',m('s_*',pole),'。高度超出縱軸時保留精確讀值。']:[]),
+      ...(kind==='3'&&a===0?['零標籤留在邊界，不能從它走進半空間。']:[]));
+  });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.2.1–3.2.2 · 特徵方程組與三個例子</p>
+<h1>如何把非線性 PDE 變成一組 ODE？</h1>
+<p>上一頁，我們只追蹤車的位置和它攜帶的函數值。這一頁，想像在解曲面上多擺一支傾斜儀。除了腳下的位置、眼前的高度，我們還要知道地面往哪個方向斜。有時下一步往哪裡走，就取決於這支儀器。</p>
+</header>
+
+<section class="prose" id="derivation">
+<h2>選一條路，讓未知的二階導數消失</h2>
+<p>依原書，給光滑的 <span class="math-inline" data-tex="F,g">F,g</span>，在開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 求</p>
+<div class="math-block" data-tex="F(Du,u,x)=0\quad\text{in }U.\tag{1}">F(Du,u,x)=0\quad\text{in }U.\tag{1}</div>
+<div class="math-block" data-tex="u=g\quad\text{on }\Gamma,\qquad\Gamma\subseteq\partial U.\tag{2}">u=g\quad\text{on }\Gamma,\qquad\Gamma\subseteq\partial U.\tag{2}</div>
+<p>從已知值的邊界點 <span class="math-inline" data-tex="x^0">x^0</span> 出發，希望沿一條曲線 <span class="math-inline" data-tex="\mathbf x(s)">\mathbf x(s)</span> 讀出未知的曲面。先假設 <span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span> 已存在。把投影位置、曲面高度及梯度分開記，並用點表示對曲線參數 <span class="math-inline" data-tex="s\in I">s\in I</span> 求導：</p>
+<div class="math-block" data-tex="z(s)=u(\mathbf x(s)).\tag{3}">z(s)=u(\mathbf x(s)).\tag{3}</div>
+<div class="math-block" data-tex="\mathbf p(s)=Du(\mathbf x(s)).\tag{4}">\mathbf p(s)=Du(\mathbf x(s)).\tag{4}</div>
+<div class="math-block" data-tex="p_i(s)=u_{x_i}(\mathbf x(s)).\tag{5}">p_i(s)=u_{x_i}(\mathbf x(s)).\tag{5}</div>
+<p>對 (5) 沿路微分，得到</p>
+<div class="math-block" data-tex="\dot p_i=\sum_j u_{x_i x_j}\dot x_j.\tag{6}">\dot p_i=\sum_j u_{x_i x_j}\dot x_j.\tag{6}</div>
+<p>另一邊，將 (1) 對空間座標 <span class="math-inline" data-tex="x_i">x_i</span> 微分。在曲線處評估，<span class="math-inline" data-tex="F">F</span> 的偏導都取在 <span class="math-inline" data-tex="(\mathbf p,z,\mathbf x)">(\mathbf p,z,\mathbf x)</span>：</p>
+<div class="math-block" data-tex="\sum_j F_{p_j}u_{x_j x_i}+ F_z u_{x_i}+F_{x_i}=0.\tag{7}">\sum_j F_{p_j}u_{x_j x_i}+ F_z u_{x_i}+F_{x_i}=0.\tag{7}</div>
+<p>兩式都有 Hessian。如果走路的速度就是 <span class="math-inline" data-tex="\dot x_j=F_{p_j}">\dot x_j=F_{p_j}</span>，兩個和式就一樣，因為 <span class="math-inline" data-tex="u\in C^2">u\in C^2</span> 允許交換混合偏導。</p>
+<div class="math-block" data-tex="\dot x_j=F_{p_j}(\mathbf p,z,\mathbf x).\tag{8}">\dot x_j=F_{p_j}(\mathbf p,z,\mathbf x).\tag{8}</div>
+<p>現在 (6) 裡那塊原本不知道的 Hessian，可以直接用 (7) 的其餘兩項表示。再對 (3) 做鏈鎖律，就同時得到坡度與高度的變化率：</p>
+<div class="math-block" data-tex="\dot p_i=-F_{x_i}-F_zp_i.\tag{9}">\dot p_i=-F_{x_i}-F_zp_i.\tag{9}</div>
+<div class="math-block" data-tex="\dot z=\sum_j p_j\dot x_j=\sum_j p_j F_{p_j}.\tag{10}">\dot z=\sum_j p_j\dot x_j=\sum_j p_j F_{p_j}.\tag{10}</div>
+</section>
+
+<section class="nl-opening" id="state">
+<figure class="experiment nl-lab" id="state-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>比較模型<select id="state-kind"><option value="linear">線性</option><option value="quasi">擬線性</option><option value="full" selected>完全非線性</option></select></label>
+<label><span>初始尺度 <output data-v></output></span><input id="state-v" type="range" min="0.55" max="1.6" step="0.05" value="0.65"></label>
+<label><span>初始餘量 <output data-d></output></span><input id="state-d" type="range" min="-0.25" max="0.25" step="0.025" value="0"></label>
+<label><span>沿曲線的參數 <output data-s></output></span><input id="state-s" type="range" min="0" max="2.4" step="0.025" value="1"></label>
+<label>對照推導<select id="state-proof"><option value="along">沿曲線微分</option><option value="space">對 PDE 微分</option><option value="match">配對並消去</option></select></label>
+</div><figcaption><span data-formula></span> 左圖是單一空間維度的曲面剖面，橘線是當前切線；右圖是同一軌跡上 <span class="math-inline" data-tex="x,z,p,F">x,z,p,F</span> 的讀值，分欄顯示。初始尺度在線性與擬線性控制 <span class="math-inline" data-tex="z_0">z_0</span>，在完全非線性控制 <span class="math-inline" data-tex="p_0">p_0</span>。</figcaption>
+</figure>
+<div class="prose">
+<h3>原書定理 1 與 Remark</h3>
+<p>把 (8)–(10) 依原書順序合寫，得到含 <span class="math-inline" data-tex="2n+1">2n+1</span> 個未知量的一階 ODE：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\text{(a)}\quad \dot{\mathbf p}&amp;=-D_xF-F_z\mathbf p,\\
+\text{(b)}\quad \dot z&amp;=D_pF\cdot\mathbf p,\\
+\text{(c)}\quad \dot{\mathbf x}&amp;=D_pF .
+\end{aligned}\tag{11}">\begin{aligned}
+\text{(a)}\quad \dot{\mathbf p}&amp;=-D_xF-F_z\mathbf p,\\
+\text{(b)}\quad \dot z&amp;=D_pF\cdot\mathbf p,\\
+\text{(c)}\quad \dot{\mathbf x}&amp;=D_pF .
+\end{aligned}\tag{11}</div>
+<p><strong>定理 1。</strong> 若 <span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span> 解 (1)，且 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span> 滿足 (11)(c)，其中 <span class="math-inline" data-tex="\mathbf p=Du(\mathbf x)">\mathbf p=Du(\mathbf x)</span>、<span class="math-inline" data-tex="z=u(\mathbf x)">z=u(\mathbf x)</span>，則當 <span class="math-inline" data-tex="\mathbf x(s)\in U">\mathbf x(s)\in U</span> 時，<span class="math-inline" data-tex="\mathbf p,z">\mathbf p,z</span> 也分別滿足 (11)(a)、(b)。<strong>Remark。</strong> 選 <span class="math-inline" data-tex="D_pF">D_pF</span> 當速度使 Hessian 消失，方程組因此封閉，不必再追蹤更高階導數。完整特徵線在 <span class="math-inline" data-tex="\mathbb R^{2n+1}">\mathbb R^{2n+1}</span>，<span class="math-inline" data-tex="\mathbf x(s)">\mathbf x(s)</span> 是落在 <span class="math-inline" data-tex="U">U</span> 的投影特徵線。</p>
+
+<h3>餘量沿線不變</h3>
+<p>從一個古典解出發，當然有 <span class="math-inline" data-tex="F(\mathbf p,z,\mathbf x)\equiv0">F(\mathbf p,z,\mathbf x)\equiv0</span>（12）。另外，單獨解 (11) 時，不論初始狀態是否合法，鏈鎖律也給</p>
+<div class="math-block" data-tex="\begin{aligned}
+\tfrac d{ds}F
+ &amp;=D_pF\cdot\dot{\mathbf p}+F_z\dot z+D_xF\cdot\dot{\mathbf x}\\
+ &amp;=-D_pF\cdot D_xF-F_zD_pF\cdot\mathbf p\\
+ &amp;\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
+\end{aligned}">\begin{aligned}
+\tfrac d{ds}F
+ &amp;=D_pF\cdot\dot{\mathbf p}+F_z\dot z+D_xF\cdot\dot{\mathbf x}\\
+ &amp;=-D_pF\cdot D_xF-F_zD_pF\cdot\mathbf p\\
+ &amp;\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
+\end{aligned}</div>
+<p>把圖中的初始餘量調離零，就能看到錯誤也被一起帶走。這個守恆只控制 <span class="math-inline" data-tex="F">F</span> 在單一狀態路線上的值。要把許多條線組裝起來，仍須倒回每個空間位置並檢查 <span class="math-inline" data-tex="\mathbf p=Du">\mathbf p=Du</span>。定理 1 的方向是從已存在的古典解推得 ODE。</p>
+<h3>三種方程，能分開解到什麼程度？</h3>
+<p><strong>線性。</strong> 原書 (13) 是齊次式 <span class="math-inline" data-tex="F=b(x)\cdot p+c(x)z=0">F=b(x)\cdot p+c(x)z=0</span>。若也容許已知源 <span class="math-inline" data-tex="f(x)">f(x)</span>，則 <span class="math-inline" data-tex="F=b\cdot p+cz-f">F=b\cdot p+cz-f</span>，而 <span class="math-inline" data-tex="D_pF=b,\ F_z=c,\ D_xF=(Db)^{\mathsf T}p+zDc-Df">D_pF=b,\ F_z=c,\ D_xF=(Db)^{\mathsf T}p+zDc-Df</span>。其中 <span class="math-inline" data-tex="Db_{ij}=\partial_{x_j}b_i">Db_{ij}=\partial_{x_j}b_i</span>。位置先由 (14) 的 <span class="math-inline" data-tex="\dot{\mathbf x}=b(\mathbf x)">\dot{\mathbf x}=b(\mathbf x)</span> 決定，高度原本是 (15) 的 <span class="math-inline" data-tex="\dot z=b\cdot\mathbf p">\dot z=b\cdot\mathbf p</span>，再用 (12) 化成 <span class="math-inline" data-tex="\dot z=f-cz">\dot z=f-cz</span>。齊次時是 (16) 的 <span class="math-inline" data-tex="-cz">-cz</span>，與位置合起來是：</p>
+<div class="math-block" data-tex="\dot{\mathbf x}=b(\mathbf x),\qquad \dot z=-c(\mathbf x)z.\tag{17}">\dot{\mathbf x}=b(\mathbf x),\qquad \dot z=-c(\mathbf x)z.\tag{17}</div>
+<p>需要梯度時，最後再解 <span class="math-inline" data-tex="\dot{\mathbf p}=-(Db)^{\mathsf T}\mathbf p-zDc+Df-c\mathbf p">\dot{\mathbf p}=-(Db)^{\mathsf T}\mathbf p-zDc+Df-c\mathbf p</span>。圖中的 <span class="math-inline" data-tex="F=p+z-x">F=p+z-x</span> 讓位置先直行，高度之後才讀入位置。</p>
+<p><strong>擬線性。</strong> 原書 (20) 寫 <span class="math-inline" data-tex="F=b(x,z)\cdot p+c(x,z)=0">F=b(x,z)\cdot p+c(x,z)=0</span>。若寫成 <span class="math-inline" data-tex="b(x,u)\cdot Du=C(x,u)">b(x,u)\cdot Du=C(x,u)</span>，只需取 <span class="math-inline" data-tex="c=-C">c=-C</span>。由 <span class="math-inline" data-tex="D_pF=b,\ F_z=b_z\cdot p+c_z,\ D_xF=(D_xb)^{\mathsf T}p+D_xc">D_pF=b,\ F_z=b_z\cdot p+c_z,\ D_xF=(D_xb)^{\mathsf T}p+D_xc</span>，在零層 <span class="math-inline" data-tex="F=0">F=0</span> 得到：</p>
+<div class="math-block" data-tex="\dot{\mathbf x}=b(\mathbf x,z),\qquad\dot z=-c(\mathbf x,z).\tag{21}">\dot{\mathbf x}=b(\mathbf x,z),\qquad\dot z=-c(\mathbf x,z).\tag{21}</div>
+<p>它們兩個已封閉，但位置可能要和高度一起求。坡度再由 (11)(a) 的 <span class="math-inline" data-tex="\dot{\mathbf p}=-(D_xb)^{\mathsf T}\mathbf p-D_xc-(b_z\cdot\mathbf p+c_z)\mathbf p">\dot{\mathbf p}=-(D_xb)^{\mathsf T}\mathbf p-D_xc-(b_z\cdot\mathbf p+c_z)\mathbf p</span> 求得。若 <span class="math-inline" data-tex="b">b</span> 與 <span class="math-inline" data-tex="z">z</span> 無關而低階項非線性，便是半線性；原書例 2 正屬此類。圖中的 <span class="math-inline" data-tex="F=zp-1">F=zp-1</span> 用高度 <span class="math-inline" data-tex="z">z</span> 決定速度。</p>
+<p><strong>完全非線性。</strong> <span class="math-inline" data-tex="F">F</span> 對 <span class="math-inline" data-tex="p">p</span> 的依賴不是仿射時，<span class="math-inline" data-tex="D_pF">D_pF</span> 一般會讀入坡度。此時得保留 (11) 的完整狀態。用圖中的 <span class="math-inline" data-tex="F=p^2/2+z-x">F=p^2/2+z-x</span> 比較，位置速度等於當前坡度 <span class="math-inline" data-tex="p">p</span>，即使高度相同、坡度不同，下一步也可能走不同方向。圖中故意允許 <span class="math-inline" data-tex="F\ne0">F\ne0</span>；這時沿用 (11) 的原式，不能用僅在零層上成立的高度簡式。</p>
+</div></section>
+
+<section id="rotation">
+<div class="prose"><h2>線性的特徵線也能拐彎</h2><p>用 <span class="math-inline" data-tex="\omega">\omega</span> 控制二維旋轉場 <span class="math-inline" data-tex="b(x,y)=\omega(-y,x)">b(x,y)=\omega(-y,x)</span>。看右邊整片初值轉過去，再觀察橘點沿著圓弧移動。這裡速度場只讀取位置。</p></div>
+<figure class="experiment nl-lab" id="rotate-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>初始分布<select id="rotate-kind"><option value="spot">偏心圓斑</option><option value="ribbon">傾斜色帶</option></select></label>
+<label><span>初始 x <output data-x></output></span><input id="rotate-x" type="range" min="-1" max="1" step="0.05" value="0.65"></label>
+<label><span>初始 y <output data-y></output></span><input id="rotate-y" type="range" min="-1" max="1" step="0.05" value="0.25"></label>
+<label><span>角速度 <output data-w></output></span><input id="rotate-w" type="range" min="-2" max="2" step="0.1" value="1"></label>
+<label><span>時間 <output data-t></output></span><input id="rotate-t" type="range" min="0" max="3.1" step="0.025" value="0.85"></label>
+</div><figcaption><span data-formula></span> 兩圖共用同一色階：深綠表示原始函數值較高；兩個橘點所標記的函數值相同。</figcaption>
+</figure>
+<div class="prose">
+<p>對 <span class="math-inline" data-tex="u_t+\omega(-yu_x+xu_y)=0">u_t+\omega(-yu_x+xu_y)=0</span>，特徵方程 <span class="math-inline" data-tex="\dot x=-\omega y,\ \dot y=\omega x">\dot x=-\omega y,\ \dot y=\omega x</span> 直接給 <span class="math-inline" data-tex="\mathbf x(t)=R_{\omega t}\mathbf a">\mathbf x(t)=R_{\omega t}\mathbf a</span>，其中 <span class="math-inline" data-tex="R_\alpha">R_\alpha</span> 是逆時針轉 <span class="math-inline" data-tex="\alpha">\alpha</span> 的正交矩陣。當 <span class="math-inline" data-tex="\omega=1">\omega=1</span> 正是 <span class="math-inline" data-tex="u_t-yu_x+xu_y=0">u_t-yu_x+xu_y=0</span>。沿圓弧 <span class="math-inline" data-tex="u=g(\mathbf a)">u=g(\mathbf a)</span>，所以 <span class="math-inline" data-tex="u(x,y,t)=g(R_{-\omega t}(x,y))">u(x,y,t)=g(R_{-\omega t}(x,y))</span>。對 <span class="math-inline" data-tex="t">t</span> 微分來自反向旋轉，正好抵銷 <span class="math-inline" data-tex="b\cdot Du">b\cdot Du</span>。在原點或 <span class="math-inline" data-tex="\omega=0">\omega=0</span> 時位置不動。這是額外教學模型；下面會遇到原書帶有 <span class="math-inline" data-tex="z'=z">z'=z</span> 的旋轉題。</p>
+</div></section>
+
+<section id="normals">
+<div class="prose">
+<h2>從一條曲線放出法向線</h2>
+<p>取 <span class="math-inline" data-tex="F=\tfrac12(|p|^2-1)">F=\tfrac12(|p|^2-1)</span>，則 <span class="math-inline" data-tex="\dot{\mathbf x}=\mathbf p">\dot{\mathbf x}=\mathbf p</span>、<span class="math-inline" data-tex="\dot{\mathbf p}=0">\dot{\mathbf p}=0</span>、<span class="math-inline" data-tex="\dot z=|\mathbf p|^2">\dot z=|\mathbf p|^2</span>。在合法的單位坡度下 <span class="math-inline" data-tex="z'=1">z'=1</span>。試著把圓的法向往內推，再將推進距離調到 1，所有法向線會同時到達圓心。</p>
+</div>
+<figure class="experiment nl-lab" id="normal-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>初始曲線<select id="normal-kind"><option value="circle">單位圓</option><option value="line">直線</option><option value="ellipse">橢圓</option><option value="wave">正弦圖形</option></select></label>
+<label>方向<select id="normal-side"><option value="-1">反向（圓向內）</option><option value="1">正向（圓向外）</option></select></label>
+<label><span>初始點參數 <output data-a></output></span><input id="normal-a" type="range" min="-3.14" max="3.14" step="0.01" value="0.7"></label>
+<label><span>法向推進距離 <output data-s></output></span><input id="normal-s" type="range" min="0" max="1.55" step="0.01" value="0.65"></label>
+</div><figcaption><span data-formula></span> 灰線是初始曲線，綠線是法向位移剖面，橘箭頭是所選分支的單位梯度。右圖固定同一初始點，比較推進距離與切向伸縮比例。</figcaption>
+</figure>
+<div class="prose">
+<p>令初始曲線為 <span class="math-inline" data-tex="\gamma(a)">\gamma(a)</span>，選連續的單位法向 <span class="math-inline" data-tex="N(a)">N(a)</span>，取初始高度零。公式為 <span class="math-inline" data-tex="X(a,s)=\gamma(a)+sN(a),\ z=s,\ p=N(a)">X(a,s)=\gamma(a)+sN(a),\ z=s,\ p=N(a)</span>。沿參數的兩個方向核對：<span class="math-inline" data-tex="p\cdot X_s=1">p\cdot X_s=1</span>、<span class="math-inline" data-tex="p\cdot X_a=0">p\cdot X_a=0</span>，後者來自 <span class="math-inline" data-tex="N\cdot\gamma'=0">N\cdot\gamma'=0</span> 與 <span class="math-inline" data-tex="N\cdot N'=0">N\cdot N'=0</span>。所以在法向映射局部可逆處，<span class="math-inline" data-tex="Dz=p">Dz=p</span>，得到古典分支。這是這個特例的直接計算。</p>
+<p>單位圓向內有 <span class="math-inline" data-tex="X=(1-s)\gamma">X=(1-s)\gamma</span>。當 <span class="math-inline" data-tex="0&lt;s&lt;1">0&lt;s&lt;1</span>，圓內解為 <span class="math-inline" data-tex="u=1-|x|">u=1-|x|</span>，圓心處的法向選擇與<a href="./envelopes.html#singularity">圓錐尖端</a>一樣失去唯一坡向。越過圓心後的圖線只延續法向構造。對橢圓或其他曲線，法向映射的 Jacobian 可在曲率中心消失，不同法線也可能先相遇。真正的全域距離要最小化到整條曲線的距離；交會的法向端點若沒有同為最近點，便不能用這次交會判定距離函數的奇異性。</p>
+</div></section>
+
+<section id="examples">
+<div class="prose"><h2>Evans 原書的三道特徵線計算</h2><p>三題都從邊界出發。旋轉題的高度隨角度放大，第二題是位置永遠走直線但高度先爆破，第三題則連速度都必須讀取坡度。圖中的 <span class="math-inline" data-tex="g">g</span> 選了一個方便操作的例子，正文保留原題的資料。</p></div>
+<figure class="experiment nl-lab" id="book-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>原書例題<select id="book-kind"><option value="1">1 · 旋轉與放大</option><option value="2">2 · 高度的有限時爆破</option><option value="3">3 · 梯度決定速度</option></select></label>
+<label><span>邊界標籤 <span class="math-inline" data-tex="a">a</span> <output data-a></output></span><input id="book-a" type="range" min="-1.25" max="1.25" step="0.05" value="0.65"></label>
+<label><span>沿邊界往內走 <output data-s></output></span><input id="book-s" type="range" min="0" max="1.6" step="0.025" value="0.65"></label>
+</div><figcaption><span data-formula></span> 左圖畫投影與邊界，右圖畫選中那條特徵線的高度。第二題在極點之後停止繪製高度；第三題的負標籤往負 <span class="math-inline" data-tex="s">s</span> 方向走，仍然進入 <span class="math-inline" data-tex="x_1&gt;0">x_1&gt;0</span>。</figcaption>
+</figure>
+<div class="prose">
+<h3>例 1 · 第一象限的旋轉與放大（18）</h3>
+<p>在 <span class="math-inline" data-tex="U=\{x_1&gt;0,\ x_2&gt;0\}">U=\{x_1&gt;0,\ x_2&gt;0\}</span> 解 <span class="math-inline" data-tex="x_1u_{x_2}-x_2u_{x_1}=u">x_1u_{x_2}-x_2u_{x_1}=u</span>，於 <span class="math-inline" data-tex="\Gamma=\{x_1&gt;0,\ x_2=0\}">\Gamma=\{x_1&gt;0,\ x_2=0\}</span> 給 <span class="math-inline" data-tex="u=g">u=g</span>。這是 (13) 的齊次線性形式，<span class="math-inline" data-tex="F=-x_2p_1+x_1p_2-z">F=-x_2p_1+x_1p_2-z</span>。第二版第 97 頁此處將對應的式號印成 (12)，代入 <span class="math-inline" data-tex="b=(-x_2,x_1),c=-1">b=(-x_2,x_1),c=-1</span> 得到的是 (13)。</p>
+<p><span class="math-inline" data-tex="D_pF=(-x_2,x_1),\ F_z=-1,\ D_xF=(p_2,-p_1)">D_pF=(-x_2,x_1),\ F_z=-1,\ D_xF=(p_2,-p_1)</span>。因此 <span class="math-inline" data-tex="\dot{\mathbf p}=(p_1-p_2,p_2+p_1)">\dot{\mathbf p}=(p_1-p_2,p_2+p_1)</span>，而 (19) 為</p>
+<div class="math-block" data-tex="\dot x_1=-x_2,\quad \dot x_2=x_1,\quad \dot z=z.\tag{19}">\dot x_1=-x_2,\quad \dot x_2=x_1,\quad \dot z=z.\tag{19}</div>
+<p>從 <span class="math-inline" data-tex="(a,0)">(a,0)</span>、<span class="math-inline" data-tex="z_0=g(a)">z_0=g(a)</span> 出發，邊界切向微分及 <span class="math-inline" data-tex="F=0">F=0</span> 給 <span class="math-inline" data-tex="p_1^0=g'(a)">p_1^0=g'(a)</span>、<span class="math-inline" data-tex="p_2^0=g(a)/a">p_2^0=g(a)/a</span>，其中 <span class="math-inline" data-tex="a&gt;0">a&gt;0</span>。積分得到 <span class="math-inline" data-tex="\mathbf x=(a\cos s,a\sin s),\ z=g(a)e^s,\ \mathbf p=e^s R_s\mathbf p^0">\mathbf x=(a\cos s,a\sin s),\ z=g(a)e^s,\ \mathbf p=e^s R_s\mathbf p^0</span>。在第一象限，反解 <span class="math-inline" data-tex="a=r=(x_1^2+x_2^2)^{1/2}">a=r=(x_1^2+x_2^2)^{1/2}</span>、<span class="math-inline" data-tex="s=\theta=\arctan(x_2/x_1)">s=\theta=\arctan(x_2/x_1)</span>，得 <span class="math-inline" data-tex="u=g(r)e^\theta">u=g(r)e^\theta</span>。</p>
+<p>核對時，用 <span class="math-inline" data-tex="(-x_2,x_1)\cdot D=\partial_\theta">(-x_2,x_1)\cdot D=\partial_\theta</span>，故左側等於 <span class="math-inline" data-tex="g(r)e^\theta=u">g(r)e^\theta=u</span>，且 <span class="math-inline" data-tex="\theta=0">\theta=0</span> 恢復 <span class="math-inline" data-tex="g(a)">g(a)</span>。光滑 <span class="math-inline" data-tex="g">g</span> 給整個開象限的古典解。原點不在此邊界段內，且 <span class="math-inline" data-tex="a=0">a=0</span> 時旋轉場為零、角度與初始坡度公式都退化。</p>
+
+<h3>例 2 · 高度沿直線增長（22）</h3>
+<p>在 <span class="math-inline" data-tex="U=\{x_2&gt;0\}">U=\{x_2&gt;0\}</span> 解 <span class="math-inline" data-tex="u_{x_1}+u_{x_2}=u^2">u_{x_1}+u_{x_2}=u^2</span>，於 <span class="math-inline" data-tex="x_2=0">x_2=0</span> 給 <span class="math-inline" data-tex="u=g(x_1)">u=g(x_1)</span>。取 <span class="math-inline" data-tex="F=p_1+p_2-z^2">F=p_1+p_2-z^2</span>，有 <span class="math-inline" data-tex="D_pF=(1,1), F_z=-2z,D_xF=0">D_pF=(1,1), F_z=-2z,D_xF=0</span>。由 (11) 得 <span class="math-inline" data-tex="\dot{\mathbf p}=2z\mathbf p">\dot{\mathbf p}=2z\mathbf p</span>，零層上 <span class="math-inline" data-tex="\dot x_1=\dot x_2=1,\ \dot z=z^2">\dot x_1=\dot x_2=1,\ \dot z=z^2</span>。從 <span class="math-inline" data-tex="(a,0)">(a,0)</span> 出發，<span class="math-inline" data-tex="z_0=g(a)">z_0=g(a)</span>、<span class="math-inline" data-tex="\mathbf p^0=(g'(a),g(a)^2-g'(a))">\mathbf p^0=(g'(a),g(a)^2-g'(a))</span>。</p>
+<div class="nl-equations">
+<div class="math-block" data-tex="\begin{aligned}
+\mathbf x(s)&amp;=(a+s,s),\\
+z(s)&amp;=\frac{g(a)}{1-sg(a)},\\
+\mathbf p(s)&amp;=\frac{\mathbf p^0}{(1-sg(a))^2}.
+\end{aligned}">\begin{aligned}
+\mathbf x(s)&amp;=(a+s,s),\\
+z(s)&amp;=\frac{g(a)}{1-sg(a)},\\
+\mathbf p(s)&amp;=\frac{\mathbf p^0}{(1-sg(a))^2}.
+\end{aligned}</div>
+</div>
+<p>其中 <span class="math-inline" data-tex="g(a)=0">g(a)=0</span> 時 <span class="math-inline" data-tex="z=0">z=0</span>，同一公式適用。消去 <span class="math-inline" data-tex="s=x_2">s=x_2</span>、<span class="math-inline" data-tex="a=x_1-x_2">a=x_1-x_2</span>，得到</p>
+<div class="math-block" data-tex="u(x)=\frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)}.">u(x)=\frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)}.</div>
+<p>在座標 <span class="math-inline" data-tex="(a,s)">(a,s)</span> 中，<span class="math-inline" data-tex="\partial_{x_1}+\partial_{x_2}=\partial_s">\partial_{x_1}+\partial_{x_2}=\partial_s</span>，對上式微分即為 <span class="math-inline" data-tex="u^2">u^2</span>，且 <span class="math-inline" data-tex="s=0">s=0</span> 恢復邊值。原書指出分母須非零；若要由邊界沿線連續到達該點，還必須與 <span class="math-inline" data-tex="s=0">s=0</span> 位於同一段無極點區間。當 <span class="math-inline" data-tex="g(a)&gt;0">g(a)&gt;0</span>，在 <span class="math-inline" data-tex="s=1/g(a)">s=1/g(a)</span> 之前可到達，極點另一側的代數式雖也局部滿足 PDE，不能當成穿過爆破時刻的經典延伸。<span class="math-inline" data-tex="g(a)\le0">g(a)\le0</span> 時沿該線沒有正時間極點。</p>
+
+<h3>例 3 · 坡度交互決定方向（23）</h3>
+<p>在 <span class="math-inline" data-tex="U=\{x_1&gt;0\}">U=\{x_1&gt;0\}</span> 解 <span class="math-inline" data-tex="u_{x_1}u_{x_2}=u">u_{x_1}u_{x_2}=u</span>，於 <span class="math-inline" data-tex="x_1=0">x_1=0</span> 給 <span class="math-inline" data-tex="u=x_2^2">u=x_2^2</span>。此時 <span class="math-inline" data-tex="F=p_1p_2-z,\ D_pF=(p_2,p_1),\ F_z=-1,\ D_xF=0">F=p_1p_2-z,\ D_pF=(p_2,p_1),\ F_z=-1,\ D_xF=0</span>，所以</p>
+<div class="math-block" data-tex="\begin{aligned}
+\dot{\mathbf p}&amp;=\mathbf p,\\
+\dot z&amp;=2p_1p_2,\\
+(\dot x_1,\dot x_2)&amp;=(p_2,p_1).
+\end{aligned}">\begin{aligned}
+\dot{\mathbf p}&amp;=\mathbf p,\\
+\dot z&amp;=2p_1p_2,\\
+(\dot x_1,\dot x_2)&amp;=(p_2,p_1).
+\end{aligned}</div>
+<p>令 <span class="math-inline" data-tex="\mathbf x(0)=(0,a)">\mathbf x(0)=(0,a)</span>、<span class="math-inline" data-tex="z_0=a^2">z_0=a^2</span>、<span class="math-inline" data-tex="\mathbf p(0)=\mathbf p^0">\mathbf p(0)=\mathbf p^0</span>。先對 ODE 積分：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\mathbf p&amp;=e^s\mathbf p^0,\\
+z&amp;=a^2+p_1^0p_2^0(e^{2s}-1),\\
+x_1&amp;=p_2^0(e^s-1),\\
+x_2&amp;=a+p_1^0(e^s-1).
+\end{aligned}">\begin{aligned}
+\mathbf p&amp;=e^s\mathbf p^0,\\
+z&amp;=a^2+p_1^0p_2^0(e^{2s}-1),\\
+x_1&amp;=p_2^0(e^s-1),\\
+x_2&amp;=a+p_1^0(e^s-1).
+\end{aligned}</div>
+<p>切向微分給 <span class="math-inline" data-tex="p_2^0=2a">p_2^0=2a</span>，而 <span class="math-inline" data-tex="F=0">F=0</span> 給 <span class="math-inline" data-tex="p_1^0p_2^0=a^2">p_1^0p_2^0=a^2</span>。<span class="math-inline" data-tex="a\ne0">a\ne0</span> 時 <span class="math-inline" data-tex="p_1^0=a/2">p_1^0=a/2</span>。在 <span class="math-inline" data-tex="a=0">a=0</span>，這兩條關係本身不指定 <span class="math-inline" data-tex="p_1^0">p_1^0</span>，而連續接上得到 0。無論該點取什麼 <span class="math-inline" data-tex="p_1^0">p_1^0</span>，<span class="math-inline" data-tex="p_2^0=0">p_2^0=0</span> 使投影留在 <span class="math-inline" data-tex="x_1=0">x_1=0</span>。</p>
+<p>代入後 <span class="math-inline" data-tex="x_1=2a(e^s-1),\ x_2=a(e^s+1)/2,\ z=a^2 e^{2s}">x_1=2a(e^s-1),\ x_2=a(e^s+1)/2,\ z=a^2 e^{2s}</span>，且 <span class="math-inline" data-tex="\mathbf p=e^s(a/2,2a)">\mathbf p=e^s(a/2,2a)</span>。原書第 99 頁的消去步驟給</p>
+<div class="math-block" data-tex="a=x_2-x_1/4,\qquad
+e^s=\frac{x_2+x_1/4}{x_2-x_1/4}.">a=x_2-x_1/4,\qquad
+e^s=\frac{x_2+x_1/4}{x_2-x_1/4}.</div>
+<p>這一步在 <span class="math-inline" data-tex="x_1&gt;0">x_1&gt;0</span> 中實際需要分子、分母同號且非零，也就是 <span class="math-inline" data-tex="x_2&gt;x_1/4">x_2&gt;x_1/4</span> 或 <span class="math-inline" data-tex="x_2&lt;-x_1/4">x_2&lt;-x_1/4</span>。上方分支用 <span class="math-inline" data-tex="s&gt;0">s&gt;0</span>，下方用 <span class="math-inline" data-tex="s&lt;0">s&lt;0</span>。原書在此直接取 <span class="math-inline" data-tex="U">U</span> 中的點；上述限制指出何處真能以有限 <span class="math-inline" data-tex="s">s</span> 從給定邊界反解。消去後的公式</p>
+<div class="math-block" data-tex="u(x)=\frac{(x_1+4x_2)^2}{16}">u(x)=\frac{(x_1+4x_2)^2}{16}</div>
+<p>仍可由直接驗證延伸至整個半空間：令 <span class="math-inline" data-tex="Q=x_1+4x_2">Q=x_1+4x_2</span>，則 <span class="math-inline" data-tex="u_{x_1}=Q/8,\ u_{x_2}=Q/2">u_{x_1}=Q/8,\ u_{x_2}=Q/2</span>，乘積為 <span class="math-inline" data-tex="Q^2/16=u">Q^2/16=u</span>，邊界 <span class="math-inline" data-tex="x_1=0">x_1=0</span> 時恰為 <span class="math-inline" data-tex="x_2^2">x_2^2</span>。這給出一個全域多項式解；邊界特徵反解與這個顯式延伸的適用區域應分開看。</p>
+</div></section>
+
+<section class="prose" id="next">
+<h2>如果邊界只告訴我高度呢？</h2>
+<p>現在給定 <span class="math-inline" data-tex="(\mathbf x(0),z(0),\mathbf p(0))">(\mathbf x(0),z(0),\mathbf p(0))</span>，我們會用 ODE 往前走。在例 3，邊界只給 <span class="math-inline" data-tex="u">u</span>，切向斜率可以微分讀出，另一個斜率得再問 PDE，而且剛好有一點失敗。若一般的邊界本身沿著特徵方向，又能往哪裡長出新的解？</p>
+<p>下一篇〈一條曲線，真的能決定整個世界嗎？〉從第 99 頁 §3.2.3 Boundary conditions 開始，再接第 102 頁 §3.2.4 Local solution。</p>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#derivation">消去 Hessian</a><a href="#state">狀態與餘量</a><a href="#rotation">旋轉場</a><a href="#normals">法向特徵線</a><a href="#examples">Evans 例 1–3</a><a href="#next">下一篇</a></nav>
+<p><a href="./characteristic-collision.html">上一篇 · 兩條命運線相撞的那一刻</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 94–99，§3.2.1–3.2.2、式 (1)–(23)、定理 1、Remark 及例 1–3。</p></footer>
+</main></body></html>

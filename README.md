@@ -29,7 +29,7 @@ Evans 第二版 Chapter 2 正文 §2.1–§2.4 已逐節對照原書（第 17–
 
 V14 核對 §2.5 第 81–86 頁的全部 24 題，其中 8 題列有共 22 個字母子題。四個習題入口為 problems-transport、problems-laplace、problems-heat、problems-wave。正文與習題的對照表列在 chapter-two。V15 延續 Chapter 3 導入與 §3.1 Complete Integrals, Envelopes（第 89–93 頁）。complete-integrals 收錄式 (1)–(9) 與例 1–3。envelopes 收錄式 (10)–(14)、定理 1、例 4–5 與 Remark。
 
-下一輪從第 94 頁 §3.2 Characteristics 開始。
+V16 涵蓋第 94–99 頁 §3.2.1 Derivation of characteristic ODE 與 §3.2.2 Examples。characteristic-collision 收錄 Burgers 碰撞與投影，characteristic-odes 收錄式 (1)–(23)、定理 1、Remark 及原書例 1–3，另附旋轉與 Eikonal 法向實驗。下一輪從第 99 頁 §3.2.3 Boundary conditions 開始，接續第 102 頁 §3.2.4 Local solution。
 
 ## 從哪裡開始讀程式
 

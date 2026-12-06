@@ -58,6 +58,8 @@ function River() {
     <p><a href="./problems-transport/index.html">開始第二章習題〈你真的掌握了這個世界的規則嗎？〉</a></p>
     <p><a href="./complete-integrals/index.html">閱讀第三章〈當疊加原理失效，我們還能組裝解嗎？〉</a></p>
     <p><a href="./envelopes/index.html">閱讀包絡面〈一群直線如何創造一條曲線？〉</a></p>
+    <p><a href="./characteristic-collision/index.html">追蹤〈兩條命運線相撞的那一刻〉</a></p>
+    <p><a href="./characteristic-odes/index.html">閱讀〈如何把非線性 PDE 變成一組 ODE？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

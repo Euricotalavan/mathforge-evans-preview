@@ -19,6 +19,8 @@ const problems = Object.fromEntries(problemTopics.map(topic => [topic, {
 }]));
 const nonlinearModel = 'src/lessons/complete-integrals/model.js';
 const nonlinearStyles = 'src/lessons/complete-integrals/shared.css';
+const characteristicsModel = 'src/lessons/characteristic-collision/model.js';
+const characteristicsStyles = 'src/lessons/characteristic-collision/shared.css';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
@@ -42,6 +44,8 @@ const chapters = {
   ...problems,
   'complete-integrals': {'./model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
   envelopes: {'../complete-integrals/model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
+  'characteristic-collision': {'./model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
+  'characteristic-odes': {'../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
   'wave-spheres': sphericalStyles,
@@ -52,13 +56,16 @@ const sharedStyles = {
   'chapter-two': waveEnergyStyles,
   'complete-integrals': nonlinearStyles,
   envelopes: nonlinearStyles,
+  'characteristic-collision': characteristicsStyles,
+  'characteristic-odes': characteristicsStyles,
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
   return (await transform(code, {loader: 'ts'})).code;
 });
 const digest = code => 'sha256-' + createHash('sha256').update(code).digest('base64');
-const scriptText = code => code.replace(/<\/script/gi, '<\\/script');
+// The HTML parser normalizes line endings before checking inline script hashes.
+const scriptText = code => code.replace(/\r\n?/g, '\n').replace(/<\/script/gi, '<\\/script');
 const escapeHtml = value => value.replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[ch]);
 
 async function embedFonts(css) {

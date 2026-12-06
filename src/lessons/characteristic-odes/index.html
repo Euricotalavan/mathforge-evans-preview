@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.2.1–3.2.2 · 特徵方程組與三個例子</p>
+<h1>如何把非線性 PDE 變成一組 ODE？</h1>
+<p>上一頁，我們只追蹤車的位置和它攜帶的函數值。這一頁，想像在解曲面上多擺一支傾斜儀。除了腳下的位置、眼前的高度，我們還要知道地面往哪個方向斜。有時下一步往哪裡走，就取決於這支儀器。</p>
+</header>
+
+<section class="prose" id="derivation">
+<h2>選一條路，讓未知的二階導數消失</h2>
+<p>依原書，給光滑的 \(F,g\)，在開集 \(U\subset\mathbb R^n\) 求</p>
+\[F(Du,u,x)=0\quad\text{in }U.\tag{1}\]
+\[u=g\quad\text{on }\Gamma,\qquad\Gamma\subseteq\partial U.\tag{2}\]
+<p>從已知值的邊界點 \(x^0\) 出發，希望沿一條曲線 \(\mathbf x(s)\) 讀出未知的曲面。先假設 \(u\in C^2(U)\) 已存在。把投影位置、曲面高度及梯度分開記，並用點表示對曲線參數 \(s\in I\) 求導：</p>
+\[z(s)=u(\mathbf x(s)).\tag{3}\]
+\[\mathbf p(s)=Du(\mathbf x(s)).\tag{4}\]
+\[p_i(s)=u_{x_i}(\mathbf x(s)).\tag{5}\]
+<p>對 (5) 沿路微分，得到</p>
+\[\dot p_i=\sum_j u_{x_i x_j}\dot x_j.\tag{6}\]
+<p>另一邊，將 (1) 對空間座標 \(x_i\) 微分。在曲線處評估，\(F\) 的偏導都取在 \((\mathbf p,z,\mathbf x)\)：</p>
+\[\sum_j F_{p_j}u_{x_j x_i}+ F_z u_{x_i}+F_{x_i}=0.\tag{7}\]
+<p>兩式都有 Hessian。如果走路的速度就是 \(\dot x_j=F_{p_j}\)，兩個和式就一樣，因為 \(u\in C^2\) 允許交換混合偏導。</p>
+\[\dot x_j=F_{p_j}(\mathbf p,z,\mathbf x).\tag{8}\]
+<p>現在 (6) 裡那塊原本不知道的 Hessian，可以直接用 (7) 的其餘兩項表示。再對 (3) 做鏈鎖律，就同時得到坡度與高度的變化率：</p>
+\[\dot p_i=-F_{x_i}-F_zp_i.\tag{9}\]
+\[\dot z=\sum_j p_j\dot x_j=\sum_j p_j F_{p_j}.\tag{10}\]
+</section>
+
+<section class="nl-opening" id="state">
+<figure class="experiment nl-lab" id="state-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>比較模型<select id="state-kind"><option value="linear">線性</option><option value="quasi">擬線性</option><option value="full" selected>完全非線性</option></select></label>
+<label><span>初始尺度 <output data-v></output></span><input id="state-v" type="range" min="0.55" max="1.6" step="0.05" value="0.65"></label>
+<label><span>初始餘量 <output data-d></output></span><input id="state-d" type="range" min="-0.25" max="0.25" step="0.025" value="0"></label>
+<label><span>沿曲線的參數 <output data-s></output></span><input id="state-s" type="range" min="0" max="2.4" step="0.025" value="1"></label>
+<label>對照推導<select id="state-proof"><option value="along">沿曲線微分</option><option value="space">對 PDE 微分</option><option value="match">配對並消去</option></select></label>
+</div><figcaption><span data-formula></span> 左圖是單一空間維度的曲面剖面，橘線是當前切線；右圖是同一軌跡上 \(x,z,p,F\) 的讀值，分欄顯示。初始尺度在線性與擬線性控制 \(z_0\)，在完全非線性控制 \(p_0\)。</figcaption>
+</figure>
+<div class="prose">
+<h3>原書定理 1 與 Remark</h3>
+<p>把 (8)–(10) 依原書順序合寫，得到含 \(2n+1\) 個未知量的一階 ODE：</p>
+\[
+\begin{aligned}
+\text{(a)}\quad \dot{\mathbf p}&=-D_xF-F_z\mathbf p,\\
+\text{(b)}\quad \dot z&=D_pF\cdot\mathbf p,\\
+\text{(c)}\quad \dot{\mathbf x}&=D_pF .
+\end{aligned}\tag{11}
+\]
+<p><strong>定理 1。</strong> 若 \(u\in C^2(U)\) 解 (1)，且 \(\mathbf x\) 滿足 (11)(c)，其中 \(\mathbf p=Du(\mathbf x)\)、\(z=u(\mathbf x)\)，則當 \(\mathbf x(s)\in U\) 時，\(\mathbf p,z\) 也分別滿足 (11)(a)、(b)。<strong>Remark。</strong> 選 \(D_pF\) 當速度使 Hessian 消失，方程組因此封閉，不必再追蹤更高階導數。完整特徵線在 \(\mathbb R^{2n+1}\)，\(\mathbf x(s)\) 是落在 \(U\) 的投影特徵線。</p>
+
+<h3>餘量沿線不變</h3>
+<p>從一個古典解出發，當然有 \(F(\mathbf p,z,\mathbf x)\equiv0\)（12）。另外，單獨解 (11) 時，不論初始狀態是否合法，鏈鎖律也給</p>
+\[
+\begin{aligned}
+\tfrac d{ds}F
+ &=D_pF\cdot\dot{\mathbf p}+F_z\dot z+D_xF\cdot\dot{\mathbf x}\\
+ &=-D_pF\cdot D_xF-F_zD_pF\cdot\mathbf p\\
+ &\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
+\end{aligned}
+\]
+<p>把圖中的初始餘量調離零，就能看到錯誤也被一起帶走。這個守恆只控制 \(F\) 在單一狀態路線上的值。要把許多條線組裝起來，仍須倒回每個空間位置並檢查 \(\mathbf p=Du\)。定理 1 的方向是從已存在的古典解推得 ODE。</p>
+<h3>三種方程，能分開解到什麼程度？</h3>
+<p><strong>線性。</strong> 原書 (13) 是齊次式 \(F=b(x)\cdot p+c(x)z=0\)。若也容許已知源 \(f(x)\)，則 \(F=b\cdot p+cz-f\)，而 \(D_pF=b,\ F_z=c,\ D_xF=(Db)^{\mathsf T}p+zDc-Df\)。其中 \(Db_{ij}=\partial_{x_j}b_i\)。位置先由 (14) 的 \(\dot{\mathbf x}=b(\mathbf x)\) 決定，高度原本是 (15) 的 \(\dot z=b\cdot\mathbf p\)，再用 (12) 化成 \(\dot z=f-cz\)。齊次時是 (16) 的 \(-cz\)，與位置合起來是：</p>
+\[\dot{\mathbf x}=b(\mathbf x),\qquad \dot z=-c(\mathbf x)z.\tag{17}\]
+<p>需要梯度時，最後再解 \(\dot{\mathbf p}=-(Db)^{\mathsf T}\mathbf p-zDc+Df-c\mathbf p\)。圖中的 \(F=p+z-x\) 讓位置先直行，高度之後才讀入位置。</p>
+<p><strong>擬線性。</strong> 原書 (20) 寫 \(F=b(x,z)\cdot p+c(x,z)=0\)。若寫成 \(b(x,u)\cdot Du=C(x,u)\)，只需取 \(c=-C\)。由 \(D_pF=b,\ F_z=b_z\cdot p+c_z,\ D_xF=(D_xb)^{\mathsf T}p+D_xc\)，在零層 \(F=0\) 得到：</p>
+\[\dot{\mathbf x}=b(\mathbf x,z),\qquad\dot z=-c(\mathbf x,z).\tag{21}\]
+<p>它們兩個已封閉，但位置可能要和高度一起求。坡度再由 (11)(a) 的 \(\dot{\mathbf p}=-(D_xb)^{\mathsf T}\mathbf p-D_xc-(b_z\cdot\mathbf p+c_z)\mathbf p\) 求得。若 \(b\) 與 \(z\) 無關而低階項非線性，便是半線性；原書例 2 正屬此類。圖中的 \(F=zp-1\) 用高度 \(z\) 決定速度。</p>
+<p><strong>完全非線性。</strong> \(F\) 對 \(p\) 的依賴不是仿射時，\(D_pF\) 一般會讀入坡度。此時得保留 (11) 的完整狀態。用圖中的 \(F=p^2/2+z-x\) 比較，位置速度等於當前坡度 \(p\)，即使高度相同、坡度不同，下一步也可能走不同方向。圖中故意允許 \(F\ne0\)；這時沿用 (11) 的原式，不能用僅在零層上成立的高度簡式。</p>
+</div></section>
+
+<section id="rotation">
+<div class="prose"><h2>線性的特徵線也能拐彎</h2><p>用 \(\omega\) 控制二維旋轉場 \(b(x,y)=\omega(-y,x)\)。看右邊整片初值轉過去，再觀察橘點沿著圓弧移動。這裡速度場只讀取位置。</p></div>
+<figure class="experiment nl-lab" id="rotate-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>初始分布<select id="rotate-kind"><option value="spot">偏心圓斑</option><option value="ribbon">傾斜色帶</option></select></label>
+<label><span>初始 x <output data-x></output></span><input id="rotate-x" type="range" min="-1" max="1" step="0.05" value="0.65"></label>
+<label><span>初始 y <output data-y></output></span><input id="rotate-y" type="range" min="-1" max="1" step="0.05" value="0.25"></label>
+<label><span>角速度 <output data-w></output></span><input id="rotate-w" type="range" min="-2" max="2" step="0.1" value="1"></label>
+<label><span>時間 <output data-t></output></span><input id="rotate-t" type="range" min="0" max="3.1" step="0.025" value="0.85"></label>
+</div><figcaption><span data-formula></span> 兩圖共用同一色階：深綠表示原始函數值較高；兩個橘點所標記的函數值相同。</figcaption>
+</figure>
+<div class="prose">
+<p>對 \(u_t+\omega(-yu_x+xu_y)=0\)，特徵方程 \(\dot x=-\omega y,\ \dot y=\omega x\) 直接給 \(\mathbf x(t)=R_{\omega t}\mathbf a\)，其中 \(R_\alpha\) 是逆時針轉 \(\alpha\) 的正交矩陣。當 \(\omega=1\) 正是 \(u_t-yu_x+xu_y=0\)。沿圓弧 \(u=g(\mathbf a)\)，所以 \(u(x,y,t)=g(R_{-\omega t}(x,y))\)。對 \(t\) 微分來自反向旋轉，正好抵銷 \(b\cdot Du\)。在原點或 \(\omega=0\) 時位置不動。這是額外教學模型；下面會遇到原書帶有 \(z'=z\) 的旋轉題。</p>
+</div></section>
+
+<section id="normals">
+<div class="prose">
+<h2>從一條曲線放出法向線</h2>
+<p>取 \(F=\tfrac12(|p|^2-1)\)，則 \(\dot{\mathbf x}=\mathbf p\)、\(\dot{\mathbf p}=0\)、\(\dot z=|\mathbf p|^2\)。在合法的單位坡度下 \(z'=1\)。試著把圓的法向往內推，再將推進距離調到 1，所有法向線會同時到達圓心。</p>
+</div>
+<figure class="experiment nl-lab" id="normal-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>初始曲線<select id="normal-kind"><option value="circle">單位圓</option><option value="line">直線</option><option value="ellipse">橢圓</option><option value="wave">正弦圖形</option></select></label>
+<label>方向<select id="normal-side"><option value="-1">反向（圓向內）</option><option value="1">正向（圓向外）</option></select></label>
+<label><span>初始點參數 <output data-a></output></span><input id="normal-a" type="range" min="-3.14" max="3.14" step="0.01" value="0.7"></label>
+<label><span>法向推進距離 <output data-s></output></span><input id="normal-s" type="range" min="0" max="1.55" step="0.01" value="0.65"></label>
+</div><figcaption><span data-formula></span> 灰線是初始曲線，綠線是法向位移剖面，橘箭頭是所選分支的單位梯度。右圖固定同一初始點，比較推進距離與切向伸縮比例。</figcaption>
+</figure>
+<div class="prose">
+<p>令初始曲線為 \(\gamma(a)\)，選連續的單位法向 \(N(a)\)，取初始高度零。公式為 \(X(a,s)=\gamma(a)+sN(a),\ z=s,\ p=N(a)\)。沿參數的兩個方向核對：\(p\cdot X_s=1\)、\(p\cdot X_a=0\)，後者來自 \(N\cdot\gamma'=0\) 與 \(N\cdot N'=0\)。所以在法向映射局部可逆處，\(Dz=p\)，得到古典分支。這是這個特例的直接計算。</p>
+<p>單位圓向內有 \(X=(1-s)\gamma\)。當 \(0<s<1\)，圓內解為 \(u=1-|x|\)，圓心處的法向選擇與<a href="@lesson:envelopes@#singularity">圓錐尖端</a>一樣失去唯一坡向。越過圓心後的圖線只延續法向構造。對橢圓或其他曲線，法向映射的 Jacobian 可在曲率中心消失，不同法線也可能先相遇。真正的全域距離要最小化到整條曲線的距離；交會的法向端點若沒有同為最近點，便不能用這次交會判定距離函數的奇異性。</p>
+</div></section>
+
+<section id="examples">
+<div class="prose"><h2>Evans 原書的三道特徵線計算</h2><p>三題都從邊界出發。旋轉題的高度隨角度放大，第二題是位置永遠走直線但高度先爆破，第三題則連速度都必須讀取坡度。圖中的 \(g\) 選了一個方便操作的例子，正文保留原題的資料。</p></div>
+<figure class="experiment nl-lab" id="book-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>原書例題<select id="book-kind"><option value="1">1 · 旋轉與放大</option><option value="2">2 · 高度的有限時爆破</option><option value="3">3 · 梯度決定速度</option></select></label>
+<label><span>邊界標籤 \(a\) <output data-a></output></span><input id="book-a" type="range" min="-1.25" max="1.25" step="0.05" value="0.65"></label>
+<label><span>沿邊界往內走 <output data-s></output></span><input id="book-s" type="range" min="0" max="1.6" step="0.025" value="0.65"></label>
+</div><figcaption><span data-formula></span> 左圖畫投影與邊界，右圖畫選中那條特徵線的高度。第二題在極點之後停止繪製高度；第三題的負標籤往負 \(s\) 方向走，仍然進入 \(x_1>0\)。</figcaption>
+</figure>
+<div class="prose">
+<h3>例 1 · 第一象限的旋轉與放大（18）</h3>
+<p>在 \(U=\{x_1>0,\ x_2>0\}\) 解 \(x_1u_{x_2}-x_2u_{x_1}=u\)，於 \(\Gamma=\{x_1>0,\ x_2=0\}\) 給 \(u=g\)。這是 (13) 的齊次線性形式，\(F=-x_2p_1+x_1p_2-z\)。第二版第 97 頁此處將對應的式號印成 (12)，代入 \(b=(-x_2,x_1),c=-1\) 得到的是 (13)。</p>
+<p>\(D_pF=(-x_2,x_1),\ F_z=-1,\ D_xF=(p_2,-p_1)\)。因此 \(\dot{\mathbf p}=(p_1-p_2,p_2+p_1)\)，而 (19) 為</p>
+\[\dot x_1=-x_2,\quad \dot x_2=x_1,\quad \dot z=z.\tag{19}\]
+<p>從 \((a,0)\)、\(z_0=g(a)\) 出發，邊界切向微分及 \(F=0\) 給 \(p_1^0=g'(a)\)、\(p_2^0=g(a)/a\)，其中 \(a>0\)。積分得到 \(\mathbf x=(a\cos s,a\sin s),\ z=g(a)e^s,\ \mathbf p=e^s R_s\mathbf p^0\)。在第一象限，反解 \(a=r=(x_1^2+x_2^2)^{1/2}\)、\(s=\theta=\arctan(x_2/x_1)\)，得 \(u=g(r)e^\theta\)。</p>
+<p>核對時，用 \((-x_2,x_1)\cdot D=\partial_\theta\)，故左側等於 \(g(r)e^\theta=u\)，且 \(\theta=0\) 恢復 \(g(a)\)。光滑 \(g\) 給整個開象限的古典解。原點不在此邊界段內，且 \(a=0\) 時旋轉場為零、角度與初始坡度公式都退化。</p>
+
+<h3>例 2 · 高度沿直線增長（22）</h3>
+<p>在 \(U=\{x_2>0\}\) 解 \(u_{x_1}+u_{x_2}=u^2\)，於 \(x_2=0\) 給 \(u=g(x_1)\)。取 \(F=p_1+p_2-z^2\)，有 \(D_pF=(1,1), F_z=-2z,D_xF=0\)。由 (11) 得 \(\dot{\mathbf p}=2z\mathbf p\)，零層上 \(\dot x_1=\dot x_2=1,\ \dot z=z^2\)。從 \((a,0)\) 出發，\(z_0=g(a)\)、\(\mathbf p^0=(g'(a),g(a)^2-g'(a))\)。</p>
+<div class="nl-equations">
+\[
+\begin{aligned}
+\mathbf x(s)&=(a+s,s),\\
+z(s)&=\frac{g(a)}{1-sg(a)},\\
+\mathbf p(s)&=\frac{\mathbf p^0}{(1-sg(a))^2}.
+\end{aligned}
+\]
+</div>
+<p>其中 \(g(a)=0\) 時 \(z=0\)，同一公式適用。消去 \(s=x_2\)、\(a=x_1-x_2\)，得到</p>
+\[u(x)=\frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)}.\]
+<p>在座標 \((a,s)\) 中，\(\partial_{x_1}+\partial_{x_2}=\partial_s\)，對上式微分即為 \(u^2\)，且 \(s=0\) 恢復邊值。原書指出分母須非零；若要由邊界沿線連續到達該點，還必須與 \(s=0\) 位於同一段無極點區間。當 \(g(a)>0\)，在 \(s=1/g(a)\) 之前可到達，極點另一側的代數式雖也局部滿足 PDE，不能當成穿過爆破時刻的經典延伸。\(g(a)\le0\) 時沿該線沒有正時間極點。</p>
+
+<h3>例 3 · 坡度交互決定方向（23）</h3>
+<p>在 \(U=\{x_1>0\}\) 解 \(u_{x_1}u_{x_2}=u\)，於 \(x_1=0\) 給 \(u=x_2^2\)。此時 \(F=p_1p_2-z,\ D_pF=(p_2,p_1),\ F_z=-1,\ D_xF=0\)，所以</p>
+\[
+\begin{aligned}
+\dot{\mathbf p}&=\mathbf p,\\
+\dot z&=2p_1p_2,\\
+(\dot x_1,\dot x_2)&=(p_2,p_1).
+\end{aligned}
+\]
+<p>令 \(\mathbf x(0)=(0,a)\)、\(z_0=a^2\)、\(\mathbf p(0)=\mathbf p^0\)。先對 ODE 積分：</p>
+\[
+\begin{aligned}
+\mathbf p&=e^s\mathbf p^0,\\
+z&=a^2+p_1^0p_2^0(e^{2s}-1),\\
+x_1&=p_2^0(e^s-1),\\
+x_2&=a+p_1^0(e^s-1).
+\end{aligned}
+\]
+<p>切向微分給 \(p_2^0=2a\)，而 \(F=0\) 給 \(p_1^0p_2^0=a^2\)。\(a\ne0\) 時 \(p_1^0=a/2\)。在 \(a=0\)，這兩條關係本身不指定 \(p_1^0\)，而連續接上得到 0。無論該點取什麼 \(p_1^0\)，\(p_2^0=0\) 使投影留在 \(x_1=0\)。</p>
+<p>代入後 \(x_1=2a(e^s-1),\ x_2=a(e^s+1)/2,\ z=a^2 e^{2s}\)，且 \(\mathbf p=e^s(a/2,2a)\)。原書第 99 頁的消去步驟給</p>
+\[
+a=x_2-x_1/4,\qquad
+e^s=\frac{x_2+x_1/4}{x_2-x_1/4}.
+\]
+<p>這一步在 \(x_1>0\) 中實際需要分子、分母同號且非零，也就是 \(x_2>x_1/4\) 或 \(x_2<-x_1/4\)。上方分支用 \(s>0\)，下方用 \(s<0\)。原書在此直接取 \(U\) 中的點；上述限制指出何處真能以有限 \(s\) 從給定邊界反解。消去後的公式</p>
+\[u(x)=\frac{(x_1+4x_2)^2}{16}\]
+<p>仍可由直接驗證延伸至整個半空間：令 \(Q=x_1+4x_2\)，則 \(u_{x_1}=Q/8,\ u_{x_2}=Q/2\)，乘積為 \(Q^2/16=u\)，邊界 \(x_1=0\) 時恰為 \(x_2^2\)。這給出一個全域多項式解；邊界特徵反解與這個顯式延伸的適用區域應分開看。</p>
+</div></section>
+
+<section class="prose" id="next">
+<h2>如果邊界只告訴我高度呢？</h2>
+<p>現在給定 \((\mathbf x(0),z(0),\mathbf p(0))\)，我們會用 ODE 往前走。在例 3，邊界只給 \(u\)，切向斜率可以微分讀出，另一個斜率得再問 PDE，而且剛好有一點失敗。若一般的邊界本身沿著特徵方向，又能往哪裡長出新的解？</p>
+<p>下一篇〈一條曲線，真的能決定整個世界嗎？〉從第 99 頁 §3.2.3 Boundary conditions 開始，再接第 102 頁 §3.2.4 Local solution。</p>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#derivation">消去 Hessian</a><a href="#state">狀態與餘量</a><a href="#rotation">旋轉場</a><a href="#normals">法向特徵線</a><a href="#examples">Evans 例 1–3</a><a href="#next">下一篇</a></nav>
+<p><a href="@lesson:characteristic-collision@">上一篇 · 兩條命運線相撞的那一刻</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 94–99，§3.2.1–3.2.2、式 (1)–(23)、定理 1、Remark 及例 1–3。</p></footer>
+</main></body></html>
