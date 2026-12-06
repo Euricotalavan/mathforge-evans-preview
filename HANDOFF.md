@@ -1,5 +1,19 @@
 # MathForge Evans 交接
 
+## V26 品質審查交接
+
+本分支 `independent-quality-audit-v26` 以 V25 `0bf2c6a09f58bc85ad9ca11836f21c29f05fe035` 為父提交，收錄獨立審查及改造原型。以 `git rev-parse HEAD` 記錄當前分支精確版本，教材與瀏覽器比較固定用 V25 SHA。以下 V25 架構、教材和建置資訊可繼續使用。
+
+| 下一步 | 入口 |
+| --- | --- |
+| 先看全書分數、嚴重問題及標竿 | [V26 審查報告](AUDIT/V26-REPORT.md) |
+| 修正數學與互動的七項 P1 | [缺陷清單](AUDIT/ISSUES.csv)，以 `V26-001` 至 `V26-007` 定位 |
+| 逐篇或逐題改造 | [53 篇評分](AUDIT/LESSON-SCORES.csv) · [44 題及 36 小題紀錄](AUDIT/QUESTIONS.md) · [正文與習題覆蓋](AUDIT/COVERAGE.md) |
+| 查操作證據及重跑方法 | [驗證](AUDIT/VERIFICATION.md) · [188 個實驗清冊](AUDIT/INTERACTIONS.md) |
+| 立案 V27 起的教材改造 | [路線圖](AUDIT/ROADMAP.md) · [三種原型](AUDIT/PROTOTYPES/) |
+
+本輪綜合評量為 7.72／10，發現七項 P1，尚待後續修復。模型測試與目錄檢查重新執行。瀏覽器證據來自 Chromium，手機和平板主要使用模擬。讀者任務為 AI 模擬，尚無人類學習成效資料。後續先依 V27 路線修補數學，再展開教學改造，Chapter 4 等待創作者另行決定。
+
 ## 版本定位
 
 V25 完成 Evans 第二版 Chapter 2–3 第一階段。GitHub 的 `chapter-three-problems-v25` 分支對應本版，從 V24 `fa78c0d38e3ba19f179228d804015937dbfdb671` 接續。檢出本文件所在的提交後，用 `git rev-parse HEAD` 取得完整版本。發布預覽採用 `https://raw.githack.com/Euricotalavan/mathforge-evans-preview/<full-sha>/preview/index.html`。教材按 Evans 第二版節次編排，正文以繁體中文推導，習題依原意重述並提供逐步提示、嚴謹詳解及可操作的圖。原書是查核來源，GitHub 專案保存自編教材和程式。

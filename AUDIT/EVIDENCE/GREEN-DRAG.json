@@ -1,0 +1,128 @@
+{
+  "browser": "158.0.8127.108",
+  "baseline": "V25 preview/green-function.html",
+  "viewport": [
+    1280,
+    900
+  ],
+  "tests": [
+    {
+      "label": "circle source",
+      "ids": [
+        "wall-r",
+        "wall-angle"
+      ],
+      "before": [
+        "0.65",
+        "28"
+      ],
+      "after": [
+        "0.45",
+        "114"
+      ]
+    },
+    {
+      "label": "wall keyboard ArrowRight",
+      "before": [
+        "0.45"
+      ],
+      "after": [
+        "0.46"
+      ]
+    },
+    {
+      "label": "exchange points",
+      "before": [
+        "0.52",
+        "38",
+        "0.59",
+        "214"
+      ],
+      "after": [
+        "0.59",
+        "214",
+        "0.52",
+        "38"
+      ]
+    },
+    {
+      "label": "symmetry source",
+      "ids": [
+        "swap-rx",
+        "swap-ax"
+      ],
+      "before": [
+        "0.59",
+        "214"
+      ],
+      "after": [
+        "0.45",
+        "150"
+      ]
+    },
+    {
+      "label": "mirror source",
+      "ids": [
+        "mirror-s",
+        "mirror-h"
+      ],
+      "before": [
+        "0.55",
+        "0.65"
+      ],
+      "after": [
+        "-0.7",
+        "0.9"
+      ]
+    },
+    {
+      "label": "mirror wall probe",
+      "ids": [
+        "mirror-y"
+      ],
+      "before": [
+        "-0.6"
+      ],
+      "after": [
+        "0.55"
+      ]
+    },
+    {
+      "label": "inversion wall probe",
+      "ids": [
+        "invert-y"
+      ],
+      "before": [
+        "115"
+      ],
+      "after": [
+        "145"
+      ]
+    },
+    {
+      "label": "ball Poisson observer",
+      "ids": [
+        "ball-r",
+        "ball-angle"
+      ],
+      "before": [
+        "0.55",
+        "50"
+      ],
+      "after": [
+        "0.44",
+        "101"
+      ]
+    },
+    {
+      "label": "ball home button",
+      "before": [
+        "0.44"
+      ],
+      "after": [
+        "0"
+      ]
+    }
+  ],
+  "errors": []
+}
