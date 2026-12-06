@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>為什麼聲音需要時間才能抵達？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-aAYuMxRXuIdb2Xc1oJVyMzE334sBips7dvxtI7G9wT4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-aAYuMxRXuIdb2Xc1oJVyMzE334sBips7dvxtI7G9wT4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -567,7 +569,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="wave">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -579,7 +581,7 @@ SOFTWARE.
     </header>
 
     <section id="two-fates" class="wv-first">
-      <div class="prose"><h2>同一座小丘的兩種命運</h2><p>按下播放。熱方程裡，小丘會往兩側攤開。繩子一開始靜止，放手後卻會分成兩座各自移動的小丘。圖上兩支短線會跟著它們走。</p></div>
+      <div class="prose"><h2 id="toc-6f6601f298">同一座小丘的兩種命運</h2><p>按下播放。熱方程裡，小丘會往兩側攤開。繩子一開始靜止，放手後卻會分成兩座各自移動的小丘。圖上兩支短線會跟著它們走。</p></div>
       <figure class="experiment wv-plate" id="compare-lab">
         <div class="wv-pair" data-drawing></div>
         <div class="controls wv-controls">
@@ -605,7 +607,7 @@ SOFTWARE.
     </section>
 
     <section id="string">
-      <div class="prose"><h2>繩子彎在哪裡，力就往哪裡拉</h2><p>把小段繩子移到山頂。左邊的人沿著繩子往左下拉，右邊的人往右下拉。再移到谷底，看兩支箭頭的垂直分量怎麼改變。</p></div>
+      <div class="prose"><h2 id="toc-ede84194f2">繩子彎在哪裡，力就往哪裡拉</h2><p>把小段繩子移到山頂。左邊的人沿著繩子往左下拉，右邊的人往右下拉。再移到谷底，看兩支箭頭的垂直分量怎麼改變。</p></div>
       <figure class="experiment wv-plate" id="string-lab">
         <div class="wv-single" data-drawing></div>
         <div class="controls wv-controls">
@@ -649,7 +651,7 @@ SOFTWARE.
     </section>
 
     <section id="two-data">
-      <div class="prose"><h2>照片一樣，放手那一刻卻不一樣</h2><p>把滑桿拉回零。兩條繩子的照片完全相同。現在讓其中一條在某處向上踢一下，再往後拖一點時間。把踢的方向反轉，同一個初始形狀會走上另一條路。</p></div>
+      <div class="prose"><h2 id="toc-eea390ee57">照片一樣，放手那一刻卻不一樣</h2><p>把滑桿拉回零。兩條繩子的照片完全相同。現在讓其中一條在某處向上踢一下，再往後拖一點時間。把踢的方向反轉，同一個初始形狀會走上另一條路。</p></div>
       <figure class="experiment wv-plate" id="launch-lab">
         <div class="wv-pair" data-drawing></div>
         <div class="controls wv-controls">
@@ -673,7 +675,7 @@ SOFTWARE.
     </section>
 
     <section id="characteristics">
-      <div class="prose"><h2>把二階方程拆成兩段熟悉的路</h2><p>在圖上拖一個觀察點。兩條斜線各自回到初始時間，落在兩個不同位置。灰色網格把這兩種追法延伸到整張時空圖。先保持修改關閉，讀出兩個端點。</p></div>
+      <div class="prose"><h2 id="toc-fd1b447802">把二階方程拆成兩段熟悉的路</h2><p>在圖上拖一個觀察點。兩條斜線各自回到初始時間，落在兩個不同位置。灰色網格把這兩種追法延伸到整張時空圖。先保持修改關閉，讀出兩個端點。</p></div>
       <figure class="experiment wv-plate" id="past-lab">
         <div class="wv-dependence" data-drawing></div>
         <div class="controls wv-controls">
@@ -721,8 +723,8 @@ SOFTWARE.
     </section>
 
     <section id="proof" class="prose">
-      <h2>這個公式確實能解方程</h2>
-      <h3>Theorem 1 · 一維波動方程的解</h3>
+      <h2 id="toc-0bfe4fbbd9">這個公式確實能解方程</h2>
+      <h3 id="toc-e17215ecc0">Theorem 1 · 一維波動方程的解</h3>
       <p>設 <span class="math-inline" data-tex="g\in C^2(\mathbb R)">g\in C^2(\mathbb R)</span>、<span class="math-inline" data-tex="h\in C^1(\mathbb R)">h\in C^1(\mathbb R)</span>，用 (8) 定義 <span class="math-inline" data-tex="u">u</span>。則 <span class="math-inline" data-tex="u\in C^2(\mathbb R\times[0,\infty))">u\in C^2(\mathbb R\times[0,\infty))</span>，在 <span class="math-inline" data-tex="\mathbb R\times(0,\infty)">\mathbb R\times(0,\infty)</span> 滿足 <span class="math-inline" data-tex="u_{tt}-u_{xx}=0">u_{tt}-u_{xx}=0</span>。對每個 <span class="math-inline" data-tex="x_0\in\mathbb R">x_0\in\mathbb R</span>，當 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span> 而 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時，<span class="math-inline" data-tex="u(x,t)\to g(x_0)">u(x,t)\to g(x_0)</span>、<span class="math-inline" data-tex="u_t(x,t)\to h(x_0)">u_t(x,t)\to h(x_0)</span>。</p>
       <p>記 <span class="math-inline" data-tex="p=x+t">p=x+t</span>、<span class="math-inline" data-tex="q=x-t">q=x-t</span>。微分積分項時，用 Leibniz 法則 <span class="math-inline" data-tex="\partial_z\int_q^p h=h(p)\partial_zp-h(q)\partial_zq">\partial_z\int_q^p h=h(p)\partial_zp-h(q)\partial_zq</span>。對 <span class="math-inline" data-tex="x">x</span> 微分時兩端一起右移，對 <span class="math-inline" data-tex="t">t</span> 微分時兩端朝相反方向移動。</p>
       <div class="math-block" data-tex="\begin{aligned}
@@ -746,7 +748,7 @@ SOFTWARE.
     </section>
 
     <section id="collision">
-      <div class="prose"><h2>兩個波迎面相遇，過後依然各走各的</h2><p>正負振幅分別是向上與向下的小丘。試著讓兩個同號小丘撞在一起，再按「瞬間抵消」看反號的情形。第二張圖畫的是繩子當下還在怎麼動。</p></div>
+      <div class="prose"><h2 id="toc-ec7aa4143d">兩個波迎面相遇，過後依然各走各的</h2><p>正負振幅分別是向上與向下的小丘。試著讓兩個同號小丘撞在一起，再按「瞬間抵消」看反號的情形。第二張圖畫的是繩子當下還在怎麼動。</p></div>
       <figure class="experiment wv-plate" id="packets-lab">
         <div class="wv-pair" data-drawing></div>
         <div class="controls wv-controls">
@@ -778,7 +780,7 @@ SOFTWARE.
     </section>
 
     <section id="front">
-      <div class="prose"><h2>遠處的人，何時第一次收到訊號？</h2><p>這次小丘只佔 <span class="math-inline" data-tex="[-1,1]">[-1,1]</span>，外面一開始完全是零。把觀察者搬到遠處，慢慢拉時間。波的外緣還在路上時，試著調低儀器的偵測門檻，再讀熱方程的數字。</p></div>
+      <div class="prose"><h2 id="toc-7158a68b5b">遠處的人，何時第一次收到訊號？</h2><p>這次小丘只佔 <span class="math-inline" data-tex="[-1,1]">[-1,1]</span>，外面一開始完全是零。把觀察者搬到遠處，慢慢拉時間。波的外緣還在路上時，試著調低儀器的偵測門檻，再讀熱方程的數字。</p></div>
       <figure class="experiment wv-plate" id="front-lab">
         <div class="wv-pair" data-drawing></div>
         <div class="controls wv-controls">
@@ -811,7 +813,7 @@ SOFTWARE.
     </section>
 
     <section id="reflection">
-      <div class="prose"><h2>撞到固定端，波為什麼翻面？</h2><p>繩子的左端固定在牆上。按播放，看看左行的小丘遇牆後，怎麼變成向右移動的凹谷。切到「看牆後的奇延拓」，就能看到是哪一個分量在牆上幫忙抵消。</p></div>
+      <div class="prose"><h2 id="toc-99608a75bb">撞到固定端，波為什麼翻面？</h2><p>繩子的左端固定在牆上。按播放，看看左行的小丘遇牆後，怎麼變成向右移動的凹谷。切到「看牆後的奇延拓」，就能看到是哪一個分量在牆上幫忙抵消。</p></div>
       <figure class="experiment wv-plate" id="mirror-lab">
         <div class="wv-single" data-drawing></div>
         <div class="controls wv-controls">
@@ -852,7 +854,7 @@ SOFTWARE.
 
     <section id="next" class="prose">
       <p class="reference">下篇 · Evans §2.4.1(b)，p. 67</p>
-      <h2>如果宇宙是二維的，聲音會有什麼不同？</h2>
+      <h2 id="toc-4a4418b690">如果宇宙是二維的，聲音會有什麼不同？</h2>
       <p>一維繩子只有左右兩個方向。到了高維，觀察點的過去可以沿無數個方向去找。要從哪一圈資料開始平均？如果在只有兩個空間維度的宇宙拍一下手，波前通過後，聲音會立即結束嗎？下一篇從球面平均出發，看看維度如何改變答案。</p>
       <a class="next-lesson" href="./wave-spheres.html">接著讀 · 如何把無限多個方向壓縮成一條線？</a>
     </section>

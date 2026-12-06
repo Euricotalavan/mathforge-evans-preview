@@ -6,7 +6,7 @@
   <meta name="description" content="跟著一團染料漂流，親手找出傳輸方程的特徵線與解公式。">
   <title>站在正確的地方，時間就停止了。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-BGAuoc7mjZs8kgIKxSmqKfXsMVgjjTewLagXWhqBhF8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-BGAuoc7mjZs8kgIKxSmqKfXsMVgjjTewLagXWhqBhF8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -60,6 +60,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -610,7 +612,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="river">
   <a class="skip" href="#lesson">跳到教材</a>
   <header class="masthead">
     <a href="https://mathforge-evans-preview.eurico303.chatgpt.site/" class="brand">MathForge</a>
@@ -679,11 +681,11 @@ SOFTWARE.
             u_t+\mathbf b\cdot\nabla_xu=0 &amp; \text{in }\mathbb R^n\times(0,\infty),\\
             u(x,0)=g(x) &amp; \text{on }\mathbb R^n.
             \end{cases}</div>
-          <h3>為什麼答案只有一個？</h3>
+          <h3 id="toc-e0cae0bd38">為什麼答案只有一個？</h3>
           <p>固定終點 <span class="math-inline" data-tex="(x,t)">(x,t)</span>。在較早的時刻 <span class="math-inline" data-tex="s">s</span>，那滴水的位置是 <span class="math-inline" data-tex="X(s)=x+(s-t)\mathbf b">X(s)=x+(s-t)\mathbf b</span>。設 <span class="math-inline" data-tex="z(s)=u(X(s),s)">z(s)=u(X(s),s)</span>。鏈鎖律給出 <span class="math-inline" data-tex="z'(s)=(u_t+\mathbf b\cdot\nabla_xu)(X(s),s)=0">z'(s)=(u_t+\mathbf b\cdot\nabla_xu)(X(s),s)=0</span>。因此 <span class="math-inline" data-tex="z">z</span> 在正時間是常數，靠連續性可一路比到 <span class="math-inline" data-tex="s=0">s=0</span>。</p>
           <div class="math-block" data-tex="u(x,t)=u(x-t\mathbf b,0)=g(x-t\mathbf b).">u(x,t)=u(x-t\mathbf b,0)=g(x-t\mathbf b).</div>
           <p>這個結論對每個終點都成立，任何古典解都得給出同一個答案。</p>
-          <h3>這個答案真的能代回去嗎？</h3>
+          <h3 id="toc-7dd6f4a7f4">這個答案真的能代回去嗎？</h3>
           <p>若 <span class="math-inline" data-tex="g\in C^1(\mathbb R^n)">g\in C^1(\mathbb R^n)</span>，就把上式拿來定義 <span class="math-inline" data-tex="u">u</span>。它是 <span class="math-inline" data-tex="C^1">C^1</span>，而且 <span class="math-inline" data-tex="u_t=-\mathbf b\cdot\nabla g(x-t\mathbf b)">u_t=-\mathbf b\cdot\nabla g(x-t\mathbf b)</span>、<span class="math-inline" data-tex="\nabla_xu=\nabla g(x-t\mathbf b)">\nabla_xu=\nabla g(x-t\mathbf b)</span>。代回方程剛好抵消，令 <span class="math-inline" data-tex="t=0">t=0</span> 也確實得到 <span class="math-inline" data-tex="g">g</span>。這就證明了古典解的存在性。</p>
         </div>
       </section>
@@ -729,7 +731,7 @@ SOFTWARE.
         <div class="prose">
           <p>圖的下半部以航行時間為橫軸，上半部以位置為橫軸。船在 <span class="math-inline" data-tex="s">s</span> 時的位置是 <span class="math-inline" data-tex="-1+s">-1+s</span>，所以它在 <span class="math-inline" data-tex="s=1">s=1</span> 進入第一段染料源，再於 <span class="math-inline" data-tex="s=3">s=3</span> 進入第二段。曲線高度是當時的新增速率，已染色的面積是已加進的濃度。</p>
           <p>實驗取 <span class="math-inline" data-tex="b=1">b=1</span>，<span class="math-inline" data-tex="g(x)=\exp(-x^2)">g(x)=\exp(-x^2)</span>。第一段源項形狀 <span class="math-inline" data-tex="q(x)">q(x)</span> 在 <span class="math-inline" data-tex="0\lt x\lt 1">0\lt x\lt 1</span> 時等於 <span class="math-inline" data-tex="16x^2(1-x)^2">16x^2(1-x)^2</span>，其餘位置為零。第二段往右移 2，強度是第一段的 0.6 倍，所以圖中 <span class="math-inline" data-tex="f(x,s)=A[q(x)+0.6q(x-2)]">f(x,s)=A[q(x)+0.6q(x-2)]</span>。</p>
-          <h3>讓方程替小船記帳</h3>
+          <h3 id="toc-8009c27bb6">讓方程替小船記帳</h3>
           <p>把新增速率記作 <span class="math-inline" data-tex="f(x,t)">f(x,t)</span>，方程變成 <span class="math-inline" data-tex="u_t+\mathbf b\cdot\nabla_xu=f">u_t+\mathbf b\cdot\nabla_xu=f</span>，初始值仍是 <span class="math-inline" data-tex="g">g</span>。沿著通往終點 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 的同一條特徵線，鏈鎖律現在給出 <span class="math-inline" data-tex="z'(s)=f(x+(s-t)\mathbf b,s)">z'(s)=f(x+(s-t)\mathbf b,s)</span>。用微積分基本定理把每一小段增加的濃度從 0 加到 <span class="math-inline" data-tex="t">t</span>，便得到</p>
           <div class="math-block" data-tex="\begin{aligned}
               u(x,t)&amp;=g(x-t\mathbf b)\\
@@ -739,7 +741,7 @@ SOFTWARE.
                     &amp;\quad+\int_0^t f(x+(s-t)\mathbf b,s)\,ds.
             \end{aligned}</div>
           <p>積分裡的空間位置隨 <i>s</i> 改變，因為船一路採樣。若留在終點 <i>x</i> 量一整趟，就會漏掉前面經過的染料源。每個古典解都得滿足這筆帳，所以若有解，便只有這一個。</p>
-          <h3>用出發位置驗算</h3>
+          <h3 id="toc-2338d81f1d">用出發位置驗算</h3>
           <p>假設 <span class="math-inline" data-tex="g">g</span> 是 <span class="math-inline" data-tex="C^1">C^1</span>，且 <span class="math-inline" data-tex="f">f</span> 與 <span class="math-inline" data-tex="\nabla_x f">\nabla_x f</span> 連續到 <span class="math-inline" data-tex="t=0">t=0</span>。令 <span class="math-inline" data-tex="a=x-t\mathbf b">a=x-t\mathbf b</span> 為出發位置，定義</p>
           <div class="math-block" data-tex="U(a,t)=g(a)+\int_0^t f(a+s\mathbf b,s)\,ds.">U(a,t)=g(a)+\int_0^t f(a+s\mathbf b,s)\,ds.</div>
           <p>空間導數可移入積分，固定 <span class="math-inline" data-tex="a">a</span> 的時間導數由微積分基本定理給出 <span class="math-inline" data-tex="U_t(a,t)=f(a+t\mathbf b,t)">U_t(a,t)=f(a+t\mathbf b,t)</span>。所以 <span class="math-inline" data-tex="U">U</span> 是 <span class="math-inline" data-tex="C^1">C^1</span>。</p>

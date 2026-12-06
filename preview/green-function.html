@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如何為一個房間量身打造物理定律？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iBd6hJKS9KXCxs58YFLc2ZcBqITS0ztMaqBiJ9+C7aU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-iBd6hJKS9KXCxs58YFLc2ZcBqITS0ztMaqBiJ9+C7aU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -570,7 +572,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="green-function">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本 · Laplace 方程</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -581,7 +583,7 @@ SOFTWARE.
       <p>既然原來的位勢已經知道了，我們何不另外算出一個位勢，剛好把整面牆的讀數扣回零？在房間外偷偷放一個數學上的熱源，或許就辦得到。</p>
     </header>
     <section id="corrector">
-      <div class="prose"><h2>先把牆上的數值扣回零</h2><p>圖中是二維單位圓盤。先看自由空間的場，再切到「扣掉修正項」。拖動圓盤裡的橘點，留意牆上兩條曲線為什麼總能貼在一起。</p></div>
+      <div class="prose"><h2 id="toc-b283404682">先把牆上的數值扣回零</h2><p>圖中是二維單位圓盤。先看自由空間的場，再切到「扣掉修正項」。拖動圓盤裡的橘點，留意牆上兩條曲線為什麼總能貼在一起。</p></div>
       <figure class="experiment" id="wall-lab">
         <div class="gf-pair" data-drawing></div>
         <div class="controls gf-controls">
@@ -606,7 +608,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="representation">
-      <div class="prose"><h2>一個房間，兩份溫度帳單</h2><p>現在把單點熱源換成遍布室內的 <span class="math-inline" data-tex="f">f</span>，牆面也改成指定溫度 <span class="math-inline" data-tex="g">g</span>。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 <span class="math-inline" data-tex="\min(x,y)(1-\max(x,y))">\min(x,y)(1-\max(x,y))</span>，在 <span class="math-inline" data-tex="y=x">y=x</span> 的斜率跳躍量為 <span class="math-inline" data-tex="-1">-1</span>。</p></div>
+      <div class="prose"><h2 id="toc-0075ad7889">一個房間，兩份溫度帳單</h2><p>現在把單點熱源換成遍布室內的 <span class="math-inline" data-tex="f">f</span>，牆面也改成指定溫度 <span class="math-inline" data-tex="g">g</span>。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 <span class="math-inline" data-tex="\min(x,y)(1-\max(x,y))">\min(x,y)(1-\max(x,y))</span>，在 <span class="math-inline" data-tex="y=x">y=x</span> 的斜率跳躍量為 <span class="math-inline" data-tex="-1">-1</span>。</p></div>
       <figure class="experiment" id="assembly-lab">
         <div data-drawing></div>
         <div class="controls gf-controls">
@@ -619,7 +621,7 @@ SOFTWARE.
       </figure>
       <div class="prose">
         <p>這個一維教學例子的橘線是 <span class="math-inline" data-tex="qx(1-x)/2">qx(1-x)/2</span>，由 <span class="math-inline" data-tex="G">G</span> 把各點的熱源加起來。藍線是 <span class="math-inline" data-tex="L(1-x)+Rx">L(1-x)+Rx</span>，是兩端溫度的線性插值。到了高維，牆上每個位置的權重，會由 Green 函數碰到牆時的斜率決定。</p>
-        <h3>Theorem 12 · Green 函數的表示公式</h3>
+        <h3 id="toc-d4a27bfcd3">Theorem 12 · Green 函數的表示公式</h3>
         <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="\partial U">\partial U</span> 為 <span class="math-inline" data-tex="C^1">C^1</span>。沿用上述 Dirichlet Green 函數。若 <span class="math-inline" data-tex="u\in C^2(\overline U)">u\in C^2(\overline U)</span> 滿足 <span class="math-inline" data-tex="-\Delta u=f">-\Delta u=f</span> 於 <span class="math-inline" data-tex="U">U</span>，且 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\partial U">\partial U</span>，則對 <span class="math-inline" data-tex="x\in U">x\in U</span>，</p>
         <div class="math-block" data-tex="\begin{aligned}
         u(x)={}&amp;\int_U f(y)G(x,y)\,dy\\
@@ -643,7 +645,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="symmetry">
-      <div class="prose"><h2>交換誰發熱、誰讀數</h2><p>一個點發熱，另一個點讀數。把兩個點交換，即使原先一個靠牆、另一個靠近中心，讀到的 Green 函數仍然相同。拖動兩點，再試著交換位置。</p></div>
+      <div class="prose"><h2 id="toc-746f3e76cf">交換誰發熱、誰讀數</h2><p>一個點發熱，另一個點讀數。把兩個點交換，即使原先一個靠牆、另一個靠近中心，讀到的 Green 函數仍然相同。拖動兩點，再試著交換位置。</p></div>
       <figure class="experiment" id="swap-lab">
         <div data-drawing></div>
         <div class="controls gf-controls">
@@ -656,7 +658,7 @@ SOFTWARE.
         <figcaption><span data-formula></span>。淡綠區是保留的積分區，小洞邊的箭頭從這塊區域指入洞內。</figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 13 · Green 函數的對稱性</h3>
+        <h3 id="toc-5f88969143">Theorem 13 · Green 函數的對稱性</h3>
         <p>對相異的 <span class="math-inline" data-tex="x,y\in U">x,y\in U</span>，有 <span class="math-inline" data-tex="G(x,y)=G(y,x)">G(x,y)=G(y,x)</span>。證明時用 <span class="math-inline" data-tex="z">z</span> 當積分變數，令 <span class="math-inline" data-tex="v(z)=G(x,z)">v(z)=G(x,z)</span>、<span class="math-inline" data-tex="w(z)=G(y,z)">w(z)=G(y,z)</span>。取 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 夠小，使兩個閉球都在 <span class="math-inline" data-tex="U">U</span> 裡而且互不相交。挖掉它們，<span class="math-inline" data-tex="v,w">v,w</span> 在剩下的區域都調和。Green 第二恆等式左邊等於零，外牆上 <span class="math-inline" data-tex="v,w">v,w</span> 都等於零，於是</p>
         <div class="math-block" data-tex="\begin{aligned}
         &amp;\int_{\partial B(x,\varepsilon)}(w\partial_\nu v-v\partial_\nu w)\,dS\\
@@ -669,7 +671,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="mirror">
-      <div class="prose"><h2>牆壁另一側的幽靈熱源</h2><p>把房間換成一面無限大的平牆上方。將橘色點源拖向牆，跟著它移動的藍點就是反射點。沿著牆移動綠色讀數點，兩條距離線始終一樣長。</p></div>
+      <div class="prose"><h2 id="toc-432c611526">牆壁另一側的幽靈熱源</h2><p>把房間換成一面無限大的平牆上方。將橘色點源拖向牆，跟著它移動的藍點就是反射點。沿著牆移動綠色讀數點，兩條距離線始終一樣長。</p></div>
       <figure class="experiment" id="mirror-lab">
         <div class="gf-pair" data-drawing></div>
         <div class="controls gf-controls">
@@ -687,7 +689,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="half-poisson">
-      <div class="prose"><h2>離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="./mean-value.html#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
+      <div class="prose"><h2 id="toc-c52ce4f667">離牆越近，越在乎腳下那一小段</h2><p>將綠色權重曲線想成牆面溫度的讀取比重。把觀察點的高度調低，看看權重如何集中到正下方。熟悉的<a href="./mean-value.html#mollify">局部加權平均</a>又出現了，這一回權重有一條延伸到無窮遠的尾巴。</p></div>
       <figure class="experiment" id="half-lab">
         <div class="gf-strip" data-drawing></div>
         <div class="controls gf-controls">
@@ -705,7 +707,7 @@ SOFTWARE.
         <p>令 <span class="math-inline" data-tex="y_n=0">y_n=0</span>，兩個分母相等，兩個分子相差 <span class="math-inline" data-tex="-2x_n">-2x_n</span>。因此</p>
         <div class="math-block" data-tex="P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.">P(x,y)=\frac{2x_n}{n\alpha(n)|x-y|^n},\qquad y\in\partial\mathbb R^n_+.</div>
         <p>觀察點 <span class="math-inline" data-tex="(x_0,h)">(x_0,h)</span> 在二維時，牆面位置 <span class="math-inline" data-tex="s">s</span> 的權重是 <span class="math-inline" data-tex="P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]">P_h(s-x_0)=h/[\pi((s-x_0)^2+h^2)]</span>。上圖兩個解析溫度可用同一個 Fourier 算式核對。對 <span class="math-inline" data-tex="\xi\in\mathbb R">\xi\in\mathbb R</span>，<span class="math-inline" data-tex="\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}">\int_{\mathbb R}P_h(s)e^{i\xi s}\,ds=e^{-h|\xi|}</span>（<span class="math-inline" data-tex="\xi&gt;0">\xi&gt;0</span> 在上半平面取 <span class="math-inline" data-tex="ih">ih</span> 的留數，<span class="math-inline" data-tex="\xi&lt;0">\xi&lt;0</span> 取共軛，零頻率直接積分）。它立即給出餘弦模態的衰減。對局部暖峰，另用 <span class="math-inline" data-tex="1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt">1/(1+s^2)=\int_0^\infty e^{-t}\cos(st)\,dt</span>，絕對可積性允許交換 <span class="math-inline" data-tex="t,s">t,s</span>，暖峰的寬度就由 <span class="math-inline" data-tex="1">1</span> 變成 <span class="math-inline" data-tex="1+h">1+h</span>。這是互動模型的解析核對。</p>
-        <h3>Theorem 14 · 半空間的 Poisson 公式</h3>
+        <h3 id="toc-42bb720938">Theorem 14 · 半空間的 Poisson 公式</h3>
         <p>設 <span class="math-inline" data-tex="g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})">g\in C(\mathbb R^{n-1})\cap L^\infty(\mathbb R^{n-1})</span>，定義 <span class="math-inline" data-tex="u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)">u(x)=\int_{\partial\mathbb R^n_+}P(x,y)g(y)\,dS(y)</span>。則 <span class="math-inline" data-tex="u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)">u\in C^\infty(\mathbb R^n_+)\cap L^\infty(\mathbb R^n_+)</span>，內部 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>，而 <span class="math-inline" data-tex="x">x</span> 從半空間以任意方式趨近邊界點 <span class="math-inline" data-tex="x^0">x^0</span> 時，<span class="math-inline" data-tex="u(x)\to g(x^0)">u(x)\to g(x^0)</span>。有界區域的表示公式不能直接代到無界半空間；在這裡核算出的積分需要逐項驗證。</p>
         <p>先核對權重總和。代換 <span class="math-inline" data-tex="s=(y'-x')/x_n">s=(y'-x')/x_n</span>，得到 <span class="math-inline" data-tex="\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds">\int P=(2/\sigma)\int_{\mathbb R^{n-1}}(1+|s|^2)^{-n/2}\,ds</span>。映射 <span class="math-inline" data-tex="s\mapsto(s,1)/\sqrt{1+|s|^2}">s\mapsto(s,1)/\sqrt{1+|s|^2}</span> 正好走遍上半單位球面。它的 Gram 矩陣在垂直於 <span class="math-inline" data-tex="s">s</span> 的方向上有特徵值 <span class="math-inline" data-tex="(1+|s|^2)^{-1}">(1+|s|^2)^{-1}</span>，沿 <span class="math-inline" data-tex="s">s</span> 的方向上是 <span class="math-inline" data-tex="(1+|s|^2)^{-2}">(1+|s|^2)^{-2}</span>，取行列式的平方根就是積分中的密度（在 <span class="math-inline" data-tex="s=0">s=0</span> 由連續性也成立）。因此積分是半球面積 <span class="math-inline" data-tex="\sigma/2">\sigma/2</span>，權重總和為 <span class="math-inline" data-tex="1">1</span>。由非負性，積分絕對存在且 <span class="math-inline" data-tex="|u|\le\|g\|_\infty">|u|\le\|g\|_\infty</span>。</p>
         <p>固定牆面點 <span class="math-inline" data-tex="y">y</span>，有 <span class="math-inline" data-tex="P(x,y)=-2\partial_{x_n}\Phi(x-y)">P(x,y)=-2\partial_{x_n}\Phi(x-y)</span>，所以它對 <span class="math-inline" data-tex="x">x</span> 光滑且調和。每個內部緊集上，<span class="math-inline" data-tex="x_n">x_n</span> 有正下界，任意固定階的 <span class="math-inline" data-tex="x">x</span> 導數在有界 <span class="math-inline" data-tex="y">y</span> 上一致有界，在遠處則由 <span class="math-inline" data-tex="C(1+|y'|)^{-n}">C(1+|y'|)^{-n}</span> 控制。這個界在 <span class="math-inline" data-tex="\mathbb R^{n-1}">\mathbb R^{n-1}</span> 可積，故可在積分內微分任意次並得到 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>。</p>
@@ -715,7 +717,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="inversion">
-      <div class="prose"><h2>一面彎曲的數學鏡子</h2><p>平面反射靠的是兩段距離相等。圓形的牆找不到這種反射，但可以讓兩段距離始終差同一個倍率。把 <span class="math-inline" data-tex="x">x</span> 往圓心拖，看看圓外的點往哪裡跑。再移動圓周上的綠點，檢查倍率有沒有變。</p></div>
+      <div class="prose"><h2 id="toc-a612d4c07a">一面彎曲的數學鏡子</h2><p>平面反射靠的是兩段距離相等。圓形的牆找不到這種反射，但可以讓兩段距離始終差同一個倍率。把 <span class="math-inline" data-tex="x">x</span> 往圓心拖，看看圓外的點往哪裡跑。再移動圓周上的綠點，檢查倍率有沒有變。</p></div>
       <figure class="experiment" id="invert-lab">
         <div class="gf-pair" data-drawing></div>
         <div class="controls gf-controls">
@@ -741,7 +743,7 @@ SOFTWARE.
         <p>取正平方根即可。因為 <span class="math-inline" data-tex="x^*">x^*</span> 在球外，<span class="math-inline" data-tex="\phi^x(y)=\Phi(|x|(y-x^*))">\phi^x(y)=\Phi(|x|(y-x^*))</span> 在球內調和；由距離恆等式，它在球面等於原本的 <span class="math-inline" data-tex="\Phi(y-x)">\Phi(y-x)</span>。所以</p>
         <div class="math-block" data-tex="G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).">G(x,y)=\Phi(y-x)-\Phi\bigl(|x|(y-x^*)\bigr).</div>
         <p>在 <span class="math-inline" data-tex="n\ge3">n\ge3</span> 時，修正項等於 <span class="math-inline" data-tex="|x|^{2-n}\Phi(y-x^*)">|x|^{2-n}\Phi(y-x^*)</span>。在 <span class="math-inline" data-tex="n=2">n=2</span> 時，它等於 <span class="math-inline" data-tex="\Phi(y-x^*)-\log|x|/(2\pi)">\Phi(y-x^*)-\log|x|/(2\pi)</span>。對數把距離的倍率變成一個加法常數。若 <span class="math-inline" data-tex="x=0">x=0</span>，牆上原本的位勢就是常數 <span class="math-inline" data-tex="\Phi(1)">\Phi(1)</span>（此處以半徑作引數）；直接用這個常數作修正。因此球心源的公式是 <span class="math-inline" data-tex="G(0,y)=\Phi(y)-\Phi(1)">G(0,y)=\Phi(y)-\Phi(1)</span>，也等於 <span class="math-inline" data-tex="x\to0">x\to0</span> 的極限（<span class="math-inline" data-tex="y\ne0">y\ne0</span>）。</p>
-        <h3>從「牆上為零」算出牆上的權重</h3>
+        <h3 id="toc-9b073f4baf">從「牆上為零」算出牆上的權重</h3>
         <p>仍先用單位球，對 <span class="math-inline" data-tex="y">y</span> 微分。鏈鎖律給出</p>
         <div class="math-block" data-tex="D_y\phi^x(y)=-\frac{|x|^2y-x}{\sigma\bigl(|x||y-x^*|\bigr)^n}.">D_y\phi^x(y)=-\frac{|x|^2y-x}{\sigma\bigl(|x||y-x^*|\bigr)^n}.</div>
         <p>在球面上，以反演距離恆等式把分母換成 <span class="math-inline" data-tex="\sigma|y-x|^n">\sigma|y-x|^n</span>。將 <span class="math-inline" data-tex="D_y\Phi(y-x)">D_y\Phi(y-x)</span> 的分子 <span class="math-inline" data-tex="y-x">y-x</span> 扣掉修正的分子 <span class="math-inline" data-tex="|x|^2y-x">|x|^2y-x</span>，留下 <span class="math-inline" data-tex="(1-|x|^2)y">(1-|x|^2)y</span>。球面外法向量是 <span class="math-inline" data-tex="y">y</span>，所以</p>
@@ -750,7 +752,7 @@ SOFTWARE.
       </div>
     </section>
     <section id="ball-poisson">
-      <div class="prose"><h2>球形房間怎麼讀取牆上的資訊？</h2><p>把觀察點拖到圓心，圓周每個位置的權重都一樣，就是我們讀過的<a href="./mean-value.html#why">平均值公式</a>。再把它拖向某一段牆，看看哪一段的加權貢獻開始上升。</p></div>
+      <div class="prose"><h2 id="toc-7b0a506017">球形房間怎麼讀取牆上的資訊？</h2><p>把觀察點拖到圓心，圓周每個位置的權重都一樣，就是我們讀過的<a href="./mean-value.html#why">平均值公式</a>。再把它拖向某一段牆，看看哪一段的加權貢獻開始上升。</p></div>
       <figure class="experiment" id="ball-lab">
         <div class="gf-pair" data-drawing></div>
         <div class="controls gf-controls">
@@ -767,7 +769,7 @@ SOFTWARE.
         <p>上面的精確核對是 <span class="math-inline" data-tex="g(\theta)=c+a\cos\theta+b\cos2\theta">g(\theta)=c+a\cos\theta+b\cos2\theta</span> 的調和延拓 <span class="math-inline" data-tex="c+a\rho\cos\beta+b\rho^2\cos2\beta">c+a\rho\cos\beta+b\rho^2\cos2\beta</span>，其中 <span class="math-inline" data-tex="(\rho,\beta)">(\rho,\beta)</span> 是觀察點。圓周色帶標出邊界溫度；靠內的短線越長，代表該段的 Poisson 權重越大。把核展開成圓周 Fourier 級數時，第 <span class="math-inline" data-tex="j">j</span> 個係數的大小為 <span class="math-inline" data-tex="\rho^{|j|}/(2\pi)">\rho^{|j|}/(2\pi)</span>。所以等角求積只會誤收乘積中頻率為 <span class="math-inline" data-tex="1024">1024</span> 的非零倍數，那些係數離原來的 <span class="math-inline" data-tex="g">g</span> 模態至少有 <span class="math-inline" data-tex="1022">1022</span> 階。以等比級數相加，離散誤差上界為</p>
         <div class="math-block" data-tex="\frac{2(|c|+|a|+|b|)\rho^{1022}}{1-\rho^{1024}}&lt;10^{-15}.">\frac{2(|c|+|a|+|b|)\rho^{1022}}{1-\rho^{1024}}&lt;10^{-15}.</div>
         <p>上述界限是精確算術下的求積誤差。實際讀數還有浮點計算與顯示時的捨入。</p>
-        <h3>Theorem 15 · 球的 Poisson 公式</h3>
+        <h3 id="toc-eafb75e710">Theorem 15 · 球的 Poisson 公式</h3>
         <p>取 <span class="math-inline" data-tex="g\in C(\partial B(0,r))">g\in C(\partial B(0,r))</span>。對 <span class="math-inline" data-tex="x\in B(0,r)">x\in B(0,r)</span>，定義</p>
         <div class="math-block" data-tex="u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).">u(x)=\frac{r^2-|x|^2}{n\alpha(n)r}\int_{\partial B(0,r)}\frac{g(y)}{|x-y|^n}\,dS(y).</div>
         <p>則 <span class="math-inline" data-tex="u\in C^\infty(B(0,r))">u\in C^\infty(B(0,r))</span>、<span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span> 於球內，且 <span class="math-inline" data-tex="x">x</span> 從球內趨近任一 <span class="math-inline" data-tex="x^0\in\partial B(0,r)">x^0\in\partial B(0,r)</span> 時，<span class="math-inline" data-tex="u(x)\to g(x^0)">u(x)\to g(x^0)</span>。原書將驗證留給讀者，以下補上推導。</p>
@@ -786,7 +788,7 @@ SOFTWARE.
         <p>在球心，<span class="math-inline" data-tex="P_r(0,y)=1/(\sigma r^{n-1})">P_r(0,y)=1/(\sigma r^{n-1})</span>，球面上的每一小片面積享有同樣的權重。靠近牆時，遠處仍有權重，但它們加起來的分量趨近零。這正是邊界極限裡那個遠區域估計。</p>
       </div>
     </section>
-    <section class="prose" id="next"><h2>如果我們連解的形狀都不知道呢？</h2><p>圓與平牆給了我們直接算出溫度的辦法。任意形狀的房間未必有這麼好算的核，卻還有一件事可以先問：滿足方程的溫度分布，會不會是整間房裡某個量最低的那一個？</p><a class="next-lesson" href="./energy-methods.html">接著讀：房間為什麼選擇最低能量？</a></section>
+    <section class="prose" id="next"><h2 id="toc-d27c70dc5d">如果我們連解的形狀都不知道呢？</h2><p>圓與平牆給了我們直接算出溫度的辦法。任意形狀的房間未必有這麼好算的核，卻還有一件事可以先問：滿足方程的溫度分布，會不會是整間房裡某個量最低的那一個？</p><a class="next-lesson" href="./energy-methods.html">接著讀：房間為什麼選擇最低能量？</a></section>
     <footer class="foot prose" id="contents"><h2>本篇路線</h2>
       <nav aria-label="本篇路線"><a href="#corrector">修正基本解</a><a href="#representation">表示公式</a><a href="#symmetry">互易性</a><a href="#mirror">平面反射</a><a href="#half-poisson">半空間 Poisson 核</a><a href="#inversion">球面反演</a><a href="#ball-poisson">球的 Poisson 核</a></nav>
       <p><a href="./rigidity.html">上一篇 · 調和函數的剛性</a><a href="./energy-methods.html">下一篇 · 能量法</a></p>

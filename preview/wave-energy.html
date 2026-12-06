@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>聲音的能量究竟去了哪裡？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-hKOTR5jI06nnZjG9aihzGcolisXCtT42dMYNXQo55Xo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>聲音的能量究竟去了哪裡？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-hKOTR5jI06nnZjG9aihzGcolisXCtT42dMYNXQo55Xo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -420,11 +422,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="wave-energy"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.3 · 能量法、唯一性與有限傳播速度</p><h1>聲音的能量究竟去了哪裡？</h1><p>你撥了一下繩子。過一會，原地看來什麼都沒留下。能量消失了，還是它只是走出你的視野？先看一條更容易誤判的繩子：它在某一瞬間完全平直，下一瞬間卻又彎了起來。</p><p>要從這個瞬間開始記帳，我們得同時看它的位置，以及它正在往哪裡動。這本帳接著會告訴我們，波動什麼時候必須相同，哪一塊初始資料能影響未來。</p></header>
 <section id="standing" class="we-first">
-<div class="prose"><h2>繩子完全平直的那一刻</h2><p>按「跳到位移為零」。左圖的綠線會貼住橫軸，橘色速度卻仍在。再按播放，看那份能量怎麼在動能和梯度能量之間來回移動。</p></div>
+<div class="prose"><h2 id="toc-f2d65b4e1b">繩子完全平直的那一刻</h2><p>按「跳到位移為零」。左圖的綠線會貼住橫軸，橘色速度卻仍在。再按播放，看那份能量怎麼在動能和梯度能量之間來回移動。</p></div>
 <figure class="experiment we-plate" id="stand-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label><span>振幅 <output data-a></output></span><input id="stand-a" type="range" min="0" max="2" step="0.05" value="1"></label>
@@ -447,9 +449,9 @@ E(t)&amp;=K(t)+P(t)=\frac{\pi A^2k^2}{4}.
 <p>等式用到 <span class="math-inline" data-tex="\int_0^\pi\sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2">\int_0^\pi\sin^2(kx)\,dx=\int_0^\pi\cos^2(kx)\,dx=\pi/2</span>。動能與位能交換，但加總固定。右圖也能比較熱方程的單模 <span class="math-inline" data-tex="u_H=Ae^{-k^2t}\sin(kx)">u_H=Ae^{-k^2t}\sin(kx)</span>，其平方 <span class="math-inline" data-tex="L^2">L^2</span> 能量按 <span class="math-inline" data-tex="e^{-2k^2t}">e^{-2k^2t}</span> 衰減。兩條曲線各除以自己的初始值，因此並排的是相對變化。</p>
 </div></section>
 <section id="unique" class="prose">
-<h2>兩個解之間的差，可以用一本能量帳結清</h2>
+<h2 id="toc-3621e34b1e">兩個解之間的差，可以用一本能量帳結清</h2>
 <p>奇偶維的顯式公式需要較高維度的資料有較多導數，才能直接產生 <span class="math-inline" data-tex="C^2">C^2</span> 解。Evans 在這裡換一種記帳方式，用速度及梯度的 <span class="math-inline" data-tex="L^2">L^2</span> 積分，得到不必展開顯式解的估計。</p>
-<h3>Theorem 5 · 有界區域的唯一性</h3>
+<h3 id="toc-aa7b466080">Theorem 5 · 有界區域的唯一性</h3>
 <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="\partial U">\partial U</span> 光滑，<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>。令 <span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span> 與 <span class="math-inline" data-tex="\Gamma_T=\overline{U_T}\setminus U_T">\Gamma_T=\overline{U_T}\setminus U_T</span>，後者包含底面及側面。Evans 的問題是</p>
 <div class="math-block" data-tex="\begin{cases}
 u_{tt}-\Delta u=f &amp; \text{於 }U_T,\\
@@ -476,7 +478,7 @@ E'(t)&amp;=\int_U(w_tw_{tt}+Dw\cdot Dw_t)\,dx\\
 <p><a href="./energy-methods.html#uniqueness">Laplace 方程</a>的唯一性讓差函數的梯度平方積分直接為零。<a href="./heat-energy.html#energy">熱方程</a>用差函數的 <span class="math-inline" data-tex="L^2">L^2</span> 能量單調下降。波動方程則讓兩個平方項彼此交換，再由整本帳的守恆推出唯一性。</p>
 </section>
 <section id="flux">
-<div class="prose"><h2>波包離開房間時，能量穿過了哪扇門？</h2><p>把觀察區間移到波包右方，再把時間往前拖。能量先從左端流入，再從右端流出。留意右邊的累積讀值和兩端的通量會在什麼時候改變。</p></div>
+<div class="prose"><h2 id="toc-592126945f">波包離開房間時，能量穿過了哪扇門？</h2><p>把觀察區間移到波包右方，再把時間往前拖。能量先從左端流入，再從右端流出。留意右邊的累積讀值和兩端的通量會在什麼時候改變。</p></div>
 <figure class="experiment we-plate" id="flux-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label><span>觀察區中心 <output data-c></output></span><input id="flux-c" type="range" min="-1" max="4" step="0.05" value="2"></label>
@@ -490,7 +492,7 @@ E'(t)&amp;=\int_U(w_tw_{tt}+Dw\cdot Dw_t)\,dx\\
 <p>在這一維模型 <span class="math-inline" data-tex="e=J=(F')^2\ge0">e=J=(F')^2\ge0</span>，能量朝右走。左端的外法向是 <span class="math-inline" data-tex="-1">-1</span>，右端是 <span class="math-inline" data-tex="+1">+1</span>。所以固定 <span class="math-inline" data-tex="[a,b]">[a,b]</span> 內的能量變化率是 <span class="math-inline" data-tex="J(a,t)-J(b,t)">J(a,t)-J(b,t)</span>。圖中的區間能量用 <span class="math-inline" data-tex="(F')^2=36z^2(1-z^2)^4">(F')^2=36z^2(1-z^2)^4</span> 在支撐內的多項式原函數精確計算。固定房間的能量可以增減，因為有人帶著那份能量進門又出門。</p>
 </div></section>
 <section id="shrinking">
-<div class="prose"><h2>把觀察球的邊界朝內推</h2><p>固定一個未來觀察點。每往前走一小段時間，就把球的半徑縮小同樣的距離。比較反向錐和橘色薄殼，再看下方的數字。薄殼原先有能量，縮小視野這件事本身就把它從帳上扣掉了。</p></div>
+<div class="prose"><h2 id="toc-bd454471a0">把觀察球的邊界朝內推</h2><p>固定一個未來觀察點。每往前走一小段時間，就把球的半徑縮小同樣的距離。比較反向錐和橘色薄殼，再看下方的數字。薄殼原先有能量，縮小視野這件事本身就把它從帳上扣掉了。</p></div>
 <figure class="experiment we-plate" id="shrink-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label>空間維度<select id="shrink-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維（截面）</option></select></label>
@@ -535,7 +537,7 @@ e'(s)&amp;=\int_{B_s}u_t(u_{tt}-\Delta u)\,dx\\
 <p>圖例用 <span class="math-inline" data-tex="x_0">x_0</span> 的第一座標 <span class="math-inline" data-tex="X">X</span>，半徑 <span class="math-inline" data-tex="r=t_0-s">r=t_0-s</span>、體積 <span class="math-inline" data-tex="V_n">V_n</span>、面積 <span class="math-inline" data-tex="S_n">S_n</span>。球內的 <span class="math-inline" data-tex="x_1^2">x_1^2</span> 平均是 <span class="math-inline" data-tex="X^2+r^2/(n+2)">X^2+r^2/(n+2)</span>，球面平均是 <span class="math-inline" data-tex="X^2+r^2/n">X^2+r^2/n</span>。因此 <span class="math-inline" data-tex="e(s)=V_n[X^2+r^2/(n+2)+(s+1)^2]/2">e(s)=V_n[X^2+r^2/(n+2)+(s+1)^2]/2</span>。淨流入項由散度定理得 <span class="math-inline" data-tex="(s+1)V_n">(s+1)V_n</span>，移除項是 <span class="math-inline" data-tex="S_n[X^2+r^2/n+(s+1)^2]/2">S_n[X^2+r^2/n+(s+1)^2]/2</span>。當截面縮成頂點，能量讀值是連續極限的零。</p>
 </div></section>
 <section id="boundary-inequality">
-<div class="prose"><h2>倒扣的薄殼，剛好足以抵住流入</h2><p>把時間導數、法向導數調成一樣，再把切向梯度歸零。這時兩項恰好抵消。只要把其中一格挪開，最後的變化率就變成負的。</p></div>
+<div class="prose"><h2 id="toc-c9c20741d7">倒扣的薄殼，剛好足以抵住流入</h2><p>把時間導數、法向導數調成一樣，再把切向梯度歸零。這時兩項恰好抵消。只要把其中一格挪開，最後的變化率就變成負的。</p></div>
 <figure class="experiment we-plate" id="ineq-lab">
 <div class="we-wide" data-drawing></div>
 <div class="controls we-controls"><label><span>時間導數 <output data-v></output></span><input id="ineq-v" type="range" min="-2.5" max="2.5" step="0.05" value="1.45"></label>
@@ -556,15 +558,15 @@ e'(s)&amp;=\int_{B_s}u_t(u_{tt}-\Delta u)\,dx\\
 <p><span class="math-inline" data-tex="D_\tau u=Du-(\partial_\nu u)\nu">D_\tau u=Du-(\partial_\nu u)\nu</span> 是切向分量。這個等價改寫是補充解釋。滑桿數字是局部代數資料；沒有為每種選值構造一個全域解。</p>
 </div></section>
 <section id="finite" class="prose">
-<h2>不用解出 PDE，也能證明波追不上自己的錐</h2>
-<h3>Theorem 6 · 有限傳播速度</h3>
+<h2 id="toc-5be412dcc9">不用解出 PDE，也能證明波追不上自己的錐</h2>
+<h3 id="toc-a075cbf94a">Theorem 6 · 有限傳播速度</h3>
 <p>設 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n\times[0,\infty))">u\in C^2(\mathbb R^n\times[0,\infty))</span>，在 <span class="math-inline" data-tex="\mathbb R^n\times(0,\infty)">\mathbb R^n\times(0,\infty)</span> 解齊次波動方程。固定 <span class="math-inline" data-tex="x_0\in\mathbb R^n">x_0\in\mathbb R^n</span>、<span class="math-inline" data-tex="t_0&gt;0">t_0&gt;0</span>。若初位移及初速在 <span class="math-inline" data-tex="B(x_0,t_0)\times\{0\}">B(x_0,t_0)\times\{0\}</span> 為零，則 <span class="math-inline" data-tex="u=0">u=0</span> 於整個閉錐 <span class="math-inline" data-tex="K(x_0,t_0)">K(x_0,t_0)</span>。</p>
 <p>前兩節已證 (46)–(47)，所以 <span class="math-inline" data-tex="e'(s)\le0">e'(s)\le0</span>。初位移在初始開球恆零，故其空間梯度在球內亦零，初速又是零，得 <span class="math-inline" data-tex="e(0)=0">e(0)=0</span>。由非負性及單調性，<span class="math-inline" data-tex="0\le e(s)\le e(0)=0">0\le e(s)\le e(0)=0</span>。每個 <span class="math-inline" data-tex="s&lt;t_0">s&lt;t_0</span> 截面上，被積式連續非負，因此 <span class="math-inline" data-tex="u_t=Du=0">u_t=Du=0</span> 於開球 <span class="math-inline" data-tex="B_s">B_s</span>。</p>
 <p>取錐內 <span class="math-inline" data-tex="(x,s)">(x,s)</span>。在同一條垂直時間線上，對所有 <span class="math-inline" data-tex="0\le r\le s">0\le r\le s</span>，<span class="math-inline" data-tex="|x-x_0|&lt;t_0-s\le t_0-r">|x-x_0|&lt;t_0-s\le t_0-r</span>，故從 <span class="math-inline" data-tex="u(x,0)=0">u(x,0)=0</span> 積分 <span class="math-inline" data-tex="u_t(x,r)=0">u_t(x,r)=0</span>，得 <span class="math-inline" data-tex="u(x,s)=0">u(x,s)=0</span>。由連續性延伸到側面、初始閉球及錐頂 <span class="math-inline" data-tex="(x_0,t_0)">(x_0,t_0)</span>。零能量先控制導數，使用零初值後才控制函數本身。</p>
 <p>若兩組初始資料在依賴球內相同，對差函數用定理，兩解在相應錐內相同。有同一外力時差方程也是齊次，所以這同時補上全空間 Duhamel 初值問題的古典唯一性，不必檢查無窮遠的能量是否有限。這說明外部擾動沒有影響，並不要求奇偶維顯式公式所用的較高正則性。Evans 在 §7.2.4 推廣到更複雜的幾何，也在 §12.1 作了非線性波動方程的相近計算。</p>
 </section>
 <section id="dependence">
-<div class="prose"><h2>只搬動初始擾動，就能下結論</h2><p>把橘色擾動搬到初始依賴球之外。即使換到高維，錐內也安靜。再把它搬回球內，這次能量法只回答「可能影響」，要知道實際讀值還得知道資料的形狀。</p></div>
+<div class="prose"><h2 id="toc-edbf5a3fda">只搬動初始擾動，就能下結論</h2><p>把橘色擾動搬到初始依賴球之外。即使換到高維，錐內也安靜。再把它搬回球內，這次能量法只回答「可能影響」，要知道實際讀值還得知道資料的形狀。</p></div>
 <figure class="experiment we-plate" id="depend-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label>維度<select id="depend-n"><option value="1">一維</option><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維（截面）</option></select></label>

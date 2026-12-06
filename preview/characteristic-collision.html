@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩條命運線相撞的那一刻｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-uofVrj4nRMN0+1hLmRvBMWhKb8v8UU9n7690uBestcc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩條命運線相撞的那一刻｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-uofVrj4nRMN0+1hLmRvBMWhKb8v8UU9n7690uBestcc=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -394,7 +396,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="characteristic-collision"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans §3.2 · 從傳輸走向非線性特徵線</p>
@@ -412,7 +414,7 @@ SOFTWARE.
 <label><span>特徵線數量 <output data-n></output></span><input id="roads-n" type="range" min="7" max="33" step="2" value="15"></label>
 </div><figcaption><span data-formula></span> 上排兩張是時空圖，縱軸往上是時間。下排是同一時刻的函數圖；灰虛線是初值，橘色標記追蹤同一個出發點。</figcaption></figure>
 <div class="prose">
-<h2>同一份初值，兩種速度規則</h2>
+<h2 id="toc-db0d258f2a">同一份初值，兩種速度規則</h2>
 <p>在<a href="./river.html#trace">線性傳輸</a> <span class="math-inline" data-tex="u_t+bu_x=0">u_t+bu_x=0</span> 中，沿 <span class="math-inline" data-tex="x(0)=a">x(0)=a</span>、<span class="math-inline" data-tex="x'(t)=b">x'(t)=b</span> 的線有 <span class="math-inline" data-tex="\tfrac{d}{dt}u(x(t),t)=u_t+bu_x=0">\tfrac{d}{dt}u(x(t),t)=u_t+bu_x=0</span>。所以 <span class="math-inline" data-tex="x(t)=a+bt">x(t)=a+bt</span>，並且 <span class="math-inline" data-tex="u(x,t)=g(x-bt)">u(x,t)=g(x-bt)</span>。圖中固定 <span class="math-inline" data-tex="b=0.75">b=0.75</span>，每條線的水平速度都一樣。</p>
 <p>對無黏性 Burgers 方程 <span class="math-inline" data-tex="u_t+uu_x=0">u_t+uu_x=0</span>，選擇 <span class="math-inline" data-tex="X_t=u(X,t)">X_t=u(X,t)</span> 才能讓同一個鏈鎖律變成零。故 <span class="math-inline" data-tex="u(X(a,t),t)=g(a)">u(X(a,t),t)=g(a)</span> 且</p>
 <div class="math-block" data-tex="X(a,t)=a+t g(a).">X(a,t)=a+t g(a).</div>
@@ -421,7 +423,7 @@ SOFTWARE.
 </div></section>
 <section id="collision">
 <div class="prose">
-<h2>數值沒有爆掉，斜率先爆掉了</h2>
+<h2 id="toc-603d6bb7c8">數值沒有爆掉，斜率先爆掉了</h2>
 <p>將時間推到 <span class="math-inline" data-tex="T_*">T_*</span>，再把標記移到原點。讀值還是零，出問題的是那附近的曲線幾乎站直了。接著選「完整狀態」並把時間推過交會時刻：在時空圖撞到的兩條線，被不同的高度分開。</p></div>
 <figure class="experiment nl-lab" id="crash-lab">
 <div class="nl-pair" data-drawing></div>
@@ -447,7 +449,7 @@ u_x(X(a,t),t)&amp;=\frac{g'(a)}{1+t g'(a)}.
 \end{aligned}</div>
 <p>後一式用在 <span class="math-inline" data-tex="X_a\ne0">X_a\ne0</span> 的局部反解上。因為 <span class="math-inline" data-tex="\min g'=-A">\min g'=-A</span>，第一個可能的零出現在 <span class="math-inline" data-tex="T_*=1/A">T_*=1/A</span> 與 <span class="math-inline" data-tex="a=2k\pi">a=2k\pi</span>。在 <span class="math-inline" data-tex="0\le t&lt;T_*">0\le t&lt;T_*</span> 時 <span class="math-inline" data-tex="X_a\ge 1-At&gt;0">X_a\ge 1-At&gt;0</span>，加上 <span class="math-inline" data-tex="X(a,t)-a">X(a,t)-a</span> 有界，<span class="math-inline" data-tex="X(\cdot,t)">X(\cdot,t)</span> 是整條實線的光滑可逆映射。沿 <span class="math-inline" data-tex="a=0">a=0</span>，<span class="math-inline" data-tex="u=0">u=0</span>，但是 <span class="math-inline" data-tex="u_x=-A/(1-At)\to-\infty">u_x=-A/(1-At)\to-\infty</span>。所有函數值仍在 <span class="math-inline" data-tex="[-A,A]">[-A,A]</span>。</p>
 <p>在 <span class="math-inline" data-tex="t=T_*">t=T_*</span>，<span class="math-inline" data-tex="X(a,t)=a-\sin a">X(a,t)=a-\sin a</span> 仍是嚴格遞增，反函數仍連續。失去的是光滑反解：在 <span class="math-inline" data-tex="a=0">a=0</span> 附近 <span class="math-inline" data-tex="X\sim a^3/6">X\sim a^3/6</span>，而 <span class="math-inline" data-tex="g(a)\sim-Aa">g(a)\sim-Aa</span>，所以剖面在原點不可微。到了 <span class="math-inline" data-tex="t&gt;T_*">t&gt;T_*</span>，<span class="math-inline" data-tex="X_a">X_a</span> 在 <span class="math-inline" data-tex="a=0">a=0</span> 附近變負，在別處仍為正，出現非單射與多值；不能把所有分支同時當成一個古典解。</p>
-<h2>投影先出事，ODE 還在走</h2>
+<h2 id="toc-5ff83bebf2">投影先出事，ODE 還在走</h2>
 <p>選 <span class="math-inline" data-tex="0&lt;d&lt;\pi">0&lt;d&lt;\pi</span>，標籤 <span class="math-inline" data-tex="-d,d">-d,d</span> 分別攜帶 <span class="math-inline" data-tex="A\sin d,-A\sin d">A\sin d,-A\sin d</span>。沿線位置分別是 <span class="math-inline" data-tex="-d+tA\sin d">-d+tA\sin d</span> 與 <span class="math-inline" data-tex="d-tA\sin d">d-tA\sin d</span>，在 <span class="math-inline" data-tex="t_c=d/(A\sin d)&gt;T_*">t_c=d/(A\sin d)&gt;T_*</span> 同時到達 <span class="math-inline" data-tex="x=0">x=0</span>。<span class="math-inline" data-tex="T_*">T_*</span> 是最先失去光滑反解的時間，不必等到任意指定的一對標籤碰面。</p>
 <p>在完整狀態 <span class="math-inline" data-tex="(x,t,z)">(x,t,z)</span>，這兩條軌跡遵循 <span class="math-inline" data-tex="\dot x=z,\ \dot t=1,\ \dot z=0">\dot x=z,\ \dot t=1,\ \dot z=0</span>。右側光滑，且線上高度 <span class="math-inline" data-tex="z">z</span> 不同；在 <span class="math-inline" data-tex="t_c">t_c</span> 時它們仍是不同的狀態。碰撞只出現在丟掉高度的投影 <span class="math-inline" data-tex="(x,t)">(x,t)</span> 上。因此 ODE 的唯一性沒有被破壞。這裡延續的是 Burgers 的位置與函數值系統，並沒有延續已爆破的 <span class="math-inline" data-tex="u_x">u_x</span>。</p>
 <a class="next-lesson" href="./characteristic-odes.html">接著讀 · 如何把非線性 PDE 變成一組 ODE？</a>

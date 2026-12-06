@@ -6,7 +6,7 @@
   <meta name="description" content="從一圈溫度計讀出中心，接著用平均值證明最大值原理、唯一性與光滑性。">
   <title>知道一圈，就知道中心。｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-00U1PLyjPRRtxq9Wwto53G5rsd2mYrx+Ejqdx/ntbcA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-00U1PLyjPRRtxq9Wwto53G5rsd2mYrx+Ejqdx/ntbcA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -60,6 +60,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -503,7 +505,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="mean-value">
   <a class="skip" href="#lesson">跳到教材</a>
   <header class="masthead">
     <a class="brand" href="./laplace.html">MathForge</a>
@@ -568,7 +570,7 @@ SOFTWARE.
         </figure>
         <div class="prose">
           <p>圖用二維。箭頭一律指向外法向，橘色表示往外會變暖，藍色表示會變冷，箭長經縮放後表示變化率大小。即使局部有升有降，只要球內每點的 Laplacian 都是零，整圈就不會有淨變化。</p>
-          <h3>定理 2 · 平均值公式</h3>
+          <h3 id="toc-3b385f1dbe">定理 2 · 平均值公式</h3>
           <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為開集，<span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span> 在 <span class="math-inline" data-tex="U">U</span> 中調和。對每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球 <span class="math-inline" data-tex="B(x,r)">B(x,r)</span>，中心值等於球面平均，也等於球內平均。</p>
           <div class="math-block" data-tex="\begin{gathered}
           u(x)=\frac{1}{|\partial B(x,r)|}\int_{\partial B(x,r)}u\,dS,\\[3pt]
@@ -630,7 +632,7 @@ SOFTWARE.
       <section id="converse" aria-labelledby="converse-title" class="prose">
         <h2 id="converse-title">要是只知道平均，能把方程倒推回去嗎？</h2>
         <p>在<a href="#balance-lab">剛才的圖</a>把 <span class="math-inline" data-tex="q">q</span> 調成正的，再把半徑縮得很小。曲線斜率變得很小，卻仍然是正的。從半徑零往外走一點，平均就已經比中心值高。負的 <span class="math-inline" data-tex="q">q</span> 則把整個現象反過來。這給了我們一個反證法。</p>
-        <h3>定理 3 · 平均值性質的逆命題</h3>
+        <h3 id="toc-182e1d8519">定理 3 · 平均值性質的逆命題</h3>
         <p>若 <span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span>，且每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球都滿足球面平均值性質，那麼 <span class="math-inline" data-tex="u">u</span> 調和。假如 <span class="math-inline" data-tex="\Delta u(x)&gt;0">\Delta u(x)&gt;0</span>，由 <span class="math-inline" data-tex="\Delta u">\Delta u</span> 連續，可取 <span class="math-inline" data-tex="\rho&gt;0">\rho&gt;0</span>，使 <span class="math-inline" data-tex="\Delta u&gt;0">\Delta u&gt;0</span> 在整顆 <span class="math-inline" data-tex="B(x,\rho)">B(x,\rho)</span> 成立。任何 <span class="math-inline" data-tex="0&lt;r&lt;\rho">0&lt;r&lt;\rho</span>，上面的通量公式都給 <span class="math-inline" data-tex="M'(r)&gt;0">M'(r)&gt;0</span>。球面平均值性質卻說 <span class="math-inline" data-tex="M(r)=u(x)">M(r)=u(x)</span> 恆定，矛盾。若 <span class="math-inline" data-tex="\Delta u(x)&lt;0">\Delta u(x)&lt;0</span>，用 <span class="math-inline" data-tex="-u">-u</span> 得到同樣矛盾。因此 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>。</p>
         <p>這裡從 <span class="math-inline" data-tex="C^2">C^2</span> 開始，因為反證要先能談 Laplacian 的符號。要是手上只有連續性，等會兒還有另一個辦法。先看看平均值能把一座山峰逼到哪裡。</p>
       </section>
@@ -661,7 +663,7 @@ SOFTWARE.
           <figcaption data-summary></figcaption>
         </figure>
         <div class="prose">
-          <h3>定理 4 · 強最大值原理</h3>
+          <h3 id="toc-f407fb1152">定理 4 · 強最大值原理</h3>
           <p>設 <span class="math-inline" data-tex="U">U</span> 是非空有界開集，<span class="math-inline" data-tex="u\in C^2(U)\cap C(\overline U)">u\in C^2(U)\cap C(\overline U)</span> 且在 <span class="math-inline" data-tex="U">U</span> 中調和。則 <span class="math-inline" data-tex="\max_{\overline U}u=\max_{\partial U}u">\max_{\overline U}u=\max_{\partial U}u</span>。若 <span class="math-inline" data-tex="U">U</span> 連通，且有 <span class="math-inline" data-tex="x_0\in U">x_0\in U</span> 達到 <span class="math-inline" data-tex="\max_{\overline U}u">\max_{\overline U}u</span>，則 <span class="math-inline" data-tex="u">u</span> 在 <span class="math-inline" data-tex="U">U</span> 上恆定。</p>
           <p>令 <span class="math-inline" data-tex="H=\max_{\overline U}u">H=\max_{\overline U}u</span>，由緊緻性與連續性，這個最大值存在。若有內點達到 <span class="math-inline" data-tex="H">H</span>，取集合 <span class="math-inline" data-tex="E=\{x\in U:u(x)=H\}">E=\{x\in U:u(x)=H\}</span>。任何 <span class="math-inline" data-tex="x\in E">x\in E</span> 都可取一顆小球 <span class="math-inline" data-tex="B">B</span> 使 <span class="math-inline" data-tex="\overline B\subset U">\overline B\subset U</span>。定理 2 給</p>
           <div class="math-block" data-tex="\int_B(H-u(y))\,dy=0 .">\int_B(H-u(y))\,dy=0 .</div>
@@ -684,7 +686,7 @@ SOFTWARE.
         </figure>
         <div class="prose">
           <p>實驗中 <span class="math-inline" data-tex="u=20+3x+2(1-x^2-y^2)">u=20+3x+2(1-x^2-y^2)</span>，而候選 <span class="math-inline" data-tex="v=u+a(1-x^2-y^2)">v=u+a(1-x^2-y^2)</span>。當 <span class="math-inline" data-tex="a\ne0">a\ne0</span>，它仍符合牆溫，卻有 <span class="math-inline" data-tex="-\Delta v-f=4a">-\Delta v-f=4a</span>。只有鼓包消失時，兩個候選才同時符合牆溫與方程。</p>
-          <h3>定理 5 · Dirichlet 問題的唯一性</h3>
+          <h3 id="toc-1cb67a3cdb">定理 5 · Dirichlet 問題的唯一性</h3>
           <p>設 <span class="math-inline" data-tex="U">U</span> 為有界開集，<span class="math-inline" data-tex="f\in C(U)">f\in C(U)</span>、<span class="math-inline" data-tex="g\in C(\partial U)">g\in C(\partial U)</span>。在 <span class="math-inline" data-tex="C^2(U)\cap C(\overline U)">C^2(U)\cap C(\overline U)</span> 中，下列邊界值問題至多有一個解。</p>
           <div class="math-block" data-tex="\begin{cases}
           -\Delta u=f &amp; \text{in }U,\\
@@ -746,7 +748,7 @@ SOFTWARE.
           <p class="mv-note">調和場的改變精確為零。二次場的核矩用 8192 點中點法計算，顯示值含四捨五入的絕對誤差小於 0.01。</p>
         </figure>
         <div class="prose">
-          <h3>定理 6 · 光滑性</h3>
+          <h3 id="toc-bd532db7fc">定理 6 · 光滑性</h3>
           <p>依 Evans，若 <span class="math-inline" data-tex="u\in C(U)">u\in C(U)</span>，且對每顆閉包包含在 <span class="math-inline" data-tex="U">U</span> 內的球滿足定理 2 的平均值性質，則 <span class="math-inline" data-tex="u\in C^\infty(U)">u\in C^\infty(U)</span>。下面的證明只用它的球面版本。假設中沒有 <span class="math-inline" data-tex="C^1">C^1</span> 或 <span class="math-inline" data-tex="C^2">C^2</span>。</p>
           <p>對 <span class="math-inline" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span> 設 <span class="math-inline" data-tex="U_\varepsilon=\{x\in U:\operatorname{dist}(x,\partial U)&gt;\varepsilon\}">U_\varepsilon=\{x\in U:\operatorname{dist}(x,\partial U)&gt;\varepsilon\}</span>。在這個區域裡，核可以整個放入 <span class="math-inline" data-tex="U">U</span>，所以定義</p>
           <div class="math-block" data-tex="u_\varepsilon(x)=(\eta_\varepsilon*u)(x)
@@ -780,7 +782,7 @@ SOFTWARE.
       </section>
 
       <section id="next" class="prose">
-        <h2>第一百階導數，能有多大？</h2>
+        <h2 id="toc-bc9a0a5451">第一百階導數，能有多大？</h2>
         <p>從方程出發，我們只看一圈就知道中心。每個小球都遵守這個規則，於是最高點能限制整間房間，相同的牆溫與熱源也只容得下一個解。最後，把無數圈加權起來，連原先只假定連續的函數也有了每一階導數。</p>
         <p>每一階導數都存在，它們會不會大到讓 Taylor 級數失去作用？下一篇從定理 7 開始，看看只知道球內的函數大小，能把第一階、第二階，乃至第一百階導數控制到什麼程度。這些估計將帶往 Liouville 定理和解析性。Harnack 不等式則會繼續探問，正的調和函數在球內不同位置能相差多少。</p>
       </section>

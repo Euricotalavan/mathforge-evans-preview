@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條割線如何預測震波的速度？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-NVve5euILXBO7LNXecR8R35Al2V2wCQeVOEpXUS+hoI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條割線如何預測震波的速度？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-NVve5euILXBO7LNXecR8R35Al2V2wCQeVOEpXUS+hoI=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -376,9 +378,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="rankine-hugoniot"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(a) · Rankine–Hugoniot 條件與 Example 1</p><h1>一條割線如何預測震波的速度？</h1><p>把道路切成兩側，各自數車都數得對。現在把切口放在正在移動的塞車尾端。當界面掃過一小段道路，裡面增加的車輛，也要能用兩側的通量交代。這件事會把跳躍的速度鎖定在通量圖上的一條割線斜率。</p></header>
-<section class="prose" id="inside"><h2>先檢查界面兩旁，再檢查界面</h2>
+<section class="prose" id="inside"><h2 id="toc-d814cfaff7">先檢查界面兩旁，再檢查界面</h2>
 <p>設 <span class="math-inline" data-tex="u">u</span> 是 <a href="./conservation-integral.html#integral">式 (4) 的積分解</a>。在正時間的開集 <span class="math-inline" data-tex="V">V</span> 內，一條光滑曲線 <span class="math-inline" data-tex="C">C</span> 把 <span class="math-inline" data-tex="V">V</span> 分成左區 <span class="math-inline" data-tex="V_l">V_l</span> 與右區 <span class="math-inline" data-tex="V_r">V_r</span>。假設 <span class="math-inline" data-tex="u">u</span> 在兩側光滑，且 <span class="math-inline" data-tex="u">u</span> 與它的一階導數在各側一致連續。從兩側逼近曲線時，可以讀出各自的極限 <span class="math-inline" data-tex="u_l,u_r">u_l,u_r</span>。</p>
 <p>先取支撐緊含在 <span class="math-inline" data-tex="V_l">V_l</span> 的 <span class="math-inline" data-tex="v">v</span>。初始項消失，做分部積分時也沒有界面邊界項。下式中的積分在測試函數支撐上計算。</p>
 <div class="math-block" data-tex="0=\int_0^\infty\!\!\int_{\mathbb R}[u v_t+F(u)v_x]\,dx\,dt
@@ -386,7 +388,7 @@ SOFTWARE.
   =-\int_0^\infty\!\!\int_{\mathbb R}[u_t+(F(u))_x]v\,dx\,dt.\tag{5}</div>
 <p>若連續的 <span class="math-inline" data-tex="u_t+(F(u))_x">u_t+(F(u))_x</span> 在左側某點不為零，便能在它同號的小鄰域挑非負測試函數，使右側積分不為零。右側同樣處理。</p>
 <div class="math-block" data-tex="u_t+(F(u))_x=0\quad\text{在 }V_l.\tag{6}">u_t+(F(u))_x=0\quad\text{在 }V_l.\tag{6}</div>
-<div class="math-block" data-tex="u_t+(F(u))_x=0\quad\text{在 }V_r.\tag{7}">u_t+(F(u))_x=0\quad\text{在 }V_r.\tag{7}</div></section><section class="prose" id="interface"><h2>時空法向量讀出跳躍條件</h2>
+<div class="math-block" data-tex="u_t+(F(u))_x=0\quad\text{在 }V_r.\tag{7}">u_t+(F(u))_x=0\quad\text{在 }V_r.\tag{7}</div></section><section class="prose" id="interface"><h2 id="toc-fbfddf9928">時空法向量讀出跳躍條件</h2>
 <p>現在讓 <span class="math-inline" data-tex="v">v</span> 緊支撐於 <span class="math-inline" data-tex="V">V</span>，並允許它在 <span class="math-inline" data-tex="C">C</span> 上非零。初始時間仍在支撐之外。曲線本身面積為零，所以時空積分分成兩區。</p>
 <div class="math-block" data-tex="\begin{aligned}
 0 &amp;= \int_0^\infty\!\!\int_{\mathbb R}(uv_t+F(u)v_x)\,dx\,dt\\
@@ -417,8 +419,8 @@ SOFTWARE.
 <p>同一個分部積分也給出驗證方法。兩側 PDE 成立且各界面通量條件成立時，所有內部項相消。對下文的有界分段解，可先在 <span class="math-inline" data-tex="t\ge\epsilon&gt;0">t\ge\epsilon&gt;0</span> 計算。分段的橫向時間界面會因兩側 <span class="math-inline" data-tex="u">u</span> 具有相同的局部 <span class="math-inline" data-tex="L^1">L^1</span> 跡而抵消；單一角點可挖去小圓，因 <span class="math-inline" data-tex="u,F(u),v">u,F(u),v</span> 有界，圓周通量隨半徑趨零。當 <span class="math-inline" data-tex="u(\cdot,\epsilon)\to g">u(\cdot,\epsilon)\to g</span> 於 <span class="math-inline" data-tex="L^1_{\mathrm{loc}}">L^1_{\mathrm{loc}}</span> 時，令 <span class="math-inline" data-tex="\epsilon\downarrow0">\epsilon\downarrow0</span>，上下界的時間項給 (4)。</p></section><figure class="experiment nl-lab" id="secant-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左狀態 uₗ <output data-left></output></span><input id="secant-left" type="range" min="-1" max="1.5" step="0.05" value="1"></label><label><span>右狀態 uᵣ <output data-right></output></span><input id="secant-right" type="range" min="-1" max="1.5" step="0.05" value="0"></label><label>通量<select id="secant-flux"><option value="burgers">Burgers · 凸通量</option><option value="traffic">交通流 · 凹通量</option></select></label></div>
 <div class="nl-actions"><button type="button" data-equal>讓兩側狀態相同</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。</figcaption></figure><section class="prose" id="secant-math"><h2>Burgers 與交通流的速度比較</h2>
-<p>Burgers 的通量 <span class="math-inline" data-tex="F(u)=u^2/2">F(u)=u^2/2</span> 給 <span class="math-inline" data-tex="\sigma=(u_l+u_r)/2">\sigma=(u_l+u_r)/2</span>。凹通量 <span class="math-inline" data-tex="F(u)=u(1-u)">F(u)=u(1-u)</span> 給 <span class="math-inline" data-tex="\sigma=1-u_l-u_r">\sigma=1-u_l-u_r</span>。把兩側調成相同，割線斜率趨近 <span class="math-inline" data-tex="F'(u)">F'(u)</span>，此時整段只剩同一常數狀態。切換通量後也看一遍特徵箭頭，下一篇會解釋為什麼它們的方向決定界面是否可接受。</p></section><section class="prose" id="formation"><h2>原書例 1 · 斜坡壓到一點時會發生什麼？</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。</figcaption></figure><section class="prose" id="secant-math"><h2 id="toc-46fa0d851c">Burgers 與交通流的速度比較</h2>
+<p>Burgers 的通量 <span class="math-inline" data-tex="F(u)=u^2/2">F(u)=u^2/2</span> 給 <span class="math-inline" data-tex="\sigma=(u_l+u_r)/2">\sigma=(u_l+u_r)/2</span>。凹通量 <span class="math-inline" data-tex="F(u)=u(1-u)">F(u)=u(1-u)</span> 給 <span class="math-inline" data-tex="\sigma=1-u_l-u_r">\sigma=1-u_l-u_r</span>。把兩側調成相同，割線斜率趨近 <span class="math-inline" data-tex="F'(u)">F'(u)</span>，此時整段只剩同一常數狀態。切換通量後也看一遍特徵箭頭，下一篇會解釋為什麼它們的方向決定界面是否可接受。</p></section><section class="prose" id="formation"><h2 id="toc-29521954f8">原書例 1 · 斜坡壓到一點時會發生什麼？</h2>
 <p>Evans 回到 Burgers 初值問題：</p>
 <div class="math-block" data-tex="\begin{cases}u_t+(u^2/2)_x=0 &amp; \text{在 }\mathbb R\times(0,\infty),\\u=g &amp; \text{在 }\mathbb R\times\{0\}.\end{cases}\tag{13}">\begin{cases}u_t+(u^2/2)_x=0 &amp; \text{在 }\mathbb R\times(0,\infty),\\u=g &amp; \text{在 }\mathbb R\times\{0\}.\end{cases}\tag{13}</div>
 <div class="math-block" data-tex="g(x)=\begin{cases}1&amp;x\le0,\\1-x&amp;0\le x\le1,\\0&amp;x\ge1.\end{cases}\tag{14}">g(x)=\begin{cases}1&amp;x\le0,\\1-x&amp;0\le x\le1,\\0&amp;x\ge1.\end{cases}\tag{14}</div>
@@ -430,7 +432,7 @@ SOFTWARE.
 <p>在 <span class="math-inline" data-tex="t\uparrow1">t\uparrow1</span> 時，斜坡只佔 <span class="math-inline" data-tex="t\le x\le1">t\le x\le1</span> 這段長 <span class="math-inline" data-tex="1-t">1-t</span> 的區域，故 <span class="math-inline" data-tex="L^1_{\mathrm{loc}}">L^1_{\mathrm{loc}}</span> 跡恰為 <span class="math-inline" data-tex="x=1">x=1</span> 的階梯。震波前後因而可接合成一個積分解，初值也從第一段公式恢復。圖中跳躍兩側各畫一個空心點；界面本身取右側值來顯示。改動單一曲線上的值不改變 (4) 的時空積分。</p></section><figure class="experiment nl-lab" id="formation-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="formation-t" type="range" min="0" max="2.8" step="0.01" value="0.68"></label><label>資料<select id="formation-kind"><option value="evans">Evans 例 1 · 截斷斜坡</option><option value="smooth">延伸 · 光滑正弦資料</option></select></label></div>
 <div class="nl-actions"><button type="button" data-play aria-pressed="false">播放演化</button><button type="button" data-focus>前往首次退化</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 虛線畫初始剖面或形式特徵。原書模式在 t = 1 前保留斜坡，之後沿守恆界面中止相撞的特徵線。</figcaption></figure><section class="prose" id="smooth"><h2>補充 · 即使把初始斜坡換成光滑函數</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 虛線畫初始剖面或形式特徵。原書模式在 t = 1 前保留斜坡，之後沿守恆界面中止相撞的特徵線。</figcaption></figure><section class="prose" id="smooth"><h2 id="toc-a83272410b">補充 · 即使把初始斜坡換成光滑函數</h2>
 <p>取 <span class="math-inline" data-tex="g(y)=0.5-0.45\sin y">g(y)=0.5-0.45\sin y</span>，形式特徵 <span class="math-inline" data-tex="X(y,t)=y+tg(y)">X(y,t)=y+tg(y)</span> 的導數為 <span class="math-inline" data-tex="1-0.45t\cos y">1-0.45t\cos y</span>。空間梯度由 <span class="math-inline" data-tex="u_x=g'(y)/X_y">u_x=g'(y)/X_y</span> 給出，先在 <span class="math-inline" data-tex="y=0">y=0</span> 等點變得無界，首個時間是 <span class="math-inline" data-tex="1/0.45">1/0.45</span>。再往前 <span class="math-inline" data-tex="X_y">X_y</span> 在某些區域變負，圖上的剖面會折回。原書例 1 則用可完整手算的分段資料，讓我們能一路核對到震波形成後。</p></section>
 <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#inside">兩側的古典方程</a><a href="#interface">穿過界面</a><a href="#secant">割線實驗</a><a href="#formation">原書例 1</a></nav>
 <p><a href="./conservation-integral.html">上一篇 · 為什麼塞車會向後移動？</a></p>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼我們要從未來建造測試函數？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.3(b) · 定理 3，證明第 1–5 步</p><h1>為什麼我們要從未來建造測試函數？</h1><p>兩個粗糙的解可能各有跳躍，要逐點追蹤差值並不容易。換成讓測試函數沿著平滑速度場行走，就能透過積分去問兩個解，到底在哪裡、差了多少。</p></header>
+<section class="prose" id="theorem"><h2>定理 3 · 熵解唯一性</h2>
+<p>若 \(F\) 光滑且凸，則 (37) 至多有一個熵解，以時空幾乎處處相等為準。這裡只用凸性。一致凸性用於前一篇的 Lax–Oleinik 存在性結論。</p>
+<nav class="hj-dependency" aria-label="定理 3 證明路線"><p><a href="#linear">1. 兩解相減</a> → <a href="#smooth">2. 平滑解</a> → <a href="#field">3. 平滑速度與誤差</a> → <a href="#terminal">4. 從終值找測試函數</a>。</p><p><a href="#gradient">5. 控制測試梯度</a> → <a href="@lesson:entropy-uniqueness@#variation-proof">6. 把總變差界傳回初始時間</a> → <a href="@lesson:entropy-uniqueness@#limit">7. 消除誤差</a>。</p></nav>
+<p>Evans 將這段證明標為初讀可略過。可先讀路線與圖，再逐步核對下方推導。</p></section><section class="prose" id="linear"><h2>第 1 步 · 兩個非線性解，相減成線性守恆律</h2>
+<p>取兩個具有相同 \(g\) 的熵解 \(u,\tilde u\)，令 \(w=u-\tilde u\)。對 \(r\mapsto F(ru+(1-r)\tilde u)\) 用微積分基本定理，得 \(F(u)-F(\tilde u)=bw\)，其中</p>
+\[b(x,t)=\int_0^1F'(ru+(1-r)\tilde u)\,dr.\]
+<p>兩個積分恆等式相減後，初始項都等於 \(\int g\varphi(\cdot,0)\)，因此抵消：</p>
+\[0=\int_0^\infty\!\!\int_{\mathbb R}
+\big[(u-\tilde u)\varphi_t+(F(u)-F(\tilde u))\varphi_x\big]\,dx\,dt
+=\int_0^\infty\!\!\int_{\mathbb R}w(\varphi_t+b\varphi_x)\,dx\,dt.\tag{38}\]
+<p>這個式子是 \(w_t+(bw)_x=0\) 的分布表述。傳輸的通量為 \(bw\)。對照 <a href="@lesson:hj-uniqueness@#linearize">V20</a> 的非散度形式 \(w_t+bw_x=0\)，本題的測試算子自然是 \(\varphi_t+b\varphi_x\)。</p></section><section class="prose" id="smooth"><h2>第 2 步 · 平滑時只取正時間資料</h2>
+<p>令 \(\eta\in C_c^\infty(\mathbb R^2)\) 非負且積分為 1，支撐選在 \(|a|\lt1,\ -1\lt r\lt-1/2\)。用 \(\eta_\varepsilon(a,r)=\varepsilon^{-2}\eta(a/\varepsilon,r/\varepsilon)\)，定義 \(u^\varepsilon(x,t)=\int\eta_\varepsilon(a,r)u(x-a,t-r)\,da\,dr\)，\(\tilde u^\varepsilon\) 同理。此時取樣時間在 \(t+\varepsilon/2\) 到 \(t+\varepsilon\) 之間。即使 \(t=0\) 也只用正時間，故在含 \(0\) 的小鄰域已經光滑。這個偏移核仍是近似恆等算子，因它積分為 1、支撐直徑是 \(O(\varepsilon)\)，且由 \(C\varepsilon^{-2}\mathbf1_{B(0,2\varepsilon)}\) 控制。</p>
+<p>取絕對值與使用 Lebesgue 微分定理，分別得到</p>
+\[\|u^\varepsilon\|_\infty\le\|u\|_\infty,\qquad
+ \|\tilde u^\varepsilon\|_\infty\le\|\tilde u\|_\infty,\tag{39}\]
+\[u^\varepsilon\to u,\quad \tilde u^\varepsilon\to\tilde u
+ \qquad\text{a.e. 隨 }\varepsilon\downarrow0.\tag{40}\]
+<p>取兩個解共同的熵常數。對幾乎每個 \(z>0\)，原估計可在時空幾乎處處使用，卷積平移保留零測集。由 \(t-r\ge t>0\)，得到 \(u^\varepsilon(x+z,t)-u^\varepsilon(x,t)\le C(1+1/t)z\)。左邊對 \(z\) 連續，因此可擴及所有 \(z>0\)。除以 \(z\) 取右極限：</p>
+\[u^\varepsilon_x(x,t),\ \tilde u^\varepsilon_x(x,t)\le C(1+1/t),\qquad t>0.\tag{41}\]
+<p>在 \(t\ge s>0\) 是與 \(\varepsilon\) 無關的上界。在 \(t=0\)，只需每個固定 \(\varepsilon\) 各自光滑，以便解終值問題。這補上原書時空卷積在初始截面的處理。</p></section><section class="prose" id="field"><h2>第 3 步 · 留下可估計的平滑誤差</h2>
+<p>從平滑的兩個解重新定義 \(b_\varepsilon(x,t)=\int_0^1F'(r u^\varepsilon+(1-r)\tilde u^\varepsilon)\,dr\)。由 (39)，所有引數都落在由原解本質上界決定的共同緊區間，故 \(|b_\varepsilon|,|b|\le M\)。由 (40) 與 \(F'\) 在此區間的一致連續性，\(b_\varepsilon\to b\) a.e.。這裡是先平滑 \(u,\tilde u\) 再代公式。把 (38) 拆成兩項：</p>
+\[0=\int_0^\infty\!\!\int_{\mathbb R}w(\varphi_t+b_\varepsilon\varphi_x)\,dx\,dt
++\int_0^\infty\!\!\int_{\mathbb R}w(b-b_\varepsilon)\varphi_x\,dx\,dt.\tag{42}\]</section><section class="prose" id="terminal"><h2>第 4 步 · 指定想抽取的 ψ，從末端做測試函數</h2>
+<p>選 \(T>0\) 和任意 \(\psi\in C_c^\infty(\mathbb R\times(0,T))\)。要證明 \(\iint w\psi=0\)，就讓第一項的括號等於指定的 \(\psi\)。因此解終值問題</p>
+\[\begin{cases}
+v^\varepsilon_t+b_\varepsilon v^\varepsilon_x=\psi & \text{於 }\mathbb R\times(0,T),\\
+v^\varepsilon(x,T)=0 .
+\end{cases}\tag{43}\]
+<p>固定 \((x,t)\)，以 \(s\) 表示沿線時間：</p>
+\[\begin{cases}\dot X_\varepsilon(s)=b_\varepsilon(X_\varepsilon(s),s),\\X_\varepsilon(t)=x .\end{cases}\tag{44}\]
+<p>速度場平滑，對每個固定 \(\varepsilon\) 局部 Lipschitz，給唯一局部解。又 \(|\dot X_\varepsilon|\le M\)，有限時間內軌跡能續到 \(T\)。平滑 ODE 對初始位置及起始時間有平滑依賴。沿線將 \(dv^\varepsilon/ds=\psi\) 積到終值，就得到</p>
+\[v^\varepsilon(x,t)=-\int_t^T\psi(X_\varepsilon(s),s)\,ds.\tag{45}\]
+<p>反過來，沿同一線在中間時刻套用 (45)，將下限微分就得到 \(dv^\varepsilon/ds=\psi\)，再用鏈式法則得到 (43)；\(t=T\) 時積分為零。這也證明平滑終值問題的唯一性。若 \(\psi\) 的空間支撐在 \([-A,A]\)，從 \(|x|>A+MT\) 出發到 \(T\) 前碰不到支撐，所以 \(v^\varepsilon\) 的空間支撐一致包含於 \([-A-MT,A+MT]\)。又 \(\psi\) 在 \(T\) 附近已為零，\(v^\varepsilon\) 可從 \(T\) 平滑延拓為零。它在 \(0\) 可以非零，仍屬 (38) 允許的測試函數。</p></section><figure id="source-test-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>觀察位置 x <output data-x></output></span><input type="range" id="source-test-x" min="-1.9" max="1.9" step="0.05" value="-0.35"></label><label><span>觀察時間 t <output data-t></output></span><input type="range" id="source-test-t" min="0" max="2.8" step="0.05" value="0.4"></label><label><span>平滑速度 b <output data-speed></output></span><input type="range" id="source-test-speed" min="-0.8" max="0.8" step="0.05" value="0.4"></label><label><span>源項中心 X <output data-center></output></span><input type="range" id="source-test-center" min="-1.4" max="1.4" step="0.05" value="0.4"></label><label><span>源項中心時間 <output data-when></output></span><input type="range" id="source-test-when" min="0.55" max="2.45" step="0.05" value="1.3"></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放觀察時間</button></div><figcaption><span data-formula></span>暖色線是觀察點的特徵線，淡色框是光滑源項支撐。右圖的實驗讀值用中點法近似沿線積分，定理使用精確的 (45)。</figcaption></figure><section class="prose" id="gradient"><h2>第 5 步 · 只用速度梯度的上界</h2>
+<p>對每個 \(0\lt s\lt T\)，要證明有 \(C_s\) 與 \(\varepsilon\) 無關，使</p>
+\[|v^\varepsilon_x|\le C_s\qquad\text{於 }\mathbb R\times[s,T].\tag{46}\]
+<p>在 \(s\le t\le T\)，由凸性 \(F''\ge0\)，乘上 \(u^\varepsilon_x,\tilde u^\varepsilon_x\) 的單側界，再把 \(1+1/t\le (1+T)/t\) 吸收進常數，得到</p>
+\[
+b_{\varepsilon,x}
+=\int_0^1F''(r u^\varepsilon+(1-r)\tilde u^\varepsilon)
+ (r u^\varepsilon_x+(1-r)\tilde u^\varepsilon_x)\,dr
+ \le C/t\le C/s.\tag{47}
+\]
+<p>常數可以用共同緊區間上的 \(\sup F''\)。對 (43) 微分得到</p>
+\[v^\varepsilon_{tx}+b_\varepsilon v^\varepsilon_{xx}+b_{\varepsilon,x}v^\varepsilon_x=\psi_x.\tag{48}\]
+<p>取 \(a=e^{\lambda t}v^\varepsilon_x\)，其中</p>
+\[\lambda=C/s+1.\tag{49}\]
+<p>乘回 (48) 得</p>
+\[a_t+b_\varepsilon a_x=(\lambda-b_{\varepsilon,x})a+e^{\lambda t}\psi_x.\tag{50}\]
+<p>由空間緊支撐與 \(t\in[s,T]\)，\(a\) 取得非負最大值。若最大值在 \(t=T\)，因終值 \(v^\varepsilon(\cdot,T)=0\) 而得零。在 \(s\lt t_0\lt T\) 的最大點，\(a_x=a_t=0\)。在 \(t_0=s\)，仍有 \(a_x=0\)，右時間導數 \(a_t\le0\)。因此在這兩種情況下，</p>
+\[(\lambda-b_{\varepsilon,x})a+e^{\lambda t_0}\psi_x\le0 .\tag{51}\]
+<p>因 \(\lambda-b_{\varepsilon,x}\ge1\)，得 \(a_{\max}\le e^{\lambda T}\|\psi_x\|_\infty\)。同樣地，在非正最小點，末時刻值為零，內部 \(a_t=0\)，左端 \(t=s\) 的右時間導數 \(a_t\ge0\)，且空間導數 \(a_x=0\)。因此 \((\lambda-b_{\varepsilon,x})a+e^{\lambda t}\psi_x\ge0\)，得 \(a_{\min}\ge-e^{\lambda T}\|\psi_x\|_\infty\)。除以 \(e^{\lambda t}\) 證明 (46)。估計允許 \(b_{\varepsilon,x}\) 很負。</p>
+<p>下圖用局部模型 \(b(x)=kx\)。\(X(s)=xe^{k(s-t)}\)，所以給定末端形狀 \(f\) 時，\(v(x,t)=f(xe^{k(T-t)})\)，其梯度乘上 \(e^{k(T-t)}\)。\(k\) 控制向未來的擴張，因此正上界正好控制往早期讀回的斜率。此線性場在全線未必有界。</p></section><figure id="deform-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>速度梯度 k <output data-k></output></span><input type="range" id="deform-k" min="-0.65" max="0.95" step="0.05" value="0.4"></label><label><span>較早時間 t <output data-t></output></span><input type="range" id="deform-t" min="0" max="2" step="0.05" value="0.2"></label></div><figcaption><span data-formula></span><strong data-status></strong> 藍色虛線是原本的終值形狀。綠線是較早切片，兩者高度相同，但寬度和最大斜率隨 k 改變。</figcaption></figure>
+<footer class="foot prose"><p><a href="@lesson:entropy-estimate@">上一篇 · 為什麼大自然只接受某些震波？</a></p><p><a href="@lesson:entropy-uniqueness@">下一篇 · 山可以變得更陡，總爬升量卻不變</a></p><p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 143–145，定理 3 與式 (38)–(51)。</p></footer></main></body></html>

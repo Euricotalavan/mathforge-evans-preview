@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>時間能倒流嗎？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-rYEgztIVX4DmPcYHt8mwy5T3qUfZd5MGEKagP1/CSDY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-rYEgztIVX4DmPcYHt8mwy5T3qUfZd5MGEKagP1/CSDY=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -502,7 +504,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat-energy">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -514,7 +516,7 @@ SOFTWARE.
     </header>
 
     <section class="he-first" id="histories">
-      <div class="prose"><h2>兩段歷史，差到看不見</h2>
+      <div class="prose"><h2 id="toc-da43d1ffd7">兩段歷史，差到看不見</h2>
         <p>兩根棒的端點都維持零度。其中一根多加了一排冷熱相間的條紋。把頻率拉高，再拖動時間。左圖的兩條線疊在一起時，請看右圖的差值和下方讀數。</p></div>
       <figure class="experiment" id="histories-lab">
         <div class="he-pair" data-drawing></div>
@@ -541,7 +543,7 @@ SOFTWARE.
     </section>
 
     <section id="energy">
-      <div class="prose"><h2>把差異平方，就不會互相抵消</h2>
+      <div class="prose"><h2 id="toc-b9515b9854">把差異平方，就不會互相抵消</h2>
         <p>取偶數波數。正的一瓣與負的一瓣正好抵消，直接積分差函數會得到零。切到平方圖，每一瓣都開始貢獻面積。再切到梯度平方，看看能量下降的斜率由什麼決定。</p></div>
       <figure class="experiment" id="energy-lab">
         <div class="he-pair" data-drawing></div>
@@ -570,7 +572,7 @@ SOFTWARE.
           \int_0^\pi (w_{xx})^2\,dx&amp;=k^4e(t).
         \end{aligned}</div>
         <p>有相同能量時，波數越高，梯度平方積分越大，這一刻的能量也就掉得越快。</p>
-        <h3>Theorem 10 · 初始值與邊界值問題的唯一性</h3>
+        <h3 id="toc-1f9ca1c7d5">Theorem 10 · 初始值與邊界值問題的唯一性</h3>
         <p>令 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="\partial U">\partial U</span> 為 <span class="math-inline" data-tex="C^1">C^1</span>，並給定 <span class="math-inline" data-tex="T&gt;0">T&gt;0</span>。記 <span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>、<span class="math-inline" data-tex="\overline U_T=\overline U\times[0,T]">\overline U_T=\overline U\times[0,T]</span>，<span class="math-inline" data-tex="\Gamma_T=\overline U_T\setminus U_T">\Gamma_T=\overline U_T\setminus U_T</span>。對已給的 <span class="math-inline" data-tex="f,g">f,g</span>，考慮</p>
         <div class="math-block" data-tex="\begin{cases}
           u_t-\Delta u=f &amp; \text{於 } U_T,\\
@@ -608,7 +610,7 @@ SOFTWARE.
     </section>
 
     <section id="decrease">
-      <div class="prose"><h2>一個數字降下來，能不能剛好降到零？</h2>
+      <div class="prose"><h2 id="toc-bf3404cb15">一個數字降下來，能不能剛好降到零？</h2>
         <p>這次你只知道兩根棒整段時間的側邊界一樣，以及最後一刻的溫度一樣。於是 <span class="math-inline" data-tex="e(T)=0">e(T)=0</span>。試著把圖裡的游標拉過 <span class="math-inline" data-tex="t=1">t=1</span>。如果只知道能量一路下降，或甚至知道它是凸的，有沒有東西擋得住它提前碰到地板？</p></div>
       <figure class="experiment" id="decrease-lab">
         <div class="he-single" data-drawing></div>
@@ -617,7 +619,7 @@ SOFTWARE.
       </figure>
       <div class="prose">
         <p>在 <span class="math-inline" data-tex="t&lt;1">t&lt;1</span> 時，<span class="math-inline" data-tex="B'(t)=-4(1-t)^3\le0">B'(t)=-4(1-t)^3\le0</span>、<span class="math-inline" data-tex="B''(t)=12(1-t)^2\ge0">B''(t)=12(1-t)^2\ge0</span>。在 <span class="math-inline" data-tex="t\ge1">t\ge1</span> 時它一直為零，前兩階導數在接合點也連續。因此單調性加上普通凸性，仍允許它在有限時間歸零。熱方程需要更強的不等式。</p>
-        <h3>Theorem 11 · 反向唯一性</h3>
+        <h3 id="toc-081e3d9008">Theorem 11 · 反向唯一性</h3>
         <p>沿用有界開集 <span class="math-inline" data-tex="U">U</span>、<span class="math-inline" data-tex="C^1">C^1</span> 邊界及 <span class="math-inline" data-tex="T&gt;0">T&gt;0</span>。設 <span class="math-inline" data-tex="u,\tilde u\in C^2(\overline U_T)">u,\tilde u\in C^2(\overline U_T)</span> 分別滿足下列問題，共用同一個側邊界值 <span class="math-inline" data-tex="g">g</span>。</p>
         <div class="math-block" data-tex="\begin{cases}
           u_t-\Delta u=0 &amp; \text{於 }U_T,\\
@@ -651,7 +653,7 @@ SOFTWARE.
     </section>
 
     <section id="spectrum">
-      <div class="prose"><h2>兩段衰減相加，到了對數圖會彎起來</h2>
+      <div class="prose"><h2 id="toc-b3a43d1338">兩段衰減相加，到了對數圖會彎起來</h2>
         <p>把高頻振幅推到零，右圖會變成直線。再加回高頻：開頭掉得快，等高頻淡去後，剩下低頻慢慢掉。下方同時比較 <span class="math-inline" data-tex="ee''">ee''</span> 與 <span class="math-inline" data-tex="(e')^2">(e')^2</span>，它們之間的空隙正是對數圖彎曲的來源。</p></div>
       <figure class="experiment" id="spectrum-lab">
         <div class="he-pair" data-drawing></div>
@@ -708,7 +710,7 @@ SOFTWARE.
     </section>
 
     <section id="chord">
-      <div class="prose"><h2>如果右端接近零，中間也會被拉下去</h2>
+      <div class="prose"><h2 id="toc-e39af62bd7">如果右端接近零，中間也會被拉下去</h2>
         <p>凸函數的圖形在兩端點連成的弦下方。拖動右端或改變中間點的比例。切換到假設端點後，你可以把右端的能量指定得非常小，看中間點的上界會被拉到多低。</p></div>
       <figure class="experiment" id="chord-lab">
         <div class="he-single he-chord" data-drawing></div>
@@ -749,7 +751,7 @@ SOFTWARE.
     </section>
 
     <section id="inverse">
-      <div class="prose"><h2>試著把熱擴散倒放</h2>
+      <div class="prose"><h2 id="toc-9e904b521c">試著把熱擴散倒放</h2>
         <p>一台理想的逆推機，會把每個 Fourier 模式被削掉的振幅乘回去。先看終值圖上兩條幾乎疊在一起的曲線，再把保留的最高波數拉過雜訊波數。最後把截斷降到 6 以下，看看除了雜訊，還丟掉了哪一段原始條紋。</p></div>
       <figure class="experiment" id="inverse-lab">
         <div class="he-pair" data-drawing></div>
@@ -770,7 +772,7 @@ SOFTWARE.
           a_k(T)&amp;=e^{-k^2T}a_k(0),\\
           a_k(0)&amp;=e^{k^2T}a_k(T).
         \end{aligned}</div>
-        <h3>給定終值，究竟有哪三個問題？</h3>
+        <h3 id="toc-4e89c8c963">給定終值，究竟有哪三個問題？</h3>
         <p>Hadamard 的良定性要求存在、唯一，以及資料小幅改動時解也只小幅改動。在逆向熱傳導裡，每一項都得分開檢查。</p>
         <dl class="he-wellposed">
           <dt>唯一性</dt>
@@ -793,7 +795,7 @@ SOFTWARE.
     </section>
 
     <section id="heat-map" class="prose">
-      <h2>整個熱方程，怎麼連在一起？</h2>
+      <h2 id="toc-3ef67dd5ba">整個熱方程，怎麼連在一起？</h2>
       <p>沿著箭頭可以追到每個工具從哪裡來。最後一條能量法的路線，直接從方程與共同的側邊界出發。</p>
       <ul class="he-dependencies">
         <li><a href="./heat.html#scaling">拋物縮放</a><span aria-hidden="true">→</span><a href="./heat.html#kernel">熱核</a><span aria-hidden="true">→</span><span><a href="./heat.html#initial">初值問題</a>、<a href="./heat.html#duhamel">Duhamel 原理</a>、<a href="./heat.html#far">無限傳播速度</a></span></li>
@@ -806,7 +808,7 @@ SOFTWARE.
 
     <section id="next" class="prose">
       <p class="reference">下篇 · Evans §2.4 Wave Equation，p. 63</p>
-      <h2>為什麼聲音需要時間才能抵達？</h2>
+      <h2 id="toc-161a2347a5">為什麼聲音需要時間才能抵達？</h2>
       <p>熱方程裡，一個熱點在任何正時間都能在遠處留下痕跡。煙火亮起時，遠處的你卻還要等一下才會聽見聲音。為什麼只多做一次時間微分，訊號就有了抵達的先後？如果聲音只能在平面上傳，煙火響過之後，你又會聽見什麼？</p>
       <a class="next-lesson" href="./wave.html">接著讀：為什麼聲音需要時間才能抵達？</a>
     </section>

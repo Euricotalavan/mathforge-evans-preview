@@ -3,6 +3,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import * as nodeModule from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {runInNewContext} from 'node:vm';
+import {makeCatalog} from './catalog.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
@@ -36,7 +37,12 @@ const conservationOther = {...conservationCommon,
   '../conservation-integral/model.js': conservationModel, '../conservation-integral/ui.js': conservationUI};
 const oleinikModel = 'src/lessons/lax-oleinik/model.js';
 const oleinikUI = 'src/lessons/lax-oleinik/ui.js';
+const entropyModel = 'src/lessons/entropy-estimate/model.js';
+const entropyCommon = {...conservationOther, '../lax-oleinik/model.js': oleinikModel};
 const chapters = {
+  'entropy-estimate': {...entropyCommon, './model.js': entropyModel},
+  'entropy-duality': {...entropyCommon, '../entropy-estimate/model.js': entropyModel},
+  'entropy-uniqueness': {...entropyCommon, '../entropy-estimate/model.js': entropyModel},
   'lax-oleinik': {...conservationOther, './model.js': oleinikModel, './ui.js': oleinikUI},
   'lax-oleinik-integral': {...conservationOther,
     '../lax-oleinik/model.js': oleinikModel, '../lax-oleinik/ui.js': oleinikUI},
@@ -80,6 +86,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'entropy-estimate': hamiltonStyles,
+  'entropy-duality': hamiltonStyles,
+  'entropy-uniqueness': hamiltonStyles,
   'lax-oleinik': hamiltonStyles,
   'lax-oleinik-integral': hamiltonStyles,
   'conservation-integral': hamiltonStyles,
@@ -146,10 +155,11 @@ async function buildChapter(chapter, context) {
   const interactiveProblems = Object.hasOwn(problems, chapter);
   const entryPath = interactiveProblems ? 'src/lessons/problems/problems.js' : dir + chapter + '.js';
   const stylePath = interactiveProblems ? 'src/lessons/problems/problems.css' : sharedStyles[chapter] ?? dir + chapter + '.css';
-  const [source, entry, extraCss] = await Promise.all([
-    read(dir + 'index.html'), read(entryPath),
+  const [entry, extraCss] = await Promise.all([
+    read(entryPath),
     chapter === 'river' ? '' : Promise.all([stylePath].flat().map(read)).then(styles => styles.join('\n')),
   ]);
+  const source = context.pages[chapter].html;
   const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
   const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {
     const code = await read(path);
@@ -158,11 +168,13 @@ async function buildChapter(chapter, context) {
   }));
   const script = scriptText(urls.reduce((code, [specifier, url]) => code.replace(`'${specifier}'`, () => `'${url}'`), entry));
   const enginePolicy = preview ? "'self'" : `'${digest(engine)}'`;
-  const policy = `default-src 'none'; script-src ${enginePolicy} '${digest(theme)}' '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
+  const policy = `default-src 'none'; script-src ${enginePolicy} '${context.catalogHash}' '${digest(theme)}' '${digest(script)}' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'`;
   const {html, count} = tagMath(source, katex, chapter);
   const page = html.replace('<!-- lesson assets -->', () => [
     `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
     `<script>${theme}</script>`,
+    `<link rel="stylesheet" href="${preview ? '.' : '..'}/catalog.css">`,
+    `<script defer src="${preview ? '.' : '..'}/catalog.js" integrity="${context.catalogHash}"></script>`,
     preview ? `<link rel="stylesheet" href="./katex.min.css">` : `<style>${context.katexCss}</style>`,
     `<style>${css}\n${extraCss}</style>`,
     preview ? `<script src="../${vendor}katex.min.js" integrity="${digest(context.katexSource)}"></script>` : `<script>${engine}</script>`,
@@ -172,13 +184,38 @@ async function buildChapter(chapter, context) {
     if (!Object.hasOwn(chapters, dest)) throw new Error(`${chapter}: unknown lesson ${dest}`);
     return preview ? `./${dest}.html` : `../${dest}/index.html`;
   });
+  const routed = page.replace(/<body(?=[ >])/, `<body data-layout="${preview ? 'preview' : 'react'}" data-lesson="${chapter}"`);
   const target = new URL(preview ? `preview/${chapter}.html` : `dist/${chapter}/index.html`, root);
   await mkdir(new URL('./', target), {recursive: true});
-  await writeFile(target, page);
+  await writeFile(target, routed);
   console.log(`Built ${preview ? 'preview/' + chapter + '.html' : 'dist/' + chapter + '/index.html'} · ${count} TeX expressions checked`);
 }
 
+async function buildLanding(context, catalogHash) {
+  const policy = `default-src 'none'; script-src '${digest(context.theme)}' '${catalogHash}'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'`;
+  const landing = `<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${policy}"><title>MathForge Evans｜全書目錄</title>
+<script>${context.theme}</script><style>${context.css}</style><link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="${catalogHash}"></script></head>
+<body data-layout="preview"><header class="masthead"><span class="brand">MathForge</span><span>Evans 讀本</span></header>
+<main><header class="opening"><h1>MathForge Evans</h1><p>依 Evans 第二版章節編排。展開小節，直接進入教材與習題。</p></header>
+<nav data-catalog-landing aria-label="全書目錄"></nav></main></body></html>
+`;
+  await writeFile(new URL('preview/index.html',root),landing);
+}
+
 export async function buildLessons({only = Object.keys(chapters), preview = false} = {}) {
+  const {catalog,pages} = await makeCatalog(read,Object.keys(chapters));
+  const layout = preview ? 'preview/' : 'dist/';
+  const catalogJs = (await read('src/lessons/catalog.js')).replace('__MATHFORGE_CATALOG__', () => JSON.stringify(catalog));
+  const catalogHash = digest(catalogJs);
+  const catalogCss = await read('src/lessons/catalog.css');
+  await mkdir(new URL(layout,root),{recursive:true});
+  await Promise.all([
+    writeFile(new URL(layout+'catalog.js',root),catalogJs),
+    writeFile(new URL(layout+'catalog.css',root),catalogCss),
+  ]);
   const [katexSource, vendorCss, license, css, controlsCss, themeSource] = await Promise.all([
     read(vendor + 'katex.min.js'), read(vendor + 'katex.min.css'),
     read(vendor + 'KATEX-LICENSE.txt'), read('src/lessons/lesson.css'),
@@ -194,8 +231,10 @@ export async function buildLessons({only = Object.keys(chapters), preview = fals
     await writeFile(new URL('preview/katex.min.css', root), webFonts);
   }
   const context = {katex: module.exports, css: css + '\n' + controlsCss, license, engine: scriptText(katexSource),
-    theme: scriptText(themeSource), katexCss, katexSource, preview};
+    theme: scriptText(themeSource), katexCss, katexSource, preview, pages, catalogHash};
+  if(preview) await buildLanding(context, catalogHash);
   await Promise.all(only.map(chapter => buildChapter(chapter, context)));
+  return catalogHash;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

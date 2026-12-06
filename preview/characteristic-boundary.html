@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線，真的能決定整個世界嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-2zIVUAo3NCBEUT47KMZt39SMHj5b0xBngGmzSR0eFQg=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線，真的能決定整個世界嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-2zIVUAo3NCBEUT47KMZt39SMHj5b0xBngGmzSR0eFQg=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -352,7 +354,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="characteristic-boundary"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening">
 <p class="reference">Evans §3.2.3 · 邊界條件</p>
@@ -368,13 +370,13 @@ SOFTWARE.
 <label><span>離開道路的坡度 <output data-q></output></span><input id="road-q" type="range" min="-1.5" max="1.5" step=".05" value=".6"></label>
 </div><figcaption><span data-formula></span> 左圖沿路看。右圖是同一點的橫剖面，虛線是另外兩種可能坡度。縱軸都是高度。</figcaption></figure>
 <div class="prose">
-<h2>道路只告訴你沿路的斜率</h2>
+<h2 id="toc-986ff8e2d7">道路只告訴你沿路的斜率</h2>
 <p>在 <span class="math-inline" data-tex="y=0">y=0</span> 給 <span class="math-inline" data-tex="u(x,0)=g(x)">u(x,0)=g(x)</span>，沿路微分就知道 <span class="math-inline" data-tex="u_x(x,0)=g'(x)">u_x(x,0)=g'(x)</span>。但所有 <span class="math-inline" data-tex="u(x,y)=g(x)+q\,y">u(x,y)=g(x)+q\,y</span> 的路面高度都相同，橫向坡度卻是各自的 <span class="math-inline" data-tex="q">q</span>。在 <span class="math-inline" data-tex="x=a">x=a</span> 的切平面寫成 <span class="math-inline" data-tex="g(a)+g'(a)(x-a)+q\,y">g(a)+g'(a)(x-a)+q\,y</span>。圖中右側的剖面就是把 <span class="math-inline" data-tex="x">x</span> 固定在 <span class="math-inline" data-tex="a">a</span>。</p>
 <p>在 <span class="math-inline" data-tex="n">n</span> 維中，若資料給在光滑的 <span class="math-inline" data-tex="(n-1)">(n-1)</span> 維超曲面 <span class="math-inline" data-tex="\Gamma">\Gamma</span>，在曲面內走的每個方向都能用 <span class="math-inline" data-tex="g">g</span> 求導。總共還缺一個方向，垂直於曲面的法向。PDE 會對這最後一個分量提出什麼要求？</p>
 </div></section>
 
 <section id="roots">
-<div class="prose"><h2>用一條方程找最後一個坡度</h2>
+<div class="prose"><h2 id="toc-39d66d09b0">用一條方程找最後一個坡度</h2>
 <p>試試 Eikonal 方程 <span class="math-inline" data-tex="F=\tfrac12(|p|^2-1)">F=\tfrac12(|p|^2-1)</span> 和邊值 <span class="math-inline" data-tex="g(x)=a x">g(x)=a x</span>。在坡度平面上，方程要求 <span class="math-inline" data-tex="p">p</span> 落在單位圓，而道路要求 <span class="math-inline" data-tex="p_1=a">p_1=a</span>。把直線向右拖過圓的邊緣，看交點和實際的特徵方向一起變化。</p></div>
 <figure class="experiment nl-lab" id="roots-lab">
 <div class="nl-pair" data-drawing></div>
@@ -388,7 +390,7 @@ SOFTWARE.
 </div></section>
 
 <section class="prose" id="flatten">
-<h2>把曲路拉直，方程也得跟著換座標</h2>
+<h2 id="toc-0e857581e5">把曲路拉直，方程也得跟著換座標</h2>
 <p>原書在開集 <span class="math-inline" data-tex="U">U</span> 內求 <span class="math-inline" data-tex="F(Du,u,x)=0">F(Du,u,x)=0</span>，在光滑邊界片 <span class="math-inline" data-tex="\Gamma\subset\partial U">\Gamma\subset\partial U</span> 上給 <span class="math-inline" data-tex="u=g">u=g</span>。沿用 §3.2.1 的光滑 <span class="math-inline" data-tex="F,g">F,g</span>；邊界附近的平坦化依附錄 §C.1。先平移、旋轉使局部邊界能寫成 <span class="math-inline" data-tex="x_n=\gamma(x')">x_n=\gamma(x')</span>，再取 <span class="math-inline" data-tex="y=\Phi(x)=(x',x_n-\gamma(x'))">y=\Phi(x)=(x',x_n-\gamma(x'))</span>，其逆為 <span class="math-inline" data-tex="\Psi(y)=(y',y_n+\gamma(y'))">\Psi(y)=(y',y_n+\gamma(y'))</span>。因此邊界落在 <span class="math-inline" data-tex="y_n=0">y_n=0</span>。以下都在基準點的小鄰域內取圖。</p>
 <p>記 <span class="math-inline" data-tex="V=\Phi(U)">V=\Phi(U)</span>、<span class="math-inline" data-tex="\Delta=\Phi(\Gamma)">\Delta=\Phi(\Gamma)</span>。原書 (24)–(25) 的換元是</p>
 <div class="math-block" data-tex="v(y)=u(\Psi(y)),\quad y\in V.\tag{24}">v(y)=u(\Psi(y)),\quad y\in V.\tag{24}</div>
@@ -407,7 +409,7 @@ v=h &amp; \text{on }\Delta .
 </section>
 
 <section class="prose" id="admissible">
-<h2>什麼叫一組可容許的資料？</h2>
+<h2 id="toc-92f08b30aa">什麼叫一組可容許的資料？</h2>
 <p>對基準點 <span class="math-inline" data-tex="x^0\in\Gamma">x^0\in\Gamma</span>，原書 (28) 的特徵初態是 <span class="math-inline" data-tex="(\mathbf p(0),z(0),\mathbf x(0))=(p^0,z^0,x^0)">(\mathbf p(0),z(0),\mathbf x(0))=(p^0,z^0,x^0)</span>。由 <span class="math-inline" data-tex="u=g">u=g</span> 得</p>
 <div class="math-block" data-tex="z^0=g(x^0).\tag{29}">z^0=g(x^0).\tag{29}</div>
 <p>沿 <span class="math-inline" data-tex="x_i">x_i</span> 方向微分邊值，再要求 PDE 在初態成立，得到</p>
@@ -422,7 +424,7 @@ F(p^0,z^0,x^0)=0 .
 </section>
 
 <section id="transverse">
-<div class="prose"><h2>你的起跑線，有沒有讓路線離開？</h2>
+<div class="prose"><h2 id="toc-445d3f7989">你的起跑線，有沒有讓路線離開？</h2>
 <p>在線性方程 <span class="math-inline" data-tex="b\cdot Du=0">b\cdot Du=0</span> 裡，特徵方向固定是 <span class="math-inline" data-tex="b">b</span>。轉動道路或特徵方向，看同一段道路和同一段演化距離掃過多少面積。</p></div>
 <figure class="experiment nl-lab" id="cross-lab">
 <div class="nl-pair" data-drawing></div>
@@ -438,7 +440,7 @@ F(p^0,z^0,x^0)=0 .
 </section>
 
 <section class="prose" id="implicit">
-<h2>同一個非零導數，做了兩件事</h2>
+<h2 id="toc-9413e4972c">同一個非零導數，做了兩件事</h2>
 <p>為了同時從附近所有邊界點起跑，依原書 (31) 用完整特徵系統</p>
 <div class="math-block" data-tex="\begin{aligned}
 \dot{\mathbf p}&amp;=-D_xF-F_z\mathbf p,\\

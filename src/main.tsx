@@ -36,46 +36,6 @@ function River() {
   const {shore, boat} = sample(profile,b,t);
   const format = (c: number) => c > 0 && c < .005 ? '小於 0.005' : Number(c.toFixed(2)).toString();
   return <>
-    <p><a href="./river/index.html">閱讀傳輸方程〈站在正確的地方，時間就停止了。〉</a></p>
-    <p><a href="./laplace/index.html">閱讀 Laplace 方程〈一個被邊界操控的世界〉</a></p>
-    <p><a href="./mean-value/index.html">閱讀平均值公式〈知道一圈，就知道中心。〉</a></p>
-    <p><a href="./rigidity/index.html">閱讀調和函數估計〈一個函數，究竟能藏多少秘密？〉</a></p>
-    <p><a href="./green-function/index.html">閱讀 Green 函數〈如何為一個房間量身打造物理定律？〉</a></p>
-    <p><a href="./energy-methods/index.html">閱讀能量法〈房間為什麼選擇最低能量？〉</a></p>
-    <p><a href="./heat/index.html">閱讀熱方程〈熱可以瞬間傳遍宇宙嗎？〉</a></p>
-    <p><a href="./heat-ball/index.html">閱讀熱球〈如果時間也有形狀呢？〉</a></p>
-    <p><a href="./heat-maximum/index.html">閱讀拋物最大值原理〈最高溫為什麼只能往過去追？〉</a></p>
-    <p><a href="./heat-cauchy/index.html">閱讀 Cauchy 問題〈熱能從無限遠處偷偷進來嗎？〉</a></p>
-    <p><a href="./heat-regularity/index.html">閱讀正則性〈熱擴散如何消除粗糙？〉</a></p>
-    <p><a href="./heat-energy/index.html">閱讀能量法與反向唯一性〈時間能倒流嗎？〉</a></p>
-    <p><a href="./wave/index.html">閱讀一維波動方程〈為什麼聲音需要時間才能抵達？〉</a></p>
-    <p><a href="./wave-spheres/index.html">閱讀球面平均〈如何把無限多個方向壓縮成一條線？〉</a></p>
-    <p><a href="./wave-descent/index.html">閱讀降維法〈如果宇宙是二維的，聲音會有什麼不同？〉</a></p>
-    <p><a href="./wave-dimensions/index.html">閱讀高維波動方程〈為什麼奇數與偶數維度的宇宙如此不同？〉</a></p>
-    <p><a href="./wave-duhamel/index.html">閱讀非齊次波動方程〈如果宇宙中不斷有人拍手？〉</a></p>
-    <p><a href="./wave-energy/index.html">閱讀波動能量法〈聲音的能量究竟去了哪裡？〉</a></p>
-    <p><a href="./chapter-two/index.html">閱讀第二章回顧〈四個方程，四種傳遞資訊的方式〉</a></p>
-    <p><a href="./problems-transport/index.html">開始第二章習題〈你真的掌握了這個世界的規則嗎？〉</a></p>
-    <p><a href="./complete-integrals/index.html">閱讀第三章〈當疊加原理失效，我們還能組裝解嗎？〉</a></p>
-    <p><a href="./envelopes/index.html">閱讀包絡面〈一群直線如何創造一條曲線？〉</a></p>
-    <p><a href="./characteristic-collision/index.html">追蹤〈兩條命運線相撞的那一刻〉</a></p>
-    <p><a href="./characteristic-odes/index.html">閱讀〈如何把非線性 PDE 變成一組 ODE？〉</a></p>
-    <p><a href="./characteristic-boundary/index.html">閱讀〈一條曲線，真的能決定整個世界嗎？〉</a></p>
-    <p><a href="./characteristic-local/index.html">閱讀〈如何從一條曲線建造整個解？〉</a></p>
-    <p><a href="./path-action/index.html">閱讀〈大自然如何選擇自己的路？〉</a></p>
-    <p><a href="./hamilton-ode/index.html">閱讀〈為什麼物理學家要發明 Hamiltonian？〉</a></p>
-    <p><a href="./legendre-transform/index.html">閱讀〈一條曲線如何用無數條直線重新描述？〉</a></p>
-    <p><a href="./hopf-lax/index.html">閱讀〈如何從無數條路中選出答案？〉</a></p>
-    <p><a href="./hopf-lax-dynamic/index.html">閱讀〈一段旅程為什麼可以拆成兩段？〉</a></p>
-    <p><a href="./hopf-lax-solution/index.html">閱讀〈特徵線相撞之後，數學還能繼續嗎？〉</a></p>
-    <p><a href="./semiconcavity/index.html">閱讀〈兩個答案都正確，為什麼還要選？〉</a></p>
-    <p><a href="./hj-weak-solutions/index.html">閱讀〈為什麼某些尖角可以存在？〉</a></p>
-    <p><a href="./hj-uniqueness/index.html">閱讀〈如何證明世界只剩下一個答案？〉</a></p>
-    <p><a href="./conservation-integral/index.html">閱讀〈為什麼塞車會向後移動？〉</a></p>
-    <p><a href="./rankine-hugoniot/index.html">閱讀〈一條割線如何預測震波的速度？〉</a></p>
-    <p><a href="./shock-entropy/index.html">閱讀〈方程式沒有錯，錯的是我們對解的定義〉</a></p>
-    <p><a href="./lax-oleinik/index.html">閱讀〈如何預測震波的未來？〉</a></p>
-    <p><a href="./lax-oleinik-integral/index.html">閱讀〈不必追蹤碰撞，也能知道答案〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

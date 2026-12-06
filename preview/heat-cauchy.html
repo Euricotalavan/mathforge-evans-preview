@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熱能從無限遠處偷偷進來嗎？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-hQ7e1VW8aTx78KpKxwDT5WzNJgP0rIXvPMVjgBxOxgo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-hQ7e1VW8aTx78KpKxwDT5WzNJgP0rIXvPMVjgBxOxgo=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -417,7 +419,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat-cauchy">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -429,7 +431,7 @@ SOFTWARE.
     </header>
 
     <section id="walls" class="hc-first">
-      <div class="prose"><h2>牆推得再遠，仍然要問牆上有多熱</h2><p>在無限金屬裡暫時圈出一個有限房間。移動牆、底面與頂面，再注意右圖中牆的位置經過了哪些成長尺度。</p></div>
+      <div class="prose"><h2 id="toc-fbd758a184">牆推得再遠，仍然要問牆上有多熱</h2><p>在無限金屬裡暫時圈出一個有限房間。移動牆、底面與頂面，再注意右圖中牆的位置經過了哪些成長尺度。</p></div>
       <figure class="experiment" id="walls-lab">
         <div class="hc-pair" data-drawing></div>
         <div class="controls hc-controls">
@@ -447,7 +449,7 @@ SOFTWARE.
     </section>
 
     <section id="barrier">
-      <div class="prose"><h2>刻意在遠方做得比原函數更大</h2><p>設想我們能造出一個也滿足熱方程的比較函數，中心附近只扣一點，在遠處卻扣得夠多。先把係數調小，再向右拉動牆，看看兩條線會在哪裡換位置。</p></div>
+      <div class="prose"><h2 id="toc-a77d38f6b4">刻意在遠方做得比原函數更大</h2><p>設想我們能造出一個也滿足熱方程的比較函數，中心附近只扣一點，在遠處卻扣得夠多。先把係數調小，再向右拉動牆，看看兩條線會在哪裡換位置。</p></div>
       <figure class="experiment" id="barrier-lab">
         <div data-drawing></div>
         <div class="controls hc-controls">
@@ -476,7 +478,7 @@ SOFTWARE.
     </section>
 
     <section id="limits">
-      <div class="prose"><h2>先撤掉遠方的牆，再拿掉中心的修正</h2><p>固定觀察點，從第一階段往下選。第三步挑一面足夠遠的牆後，上界就只剩觀察點上的小修正。繼續把牆往外推，留意這個修正為什麼不跟著增大。</p></div>
+      <div class="prose"><h2 id="toc-5a7659b74e">先撤掉遠方的牆，再拿掉中心的修正</h2><p>固定觀察點，從第一階段往下選。第三步挑一面足夠遠的牆後，上界就只剩觀察點上的小修正。繼續把牆往外推，留意這個修正為什麼不跟著增大。</p></div>
       <figure class="experiment" id="limits-lab">
         <div class="hc-pair" data-drawing></div>
         <div class="controls hc-controls">
@@ -487,7 +489,7 @@ SOFTWARE.
         <figcaption><span data-formula></span> 圖取初值上確界 <span class="math-inline" data-tex="M=0">M=0</span> 作為示範，顯示的是理論上界；綠色標記與橘色標記分別是觀察點與兩側。</figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 6 · Cauchy 問題的最大值原理</h3>
+        <h3 id="toc-cefe4c6059">Theorem 6 · Cauchy 問題的最大值原理</h3>
         <p>設 <span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，<span class="math-inline" data-tex="u\in C^2_1(\mathbb R^n\times(0,T])\cap C(\mathbb R^n\times[0,T])">u\in C^2_1(\mathbb R^n\times(0,T])\cap C(\mathbb R^n\times[0,T])</span>，在 <span class="math-inline" data-tex="\mathbb R^n\times(0,T)">\mathbb R^n\times(0,T)</span> 解 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>，且 <span class="math-inline" data-tex="u(x,0)=g(x)">u(x,0)=g(x)</span>。假設存在 <span class="math-inline" data-tex="A,a&gt;0">A,a&gt;0</span>，對所有 <span class="math-inline" data-tex="x">x</span> 及 <span class="math-inline" data-tex="0\le t\le T">0\le t\le T</span>，有 <span class="math-inline" data-tex="u(x,t)\le A e^{a|x|^2}">u(x,t)\le A e^{a|x|^2}</span>。則</p>
         <div class="math-block" data-tex="\sup_{\mathbb R^n\times[0,T]}u=\sup_{\mathbb R^n}g.">\sup_{\mathbb R^n\times[0,T]}u=\sup_{\mathbb R^n}g.</div>
         <p>設 <span class="math-inline" data-tex="M=\sup g">M=\sup g</span>。若 <span class="math-inline" data-tex="M=+\infty">M=+\infty</span>，底面已給等號。否則先假設 <span class="math-inline" data-tex="4aT&lt;1">4aT&lt;1</span>，取 <span class="math-inline" data-tex="H=T">H=T</span> 與 <span class="math-inline" data-tex="\varepsilon&gt;0">\varepsilon&gt;0</span>，使 <span class="math-inline" data-tex="4aS=4a(T+\varepsilon)&lt;1">4aS=4a(T+\varepsilon)&lt;1</span>。任取觀察點 <span class="math-inline" data-tex="y">y</span> 及 <span class="math-inline" data-tex="\mu&gt;0">\mu&gt;0</span>，用上面的 <span class="math-inline" data-tex="v=u-\mu B_y">v=u-\mu B_y</span> 在 <span class="math-inline" data-tex="B(y,R)\times(0,T]">B(y,R)\times(0,T]</span> 套用定理 4。</p>
@@ -510,7 +512,7 @@ SOFTWARE.
     </section>
 
     <section id="uniqueness">
-      <div class="prose"><h2>相同資料的兩個解，差去哪裡了？</h2><p>把兩個候選解放在同一張圖。換成 <span class="math-inline" data-tex="u-v">u-v</span> 或 <span class="math-inline" data-tex="v-u">v-u</span> 時，兩份資料都相消。第一格的例子可以直接代入方程檢查；最後一格則展示下文所構造的零初值解在原點的讀數。</p></div>
+      <div class="prose"><h2 id="toc-8e2f4304cf">相同資料的兩個解，差去哪裡了？</h2><p>把兩個候選解放在同一張圖。換成 <span class="math-inline" data-tex="u-v">u-v</span> 或 <span class="math-inline" data-tex="v-u">v-u</span> 時，兩份資料都相消。第一格的例子可以直接代入方程檢查；最後一格則展示下文所構造的零初值解在原點的讀數。</p></div>
       <figure class="experiment" id="unique-lab">
         <div data-drawing></div>
         <div class="controls hc-controls">
@@ -520,11 +522,11 @@ SOFTWARE.
         <figcaption><span data-formula></span></figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 7 · Cauchy 問題的唯一性</h3>
+        <h3 id="toc-efeb40df9e">Theorem 7 · Cauchy 問題的唯一性</h3>
         <p>設 <span class="math-inline" data-tex="g\in C(\mathbb R^n)">g\in C(\mathbb R^n)</span>、<span class="math-inline" data-tex="f\in C(\mathbb R^n\times[0,T])">f\in C(\mathbb R^n\times[0,T])</span>。對資料 <span class="math-inline" data-tex="u_t-\Delta u=f">u_t-\Delta u=f</span>（<span class="math-inline" data-tex="0&lt;t&lt;T">0&lt;t&lt;T</span>）與 <span class="math-inline" data-tex="u(\cdot,0)=g">u(\cdot,0)=g</span>，在 <span class="math-inline" data-tex="C^2_1(\mathbb R^n\times(0,T])\cap C(\mathbb R^n\times[0,T])">C^2_1(\mathbb R^n\times(0,T])\cap C(\mathbb R^n\times[0,T])</span> 中，至多有一個解滿足某組 <span class="math-inline" data-tex="A,a&gt;0">A,a&gt;0</span> 的雙側估計 <span class="math-inline" data-tex="|u(x,t)|\le A e^{a|x|^2}">|u(x,t)|\le A e^{a|x|^2}</span>。</p>
         <p>若 <span class="math-inline" data-tex="u,v">u,v</span> 都符合，<span class="math-inline" data-tex="w=u-v">w=u-v</span> 解齊次方程且初值為零。若兩解的成長常數不同，取 <span class="math-inline" data-tex="a=\max(a_u,a_v)">a=\max(a_u,a_v)</span>、<span class="math-inline" data-tex="A=A_u+A_v">A=A_u+A_v</span>，則 <span class="math-inline" data-tex="|w|\le A e^{a|x|^2}">|w|\le A e^{a|x|^2}</span>。對 <span class="math-inline" data-tex="w">w</span> 與 <span class="math-inline" data-tex="-w">-w</span> 分別套用定理 6，得到 <span class="math-inline" data-tex="w\le0">w\le0</span> 與 <span class="math-inline" data-tex="-w\le0">-w\le0</span>，因此 <span class="math-inline" data-tex="u=v">u=v</span>。圖裡取 <span class="math-inline" data-tex="e^{-t}\cos x+t">e^{-t}\cos x+t</span>，其初值是 <span class="math-inline" data-tex="\cos x">\cos x</span>，源項是 <span class="math-inline" data-tex="1">1</span>。</p>
 
-        <h3>零初值也可能長出新解</h3>
+        <h3 id="toc-8f1f986570">零初值也可能長出新解</h3>
         <p>Evans 在第 57 頁指出，若放寬成長限制，零初值問題有無限多個古典解，並指向 Fritz John 的 <cite>Partial Differential Equations</cite> 第 7 章。這是原書的非物理解備註。下面另外把一個 Tychonoff 型例子完整算出來。圖只畫可精確讀取的原點時間曲線。</p>
         <p>取 <span class="math-inline" data-tex="h(t)=e^{-1/t^2}">h(t)=e^{-1/t^2}</span>（<span class="math-inline" data-tex="t&gt;0">t&gt;0</span>）且 <span class="math-inline" data-tex="t\le0">t\le0</span> 時取零。希望空間二次微分能把級數往前移一格，所以令</p>
         <div class="math-block" data-tex="u(x,t)=\sum_{k=0}^\infty
@@ -546,7 +548,7 @@ SOFTWARE.
       </div>
     </section>
 
-    <section class="prose" id="next"><h2>一旦有了解，為什麼它會變光滑？</h2><p>我們剛以成長條件控制了遠方。現在反過來，只拿到觀察點附近的一小塊溫度圖，看看這小塊資料夠不夠決定所有局部導數。</p><a class="next-lesson" href="./heat-regularity.html">接著讀：熱擴散如何消除粗糙？</a></section>
+    <section class="prose" id="next"><h2 id="toc-36921c4be3">一旦有了解，為什麼它會變光滑？</h2><p>我們剛以成長條件控制了遠方。現在反過來，只拿到觀察點附近的一小塊溫度圖，看看這小塊資料夠不夠決定所有局部導數。</p><a class="next-lesson" href="./heat-regularity.html">接著讀：熱擴散如何消除粗糙？</a></section>
     <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#walls">推遠牆壁</a><a href="#barrier">比較函數</a><a href="#limits">極限與最大值</a><a href="#uniqueness">唯一性與反例</a></nav>
       <p><a href="./heat-maximum.html">上一篇 · 拋物最大值原理</a></p><p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 55–57，定理 6、7 與非物理解備註。</p>
     </footer>

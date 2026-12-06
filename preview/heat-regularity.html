@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熱擴散如何消除粗糙？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-WorNoqou0t7TeHAyQ1G4LHRg+6PLNRfdmUU7QTbA59E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-WorNoqou0t7TeHAyQ1G4LHRg+6PLNRfdmUU7QTbA59E=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -424,7 +426,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat-regularity">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -435,7 +437,7 @@ SOFTWARE.
     </header>
 
     <section id="rough" class="hr-first">
-      <div class="prose"><h2>高頻先淡下去</h2><p>先看方形脈衝，將時間拖到最小，再慢慢拉大。綠線上的尖變化會散開，底下的兩張圖是它此刻真正的空間導數。換成 Fourier 模式後，試著拉高頻率。</p></div>
+      <div class="prose"><h2 id="toc-77256d71a4">高頻先淡下去</h2><p>先看方形脈衝，將時間拖到最小，再慢慢拉大。綠線上的尖變化會散開，底下的兩張圖是它此刻真正的空間導數。換成 Fourier 模式後，試著拉高頻率。</p></div>
       <figure class="experiment" id="rough-lab">
         <div class="hr-triptych" data-drawing></div>
         <div class="controls hr-controls">
@@ -452,7 +454,7 @@ SOFTWARE.
     </section>
 
     <section id="cutoff">
-      <div class="prose"><h2>只借一小塊溫度圖，做出全空間問題</h2><p>把一張局部溫度圖的邊緣慢慢淡出。移動保留區的位置，看看原圖、遮罩與乘積如何變化。這個做法會製造源項，但我們可以選擇把它放在哪裡。</p></div>
+      <div class="prose"><h2 id="toc-d9c4560009">只借一小塊溫度圖，做出全空間問題</h2><p>把一張局部溫度圖的邊緣慢慢淡出。移動保留區的位置，看看原圖、遮罩與乘積如何變化。這個做法會製造源項，但我們可以選擇把它放在哪裡。</p></div>
       <figure class="experiment" id="cutoff-lab">
         <div class="hr-pair" data-drawing></div>
         <div class="controls hr-controls">
@@ -478,7 +480,7 @@ SOFTWARE.
     </section>
 
     <section id="separation">
-      <div class="prose"><h2>把觀察點和奇異點一起移動</h2><p>你正在積分的是過去的源項。移動圓點，也就改變了核在積分座標中可能奇異的位置。只要圓點留在內部框，橘色的過渡區就再也碰不到它。</p></div>
+      <div class="prose"><h2 id="toc-51c91f3df8">把觀察點和奇異點一起移動</h2><p>你正在積分的是過去的源項。移動圓點，也就改變了核在積分座標中可能奇異的位置。只要圓點留在內部框，橘色的過渡區就再也碰不到它。</p></div>
       <figure class="experiment" id="separation-lab">
         <div data-drawing></div>
         <div class="controls hr-controls">
@@ -489,7 +491,7 @@ SOFTWARE.
         <figcaption><span data-formula></span> 白邊圓點是核的奇異位置，水平或垂直虛線分別指出空間與時間的間隔。觀察時刻之後的源項以淡色呈現。</figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 8 · 光滑性</h3>
+        <h3 id="toc-745f27a142">Theorem 8 · 光滑性</h3>
         <p>若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 且 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span> 於 <span class="math-inline" data-tex="U_T">U_T</span>，則 <span class="math-inline" data-tex="u\in C^\infty(U_T)">u\in C^\infty(U_T)</span>。結論是局部的，包含頂面由較早時間取得的導數；即使初始底面或側邊界的資料粗糙，也仍然成立於 <span class="math-inline" data-tex="U_T">U_T</span>。</p>
         <p>依 Evans 的記號，<span class="math-inline" data-tex="C(x,t;r)=\overline B(x,r)\times[t-r^2,t]">C(x,t;r)=\overline B(x,r)\times[t-r^2,t]</span>。固定 <span class="math-inline" data-tex="(x_0,t_0)\in U_T">(x_0,t_0)\in U_T</span>，取 <span class="math-inline" data-tex="r&gt;0">r&gt;0</span> 夠小使閉柱 <span class="math-inline" data-tex="C=C(x_0,t_0;r)\subset U_T">C=C(x_0,t_0;r)\subset U_T</span>。再取同心同頂的兩個柱體</p>
         <div class="math-block" data-tex="\begin{aligned}
@@ -524,7 +526,7 @@ SOFTWARE.
     </section>
 
     <section id="estimates">
-      <div class="prose"><h2>時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 <span class="math-inline" data-tex="r&lt;1">r&lt;1</span>，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 <span class="math-inline" data-tex="r^{-1}">r^{-1}</span>，以及為什麼積分的尺度也要算進來。</p></div>
+      <div class="prose"><h2 id="toc-9cb17d0334">時間微分，要付兩份尺度代價</h2><p>選同樣的半徑 <span class="math-inline" data-tex="r&lt;1">r&lt;1</span>，把空間階數加一次，再把時間階數加一次。下方讀數顯示各自帶來幾個 <span class="math-inline" data-tex="r^{-1}">r^{-1}</span>，以及為什麼積分的尺度也要算進來。</p></div>
       <figure class="experiment" id="scale-lab">
         <div class="hr-pair" data-drawing></div>
         <div class="controls hr-controls">
@@ -536,7 +538,7 @@ SOFTWARE.
         <figcaption><span data-formula></span> 外框是積分域，橘帶是截斷導數可能支撐的區域，深色內框是控制導數的區域。左圖標實際尺度，右圖標正規化尺度。</figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 9 · 導數估計</h3>
+        <h3 id="toc-08d0f224d5">Theorem 9 · 導數估計</h3>
         <p>對每對整數 <span class="math-inline" data-tex="k,\ell\ge0">k,\ell\ge0</span>，有常數 <span class="math-inline" data-tex="C_{k\ell}">C_{k\ell}</span>（在固定維度 <span class="math-inline" data-tex="n">n</span> 下），使得對每個 <span class="math-inline" data-tex="C(x,t;r/2)\subset C(x,t;r)\subset U_T">C(x,t;r/2)\subset C(x,t;r)\subset U_T</span> 及在 <span class="math-inline" data-tex="U_T">U_T</span> 的古典齊次熱方程解 <span class="math-inline" data-tex="u">u</span>，</p>
         <div class="math-block" data-tex="\max_{C(x,t;r/2)}|D_x^kD_t^\ell u|
           \le\frac{C_{k\ell}}{r^{k+2\ell+n+2}}
@@ -574,7 +576,7 @@ SOFTWARE.
 
     <section class="prose" id="next">
       <p class="reference">下篇 · Evans §2.3.4 Energy Methods</p>
-      <h2>時間能倒流嗎？</h2>
+      <h2 id="toc-07c7b368ed">時間能倒流嗎？</h2>
       <p>一杯水裡細小的溫差幾乎全平了。如果你能精確量出現在每個位置的溫度，初始分布是否只有一個可能？即使唯一，給定的終值也未必能由先前演化得到，量測的一點誤差也可能在反推時被放大。下一篇從第 60 頁的定理 10 開始，再用定理 11 研究 backwards uniqueness。</p>
       <a class="next-lesson" href="./heat-energy.html">接著讀：時間能倒流嗎？</a>
     </section>

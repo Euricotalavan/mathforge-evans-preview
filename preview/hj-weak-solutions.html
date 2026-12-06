@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼某些尖角可以存在？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-tca4UHqk0nHV8mDOlRkbshw/VWd8k6ooAVFqOp7nrp8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼某些尖角可以存在？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-tca4UHqk0nHV8mDOlRkbshw/VWd8k6ooAVFqOp7nrp8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -352,14 +354,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="hj-weak-solutions"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §3.3.3(a)–(b) · 半凹估計與弱解定義</p><h1>為什麼某些尖角可以存在？</h1><p>上一課的第一種做法，是把初值的半凹性帶進未來。如果初值自己有朝上的尖角，還有辦法嗎？這次我們改看移動成本，問 Hamiltonian 能否替它加上一個曲率上限。</p></header>
-<section id="curvature" class="nl-opening"><div class="prose"><h2>一邊變得更凸，另一邊反而變平</h2>
+<section id="curvature" class="nl-opening"><div class="prose"><h2 id="toc-85f5611902">一邊變得更凸，另一邊反而變平</h2>
 <p>原書稱 <span class="math-inline" data-tex="C^2">C^2</span> 凸函數 <span class="math-inline" data-tex="H">H</span> <strong>一致凸</strong>（uniformly convex），若有 <span class="math-inline" data-tex="\theta&gt;0">\theta&gt;0</span> 使得所有 <span class="math-inline" data-tex="p,\xi\in\mathbb R^n">p,\xi\in\mathbb R^n</span> 滿足</p>
 <div class="math-block" data-tex="\xi^\top D^2H(p)\xi\ge\theta|\xi|^2.\tag{35}">\xi^\top D^2H(p)\xi\ge\theta|\xi|^2.\tag{35}</div>
 <p>二次模型 <span class="math-inline" data-tex="H(p)=\theta|p|^2/2">H(p)=\theta|p|^2/2</span> 的共軛是 <span class="math-inline" data-tex="L(v)=|v|^2/(2\theta)">L(v)=|v|^2/(2\theta)</span>，可配方直接算出。曲率一個是 <span class="math-inline" data-tex="\theta">\theta</span>，另一個是 <span class="math-inline" data-tex="1/\theta">1/\theta</span>。</p></div>
 <figure class="experiment nl-lab" id="curvature-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>一致凸常數 θ <output data-theta></output></span><input id="curvature-theta" type="range" min="0.25" max="3" step="0.05" value="1"></label><label><span>兩端距中點的距離 <output data-h></output></span><input id="curvature-h" type="range" min="0.15" max="1.75" step="0.05" value="0.85"></label></div><figcaption><span data-formula></span>同一個 θ 讓左圖的 H 變陡，右圖的 L 變平。橘弦的中間高度減去原曲線中點高度，是式 (36)、(37) 比較的量。</figcaption></figure>
-<div class="prose"><h3>式 (36) · 先取掉 H 的最低曲率</h3>
+<div class="prose"><h3 id="toc-117ec59702">式 (36) · 先取掉 H 的最低曲率</h3>
 <p>沿線段對 <span class="math-inline" data-tex="H(p)-\theta|p|^2/2">H(p)-\theta|p|^2/2</span> 用二階導數判準，得到它是凸函數。令 <span class="math-inline" data-tex="\bar p=(p_1+p_2)/2">\bar p=(p_1+p_2)/2</span>，取此凸函數的中點不等式並移回二次項。因為 <span class="math-inline" data-tex="(|p_1|^2+|p_2|^2)/2-|\bar p|^2=|p_1-p_2|^2/4">(|p_1|^2+|p_2|^2)/2-|\bar p|^2=|p_1-p_2|^2/4</span>，</p>
 <div class="math-block" data-tex="H(\bar p)\le \tfrac12[H(p_1)+H(p_2)]-\tfrac{\theta}{8}|p_1-p_2|^2.\tag{36}">H(\bar p)\le \tfrac12[H(p_1)+H(p_2)]-\tfrac{\theta}{8}|p_1-p_2|^2.\tag{36}</div>
 <h3 id="dual-proof">式 (37) · 直接由 Legendre 對偶證明</h3>
@@ -370,7 +372,7 @@ SOFTWARE.
 <p>分別用 <span class="math-inline" data-tex="v=v_1,v_2">v=v_1,v_2</span>，平均後線性項相消，且 <span class="math-inline" data-tex="|v_i-m|^2=|v_1-v_2|^2/4">|v_i-m|^2=|v_1-v_2|^2/4</span>，故</p>
 <div class="math-block" data-tex="\tfrac12[L(v_1)+L(v_2)]\le L(m)+\frac{|v_1-v_2|^2}{8\theta}.\tag{37}">\tfrac12[L(v_1)+L(v_2)]\le L(m)+\frac{|v_1-v_2|^2}{8\theta}.\tag{37}</div>
 <p>這補上原書留作練習的推導。證明只用最優點、強凸的 Taylor 下界與配方，無須先對凸共軛取二次微分。</p></div></section>
-<section id="candidates"><div class="prose"><h2>引理 4 · Semiconcavity again</h2>
+<section id="candidates"><div class="prose"><h2 id="toc-55ef0848ad">引理 4 · Semiconcavity again</h2>
 <p>在 (35) 下，式 (21) 的 <span class="math-inline" data-tex="u">u</span> 對所有 <span class="math-inline" data-tex="x,z\in\mathbb R^n,\ t&gt;0">x,z\in\mathbb R^n,\ t&gt;0</span> 滿足 <span class="math-inline" data-tex="\Delta_z^2 u(x,t)\le |z|^2/(\theta t)">\Delta_z^2 u(x,t)\le |z|^2/(\theta t)</span>。如前選中央最小化點 <span class="math-inline" data-tex="y">y</span>，但兩個外側問題都用同一個 <span class="math-inline" data-tex="y">y</span> 當候選起點。令 <span class="math-inline" data-tex="\bar v=(x-y)/t,\ v_\pm=(x\pm z-y)/t">\bar v=(x-y)/t,\ v_\pm=(x\pm z-y)/t</span>。三條路的初始成本全是 <span class="math-inline" data-tex="g(y)">g(y)</span>，所以</p>
 <div class="math-block" data-tex="\begin{aligned}
 \Delta_z^2u(x,t)&amp;\le t[L(v_+)+L(v_-)-2L(\bar v)]\\
@@ -385,11 +387,11 @@ SOFTWARE.
 \end{aligned}</div>
 <p>用式 (37) 才得到第二個不等號。切換下圖看看 <a href="./semiconcavity.html#inherit">引理 3</a> 的平移候選與引理 4 的固定候選。前者讓移動費抵消，後者讓起點費抵消。</p></div>
 <figure class="experiment nl-lab" id="routes-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>比較方法<select id="routes-kind"><option value="shift">引理 3 · 三個起點一起平移</option><option value="fixed">引理 4 · 三條路用同一個起點</option></select></label><label><span>中央終點 x <output data-x></output></span><input id="routes-x" type="range" min="-1.5" max="1.5" step="0.01" value="0.65"></label><label><span>抵達時間 t <output data-t></output></span><input id="routes-t" type="range" min="0.2" max="2" step="0.01" value="1.05"></label><label><span>兩側偏移 z <output data-h></output></span><input id="routes-h" type="range" min="0.05" max="1" step="0.01" value="0.55"></label></div><figcaption><span data-formula></span>固定同一組示例 H(p)=p²/2、g(y)=−|y|，才能直接比較兩種證明。左圖藍線是候選路，右圖橘點是各自真正的最小成本，藍點是用候選路得到的上界。</figcaption></figure></section>
-<section id="regularize"><div class="prose"><h2>正時間可以創造半凹性</h2>
+<section id="regularize"><div class="prose"><h2 id="toc-94a6f044c4">正時間可以創造半凹性</h2>
 <p>取 <span class="math-inline" data-tex="H(p)=p^2/2">H(p)=p^2/2</span>，此時 <span class="math-inline" data-tex="\theta=1">\theta=1</span>。從 <span class="math-inline" data-tex="g(x)=|x|">g(x)=|x|</span> 出發，<a href="./hopf-lax-dynamic.html#corners">V19 的一維解</a>在 <span class="math-inline" data-tex="|x|\le t">|x|\le t</span> 是 <span class="math-inline" data-tex="x^2/(2t)">x^2/(2t)</span>，外側是 <span class="math-inline" data-tex="|x|-t/2">|x|-t/2</span>。三個取樣點都在二次區內時，正規化差分恰等於 <span class="math-inline" data-tex="1/t">1/t</span>。換成 <span class="math-inline" data-tex="-|x|">-|x|</span>，解仍有向下的尖角，卻仍服從半凹上界。兩個 <span class="math-inline" data-tex="n">n</span> 維證明會在下一篇收錄。</p></div>
 <figure class="experiment nl-lab" id="regularize-lab"><div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label>初始尖角<select id="regularize-kind"><option value="up">向上 · |x|</option><option value="down">向下 · −|x|</option></select></label><label><span>正時間 t <output data-t></output></span><input id="regularize-t" type="range" min="0.05" max="2.5" step="0.01" value="1"></label><label><span>觀察點 x <output data-x></output></span><input id="regularize-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>取樣間距 h <output data-h></output></span><input id="regularize-h" type="range" min="0.005" max="1" step="0.005" value="0.25"></label></div><div class="nl-actions"><button type="button" data-origin>把取樣移回尖角中心</button></div><figcaption><span data-formula></span>左圖虛線是初值，實線是正時間解。右圖放大弦與中點。差分比在二次區內可剛好等於 1/t。</figcaption></figure>
 <div class="prose"><p>引理 4 的上界可以隨 <span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 發散，所以它容許原本的初值有朝上的尖角。引理 4 保證的只是單側曲率控制，<span class="math-inline" data-tex="-|x|-t/2">-|x|-t/2</span> 已說明正時間函數也可以不可微。這和<a href="./heat-regularity.html">熱方程的平滑效果</a>不同。</p></div></section>
-<section class="prose" id="weak"><h2>式 (38) · 我們要稱哪個函數為弱解？</h2>
+<section class="prose" id="weak"><h2 id="toc-ef601c9035">式 (38) · 我們要稱哪個函數為弱解？</h2>
 <p>依 Evans 本節的定義，先要求 <span class="math-inline" data-tex="u:\mathbb R^n\times[0,\infty)\to\mathbb R">u:\mathbb R^n\times[0,\infty)\to\mathbb R</span> 全域 Lipschitz。對初值問題</p>
 <div class="math-block" data-tex="\begin{cases}
 u_t+H(D_xu)=0 &amp;\text{在 }\mathbb R^n\times(0,\infty),\\

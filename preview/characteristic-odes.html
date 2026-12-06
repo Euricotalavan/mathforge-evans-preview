@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-JCiuMZH1pBeutHHnvv9MsWN7dNg8HdvA1rquc48/pOU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何把非線性 PDE 變成一組 ODE？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-JCiuMZH1pBeutHHnvv9MsWN7dNg8HdvA1rquc48/pOU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -432,7 +434,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="characteristic-odes"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans §3.2.1–3.2.2 · 特徵方程組與三個例子</p>
@@ -441,7 +443,7 @@ SOFTWARE.
 </header>
 
 <section class="prose" id="derivation">
-<h2>選一條路，讓未知的二階導數消失</h2>
+<h2 id="toc-2dfbc870f0">選一條路，讓未知的二階導數消失</h2>
 <p>依原書，給光滑的 <span class="math-inline" data-tex="F,g">F,g</span>，在開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 求</p>
 <div class="math-block" data-tex="F(Du,u,x)=0\quad\text{in }U.\tag{1}">F(Du,u,x)=0\quad\text{in }U.\tag{1}</div>
 <div class="math-block" data-tex="u=g\quad\text{on }\Gamma,\qquad\Gamma\subseteq\partial U.\tag{2}">u=g\quad\text{on }\Gamma,\qquad\Gamma\subseteq\partial U.\tag{2}</div>
@@ -472,7 +474,7 @@ SOFTWARE.
 </div><figcaption><span data-formula></span> 左圖是單一空間維度的曲面剖面，橘線是當前切線；右圖是同一軌跡上 <span class="math-inline" data-tex="x,z,p,F">x,z,p,F</span> 的讀值，分欄顯示。初始尺度在線性與擬線性控制 <span class="math-inline" data-tex="z_0">z_0</span>，在完全非線性控制 <span class="math-inline" data-tex="p_0">p_0</span>。</figcaption>
 </figure>
 <div class="prose">
-<h3>原書定理 1 與 Remark</h3>
+<h3 id="toc-094e20ca16">原書定理 1 與 Remark</h3>
 <p>把 (8)–(10) 依原書順序合寫，得到含 <span class="math-inline" data-tex="2n+1">2n+1</span> 個未知量的一階 ODE：</p>
 <div class="math-block" data-tex="\begin{aligned}
 \text{(a)}\quad \dot{\mathbf p}&amp;=-D_xF-F_z\mathbf p,\\
@@ -485,7 +487,7 @@ SOFTWARE.
 \end{aligned}\tag{11}</div>
 <p><strong>定理 1。</strong> 若 <span class="math-inline" data-tex="u\in C^2(U)">u\in C^2(U)</span> 解 (1)，且 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span> 滿足 (11)(c)，其中 <span class="math-inline" data-tex="\mathbf p=Du(\mathbf x)">\mathbf p=Du(\mathbf x)</span>、<span class="math-inline" data-tex="z=u(\mathbf x)">z=u(\mathbf x)</span>，則當 <span class="math-inline" data-tex="\mathbf x(s)\in U">\mathbf x(s)\in U</span> 時，<span class="math-inline" data-tex="\mathbf p,z">\mathbf p,z</span> 也分別滿足 (11)(a)、(b)。<strong>Remark。</strong> 選 <span class="math-inline" data-tex="D_pF">D_pF</span> 當速度使 Hessian 消失，方程組因此封閉，不必再追蹤更高階導數。完整特徵線在 <span class="math-inline" data-tex="\mathbb R^{2n+1}">\mathbb R^{2n+1}</span>，<span class="math-inline" data-tex="\mathbf x(s)">\mathbf x(s)</span> 是落在 <span class="math-inline" data-tex="U">U</span> 的投影特徵線。</p>
 
-<h3>餘量沿線不變</h3>
+<h3 id="toc-ce8cb252fa">餘量沿線不變</h3>
 <p>從一個古典解出發，當然有 <span class="math-inline" data-tex="F(\mathbf p,z,\mathbf x)\equiv0">F(\mathbf p,z,\mathbf x)\equiv0</span>（12）。另外，單獨解 (11) 時，不論初始狀態是否合法，鏈鎖律也給</p>
 <div class="math-block" data-tex="\begin{aligned}
 \tfrac d{ds}F
@@ -499,7 +501,7 @@ SOFTWARE.
  &amp;\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
 \end{aligned}</div>
 <p>把圖中的初始餘量調離零，就能看到錯誤也被一起帶走。這個守恆只控制 <span class="math-inline" data-tex="F">F</span> 在單一狀態路線上的值。要把許多條線組裝起來，仍須倒回每個空間位置並檢查 <span class="math-inline" data-tex="\mathbf p=Du">\mathbf p=Du</span>。定理 1 的方向是從已存在的古典解推得 ODE。</p>
-<h3>三種方程，能分開解到什麼程度？</h3>
+<h3 id="toc-0c134a3481">三種方程，能分開解到什麼程度？</h3>
 <p><strong>線性。</strong> 原書 (13) 是齊次式 <span class="math-inline" data-tex="F=b(x)\cdot p+c(x)z=0">F=b(x)\cdot p+c(x)z=0</span>。若也容許已知源 <span class="math-inline" data-tex="f(x)">f(x)</span>，則 <span class="math-inline" data-tex="F=b\cdot p+cz-f">F=b\cdot p+cz-f</span>，而 <span class="math-inline" data-tex="D_pF=b,\ F_z=c,\ D_xF=(Db)^{\mathsf T}p+zDc-Df">D_pF=b,\ F_z=c,\ D_xF=(Db)^{\mathsf T}p+zDc-Df</span>。其中 <span class="math-inline" data-tex="Db_{ij}=\partial_{x_j}b_i">Db_{ij}=\partial_{x_j}b_i</span>。位置先由 (14) 的 <span class="math-inline" data-tex="\dot{\mathbf x}=b(\mathbf x)">\dot{\mathbf x}=b(\mathbf x)</span> 決定，高度原本是 (15) 的 <span class="math-inline" data-tex="\dot z=b\cdot\mathbf p">\dot z=b\cdot\mathbf p</span>，再用 (12) 化成 <span class="math-inline" data-tex="\dot z=f-cz">\dot z=f-cz</span>。齊次時是 (16) 的 <span class="math-inline" data-tex="-cz">-cz</span>，與位置合起來是：</p>
 <div class="math-block" data-tex="\dot{\mathbf x}=b(\mathbf x),\qquad \dot z=-c(\mathbf x)z.\tag{17}">\dot{\mathbf x}=b(\mathbf x),\qquad \dot z=-c(\mathbf x)z.\tag{17}</div>
 <p>需要梯度時，最後再解 <span class="math-inline" data-tex="\dot{\mathbf p}=-(Db)^{\mathsf T}\mathbf p-zDc+Df-c\mathbf p">\dot{\mathbf p}=-(Db)^{\mathsf T}\mathbf p-zDc+Df-c\mathbf p</span>。圖中的 <span class="math-inline" data-tex="F=p+z-x">F=p+z-x</span> 讓位置先直行，高度之後才讀入位置。</p>
@@ -510,7 +512,7 @@ SOFTWARE.
 </div></section>
 
 <section id="rotation">
-<div class="prose"><h2>線性的特徵線也能拐彎</h2><p>用 <span class="math-inline" data-tex="\omega">\omega</span> 控制二維旋轉場 <span class="math-inline" data-tex="b(x,y)=\omega(-y,x)">b(x,y)=\omega(-y,x)</span>。看右邊整片初值轉過去，再觀察橘點沿著圓弧移動。這裡速度場只讀取位置。</p></div>
+<div class="prose"><h2 id="toc-f9343be47b">線性的特徵線也能拐彎</h2><p>用 <span class="math-inline" data-tex="\omega">\omega</span> 控制二維旋轉場 <span class="math-inline" data-tex="b(x,y)=\omega(-y,x)">b(x,y)=\omega(-y,x)</span>。看右邊整片初值轉過去，再觀察橘點沿著圓弧移動。這裡速度場只讀取位置。</p></div>
 <figure class="experiment nl-lab" id="rotate-lab">
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">
@@ -527,7 +529,7 @@ SOFTWARE.
 
 <section id="normals">
 <div class="prose">
-<h2>從一條曲線放出法向線</h2>
+<h2 id="toc-750c4ce5bb">從一條曲線放出法向線</h2>
 <p>取 <span class="math-inline" data-tex="F=\tfrac12(|p|^2-1)">F=\tfrac12(|p|^2-1)</span>，則 <span class="math-inline" data-tex="\dot{\mathbf x}=\mathbf p">\dot{\mathbf x}=\mathbf p</span>、<span class="math-inline" data-tex="\dot{\mathbf p}=0">\dot{\mathbf p}=0</span>、<span class="math-inline" data-tex="\dot z=|\mathbf p|^2">\dot z=|\mathbf p|^2</span>。在合法的單位坡度下 <span class="math-inline" data-tex="z'=1">z'=1</span>。試著把圓的法向往內推，再將推進距離調到 1，所有法向線會同時到達圓心。</p>
 </div>
 <figure class="experiment nl-lab" id="normal-lab">
@@ -545,7 +547,7 @@ SOFTWARE.
 </div></section>
 
 <section id="examples">
-<div class="prose"><h2>Evans 原書的三道特徵線計算</h2><p>三題都從邊界出發。旋轉題的高度隨角度放大，第二題是位置永遠走直線但高度先爆破，第三題則連速度都必須讀取坡度。圖中的 <span class="math-inline" data-tex="g">g</span> 選了一個方便操作的例子，正文保留原題的資料。</p></div>
+<div class="prose"><h2 id="toc-7a8e3cfc2a">Evans 原書的三道特徵線計算</h2><p>三題都從邊界出發。旋轉題的高度隨角度放大，第二題是位置永遠走直線但高度先爆破，第三題則連速度都必須讀取坡度。圖中的 <span class="math-inline" data-tex="g">g</span> 選了一個方便操作的例子，正文保留原題的資料。</p></div>
 <figure class="experiment nl-lab" id="book-lab">
 <div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls">
@@ -555,14 +557,14 @@ SOFTWARE.
 </div><figcaption><span data-formula></span> 左圖畫投影與邊界，右圖畫選中那條特徵線的高度。第二題在極點之後停止繪製高度；第三題的負標籤往負 <span class="math-inline" data-tex="s">s</span> 方向走，仍然進入 <span class="math-inline" data-tex="x_1&gt;0">x_1&gt;0</span>。</figcaption>
 </figure>
 <div class="prose">
-<h3>例 1 · 第一象限的旋轉與放大（18）</h3>
+<h3 id="toc-bc18e9db01">例 1 · 第一象限的旋轉與放大（18）</h3>
 <p>在 <span class="math-inline" data-tex="U=\{x_1&gt;0,\ x_2&gt;0\}">U=\{x_1&gt;0,\ x_2&gt;0\}</span> 解 <span class="math-inline" data-tex="x_1u_{x_2}-x_2u_{x_1}=u">x_1u_{x_2}-x_2u_{x_1}=u</span>，於 <span class="math-inline" data-tex="\Gamma=\{x_1&gt;0,\ x_2=0\}">\Gamma=\{x_1&gt;0,\ x_2=0\}</span> 給 <span class="math-inline" data-tex="u=g">u=g</span>。這是 (13) 的齊次線性形式，<span class="math-inline" data-tex="F=-x_2p_1+x_1p_2-z">F=-x_2p_1+x_1p_2-z</span>。第二版第 97 頁此處將對應的式號印成 (12)，代入 <span class="math-inline" data-tex="b=(-x_2,x_1),c=-1">b=(-x_2,x_1),c=-1</span> 得到的是 (13)。</p>
 <p><span class="math-inline" data-tex="D_pF=(-x_2,x_1),\ F_z=-1,\ D_xF=(p_2,-p_1)">D_pF=(-x_2,x_1),\ F_z=-1,\ D_xF=(p_2,-p_1)</span>。因此 <span class="math-inline" data-tex="\dot{\mathbf p}=(p_1-p_2,p_2+p_1)">\dot{\mathbf p}=(p_1-p_2,p_2+p_1)</span>，而 (19) 為</p>
 <div class="math-block" data-tex="\dot x_1=-x_2,\quad \dot x_2=x_1,\quad \dot z=z.\tag{19}">\dot x_1=-x_2,\quad \dot x_2=x_1,\quad \dot z=z.\tag{19}</div>
 <p>從 <span class="math-inline" data-tex="(a,0)">(a,0)</span>、<span class="math-inline" data-tex="z_0=g(a)">z_0=g(a)</span> 出發，邊界切向微分及 <span class="math-inline" data-tex="F=0">F=0</span> 給 <span class="math-inline" data-tex="p_1^0=g'(a)">p_1^0=g'(a)</span>、<span class="math-inline" data-tex="p_2^0=g(a)/a">p_2^0=g(a)/a</span>，其中 <span class="math-inline" data-tex="a&gt;0">a&gt;0</span>。積分得到 <span class="math-inline" data-tex="\mathbf x=(a\cos s,a\sin s),\ z=g(a)e^s,\ \mathbf p=e^s R_s\mathbf p^0">\mathbf x=(a\cos s,a\sin s),\ z=g(a)e^s,\ \mathbf p=e^s R_s\mathbf p^0</span>。在第一象限，反解 <span class="math-inline" data-tex="a=r=(x_1^2+x_2^2)^{1/2}">a=r=(x_1^2+x_2^2)^{1/2}</span>、<span class="math-inline" data-tex="s=\theta=\arctan(x_2/x_1)">s=\theta=\arctan(x_2/x_1)</span>，得 <span class="math-inline" data-tex="u=g(r)e^\theta">u=g(r)e^\theta</span>。</p>
 <p>核對時，用 <span class="math-inline" data-tex="(-x_2,x_1)\cdot D=\partial_\theta">(-x_2,x_1)\cdot D=\partial_\theta</span>，故左側等於 <span class="math-inline" data-tex="g(r)e^\theta=u">g(r)e^\theta=u</span>，且 <span class="math-inline" data-tex="\theta=0">\theta=0</span> 恢復 <span class="math-inline" data-tex="g(a)">g(a)</span>。光滑 <span class="math-inline" data-tex="g">g</span> 給整個開象限的古典解。原點不在此邊界段內，且 <span class="math-inline" data-tex="a=0">a=0</span> 時旋轉場為零、角度與初始坡度公式都退化。</p>
 
-<h3>例 2 · 高度沿直線增長（22）</h3>
+<h3 id="toc-01d9ad0b0f">例 2 · 高度沿直線增長（22）</h3>
 <p>在 <span class="math-inline" data-tex="U=\{x_2&gt;0\}">U=\{x_2&gt;0\}</span> 解 <span class="math-inline" data-tex="u_{x_1}+u_{x_2}=u^2">u_{x_1}+u_{x_2}=u^2</span>，於 <span class="math-inline" data-tex="x_2=0">x_2=0</span> 給 <span class="math-inline" data-tex="u=g(x_1)">u=g(x_1)</span>。取 <span class="math-inline" data-tex="F=p_1+p_2-z^2">F=p_1+p_2-z^2</span>，有 <span class="math-inline" data-tex="D_pF=(1,1), F_z=-2z,D_xF=0">D_pF=(1,1), F_z=-2z,D_xF=0</span>。由 (11) 得 <span class="math-inline" data-tex="\dot{\mathbf p}=2z\mathbf p">\dot{\mathbf p}=2z\mathbf p</span>，零層上 <span class="math-inline" data-tex="\dot x_1=\dot x_2=1,\ \dot z=z^2">\dot x_1=\dot x_2=1,\ \dot z=z^2</span>。從 <span class="math-inline" data-tex="(a,0)">(a,0)</span> 出發，<span class="math-inline" data-tex="z_0=g(a)">z_0=g(a)</span>、<span class="math-inline" data-tex="\mathbf p^0=(g'(a),g(a)^2-g'(a))">\mathbf p^0=(g'(a),g(a)^2-g'(a))</span>。</p>
 <div class="nl-equations">
 <div class="math-block" data-tex="\begin{aligned}
@@ -579,7 +581,7 @@ z(s)&amp;=\frac{g(a)}{1-sg(a)},\\
 <div class="math-block" data-tex="u(x)=\frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)}.">u(x)=\frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)}.</div>
 <p>在座標 <span class="math-inline" data-tex="(a,s)">(a,s)</span> 中，<span class="math-inline" data-tex="\partial_{x_1}+\partial_{x_2}=\partial_s">\partial_{x_1}+\partial_{x_2}=\partial_s</span>，對上式微分即為 <span class="math-inline" data-tex="u^2">u^2</span>，且 <span class="math-inline" data-tex="s=0">s=0</span> 恢復邊值。原書指出分母須非零；若要由邊界沿線連續到達該點，還必須與 <span class="math-inline" data-tex="s=0">s=0</span> 位於同一段無極點區間。當 <span class="math-inline" data-tex="g(a)&gt;0">g(a)&gt;0</span>，在 <span class="math-inline" data-tex="s=1/g(a)">s=1/g(a)</span> 之前可到達，極點另一側的代數式雖也局部滿足 PDE，不能當成穿過爆破時刻的經典延伸。<span class="math-inline" data-tex="g(a)\le0">g(a)\le0</span> 時沿該線沒有正時間極點。</p>
 
-<h3>例 3 · 坡度交互決定方向（23）</h3>
+<h3 id="toc-5a5ce8e662">例 3 · 坡度交互決定方向（23）</h3>
 <p>在 <span class="math-inline" data-tex="U=\{x_1&gt;0\}">U=\{x_1&gt;0\}</span> 解 <span class="math-inline" data-tex="u_{x_1}u_{x_2}=u">u_{x_1}u_{x_2}=u</span>，於 <span class="math-inline" data-tex="x_1=0">x_1=0</span> 給 <span class="math-inline" data-tex="u=x_2^2">u=x_2^2</span>。此時 <span class="math-inline" data-tex="F=p_1p_2-z,\ D_pF=(p_2,p_1),\ F_z=-1,\ D_xF=0">F=p_1p_2-z,\ D_pF=(p_2,p_1),\ F_z=-1,\ D_xF=0</span>，所以</p>
 <div class="math-block" data-tex="\begin{aligned}
 \dot{\mathbf p}&amp;=\mathbf p,\\
@@ -613,7 +615,7 @@ e^s=\frac{x_2+x_1/4}{x_2-x_1/4}.</div>
 </div></section>
 
 <section class="prose" id="next">
-<h2>如果邊界只告訴我高度呢？</h2>
+<h2 id="toc-b743eb0db4">如果邊界只告訴我高度呢？</h2>
 <p>現在給定 <span class="math-inline" data-tex="(\mathbf x(0),z(0),\mathbf p(0))">(\mathbf x(0),z(0),\mathbf p(0))</span>，我們會用 ODE 往前走。在例 3，邊界只給 <span class="math-inline" data-tex="u">u</span>，切向斜率可以微分讀出，另一個斜率得再問 PDE，而且剛好有一點失敗。若一般的邊界本身沿著特徵方向，又能往哪裡長出新的解？</p>
 <p>下一篇<a href="./characteristic-boundary.html">〈一條曲線，真的能決定整個世界嗎？〉</a>從第 99 頁 §3.2.3 Boundary conditions 開始，再接第 102 頁 §3.2.4 Local solution。</p>
 </section>

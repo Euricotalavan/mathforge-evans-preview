@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大自然如何選擇自己的路？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-UX2Xblr4fJ+tDt7FfwLnuoiBbPkNy85MeiGciWOiey0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大自然如何選擇自己的路？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-UX2Xblr4fJ+tDt7FfwLnuoiBbPkNy85MeiGciWOiey0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -407,11 +409,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="path-action"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans §3.3、§3.3.1(a) · Calculus of variations</p><h1>大自然如何選擇自己的路？</h1><p>假設你要從一座城市到另一座城市。可以走直線，也可以繞過山脈，甚至先走一小段看起來完全相反的方向。每條路的地形、速度、移動成本都不同，最短的路還會是最好的路嗎？</p>
 <p>把問題交給大自然。一個粒子從起點抵達終點時，能不能用某種最佳化原理描述它的路？接下來會看到，這個想法可以一路接回前面遇到的非線性 PDE 特徵方程。</p></header>
-<section class="nl-opening" id="route"><div class="prose"><h2>同一段路，換個走法就要付另一個價錢</h2>
+<section class="nl-opening" id="route"><div class="prose"><h2 id="toc-d844f52d87">同一段路，換個走法就要付另一個價錢</h2>
 <p>兩座城市相距 1，出發到抵達共有 3 個時間單位。假定瞬時成本是速度的平方的一半。先比較等速直線和先快後慢。再試著停留一段時間，看看相同的距離會變成多少成本。</p></div>
 <figure class="experiment nl-lab" id="route-lab"><div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls"><label>比較行程<select id="route-preset"><option value="steady">等速直線</option><option value="fast">先快後慢</option><option value="detour">繞路</option><option value="pause">先停留再加速</option><option value="custom">自選控制點</option></select></label><label><span>第一個點 · 水平 <output data-x1></output></span><input id="route-x1" type="range" min="0" max="1" step="0.01" value="0.3333333333333333"></label><label><span>第一個點 · 垂直 <output data-y1></output></span><input id="route-y1" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label><label><span>第二個點 · 水平 <output data-x2></output></span><input id="route-x2" type="range" min="0" max="1" step="0.01" value="0.6666666666666666"></label><label><span>第二個點 · 垂直 <output data-y2></output></span><input id="route-y2" type="range" min="-0.8" max="0.8" step="0.01" value="0"></label></div>
@@ -428,7 +430,7 @@ SOFTWARE.
  &amp;\quad+\int_0^T\tfrac12|\dot w-\bar v|^2\,ds .
 \end{aligned}</div>
 <p>交叉項為零，因為 <span class="math-inline" data-tex="\int_0^T(\dot w-\bar v)\,ds=0">\int_0^T(\dot w-\bar v)\,ds=0</span>。最後一項非負，等號等價於 <span class="math-inline" data-tex="\dot w=\bar v">\dot w=\bar v</span> 幾乎處處。由絕對連續性，這就是等速直線。兩條幾何長度相同的直線行程可以有不同成本，原因就在多出來的這項速度變動。</p></div></section>
-<section class="prose" id="pde"><h2>為什麼 PDE 也需要選路？</h2>
+<section class="prose" id="pde"><h2 id="toc-7b31a615fb">為什麼 PDE 也需要選路？</h2>
 <p>Evans 在第 110 頁提出全空間的初值問題，其中 <span class="math-inline" data-tex="u(x,t)">u(x,t)</span> 是未知函數，<span class="math-inline" data-tex="D_xu">D_xu</span> 是空間梯度，給定 <span class="math-inline" data-tex="H,g:\mathbb R^n\to\mathbb R">H,g:\mathbb R^n\to\mathbb R</span>。</p>
 <div class="math-block" data-tex="\begin{cases}
 u_t+H(D_xu)=0 &amp; (x\in\mathbb R^n,\ t&gt;0),\\
@@ -438,7 +440,7 @@ u_t+H(D_xu)=0 &amp; (x\in\mathbb R^n,\ t&gt;0),\\
 u(x,0)=g(x) &amp; (x\in\mathbb R^n).
 \end{cases}\tag{1}</div>
 <p><a href="./characteristic-collision.html">特徵線可以相撞</a>。原書的目標是在古典特徵法失效後，仍能建造適當的廣義解。為了接上 <a href="./characteristic-local.html#fold">§3.2.5 的例 6</a> 和力學，§3.3.1 先讓 <span class="math-inline" data-tex="H">H</span> 也依賴位置 <span class="math-inline" data-tex="x">x</span>，下一節才回到式 (1) 的 <span class="math-inline" data-tex="H=H(p)">H=H(p)</span>。</p></section>
-<section class="prose" id="action"><h2>從數線上選一點，走向選一整條路</h2>
+<section class="prose" id="action"><h2 id="toc-131fe1f787">從數線上選一點，走向選一整條路</h2>
 <div class="hj-compare"><div><strong>選一個數字 <span class="math-inline" data-tex="a">a</span></strong><div class="hj-number-line" aria-hidden="true"><span></span></div><p>每個數字送進 <span class="math-inline" data-tex="f">f</span>，得到一個值。</p></div><div><strong>選一個函數 <span class="math-inline" data-tex="w">w</span></strong><div class="hj-route-sample" aria-hidden="true"><span>起點</span><span>· · ·</span><span>終點</span></div><p>每條路送進 <span class="math-inline" data-tex="I">I</span>，也得到一個值。上方可移動兩個點的實驗只截取有限參數的一小族。</p></div></div>
 <p>原書給光滑的 <strong>Lagrangian（拉格朗日量）</strong> <span class="math-inline" data-tex="L:\mathbb R^n\times\mathbb R^n\to\mathbb R">L:\mathbb R^n\times\mathbb R^n\to\mathbb R</span>，寫 <span class="math-inline" data-tex="L(v,x)=L(v^1,\ldots,v^n,x_1,\ldots,x_n)">L(v,x)=L(v^1,\ldots,v^n,x_1,\ldots,x_n)</span>。<span class="math-inline" data-tex="D_vL=(L_{v_1},\ldots,L_{v_n})">D_vL=(L_{v_1},\ldots,L_{v_n})</span> 比較同一地點的速度變化，<span class="math-inline" data-tex="D_xL=(L_{x_1},\ldots,L_{x_n})">D_xL=(L_{x_1},\ldots,L_{x_n})</span> 比較同一速度下的位置變化。</p>
 <p>給定 <span class="math-inline" data-tex="y,x\in\mathbb R^n">y,x\in\mathbb R^n</span> 和 <span class="math-inline" data-tex="T&gt;0">T&gt;0</span>。原書用 <span class="math-inline" data-tex="t">t</span> 表示總時間，此處寫 <span class="math-inline" data-tex="T">T</span>，用 <span class="math-inline" data-tex="s">s</span> 表示途中時刻。<strong>可容許路徑</strong>與<strong>作用量泛函（action functional）</strong>是</p>
@@ -447,7 +449,7 @@ u(x,0)=g(x) &amp; (x\in\mathbb R^n).
 <p>原書的問題是找一條 <span class="math-inline" data-tex="\mathbf x\in\mathcal A">\mathbf x\in\mathcal A</span> 使</p>
 <div class="math-block" data-tex="I[\mathbf x]=\min_{w\in\mathcal A}I[w].\tag{3}">I[\mathbf x]=\min_{w\in\mathcal A}I[w].\tag{3}</div>
 <p>這個選擇有無限多個方向。光是取一個座標加上 <span class="math-inline" data-tex="\sin(k\pi s/T)">\sin(k\pi s/T)</span> 的任意有限線性組合，就能把可動的維數推到任意大。下面先假定極小路徑存在，再找它必須服從的方程。</p></section>
-<section id="variation"><div class="prose"><h2>怎麼替整條路求導？一次只推一個方向</h2>
+<section id="variation"><div class="prose"><h2 id="toc-b726e25708">怎麼替整條路求導？一次只推一個方向</h2>
 <p>固定一條路 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span>，挑一個光滑方向 <span class="math-inline" data-tex="\eta">\eta</span> 且 <span class="math-inline" data-tex="\eta(0)=\eta(T)=0">\eta(0)=\eta(T)=0</span>（5），再令 <span class="math-inline" data-tex="w_\varepsilon=\mathbf x+\varepsilon\eta">w_\varepsilon=\mathbf x+\varepsilon\eta</span>（6）。兩端必須是零，因為比較時所有路都要從同一處出發、到同一處抵達。於是 <span class="math-inline" data-tex="\varepsilon\mapsto\Phi(\varepsilon)=I[w_\varepsilon]">\varepsilon\mapsto\Phi(\varepsilon)=I[w_\varepsilon]</span> 變成普通的一元函數。如果 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span> 為局部極小點，則 <span class="math-inline" data-tex="\Phi'(0)=0">\Phi'(0)=0</span>（7）。</p></div>
 <figure class="experiment nl-lab" id="variation-lab"><div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls"><label>擾動方向<select id="variation-mode"><option value="1">第一個波峰</option><option value="2">一上一下</option></select></label><label><span>原路徑高度 <output data-amp></output></span><input id="variation-amp" type="range" min="0" max="0.65" step="0.01" value="0.32"></label><label><span>擾動大小 ε <output data-eps></output></span><input id="variation-eps" type="range" min="-0.7" max="0.7" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-zero>回到 ε = 0</button></div>
@@ -455,7 +457,7 @@ u(x,0)=g(x) &amp; (x\in\mathbb R^n).
 <div class="prose"><p>補充模型取 <span class="math-inline" data-tex="T=1">T=1</span>、<span class="math-inline" data-tex="\mathbf x(s)=(s,a\sin(\pi s))">\mathbf x(s)=(s,a\sin(\pi s))</span> 及 <span class="math-inline" data-tex="\eta(s)=(0,\sin(j\pi s))">\eta(s)=(0,\sin(j\pi s))</span>。二次動能給</p>
 <div class="math-block" data-tex="\Phi(\varepsilon)=\tfrac12+\pi^2\big(a^2+2a\varepsilon\,\mathbf 1_{\{j=1\}}+j^2\varepsilon^2\big)/4.">\Phi(\varepsilon)=\tfrac12+\pi^2\big(a^2+2a\varepsilon\,\mathbf 1_{\{j=1\}}+j^2\varepsilon^2\big)/4.</div>
 <p>這裡用到不同頻率的餘弦正交。將 <span class="math-inline" data-tex="j">j</span> 從 1 換成 2，斜率會變成零。在一個方向走不下坡，還要檢查其他方向才知道能不能駐足。把 <span class="math-inline" data-tex="a">a</span> 調成零，就回到第一個實驗的等速直線。</p></div></section>
-<section class="prose" id="euler"><h2>一階變分如何變成每一刻的方程？</h2>
+<section class="prose" id="euler"><h2 id="toc-6dcf3c0b50">一階變分如何變成每一刻的方程？</h2>
 <p><strong>定理 1（Euler–Lagrange equations）。</strong> 假設光滑 <span class="math-inline" data-tex="L">L</span> 的問題 (2)–(3) 有 <span class="math-inline" data-tex="C^2">C^2</span> 極小路徑 <span class="math-inline" data-tex="\mathbf x">\mathbf x</span>，則</p>
 <div class="math-block" data-tex="-\frac{d}{ds}D_vL(\dot{\mathbf x},\mathbf x)+D_xL(\dot{\mathbf x},\mathbf x)=0,\tag{4}">-\frac{d}{ds}D_vL(\dot{\mathbf x},\mathbf x)+D_xL(\dot{\mathbf x},\mathbf x)=0,\tag{4}</div>
 <p>這是 <span class="math-inline" data-tex="n">n</span> 個耦合的二階方程。也可寫成 <span class="math-inline" data-tex="\frac d{ds}D_vL=D_xL">\frac d{ds}D_vL=D_xL</span>，區間為 <span class="math-inline" data-tex="0\le s\le T">0\le s\le T</span>。可先在開區間推導，連續性再把式子延伸到端點。取 (5)–(6) 的任意方向。對 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 微分時，<span class="math-inline" data-tex="(\dot{\mathbf x}+\varepsilon\dot\eta,\mathbf x+\varepsilon\eta)">(\dot{\mathbf x}+\varepsilon\dot\eta,\mathbf x+\varepsilon\eta)</span> 在有界的 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 小區間與 <span class="math-inline" data-tex="s\in[0,T]">s\in[0,T]</span> 掃過一個緊集。<span class="math-inline" data-tex="L">L</span> 的偏導在該緊集連續且有界，<span class="math-inline" data-tex="\eta,\dot\eta">\eta,\dot\eta</span> 也有界。鏈鎖律給連續且一致有界的導數，因此可用差商的支配收斂把微分移入積分。</p>
@@ -472,8 +474,8 @@ u(x,0)=g(x) &amp; (x\in\mathbb R^n).
 <div class="math-block" data-tex="0=\int_0^T\left[D_xL-\frac d{ds}D_vL\right]\cdot\eta\,ds.">0=\int_0^T\left[D_xL-\frac d{ds}D_vL\right]\cdot\eta\,ds.</div>
 <p><strong>變分法基本引理。</strong> 若連續向量 <span class="math-inline" data-tex="f">f</span> 對所有光滑、緊支撐在 <span class="math-inline" data-tex="(0,T)">(0,T)</span> 的試驗函數都有 <span class="math-inline" data-tex="\int f\cdot\eta=0">\int f\cdot\eta=0</span>，則 <span class="math-inline" data-tex="f=0">f=0</span>。若某個分量在一點為正，連續性給一個小區間讓該分量保持正。取非負、非零且支撐在這個區間的光滑鼓包函數，例如平移縮放 <span class="math-inline" data-tex="e^{-1/(1-r^2)}">e^{-1/(1-r^2)}</span>（<span class="math-inline" data-tex="|r|\lt1">|r|\lt1</span>，外部補零），只放在該分量，積分嚴格為正，矛盾。負值可對 <span class="math-inline" data-tex="-f">-f</span> 做同一步。將引理套到括號便得到 (4)。這裡 <span class="math-inline" data-tex="L\in C^2">L\in C^2</span> 已足以支持上述計算。</p>
 <p>原書將滿足 (4) 的可容許路徑稱為 <strong>critical point（駐點）</strong>。反向分部積分可見它的一階變分在各方向都為零。極小點必為駐點。駐點到底是谷底、山頂，還是不同方向有不同高低，需要另外檢查。</p></section>
-<section class="prose" id="newton"><h2>敦促粒子改變路線的力量</h2><p>原書例子取 <span class="math-inline" data-tex="L(v,x)=\tfrac12m|v|^2-\phi(x)">L(v,x)=\tfrac12m|v|^2-\phi(x)</span>，其中 <span class="math-inline" data-tex="m&gt;0">m&gt;0</span> 與光滑的位能 <span class="math-inline" data-tex="\phi">\phi</span>。逐項微分得 <span class="math-inline" data-tex="D_vL=mv">D_vL=mv</span> 和 <span class="math-inline" data-tex="D_xL=-D\phi(x)">D_xL=-D\phi(x)</span>。所以 (4) 給 <span class="math-inline" data-tex="m\ddot{\mathbf x}=-D\phi(\mathbf x)">m\ddot{\mathbf x}=-D\phi(\mathbf x)</span>，就是質量乘加速度等於保守力。原書參見 Feynman–Leighton–Sands，第 19 章。<a href="./hamilton-ode.html#oscillator">下一篇的彈簧實驗</a>可以直接操作此方程。</p></section>
-<section id="critical"><div class="prose"><h2>自然界每次都選作用量最低的路嗎？</h2><p>額外例子取 <span class="math-inline" data-tex="L(v,x)=mv^2/2-kx^2/2">L(v,x)=mv^2/2-kx^2/2</span>。零路徑解 <span class="math-inline" data-tex="m\ddot w=-kw">m\ddot w=-kw</span>，但固定兩端為零後，還能和 <span class="math-inline" data-tex="w_\varepsilon(s)=\varepsilon\sin(\pi s/T)">w_\varepsilon(s)=\varepsilon\sin(\pi s/T)</span> 比。兩個平方的積分 <span class="math-inline" data-tex="\int_0^T\cos^2(\pi s/T)\,ds=\int_0^T\sin^2(\pi s/T)\,ds=T/2">\int_0^T\cos^2(\pi s/T)\,ds=\int_0^T\sin^2(\pi s/T)\,ds=T/2</span>，因此</p>
+<section class="prose" id="newton"><h2 id="toc-44670f90b0">敦促粒子改變路線的力量</h2><p>原書例子取 <span class="math-inline" data-tex="L(v,x)=\tfrac12m|v|^2-\phi(x)">L(v,x)=\tfrac12m|v|^2-\phi(x)</span>，其中 <span class="math-inline" data-tex="m&gt;0">m&gt;0</span> 與光滑的位能 <span class="math-inline" data-tex="\phi">\phi</span>。逐項微分得 <span class="math-inline" data-tex="D_vL=mv">D_vL=mv</span> 和 <span class="math-inline" data-tex="D_xL=-D\phi(x)">D_xL=-D\phi(x)</span>。所以 (4) 給 <span class="math-inline" data-tex="m\ddot{\mathbf x}=-D\phi(\mathbf x)">m\ddot{\mathbf x}=-D\phi(\mathbf x)</span>，就是質量乘加速度等於保守力。原書參見 Feynman–Leighton–Sands，第 19 章。<a href="./hamilton-ode.html#oscillator">下一篇的彈簧實驗</a>可以直接操作此方程。</p></section>
+<section id="critical"><div class="prose"><h2 id="toc-ffcab46793">自然界每次都選作用量最低的路嗎？</h2><p>額外例子取 <span class="math-inline" data-tex="L(v,x)=mv^2/2-kx^2/2">L(v,x)=mv^2/2-kx^2/2</span>。零路徑解 <span class="math-inline" data-tex="m\ddot w=-kw">m\ddot w=-kw</span>，但固定兩端為零後，還能和 <span class="math-inline" data-tex="w_\varepsilon(s)=\varepsilon\sin(\pi s/T)">w_\varepsilon(s)=\varepsilon\sin(\pi s/T)</span> 比。兩個平方的積分 <span class="math-inline" data-tex="\int_0^T\cos^2(\pi s/T)\,ds=\int_0^T\sin^2(\pi s/T)\,ds=T/2">\int_0^T\cos^2(\pi s/T)\,ds=\int_0^T\sin^2(\pi s/T)\,ds=T/2</span>，因此</p>
 <div class="math-block" data-tex="I[w_\varepsilon]=\frac{\varepsilon^2}{4}\left(\frac{m\pi^2}{T}-kT\right).">I[w_\varepsilon]=\frac{\varepsilon^2}{4}\left(\frac{m\pi^2}{T}-kT\right).</div>
 </div><figure class="experiment nl-lab" id="critical-lab"><div class="nl-pair" data-drawing></div>
 <div class="controls nl-controls"><label><span>時間與臨界時間的比 <output data-ratio></output></span><input id="critical-ratio" type="range" min="0.45" max="1.6" step="0.01" value="0.8"></label><label><span>擾動大小 ε <output data-eps></output></span><input id="critical-eps" type="range" min="-1" max="1" step="0.01" value="0.65"></label></div><div class="nl-actions"><button type="button" data-threshold>移到臨界時間</button></div>

@@ -6,7 +6,7 @@
   <meta name="description" content="從牆溫、馬鞍和一個縮小的球，走到 Evans 的 Poisson 方程與基本解。">
   <title>一個被邊界操控的世界｜MathForge</title>
   <link rel="icon" href="data:,">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Ehw/qXjpPXjZIw74usevlCA9oDwOp6PBtkyvnxBiI7w=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-Ehw/qXjpPXjZIw74usevlCA9oDwOp6PBtkyvnxBiI7w=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -60,6 +60,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -636,7 +638,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="laplace">
   <a class="skip" href="#lesson">跳到教材</a>
   <header class="masthead">
     <a href="https://mathforge-evans-preview.eurico303.chatgpt.site/" class="brand">MathForge</a>
@@ -692,7 +694,7 @@ SOFTWARE.
           <p>若在 <span class="math-inline" data-tex="U">U</span> 內處處 <span class="math-inline" data-tex="\Delta u=0">\Delta u=0</span>，就稱 <span class="math-inline" data-tex="u">u</span> 是 <dfn>調和函數</dfn>（harmonic function）。馬鞍 <span class="math-inline" data-tex="x^2-y^2">x^2-y^2</span> 在整個平面都調和，碗 <span class="math-inline" data-tex="x^2+y^2">x^2+y^2</span> 則有 <span class="math-inline" data-tex="\Delta u=4">\Delta u=4</span>。</p>
           <p>在一個孤立的山峰，往任何方向都沒法走得更高。二階導數的總和是零，只能先告訴我們峰頂的 Hessian 得是零。要連平坦的峰頂也排除，可以在一顆小球裡改看 <span class="math-inline" data-tex="u+\eta|x|^2">u+\eta|x|^2</span>，其中 <span class="math-inline" data-tex="\eta&gt;0">\eta&gt;0</span>。它的 Laplacian 是 <span class="math-inline" data-tex="2n\eta&gt;0">2n\eta&gt;0</span>，所以最大值只能在球面。令 <span class="math-inline" data-tex="\eta\downarrow0">\eta\downarrow0</span>，原來的 <span class="math-inline" data-tex="u">u</span> 也不會比球面最大值更高。</p>
           <p>同樣的想法也回答了房間的一半問題。若有兩個連續到牆面的調和溫度，而且牆溫相同，它們的差在牆上處處為零。把上面的擾動用在兩個差值 <span class="math-inline" data-tex="u-v">u-v</span> 和 <span class="math-inline" data-tex="v-u">v-u</span> 上，在有界房間裡令 <span class="math-inline" data-tex="\eta\downarrow0">\eta\downarrow0</span>，就得到 <span class="math-inline" data-tex="u=v">u=v</span>。這證明牆溫可以決定已存在的平衡解。如何從牆溫把整個解算出來，後面還會遇到。</p>
-          <h3>把一小塊空間當成收支帳</h3>
+          <h3 id="toc-ab3974b1d4">把一小塊空間當成收支帳</h3>
           <p>設 <span class="math-inline" data-tex="u">u</span> 是溫度或濃度，<span class="math-inline" data-tex="\mathbf F">\mathbf F</span> 是通量密度。挑一個平滑的子區域 <span class="math-inline" data-tex="V">V</span> 且 <span class="math-inline" data-tex="\overline V\subset U">\overline V\subset U</span>。穩定而且無內部來源時，穿過邊界的淨流出為零。令 <span class="math-inline" data-tex="\nu">\nu</span> 是外單位法向量，Gauss–Green 公式給出</p>
           <div class="math-block" data-tex="\int_V\operatorname{div}\mathbf F\,dx
             =\int_{\partial V}\mathbf F\cdot\nu\,dS=0.">\int_V\operatorname{div}\mathbf F\,dx
@@ -776,7 +778,7 @@ SOFTWARE.
           =1.">\int_{\partial B_r} -\nabla\Phi\cdot\nu_{\rm ball}\,dS
           =\frac{\sigma_{n-1}r^{n-1}}{\sigma_{n-1}r^{n-1}}
           =1.</div>
-          <h3>原點裡藏著一個點源</h3>
+          <h3 id="toc-cfd96293a0">原點裡藏著一個點源</h3>
           <p>任何小的正半徑都量得到 1。可以想成每顆球都把同一份熱源包進去了，即使球的體積趨近零。Dirac measure <span class="math-inline" data-tex="\delta_0">\delta_0</span> 把質量 1 全放在原點。它對含有原點的集合給 1，對其他集合給 0。用連續的測試函數 <span class="math-inline" data-tex="\psi">\psi</span> 去量它，只會讀到 <span class="math-inline" data-tex="\int\psi\,d\delta_0=\psi(0)">\int\psi\,d\delta_0=\psi(0)</span>。</p>
           <p>因此我們預期 <span class="math-inline" data-tex="-\Delta\Phi=\delta_0">-\Delta\Phi=\delta_0</span>。等一下會用積分證明這句話的意思。先把單個點源移到別處，看看兩個點源碰在一起時會怎樣。</p>
         </div>
@@ -843,7 +845,7 @@ SOFTWARE.
         <div class="prose">
           <h2 id="theorem-title">把微分移到比較平順的一邊</h2>
           <p><strong>Evans 定理 1。</strong>設 <span class="math-inline" data-tex="n\ge2">n\ge2</span>、<span class="math-inline" data-tex="f\in C_c^2(\mathbb R^n)">f\in C_c^2(\mathbb R^n)</span>，也就是 <span class="math-inline" data-tex="f">f</span> 有連續的二階導數且具緊支撐。令 <span class="math-inline" data-tex="u=\Phi*f">u=\Phi*f</span>。則 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n)">u\in C^2(\mathbb R^n)</span>，且在 <span class="math-inline" data-tex="\mathbb R^n">\mathbb R^n</span> 上逐點滿足 <span class="math-inline" data-tex="-\Delta u=f">-\Delta u=f</span>。</p>
-          <h3>先確認卷積能微分</h3>
+          <h3 id="toc-64b9847364">先確認卷積能微分</h3>
           <p><span class="math-inline" data-tex="\Phi">\Phi</span> 在原點附近局部可積分。對 <span class="math-inline" data-tex="0&lt;\varepsilon\le 1/2">0&lt;\varepsilon\le 1/2</span>，極座標給出</p>
           <div class="math-block" data-tex="\int_{B_\varepsilon}|\Phi(y)|\,dy
           =\begin{cases}
@@ -875,7 +877,7 @@ SOFTWARE.
              \partial_{ij} u(x)&amp;=\int\Phi(y)\partial_{ij} f(x-y)\,dy.
           \end{aligned}</div>
           <p>這裡兩個積分都在 <span class="math-inline" data-tex="\mathbb R^n">\mathbb R^n</span>。對任意多重指標 <span class="math-inline" data-tex="|\beta|\le2">|\beta|\le2</span>，當 <span class="math-inline" data-tex="x\to x_*">x\to x_*</span> 時，<span class="math-inline" data-tex="\partial^\beta f(x-y)\to\partial^\beta f(x_*-y)">\partial^\beta f(x-y)\to\partial^\beta f(x_*-y)</span>，而同一顆 <span class="math-inline" data-tex="B_R">B_R</span> 上的 <span class="math-inline" data-tex="C|\Phi|">C|\Phi|</span> 仍可作支配。支配收斂給出所有這些導數的連續性，故 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n)">u\in C^2(\mathbb R^n)</span>。</p>
-          <h3>挖一個洞，留下一面新的邊界</h3>
+          <h3 id="toc-1fbb56164c">挖一個洞，留下一面新的邊界</h3>
           <p>現在才把微分從 <span class="math-inline" data-tex="f">f</span> 移回 <span class="math-inline" data-tex="\Phi">\Phi</span>。固定 <span class="math-inline" data-tex="x">x</span>，寫 <span class="math-inline" data-tex="w(y)=f(x-y)">w(y)=f(x-y)</span>，則 <span class="math-inline" data-tex="\Delta_y w(y)=(\Delta f)(x-y)">\Delta_y w(y)=(\Delta f)(x-y)</span>。在 <span class="math-inline" data-tex="y=0">y=0</span> 挖出半徑 <span class="math-inline" data-tex="\varepsilon">\varepsilon</span> 的球。箭頭是球外區域的外法向量。沿箭頭走，你是離開那片積分區域，走進洞裡。</p>
         </div>
         <figure class="experiment" id="surgery-lab" aria-label="挖除奇異點後的兩個積分區域">

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-33agbsBe1xAhQok6JzTcd/TTltu6q50kWy9TiBRBSAs=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-33agbsBe1xAhQok6JzTcd/TTltu6q50kWy9TiBRBSAs=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -401,9 +403,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="shock-entropy"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。算出來仍是同一個速度，而且兩邊都能通過積分檢查。可是從時空圖上看，一種有特徵線從兩側進來，另一種卻把特徵線往外送。它們都該被接受嗎？</p></header>
-<section class="prose" id="alternatives"><h2>原書例 2 · 兩個答案又同時通過檢查</h2>
+<section class="prose" id="alternatives"><h2 id="toc-9a61c951c5">原書例 2 · 兩個答案又同時通過檢查</h2>
 <p>沿用 Burgers 問題 (13)，把初始資料改成向上跳躍：</p>
 <div class="math-block" data-tex="g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}">g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}</div>
 <p>左側特徵線保持 <span class="math-inline" data-tex="x=x^0\lt0">x=x^0\lt0</span>，右側走 <span class="math-inline" data-tex="x=x^0+t&gt;t">x=x^0+t&gt;t</span>。原先從這兩側出發的特徵線，沒有填滿 <span class="math-inline" data-tex="0\lt x\lt t">0\lt x\lt t</span>。Evans 比較兩個延續方式：</p>
@@ -416,7 +418,7 @@ u_2(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;x&gt;t.\end{case
 <p>兩個函數都由 <span class="math-inline" data-tex="0">0</span> 與 <span class="math-inline" data-tex="1">1</span> 夾住，和 <span class="math-inline" data-tex="g">g</span> 的差只可能出現在長度至多 <span class="math-inline" data-tex="t">t</span> 的區間。故 <span class="math-inline" data-tex="u_i(\cdot,\epsilon)\to g">u_i(\cdot,\epsilon)\to g</span> 於 <span class="math-inline" data-tex="L^1_{\mathrm{loc}}">L^1_{\mathrm{loc}}</span>。依<a href="./rankine-hugoniot.html#interface">上一節的分部積分</a>，在 <span class="math-inline" data-tex="t\ge\epsilon">t\ge\epsilon</span> 做完分區積分再令 <span class="math-inline" data-tex="\epsilon\downarrow0">\epsilon\downarrow0</span>，兩者都滿足 (4)。所以積分解一般不唯一。<span class="math-inline" data-tex="u_1">u_1</span> 是膨脹跳躍，原書稱為非物理震波；<span class="math-inline" data-tex="u_2">u_2</span> 是正時間連續的稀疏波。</p></section><figure class="experiment nl-lab" id="alternatives-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="alternatives-t" type="range" min="0.05" max="2.2" step="0.01" value="1"></label><label>比較<select id="alternatives-view"><option value="both">並排比較</option><option value="jump">膨脹跳躍</option><option value="fan">稀疏波</option></select></label></div>
 
-<figcaption><span data-formula></span>虛線是初值。膨脹跳躍通過 Rankine–Hugoniot 條件，稀疏扇的兩條邊則靠連續跡接合。</figcaption></figure><section class="prose" id="entropy"><h2>哪一種界面可以接受？</h2>
+<figcaption><span data-formula></span>虛線是初值。膨脹跳躍通過 Rankine–Hugoniot 條件，稀疏扇的兩條邊則靠連續跡接合。</figcaption></figure><section class="prose" id="entropy"><h2 id="toc-f67a60d1f2">哪一種界面可以接受？</h2>
 <p>回到一般標量守恆律。光滑處的特徵方程給 <span class="math-inline" data-tex="\frac{d}{ds}u(x(s),s)=0">\frac{d}{ds}u(x(s),s)=0</span>，所以值固定為 <span class="math-inline" data-tex="z^0=g(x^0)">z^0=g(x^0)</span>，投影特徵為</p>
 <div class="math-block" data-tex="\mathbf y(s)=\big(F'(g(x^0))\,s+x^0,\ s\big),\qquad s\ge0.\tag{16}">\mathbf y(s)=\big(F'(g(x^0))\,s+x^0,\ s\big),\qquad s\ge0.\tag{16}</div>
 <p>沿特徵朝未來走，可能遇到跳躍。Evans 因此考慮逆時間回溯：在分段光滑的積分解裡，希望從光滑區沿特徵往過去走時不會撞上跳躍線。若左特徵從左側進入界面，它向右追趕的速度須超過界面；右側進入時，界面須能追上右特徵。原書採用兩側都嚴格進入的條件：</p>
@@ -430,11 +432,11 @@ u_2(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;x&gt;t.\end{case
 <p>更一般地，可微且嚴格凸已足以讓割線嚴格介於兩端切線：導數單調，若割線斜率等於端點導數，就迫使導數在整個區間為常數，與嚴格凸矛盾。一致凸還要曲率有固定的正下界。單純凸允許仿射區間，在該區間兩個不等式都可能是等號。對交通的嚴格凹通量，導數遞減，要讓 (17) 成立得選 <span class="math-inline" data-tex="u_l\lt u_r">u_l\lt u_r</span>；這正是前一篇塞車尾端的排序。</p></section><figure class="experiment nl-lab" id="entropy-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左狀態 uₗ <output data-left></output></span><input id="entropy-left" type="range" min="-1" max="1" step="0.05" value="1"></label><label><span>右狀態 uᵣ <output data-right></output></span><input id="entropy-right" type="range" min="-1" max="1" step="0.05" value="0"></label></div>
 <div class="nl-actions"><button type="button" data-swap>交換左右狀態</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 先交換 1 和 0。割線速度兩次都等於 1/2，箭頭相對於界面的方向卻反了。</figcaption></figure><section class="prose" id="fan"><h2>扇形裡的值從哪裡來？</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 先交換 1 和 0。割線速度兩次都等於 1/2，箭頭相對於界面的方向卻反了。</figcaption></figure><section class="prose" id="fan"><h2 id="toc-41b25b4872">扇形裡的值從哪裡來？</h2>
 <p>例 2 的空隙由原點向外張開。試著沿 <span class="math-inline" data-tex="x/t=\xi">x/t=\xi</span> 的射線給同一個值 <span class="math-inline" data-tex="u(x,t)=v(\xi)">u(x,t)=v(\xi)</span>。對正時間求導得 <span class="math-inline" data-tex="u_t=-\xi v'(\xi)/t">u_t=-\xi v'(\xi)/t</span>、<span class="math-inline" data-tex="u_x=v'(\xi)/t">u_x=v'(\xi)/t</span>，代入 Burgers 得 <span class="math-inline" data-tex="(v(\xi)-\xi)v'(\xi)=0">(v(\xi)-\xi)v'(\xi)=0</span>。在連續變化的扇形裡取 <span class="math-inline" data-tex="v(\xi)=\xi">v(\xi)=\xi</span>，正好在 <span class="math-inline" data-tex="\xi=0,1">\xi=0,1</span> 接上左右常數。扇形內每點的特徵速度就是它所在的射線斜率。</p></section><figure class="experiment nl-lab" id="fan-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="fan-t" type="range" min="0.1" max="2.2" step="0.05" value="0.8"></label><label><span>探針位置 x <output data-x></output></span><input id="fan-x" type="range" min="-1" max="2.6" step="0.05" value="0.4"></label></div>
 <div class="nl-actions"><button type="button" data-edge>移到右扇邊</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 把探針移到右扇邊。函數值連續，但端點兩側的空間斜率不同。</figcaption></figure><section class="prose" id="interaction"><h2>原書例 3 · 稀疏波追上震波</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 把探針移到右扇邊。函數值連續，但端點兩側的空間斜率不同。</figcaption></figure><section class="prose" id="interaction"><h2 id="toc-0604875229">原書例 3 · 稀疏波追上震波</h2>
 <p>現在放一段長度為 <span class="math-inline" data-tex="1">1</span> 的方波，在兩端都讓它自由演化：</p>
 <div class="math-block" data-tex="g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;0\le x\le1,\\0&amp;x&gt;1.\end{cases}\tag{20}">g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;0\le x\le1,\\0&amp;x&gt;1.\end{cases}\tag{20}</div>
 <p>左端 <span class="math-inline" data-tex="0\to1">0\to1</span> 向外張開成例 2 的稀疏扇。右端 <span class="math-inline" data-tex="1\to0">1\to0</span> 滿足熵條件，依 (12) 以速度 <span class="math-inline" data-tex="1/2">1/2</span> 前進。因此出發時右扇邊是 <span class="math-inline" data-tex="x=t">x=t</span>，震波是 <span class="math-inline" data-tex="x=1+t/2">x=1+t/2</span>。它們首次相遇於 <span class="math-inline" data-tex="t=2,\ x=2">t=2,\ x=2</span>。相遇前把兩個解拼接起來：</p>
@@ -457,7 +459,7 @@ u_2(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;x&gt;t.\end{case
 <p>這個例子的總量有限。相遇前，扇形面積為 <span class="math-inline" data-tex="t/2">t/2</span>，加上寬 <span class="math-inline" data-tex="1-t/2">1-t/2</span> 的平臺恰等於 <span class="math-inline" data-tex="1">1</span>。相遇後只剩三角形，面積為 <span class="math-inline" data-tex="s(t)^2/(2t)=1">s(t)^2/(2t)=1</span>。界面處的單點值不影響總量。</p></section><figure class="experiment nl-lab" id="interaction-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="interaction-t" type="range" min="0" max="7" step="0.01" value="1"></label></div>
 <div class="nl-actions"><button type="button" data-play aria-pressed="false">播放整段演化</button><button type="button" data-meeting>前往相遇時刻</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 暖色曲線是震波，淡色區是稀疏扇，空心點讀出震波的兩側跡值。灰色虛線是 t = 0 的初始剖面。</figcaption></figure><section class="prose" id="review"><h2>從特徵線到熵條件</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 暖色曲線是震波，淡色區是稀疏扇，空心點讀出震波的兩側跡值。灰色虛線是 t = 0 的初始剖面。</figcaption></figure><section class="prose" id="review"><h2 id="toc-be4b71f79c">從特徵線到熵條件</h2>
 <nav class="hj-dependency" aria-label="守恆律數學依賴圖">
 <p><a href="./river.html">Transport Equation</a> → <a href="#entropy">特徵線</a> → <a href="./characteristic-collision.html">Burgers 特徵線相撞</a> → <a href="./rankine-hugoniot.html#formation">古典解失效</a>。</p>
 <p><a href="./conservation-integral.html#balance">守恆形式</a> → <a href="./conservation-integral.html#integral">測試函數、分部積分與積分解</a> → <a href="./rankine-hugoniot.html#interface">Rankine–Hugoniot 條件</a>。</p>

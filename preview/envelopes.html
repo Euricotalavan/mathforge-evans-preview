@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-8aX5unOuFZQgBQIuB9e7VM7UaLvxh6k3ubHaiKUChGk=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群直線如何創造一條曲線？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-8aX5unOuFZQgBQIuB9e7VM7UaLvxh6k3ubHaiKUChGk=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -452,7 +454,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="envelopes"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans §3.1.2 從包絡面建造新解</p>
@@ -475,7 +477,7 @@ SOFTWARE.
 </div></section>
 
 <section id="cone">
-<div class="prose"><h2>換成平面，尖尖的圓錐也能拼出來</h2>
+<div class="prose"><h2 id="toc-803b9b9596">換成平面，尖尖的圓錐也能拼出來</h2>
 <p>把許多坡度相同、坡向各異的平面穿過原點。把觀察點繞著原點拖曳，右圖會切出一張穿過該點與尖端的垂直剖面。先看凸起的分支，再翻到下方的分支。</p></div>
 <figure class="experiment nl-lab" id="cone-lab">
 <div class="nl-pair" data-drawing></div>
@@ -492,7 +494,7 @@ SOFTWARE.
 </div></section>
 
 <section class="prose" id="theorem">
-<h2>一階方程只檢查相切點的高度與坡度</h2>
+<h2 id="toc-5d0c8f6a70">一階方程只檢查相切點的高度與坡度</h2>
 <p>Evans §3.1.2 的標題是「New solutions from envelopes」。為了對照原書，這節用 <span class="math-inline" data-tex="u(x;a)">u(x;a)</span> 表示原來的一族，用 <span class="math-inline" data-tex="v(x)">v(x)</span> 表示新解。取開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span>、<span class="math-inline" data-tex="A\subset\mathbb R^m">A\subset\mathbb R^m</span>，並令 <span class="math-inline" data-tex="u\in C^1(U\times A)">u\in C^1(U\times A)</span>。先解參數駐點方程</p>
 <div class="math-block" data-tex="D_a u(x;a)=0.\tag{10}">D_a u(x;a)=0.\tag{10}</div>
 <p>若可以在所討論的區域選擇 <span class="math-inline" data-tex="C^1">C^1</span> 映射 <span class="math-inline" data-tex="a=\phi(x)">a=\phi(x)</span>（11），使 <span class="math-inline" data-tex="D_a u(x;\phi(x))=0">D_a u(x;\phi(x))=0</span>（12），則把</p>
@@ -516,7 +518,7 @@ SOFTWARE.
 </section>
 
 <section class="prose" id="spheres">
-<h2>原書例 4 · 疊出一張水平面</h2>
+<h2 id="toc-d22b6ea806">原書例 4 · 疊出一張水平面</h2>
 <p>考慮 <span class="math-inline" data-tex="w^2(1+|Dw|^2)=1">w^2(1+|Dw|^2)=1</span>（14）。對每個符號 <span class="math-inline" data-tex="s\in\{-1,1\}">s\in\{-1,1\}</span> 分別取</p>
 <div class="math-block" data-tex="w(x;a)=s\sqrt{1-|x-a|^2}.">w(x;a)=s\sqrt{1-|x-a|^2}.</div>
 <p>這裡 <span class="math-inline" data-tex="|x-a|&lt;1">|x-a|&lt;1</span>。記 <span class="math-inline" data-tex="q=x-a">q=x-a</span>、<span class="math-inline" data-tex="d=\sqrt{1-|q|^2}&gt;0">d=\sqrt{1-|q|^2}&gt;0</span>。則 <span class="math-inline" data-tex="D_xw=-sq/d,\ D_aw=sq/d">D_xw=-sq/d,\ D_aw=sq/d</span>。因此 <span class="math-inline" data-tex="w^2(1+|D_xw|^2)=d^2+|q|^2=1">w^2(1+|D_xw|^2)=d^2+|q|^2=1</span>。二版第 93 頁將 <span class="math-inline" data-tex="D_a w">D_a w</span> 的符號印成與選定 <span class="math-inline" data-tex="w">w</span> 相反。直接微分可見 <span class="math-inline" data-tex="D_aw=-D_xw">D_aw=-D_xw</span>，而這個符號差不影響下列駐點。</p>
@@ -524,7 +526,7 @@ SOFTWARE.
 </section>
 
 <section id="subfamilies">
-<div class="prose"><h2>先從大族中挑一條路，再沿那條路找駐點</h2>
+<div class="prose"><h2 id="toc-3e140a7721">先從大族中挑一條路，再沿那條路找駐點</h2>
 <p>回到近平面的模型。原有兩個自由度，現在要求每個角度只能搭配一個指定高度 <span class="math-inline" data-tex="c=h(\theta)">c=h(\theta)</span>。拖動觀察點，看看現場有幾個可選的駐點，是否能在附近延續同一支。</p></div>
 <figure class="experiment nl-lab" id="branches-lab">
 <div class="nl-pair" data-drawing></div>
@@ -539,23 +541,23 @@ SOFTWARE.
 <figcaption><span data-formula></span> 左圖藍色高度線是從原先任意高度的平面族挑出的子族，右圖預設畫各角度的高度；切換到剖面，可以比較所選包絡分支與切平面。剖面只在同一駐點可局部延續的一小段上取樣。所有找到的駐點列在選單內；二倍角情形為數值根，近重根用容差標記。</figcaption>
 </figure>
 <div class="prose">
-<h3>原書的一般積分（general integral）</h3>
+<h3 id="toc-bcc9b19f64">原書的一般積分（general integral）</h3>
 <p>從 <span class="math-inline" data-tex="n">n</span> 參數的完全積分 <span class="math-inline" data-tex="u(x;a)">u(x;a)</span> 出發。取開集 <span class="math-inline" data-tex="A'\subset\mathbb R^{n-1}">A'\subset\mathbb R^{n-1}</span> 與 <span class="math-inline" data-tex="h\in C^1(A')">h\in C^1(A')</span>，使得 <span class="math-inline" data-tex="(a',h(a'))\in A">(a',h(a'))\in A</span>。限制在這張參數圖上，得到</p>
 <div class="math-block" data-tex="u'(x;a')=u(x;a',h(a')).">u'(x;a')=u(x;a',h(a')).</div>
 <p>若這個 <span class="math-inline" data-tex="n-1">n-1</span> 參數子族存在 <span class="math-inline" data-tex="C^1">C^1</span> 包絡 <span class="math-inline" data-tex="v'">v'</span>，就稱它為對應 <span class="math-inline" data-tex="h">h</span> 的一般積分。駐點條件是沿子族各座標方向求導，並非要求大族所有偏導同時為零：</p>
 <div class="math-block" data-tex="\partial_{a_j'}u'=u_{a_j}+u_{a_n}\,\partial_{a_j'}h=0.">\partial_{a_j'}u'=u_{a_j}+u_{a_n}\,\partial_{a_j'}h=0.</div>
 <p>上式對 <span class="math-inline" data-tex="j=1,\ldots,n-1">j=1,\ldots,n-1</span> 都成立。因為固定 <span class="math-inline" data-tex="a'">a'</span> 仍是原族的一員，定理 1 適用。若想用前面的隱函數定理檢查，可要求 <span class="math-inline" data-tex="u'">u'</span> 聯合 <span class="math-inline" data-tex="C^2">C^2</span>（例如 <span class="math-inline" data-tex="h\in C^2">h\in C^2</span>），再檢查 <span class="math-inline" data-tex="D^2_{a'a'}u'">D^2_{a'a'}u'</span> 可逆。原書的一般積分定義只要求 <span class="math-inline" data-tex="h\in C^1">h\in C^1</span> 與包絡存在及可微。這留下了選擇 <span class="math-inline" data-tex="n-1">n-1</span> 個變數的函數 <span class="math-inline" data-tex="h">h</span> 的自由。</p>
 <p>在圖中的 Eikonal 子族，駐點式是 <span class="math-inline" data-tex="-x\sin\theta+y\cos\theta+h'(\theta)=0">-x\sin\theta+y\cos\theta+h'(\theta)=0</span>。圖比較 <span class="math-inline" data-tex="h=0,\ h=e,\ h=e\cos\theta-(e/2)\sin\theta,\ h=e\cos(2\theta)">h=0,\ h=e,\ h=e\cos\theta-(e/2)\sin\theta,\ h=e\cos(2\theta)</span>。常數只把 <span class="math-inline" data-tex="\pm r">\pm r</span> 抬高 <span class="math-inline" data-tex="e">e</span>。第三種令 <span class="math-inline" data-tex="X=x+e,\ Y=y-e/2">X=x+e,\ Y=y-e/2</span>，恰成 <span class="math-inline" data-tex="X\cos\theta+Y\sin\theta">X\cos\theta+Y\sin\theta</span>，故精確包絡為 <span class="math-inline" data-tex="\pm\sqrt{X^2+Y^2}">\pm\sqrt{X^2+Y^2}</span>，尖端移到 <span class="math-inline" data-tex="(-e,e/2)">(-e,e/2)</span>。二倍角則可能同時有四個駐點。程式把角度換成半角正切的多項式，用兩張角度座標避免在無窮大的半角參數上找根。每個候選點都顯示殘差及二階導數，可分辨通過隱函數檢查的局部枝、近重根與全角度退化。例如 <span class="math-inline" data-tex="x=4e,\ y=0,\ e\ne0">x=4e,\ y=0,\ e\ne0</span> 時，<span class="math-inline" data-tex="\theta=\pi">\theta=\pi</span> 的參數二階導數恰為零。建造全域解需要再交代各局部分支如何相接。</p>
-<h3>原書例 5 · 平面族選出移動的拋物面</h3>
+<h3 id="toc-a071c942e5">原書例 5 · 平面族選出移動的拋物面</h3>
 <p>用<a href="./complete-integrals.html#examples">例 3</a>的 <span class="math-inline" data-tex="H(p)=|p|^2">H(p)=|p|^2</span>，並取一般積分的 <span class="math-inline" data-tex="h\equiv0">h\equiv0</span>（即把 <span class="math-inline" data-tex="b">b</span> 固定在 0）。求 <span class="math-inline" data-tex="u'(x,t;a)=x\cdot a-t|a|^2">u'(x,t;a)=x\cdot a-t|a|^2</span> 的包絡。對 <span class="math-inline" data-tex="a">a</span> 微分得 <span class="math-inline" data-tex="x-2ta=0">x-2ta=0</span>。在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>，參數 Hessian <span class="math-inline" data-tex="-2tI_n">-2tI_n</span> 可逆，解為 <span class="math-inline" data-tex="a=x/(2t)">a=x/(2t)</span>，代回得到</p>
 <div class="math-block" data-tex="v'(x,t)=\frac{|x|^2}{4t}.">v'(x,t)=\frac{|x|^2}{4t}.</div>
 <p>在所有 <span class="math-inline" data-tex="x\in\mathbb R^n,t&gt;0">x\in\mathbb R^n,t&gt;0</span> 光滑。直接驗算 <span class="math-inline" data-tex="v'_t=-|x|^2/(4t^2)">v'_t=-|x|^2/(4t^2)</span>、<span class="math-inline" data-tex="D_x v'=x/(2t)">D_x v'=x/(2t)</span>，所以 <span class="math-inline" data-tex="v'_t+|D_xv'|^2=0">v'_t+|D_xv'|^2=0</span>。在 <span class="math-inline" data-tex="t=0">t=0</span> 要求駐點就得 <span class="math-inline" data-tex="x=0">x=0</span>，並且在該點所有 <span class="math-inline" data-tex="a">a</span> 都是駐點。此公式無法成為包含初始面的光滑解。</p>
-<h3>原書的 Remark · 自由度很多，仍可能漏掉另一支</h3>
+<h3 id="toc-d0ec9e57ea">原書的 Remark · 自由度很多，仍可能漏掉另一支</h3>
 <p>如果 <span class="math-inline" data-tex="F=F_1F_2">F=F_1F_2</span>，從 <span class="math-inline" data-tex="F_1=0">F_1=0</span> 的完全積分做包絡，定理仍保留 <span class="math-inline" data-tex="F_1=0">F_1=0</span>。因此 <span class="math-inline" data-tex="F_2=0">F_2=0</span> 且不屬於第一支的解根本不在這個構造裡。一維例是 <span class="math-inline" data-tex="(u_x-1)(u_x+1)=0">(u_x-1)(u_x+1)=0</span>：從每個 <span class="math-inline" data-tex="x+b">x+b</span> 出發，只能在第一支內工作，<span class="math-inline" data-tex="-x">-x</span> 則屬於另一支。原書的「一般積分」這個名字，並沒有給出所有解的分類。</p>
 </div></section>
 
 <section class="prose" id="singularity">
-<h2>當一個點有太多方向可選</h2>
+<h2 id="toc-6756ba8109">當一個點有太多方向可選</h2>
 <p>回到<a href="#cone">圓錐實驗</a>，將距離拖到 0，保持不同的接近方向，就會看到同一個原點帶來不同的梯度極限。原點的所有 <span class="math-inline" data-tex="\theta">\theta</span> 都滿足駐點式，且 <span class="math-inline" data-tex="w_{\theta\theta}=0">w_{\theta\theta}=0</span>。在原點外 <span class="math-inline" data-tex="\theta=\alpha">\theta=\alpha</span> 的二階參數導數則是 <span class="math-inline" data-tex="-r">-r</span>，其大小恰是到尖端的距離。角度分支的 <span class="math-inline" data-tex="D\alpha=(-y,x)/r^2">D\alpha=(-y,x)/r^2</span> 長度為 <span class="math-inline" data-tex="1/r">1/r</span>。接近尖端時，哪怕只移動一小段路，所選平面也可能大幅旋轉。<span class="math-inline" data-tex="v_\pm">v_\pm</span> 在原點沒有單一梯度，因此只在去心平面是古典解。</p>
 <p>另一個直觀例子是 <span class="math-inline" data-tex="\max(x,y)">\max(x,y)</span>。離開 <span class="math-inline" data-tex="x=y">x=y</span> 時，它附近由其中一個平面給出，滿足 Eikonal；沿對角線兩側梯度分別是 <span class="math-inline" data-tex="(1,0)">(1,0)</span> 和 <span class="math-inline" data-tex="(0,1)">(0,1)</span>，所以接縫一般不可微。這是兩個平面的上方折面示例，古典包絡定理的光滑分支假設無法跨過這條接縫。</p>
 <p>現在我們會從一整族解裡挑出相切的表面。如果手上只有邊界資料，連第一個解都還沒有呢？<a href="./river.html#trace">傳輸方程</a>曾讓我們沿固定方向的直線前進。非線性時，路的方向可能跟著解改變。下一篇從 §3.2 Characteristics 開始追蹤這些路。</p>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>熱可以瞬間傳遍宇宙嗎？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-nSgG+037+azSbejwVjSIDOOJBvLRK8ovKIr1WYElsWQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-nSgG+037+azSbejwVjSIDOOJBvLRK8ovKIr1WYElsWQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -600,7 +602,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -612,7 +614,7 @@ SOFTWARE.
     </header>
 
     <section id="equilibrium">
-      <div class="prose"><h2>把平衡之前的時間放回來</h2><p>棒的兩端維持在 0 和 1。中間多出來的那團熱會怎麼變？按播放，留意曲線和綠色虛線的距離。</p></div>
+      <div class="prose"><h2 id="toc-8e3d90ac37">把平衡之前的時間放回來</h2><p>棒的兩端維持在 0 和 1。中間多出來的那團熱會怎麼變？按播放，留意曲線和綠色虛線的距離。</p></div>
       <figure class="experiment" id="rod-lab">
         <div data-drawing></div>
         <div class="heat-key"><span>冷 · 0</span><i></i><span>熱 · 1.45</span></div>
@@ -641,7 +643,7 @@ SOFTWARE.
     </section>
 
     <section id="scaling">
-      <div class="prose"><h2>距離乘兩倍，時間乘四倍</h2><p>把第二條棒的空間刻度拉長。左圖走一小段時間，看看為了到達同樣的相對形狀，右圖的鐘必須走多久。把放大倍率從 2 拉到 10 再試一次。</p></div>
+      <div class="prose"><h2 id="toc-1b008476f1">距離乘兩倍，時間乘四倍</h2><p>把第二條棒的空間刻度拉長。左圖走一小段時間，看看為了到達同樣的相對形狀，右圖的鐘必須走多久。把放大倍率從 2 拉到 10 再試一次。</p></div>
       <figure class="experiment" id="scale-lab">
         <div class="heat-pair" data-drawing></div>
         <div class="controls heat-controls">
@@ -666,7 +668,7 @@ SOFTWARE.
     </section>
 
     <section id="kernel">
-      <div class="prose"><h2>一個點，怎麼長成一座鐘形山？</h2><p>把經過時間拉長，曲線會變寬，中心也會降低。切到三維看看。同一半徑上的點雖然有相同的高度，稍微外移的一圈，卻可以裝下更多體積。</p></div>
+      <div class="prose"><h2 id="toc-229d8e4e21">一個點，怎麼長成一座鐘形山？</h2><p>把經過時間拉長，曲線會變寬，中心也會降低。切到三維看看。同一半徑上的點雖然有相同的高度，稍微外移的一圈，卻可以裝下更多體積。</p></div>
       <figure class="experiment" id="kernel-lab">
         <div class="heat-pair" data-drawing></div>
         <div class="controls heat-controls">
@@ -702,7 +704,7 @@ SOFTWARE.
           0,&amp;t&lt;0.
           \end{cases}</div>
         <p>Evans 對正、負時間分別定義。在 <span class="math-inline" data-tex="t=0,\ x\ne0">t=0,\ x\ne0</span> 可光滑補成零，因為固定遠離 <span class="math-inline" data-tex="x=0">x=0</span> 時，指數衰減壓過每個 <span class="math-inline" data-tex="t^{-1}">t^{-1}</span> 的冪次。奇異點在 <span class="math-inline" data-tex="(0,0)">(0,0)</span>，初始質量的意義會在稍後說明。原書也在 §4.3.1 給了另一種推導。</p>
-        <h3>Lemma · 熱核積分為 1</h3>
+        <h3 id="toc-5f413217b0">Lemma · 熱核積分為 1</h3>
         <p>先算 <span class="math-inline" data-tex="I=\int_{\mathbb R}e^{-z^2}\,dz">I=\int_{\mathbb R}e^{-z^2}\,dz</span>。把同樣的積分乘上自己，由 Tonelli 定理及平面極座標，</p>
         <div class="math-block" data-tex="\begin{aligned}
         I^2&amp;=\int_{\mathbb R^2}e^{-(z_1^2+z_2^2)}\,dz\\
@@ -726,7 +728,7 @@ SOFTWARE.
     </section>
 
     <section id="far">
-      <div class="prose"><h2>去宇宙另一端讀溫度計</h2><p>把溫度計往遠處拖。線性圖很快就貼到橫軸，改看對數，溫度仍然有一個讀數。把儀器調得再靈敏一點，看看能不能讀到它。</p></div>
+      <div class="prose"><h2 id="toc-b8bda6578f">去宇宙另一端讀溫度計</h2><p>把溫度計往遠處拖。線性圖很快就貼到橫軸，改看對數，溫度仍然有一個讀數。把儀器調得再靈敏一點，看看能不能讀到它。</p></div>
       <figure class="experiment" id="far-lab">
         <div data-drawing></div>
         <div class="controls heat-controls">
@@ -746,7 +748,7 @@ SOFTWARE.
     </section>
 
     <section id="convolution">
-      <div class="prose"><h2>現在把整條棒都交給點熱源</h2><p>點熱源會變成一座 Gaussian 山。一開始整片溫度分布都不一樣時，就把每小段看成一個較小的熱源。移動初值上的取樣點，看看那一小段會如何分散到兩側。</p></div>
+      <div class="prose"><h2 id="toc-196c629349">現在把整條棒都交給點熱源</h2><p>點熱源會變成一座 Gaussian 山。一開始整片溫度分布都不一樣時，就把每小段看成一個較小的熱源。移動初值上的取樣點，看看那一小段會如何分散到兩側。</p></div>
       <figure class="experiment" id="mix-lab">
         <div class="heat-pair" data-drawing></div>
         <div class="controls heat-controls">
@@ -766,7 +768,7 @@ SOFTWARE.
     </section>
 
     <section id="initial">
-      <div class="prose"><h2>把時間縮回零</h2><p>卷積是加權平均，怎麼最後會變回你指定的那一點？試著同時縮小時間和橘色近區域。要讓兩份誤差都小，近區域得夠窄，還得留得住幾乎所有權重。</p></div>
+      <div class="prose"><h2 id="toc-a042e5b104">把時間縮回零</h2><p>卷積是加權平均，怎麼最後會變回你指定的那一點？試著同時縮小時間和橘色近區域。要讓兩份誤差都小，近區域得夠窄，還得留得住幾乎所有權重。</p></div>
       <figure class="experiment" id="initial-lab">
         <div class="heat-pair" data-drawing></div>
         <div class="controls heat-controls">
@@ -776,7 +778,7 @@ SOFTWARE.
         <figcaption><span data-formula></span>。固定中心 <span class="math-inline" data-tex="x_0=0">x_0=0</span> 與 <span class="math-inline" data-tex="g(y)=e^{-y^2}">g(y)=e^{-y^2}</span>，淡色帶是近區域，帶外的權重由整條實線的 Gaussian 尾端計算。</figcaption>
       </figure>
       <div class="prose">
-        <h3>Theorem 1 · 全空間初值問題</h3>
+        <h3 id="toc-414dec0399">Theorem 1 · 全空間初值問題</h3>
         <p>設 <span class="math-inline" data-tex="g\in C(\mathbb R^n)\cap L^\infty(\mathbb R^n)">g\in C(\mathbb R^n)\cap L^\infty(\mathbb R^n)</span>，對 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 以上述卷積定義 <span class="math-inline" data-tex="u">u</span>。則 <span class="math-inline" data-tex="u\in C^\infty(\mathbb R^n\times(0,\infty))">u\in C^\infty(\mathbb R^n\times(0,\infty))</span>，且 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>。對每個 <span class="math-inline" data-tex="x_0\in\mathbb R^n">x_0\in\mathbb R^n</span>，從 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 令 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>，有 <span class="math-inline" data-tex="u(x,t)\to g(x_0)">u(x,t)\to g(x_0)</span>。</p>
         <p>積分絕對收斂，因為引理給出 <span class="math-inline" data-tex="\int\Phi=1">\int\Phi=1</span>，所以 <span class="math-inline" data-tex="|u|\le\|g\|_\infty">|u|\le\|g\|_\infty</span>。在正時間的任一緊時空區域，<span class="math-inline" data-tex="t">t</span> 有正下界與有限上界，<span class="math-inline" data-tex="x">x</span> 也有界。核的任一階導數都由有限個多項式乘 Gaussian 的項組成，大小由 <span class="math-inline" data-tex="C(1+|y|^m)e^{-c|y|^2}">C(1+|y|^m)e^{-c|y|^2}</span> 統一控制，其中 <span class="math-inline" data-tex="c&gt;0">c&gt;0</span> 可依該區域選取。乘上有界的 <span class="math-inline" data-tex="g">g</span> 後仍可積，故可用控制收斂把差商移入積分，反覆微分得到 <span class="math-inline" data-tex="C^\infty">C^\infty</span>。簡記 <span class="math-inline" data-tex="L=\partial_t-\Delta_x">L=\partial_t-\Delta_x</span>，則</p>
         <div class="math-block" data-tex="Lu=\int_{\mathbb R^n}(L\Phi)(x-y,t)g(y)\,dy=0,">Lu=\int_{\mathbb R^n}(L\Phi)(x-y,t)g(y)\,dy=0,</div>
@@ -799,7 +801,7 @@ SOFTWARE.
     </section>
 
     <section id="duhamel">
-      <div class="prose"><h2>同一個現在，裝得下許多個過去</h2><p>在時間軸上放兩次熱脈衝。把第一次向左挪，到了現在它已經攤得更開；把第二次移到觀察時刻以後，那份熱還沒發生。若每一刻都有小脈衝，我們可以沿時間把已經發生的份量加起來。</p></div>
+      <div class="prose"><h2 id="toc-928be55384">同一個現在，裝得下許多個過去</h2><p>在時間軸上放兩次熱脈衝。把第一次向左挪，到了現在它已經攤得更開；把第二次移到觀察時刻以後，那份熱還沒發生。若每一刻都有小脈衝，我們可以沿時間把已經發生的份量加起來。</p></div>
       <figure class="experiment" id="source-lab">
         <div class="heat-pair" data-drawing></div>
         <div class="controls heat-controls">
@@ -834,7 +836,7 @@ SOFTWARE.
         u(x,t)={}&amp;\int_0^t\int_{\mathbb R^n}\\
         &amp;\quad\Phi(x-y,t-s)f(y,s)\,dy\,ds .
         \end{aligned}</div>
-        <h3>Theorem 2 · 非齊次初值問題</h3>
+        <h3 id="toc-dd7d5a9065">Theorem 2 · 非齊次初值問題</h3>
         <p>依原書，假設 <span class="math-inline" data-tex="f\in C^2_1(\mathbb R^n\times[0,\infty))">f\in C^2_1(\mathbb R^n\times[0,\infty))</span> 且對空間變數有緊支撐。<span class="math-inline" data-tex="C^2_1">C^2_1</span> 指函數、至二階的空間導數和一階時間導數連續。上式定義的 <span class="math-inline" data-tex="u">u</span> 屬 <span class="math-inline" data-tex="C^2_1(\mathbb R^n\times(0,\infty))">C^2_1(\mathbb R^n\times(0,\infty))</span>，滿足 <span class="math-inline" data-tex="u_t-\Delta u=f">u_t-\Delta u=f</span>，且當 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時 <span class="math-inline" data-tex="u(x,t)\to0">u(x,t)\to0</span>，對每個 <span class="math-inline" data-tex="x_0">x_0</span> 成立。</p>
         <p>當 <span class="math-inline" data-tex="s\uparrow t">s\uparrow t</span> 時，核的年齡趨近零，不能把核的時間導數直接塞進原式。先把積分變數換成年齡 <span class="math-inline" data-tex="h=t-s">h=t-s</span> 與空間位移 <span class="math-inline" data-tex="z=x-y">z=x-y</span>。令</p>
         <div class="math-block" data-tex="\begin{aligned}
@@ -886,7 +888,7 @@ SOFTWARE.
 
     <section class="prose" id="next">
       <p class="reference">下篇 · Evans §2.3.2 Mean-value Formula</p>
-      <h2>如果時間也有形狀呢？</h2>
+      <h2 id="toc-bd26b4a77b">如果時間也有形狀呢？</h2>
       <p>熱核把不同的距離和不同的過去放在同一份帳裡。回想調和函數，我們只用一個球面的平均就讀到球心。在熱方程裡，現在可以接收過去的資訊，過去卻不能讀取未來。若還能取平均，該對什麼形狀取平均？下一篇從 heat ball 開始。</p>
       <a class="next-lesson" href="./heat-ball.html">接著讀：如果時間也有形狀呢？</a>
     </section>

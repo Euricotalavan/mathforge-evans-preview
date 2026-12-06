@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>如何把無限多個方向壓縮成一條線？｜MathForge Evans</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-D8v+1PwkewA9R91rM1baLPv9+RaYsUoOrFzLfqwaCuQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-D8v+1PwkewA9R91rM1baLPv9+RaYsUoOrFzLfqwaCuQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -57,6 +57,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -376,12 +378,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="wave-spheres"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(b) · 球面平均與 Euler–Poisson–Darboux 方程</p>
 <h1>如何把無限多個方向壓縮成一條線？</h1><p>想像兩個宇宙同時有人拍手。一個宇宙和我們一樣有三個空間方向，另一個宇宙裡的人全都住在平面上。聲音從圓或球的中心往外傳。等波前通過，兩邊會在同一刻安靜下來嗎？</p><p>在一維，沿著繩子往左、往右追，就能找到兩個初始位置。現在光是想像所有來路，就有數也數不完的方向。我們先試試看，能不能把這些方向收成一個數字。</p></header>
 <section id="cone" class="wd-first">
-<div class="prose"><h2>回到過去，先知道要往哪裡找</h2><p>把觀察點往右移，把時間往後拉。左圖追蹤時空中的邊界，右圖攤開初始時間的截面。換一個維度，看兩個端點如何變成一整圈。</p></div>
+<div class="prose"><h2 id="toc-709885c0a5">回到過去，先知道要往哪裡找</h2><p>把觀察點往右移，把時間往後拉。左圖追蹤時空中的邊界，右圖攤開初始時間的截面。換一個維度，看兩個端點如何變成一整圈。</p></div>
 <figure class="experiment wd-plate" id="cone-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>空間維度<select id="cone-n"><option value="1">一維</option><option value="2" selected>二維</option><option value="3">三維</option></select></label>
 <label><span>觀察位置 <output data-x></output></span><input id="cone-x" type="range" min="-2" max="2" step="0.05" value="0.4"></label>
@@ -399,7 +401,7 @@ u=g,\quad u_t=h &amp; t=0 .
 <p>波速已在上一篇正規化成 1。先固定一個中心 <span class="math-inline" data-tex="x">x</span>，把相同距離的資料收成平均，再研究平均本身如何隨半徑與時間變化。</p></div>
 </section>
 <section id="average">
-<div class="prose"><h2>把一整圈的讀數，放到半徑軸上</h2><p>移動球心。圈上的顏色變了，右圖仍能把每個半徑對應的平均收成一條線。把半徑拉到 0，平均就回到中心值。</p></div>
+<div class="prose"><h2 id="toc-7d228db31c">把一整圈的讀數，放到半徑軸上</h2><p>移動球心。圈上的顏色變了，右圖仍能把每個半徑對應的平均收成一條線。把半徑拉到 0，平均就回到中心值。</p></div>
 <figure class="experiment wd-plate" id="mean-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>空間維度<select id="mean-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option></select></label>
 <label>分布<select id="mean-shape"><option value="round">各向二次曲面</option><option value="axis">沿一軸更陡</option></select></label>
@@ -421,8 +423,8 @@ H(x;r)&amp;=M_{\partial B(x,r)}h .
 <div class="wd-note"><p>平均只是對 <span class="math-inline" data-tex="u">u</span> 做一道操作。原本的 <span class="math-inline" data-tex="u">u</span> 可以朝不同方向變化，球面平均照樣能用。</p></div></div>
 </section>
 <section id="epd" class="prose">
-<h2>球面越大，多出來的那一項從哪裡來？</h2>
-<h3>Lemma 1 · Euler–Poisson–Darboux 方程</h3>
+<h2 id="toc-ccdc8fdecf">球面越大，多出來的那一項從哪裡來？</h2>
+<h3 id="toc-20327ea87f">Lemma 1 · Euler–Poisson–Darboux 方程</h3>
 <p>固定 <span class="math-inline" data-tex="x">x</span>，令 <span class="math-inline" data-tex="u">u</span> 滿足 (11) 與上述 <span class="math-inline" data-tex="C^m">C^m</span> 假設。則 <span class="math-inline" data-tex="U\in C^m([0,\infty)\times[0,\infty))">U\in C^m([0,\infty)\times[0,\infty))</span>，且</p>
 <div class="math-block" data-tex="\begin{cases}
 U_{tt}=U_{rr}+\frac{n-1}{r}U_r &amp; r,t&gt;0,\\
@@ -468,7 +470,7 @@ r^{n-1}U_r&amp;=\frac1{n\alpha(n)}\int_{B(x,r)}u_{tt}\,dy,\\
 <p>展開左邊，再除以 <span class="math-inline" data-tex="r^{n-1}">r^{n-1}</span>，就得到 (14)。在這裡 <span class="math-inline" data-tex="(n-1)/r">(n-1)/r</span> 來自 <span class="math-inline" data-tex="r^{n-1}">r^{n-1}</span> 的乘積微分，也是球面面積的相對變化率。球越大，同一個徑向斜率對應的總通量越大。</p>
 </section>
 <section id="geometry">
-<div class="prose"><h2>把曲率和球面的擴張分開看</h2><p>下面用同一個解析模型。半徑拉大後，球面面積和總通量都改變，右邊兩段相加卻一直等於 <span class="math-inline" data-tex="U_{tt}">U_{tt}</span>。半徑拉到零時，讀數用前面證好的極限。</p></div>
+<div class="prose"><h2 id="toc-77443d177c">把曲率和球面的擴張分開看</h2><p>下面用同一個解析模型。半徑拉大後，球面面積和總通量都改變，右邊兩段相加卻一直等於 <span class="math-inline" data-tex="U_{tt}">U_{tt}</span>。半徑拉到零時，讀數用前面證好的極限。</p></div>
 <figure class="experiment wd-plate" id="flux-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>空間維度<select id="flux-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option><option value="7">七維</option></select></label>
 <label><span>半徑 <output data-r></output></span><input id="flux-r" type="range" min="0" max="2" step="0.025" value="1"></label>

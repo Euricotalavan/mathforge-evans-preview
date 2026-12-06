@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>如果宇宙中不斷有人拍手？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ScVyWi833fvcl2Pls545yd2IGF62HJ+lgVvgKtN8P6A=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>如果宇宙中不斷有人拍手？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-ScVyWi833fvcl2Pls545yd2IGF62HJ+lgVvgKtN8P6A=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -402,11 +404,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="wave-duhamel"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.2 · 非齊次波動方程</p><h1>如果宇宙中不斷有人拍手？</h1><p>撥動一條無限長的繩子後，手邊漸漸恢復平靜。移到遠處，卻可能看到波才剛到。現在試著在不同位置、不同時間各推一下。第一個波還在路上時，第二個波已經出發，第三個可能還沒出生。</p><p>只要能算出每次推動後的波，就能把它們組裝起來。外力若一直作用，這個加法還能不能用？</p></header>
 <section id="pulses" class="we-first">
-<div class="prose"><h2>每一下都有自己的出發時刻</h2><p>先只放第一次推動，再加到三次。選一個事件，調整它的時間、位置或力道，觀察哪些波形有變。曲線都用同一個觀察時間，各自的年齡卻不同。</p></div>
+<div class="prose"><h2 id="toc-46d24ca46c">每一下都有自己的出發時刻</h2><p>先只放第一次推動，再加到三次。選一個事件，調整它的時間、位置或力道，觀察哪些波形有變。曲線都用同一個觀察時間，各自的年齡卻不同。</p></div>
 <figure class="experiment we-plate" id="pulses-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label>推動次數<select id="pulses-count"><option value="1">一次</option><option value="2">兩次</option><option value="3" selected>三次</option></select></label>
@@ -423,7 +425,7 @@ SOFTWARE.
 <p>若 <span class="math-inline" data-tex="t\le s_j">t\le s_j</span>，貢獻為零。原理和<a href="./heat.html#duhamel">熱方程把每一刻投入的熱量演化後加總</a>很像，但波動方程的外力直接給加速度。跨過短促撞擊時，積累加速度會改變速度，位移則沒有瞬間跳躍。把時間切成寬 <span class="math-inline" data-tex="\Delta s">\Delta s</span> 的小段，每一段像是給了一次初速 <span class="math-inline" data-tex="f(\cdot,s)\Delta s">f(\cdot,s)\Delta s</span>，加總取極限就得到下面的時間積分。</p>
 </div></section>
 <section id="theorem4" class="prose">
-<h2>把過去每一刻的波演化到現在</h2>
+<h2 id="toc-f00243a745">把過去每一刻的波演化到現在</h2>
 <p>依 Evans，先取單位速度、全空間、零初始資料：</p>
 <div class="math-block" data-tex="\begin{cases}
 u_{tt}-\Delta u=f &amp; \mathbb R^n,\ t&gt;0,\\
@@ -442,7 +444,7 @@ u(\cdot;s)=0,\quad u_t(\cdot;s)=f(\cdot,s)&amp; t=s .
 \end{cases}\tag{$40_s$}</div>
 <p>在前面各維度解公式中用年齡 <span class="math-inline" data-tex="t-s">t-s</span> 代替 <span class="math-inline" data-tex="t">t</span>，就得到它。Duhamel 表示把所有已發生的貢獻加起來：</p>
 <div class="math-block" data-tex="u(x,t)=\int_0^t u(x,t;s)\,ds.\tag{41}">u(x,t)=\int_0^t u(x,t;s)\,ds.\tag{41}</div>
-<h3>Theorem 4 · 非齊次波動方程的解</h3>
+<h3 id="toc-fc75f46bf9">Theorem 4 · 非齊次波動方程的解</h3>
 <p>設 <span class="math-inline" data-tex="n\ge2">n\ge2</span> 且 <span class="math-inline" data-tex="f\in C^{\lfloor n/2\rfloor+1}(\mathbb R^n\times[0,\infty))">f\in C^{\lfloor n/2\rfloor+1}(\mathbb R^n\times[0,\infty))</span>。由 (41) 定義的 <span class="math-inline" data-tex="u">u</span> 屬於 <span class="math-inline" data-tex="C^2(\mathbb R^n\times[0,\infty))">C^2(\mathbb R^n\times[0,\infty))</span>，解以下初值問題：</p>
 <div class="math-block" data-tex="\begin{cases}
 u_{tt}-\Delta u=f &amp; \mathbb R^n,\ t&gt;0,\\
@@ -473,7 +475,7 @@ u_{tt}(x,t)&amp;=u_t(x,t;t)+\int_0^t u_{tt}(x,t;s)\,ds\\
 <p>若初位移及初速度分別是 <span class="math-inline" data-tex="g,h">g,h</span>，再加上齊次解 (8)、(31) 或 (38)，依各自維度及正則性條件使用。這一步構造了解。下一篇用能量檢查唯一性，在全空間則利用反向錐逐點給出同初資料的唯一性。</p>
 </section>
 <section id="source-cone">
-<div class="prose"><h2>把一小團外力搬進觀察點的過去</h2><p>拖時空圖上的觀察點，或把橘色源移向錐內。整團外力在錐外時，每個時刻的空間積分都是零。進入後，可以再移動水平取樣線，查看那個時刻實際算進去的部分。</p></div>
+<div class="prose"><h2 id="toc-e35982f4a4">把一小團外力搬進觀察點的過去</h2><p>拖時空圖上的觀察點，或把橘色源移向錐內。整團外力在錐外時，每個時刻的空間積分都是零。進入後，可以再移動水平取樣線，查看那個時刻實際算進去的部分。</p></div>
 <figure class="experiment we-plate" id="source-lab">
 <div class="we-pair" data-drawing></div>
 <div class="controls we-controls"><label><span>觀察位置 <output data-x></output></span><input id="source-x" type="range" min="-2.2" max="2.2" step="0.05" value="0.8"></label>
@@ -494,7 +496,7 @@ u_{tt}(x,t)&amp;=u_t(x,t;t)+\int_0^t u_{tt}(x,t;s)\,ds\\
 </details>
 </div></section>
 <section id="retarded" class="prose">
-<h2>三維的觀察點，會向不同位置問不同的時間</h2>
+<h2 id="toc-8c87a61806">三維的觀察點，會向不同位置問不同的時間</h2>
 <p>在三維，以 Kirchhoff 公式求出每份零初位移的響應。令 <span class="math-inline" data-tex="r=t-s">r=t-s</span>，有 <span class="math-inline" data-tex="u(x,t;s)=r M_{\partial B(x,r)}f(\cdot,s)">u(x,t;s)=r M_{\partial B(x,r)}f(\cdot,s)</span>，這裡 <span class="math-inline" data-tex="M_{\partial B}">M_{\partial B}</span> 是球面平均。由球面面積 <span class="math-inline" data-tex="4\pi r^2">4\pi r^2</span>，</p>
 <div class="math-block" data-tex="\begin{aligned}
 u(x,t)&amp;=\int_0^t (t-s) M_{\partial B(x,t-s)}f(\cdot,s)\,ds\\

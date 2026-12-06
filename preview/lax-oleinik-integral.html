@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不必追蹤碰撞，也能知道答案｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-QYFUudljI4sz7SADRsaI3+I2nczeijHrQvVDDvFjkp0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不必追蹤碰撞，也能知道答案｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-QYFUudljI4sz7SADRsaI3+I2nczeijHrQvVDDvFjkp0=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -403,9 +405,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="lax-oleinik-integral"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.2 · 解析模型與定理 2</p><h1>不必追蹤碰撞，也能知道答案</h1><p>上一輪，我們從兩邊各畫一群特徵線，看稀疏波何時追上震波。現在只要問同一個問題。從哪些位置出發，能讓移動成本與初始成本的總和最小？當兩個起點同價，累積量仍然連續，但它的斜率會立刻換成另一個值。</p></header>
-<section class="prose" id="minimizers"><h2>最佳出發點一換，狀態就跳了一下</h2>
+<section class="prose" id="minimizers"><h2 id="toc-63bb12a0e0">最佳出發點一換，狀態就跳了一下</h2>
 <p>回到 <a href="./hopf-lax.html#departure">V19</a> 的 <span class="math-inline" data-tex="h(y)=-|y|">h(y)=-|y|</span>。現在把它看成 <span class="math-inline" data-tex="g(y)=1">g(y)=1</span>（<span class="math-inline" data-tex="y\lt0">y\lt0</span>）、<span class="math-inline" data-tex="g(y)=-1">g(y)=-1</span>（<span class="math-inline" data-tex="y&gt;0">y&gt;0</span>）的積分。對 Burgers 通量，兩側限制的候選起點分別是 <span class="math-inline" data-tex="\min(x-t,0)">\min(x-t,0)</span> 與 <span class="math-inline" data-tex="\max(x+t,0)">\max(x+t,0)</span>。這是將各側的二次函數配方，再把無限制極小點投影到該側的結果。</p>
 <p>若 <span class="math-inline" data-tex="x\lt0">x\lt0</span>，對任意 <span class="math-inline" data-tex="y&gt;0">y&gt;0</span>，反射到 <span class="math-inline" data-tex="-y">-y</span> 會保留 <span class="math-inline" data-tex="h">h</span> 並嚴格減少移動成本；在 <span class="math-inline" data-tex="y\le0">y\le0</span> 的唯一最小化點是 <span class="math-inline" data-tex="x-t">x-t</span>。若 <span class="math-inline" data-tex="x&gt;0">x&gt;0</span>，同理得到 <span class="math-inline" data-tex="x+t">x+t</span>。而 <span class="math-inline" data-tex="x=0">x=0</span> 時兩側各得到一個最小化點 <span class="math-inline" data-tex="-t,t">-t,t</span>，都給成本 <span class="math-inline" data-tex="-t/2">-t/2</span>。因此</p>
 <div class="math-block" data-tex="w(x,t)=-|x|-\frac t2,\qquad
@@ -416,7 +418,7 @@ y(x,t)=\begin{cases}x-t&amp;x\le0,\\x+t&amp;x&gt;0,\end{cases}
 <p>在 <span class="math-inline" data-tex="x=0">x=0</span> 選較小起點 <span class="math-inline" data-tex="-t">-t</span>，公式 (29) 取左跡 <span class="math-inline" data-tex="1">1</span>。把探針從左拖到右，<span class="math-inline" data-tex="w">w</span> 的數值連續，而選中的起點躍過長度 <span class="math-inline" data-tex="2t">2t</span>。Rankine–Hugoniot 速度是 <span class="math-inline" data-tex="\big(F(1)-F(-1)\big)/(1-(-1))=0">\big(F(1)-F(-1)\big)/(1-(-1))=0</span>。兩側通量都等於 <span class="math-inline" data-tex="1/2">1/2</span>，特徵速度分別為 <span class="math-inline" data-tex="1,-1">1,-1</span>，都朝著靜止界面。</p></section><figure class="experiment nl-lab" id="minimizers-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>終點 x <output data-x></output></span><input id="minimizers-x" type="range" min="-2.6" max="2.6" step="0.05" value="-0.45"></label><label><span>時間 t <output data-t></output></span><input id="minimizers-t" type="range" min="0.3" max="2" step="0.05" value="1"></label></div>
 <div class="nl-actions"><button type="button" data-tie>比較零點的兩個起點</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 在零點查看兩個同高的谷底。暖色實心點是選定的代表值，空心點表示另一候選或另一側的跡值。</figcaption></figure><section class="prose" id="pulse"><h2>用三個成本分支，找回移動的震波</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 在零點查看兩個同高的谷底。暖色實心點是選定的代表值，空心點表示另一候選或另一側的跡值。</figcaption></figure><section class="prose" id="pulse"><h2 id="toc-88471b9984">用三個成本分支，找回移動的震波</h2>
 <p>取 <a href="./shock-entropy.html#interaction">V21 例 3</a> 的方形脈衝。<span class="math-inline" data-tex="g=1">g=1</span> 於 <span class="math-inline" data-tex="(0,1)">(0,1)</span>，其餘取 <span class="math-inline" data-tex="0">0</span>。積分為</p>
 <div class="math-block" data-tex="h(y)=\begin{cases}0&amp;y\le0,\\ y&amp;0\le y\le1,\\ 1&amp;y\ge1.\end{cases}">h(y)=\begin{cases}0&amp;y\le0,\\ y&amp;0\le y\le1,\\ 1&amp;y\ge1.\end{cases}</div>
 <p>對 <span class="math-inline" data-tex="h(y)+(x-y)^2/(2t)">h(y)+(x-y)^2/(2t)</span> 分三區配方。每區的成本是嚴格凸的二次函數，最小化點是把無限制解投影到該區：</p>
@@ -465,7 +467,7 @@ u(x,t)&amp;=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt\sqrt{2t},\\0&amp;x&gt;\
 <p>扇緣有連續的跡值。在震波右側 <span class="math-inline" data-tex="u_r=0">u_r=0</span>，左側 <span class="math-inline" data-tex="u_l=1">u_l=1</span>（<span class="math-inline" data-tex="t\le2">t\le2</span>）或 <span class="math-inline" data-tex="s(t)/t">s(t)/t</span>（<span class="math-inline" data-tex="t&gt;2">t&gt;2</span>），所以 <span class="math-inline" data-tex="s'(t)=u_l/2">s'(t)=u_l/2</span>，與上一輪的割線斜率完全一致。由絕對連續性，<span class="math-inline" data-tex="\int_{\mathbb R}u\,dx=w(+\infty,t)-w(-\infty,t)=1">\int_{\mathbb R}u\,dx=w(+\infty,t)-w(-\infty,t)=1</span>。也可直接用相遇前 <span class="math-inline" data-tex="t/2+(1-t/2)=1">t/2+(1-t/2)=1</span>，相遇後 <span class="math-inline" data-tex="s(t)^2/(2t)=1">s(t)^2/(2t)=1</span> 驗算。</p></section><figure class="experiment nl-lab" id="pulse-cost-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>終點 x <output data-x></output></span><input id="pulse-cost-x" type="range" min="-1" max="4.5" step="0.05" value="1.35"></label><label><span>時間 t <output data-t></output></span><input id="pulse-cost-t" type="range" min="0.05" max="7" step="0.05" value="1"></label><label>探針<select id="pulse-cost-probe"><option value="free">自由移動終點</option><option value="shock">鎖定震波，追蹤同價點</option></select></label></div>
 <div class="nl-actions"><button type="button" data-play aria-pressed="false">播放完整演化</button><button type="button" data-meeting>跳到兩波相遇</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 三色成本曲線分別對應三個限制區間。暖色點標記全域最低成本。鎖定震波後，時空圖會同時畫出兩條最優路徑。</figcaption></figure><section class="prose" id="theorem2"><h2>定理 2 · Lax–Oleinik 公式給出積分解</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 三色成本曲線分別對應三個限制區間。暖色點標記全域最低成本。鎖定震波後，時空圖會同時畫出兩條最優路徑。</figcaption></figure><section class="prose" id="theorem2"><h2 id="toc-1a59312c00">定理 2 · Lax–Oleinik 公式給出積分解</h2>
 <p>在<a href="./lax-oleinik.html#theorem">定理 1</a> 的假設下，(29) 定義的 <span class="math-inline" data-tex="u">u</span> 是原始初值問題 (1) 的<strong>積分解</strong>。重取</p>
 <div class="math-block" data-tex="w(x,t)=\min_y\left\{tL\!\left(\frac{x-y}{t}\right)+h(y)\right\}
    \qquad (x\in\mathbb R,\ t&gt;0).">w(x,t)=\min_y\left\{tL\!\left(\frac{x-y}{t}\right)+h(y)\right\}
@@ -499,18 +501,18 @@ u(x,t)&amp;=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt\sqrt{2t},\\0&amp;x&gt;\
 <div class="math-block" data-tex="\int_0^\infty\!\!\int_{\mathbb R}
  [u\varphi_t+F(u)\varphi_x]\,dx\,dt+\int_{\mathbb R} g(x)\varphi(x,0)\,dx=0.">\int_0^\infty\!\!\int_{\mathbb R}
  [u\varphi_t+F(u)\varphi_x]\,dx\,dt+\int_{\mathbb R} g(x)\varphi(x,0)\,dx=0.</div>
-<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 <span class="math-inline" data-tex="w">w</span> 的一階導數。兩次分部積分途中出現的混合導數 <span class="math-inline" data-tex="\varphi_{tx}">\varphi_{tx}</span> 屬於光滑測試函數。</p></section><section class="prose" id="test-functions"><h2>把兩次積分分部拆開看</h2>
+<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 <span class="math-inline" data-tex="w">w</span> 的一階導數。兩次分部積分途中出現的混合導數 <span class="math-inline" data-tex="\varphi_{tx}">\varphi_{tx}</span> 屬於光滑測試函數。</p></section><section class="prose" id="test-functions"><h2 id="toc-94a884dee6">把兩次積分分部拆開看</h2>
 <p>用上面的靜止震波與測試函數 <span class="math-inline" data-tex="\varphi(x,t)=\beta(x)\alpha(t)">\varphi(x,t)=\beta(x)\alpha(t)</span> 示範。沿用 <a href="./conservation-integral.html#probe">V21 的平滑函數</a> <span class="math-inline" data-tex="B(z)=e^{-1/(1-z^2)}">B(z)=e^{-1/(1-z^2)}</span>（<span class="math-inline" data-tex="|z|\lt1">|z|\lt1</span>，其餘為 <span class="math-inline" data-tex="0">0</span>），令 <span class="math-inline" data-tex="\beta(x)=B((x-X)/a)">\beta(x)=B((x-X)/a)</span>、<span class="math-inline" data-tex="\alpha(t)=B((t-T)/b)">\alpha(t)=B((t-T)/b)</span>。它在空間及時間皆具緊支撐，當 <span class="math-inline" data-tex="T\lt b">T\lt b</span> 時可碰到初始截面。畫面以 <span class="math-inline" data-tex="t=\max(0,T-0.22)">t=\max(0,T-0.22)</span> 的切片展示 <span class="math-inline" data-tex="\varphi,\varphi_x,\varphi_t">\varphi,\varphi_x,\varphi_t</span>。</p>
 <p>本例 <span class="math-inline" data-tex="w_t=-1/2,\ F(u)=1/2">w_t=-1/2,\ F(u)=1/2</span> 幾乎處處，故 (35) 兩項各自為零。記 <span class="math-inline" data-tex="K=\alpha(0)\int g(x)\beta(x)\,dx">K=\alpha(0)\int g(x)\beta(x)\,dx</span>，由 <span class="math-inline" data-tex="\int \beta'=0">\int \beta'=0</span>、<span class="math-inline" data-tex="\int h\beta'=-\int g\beta">\int h\beta'=-\int g\beta</span>，得 <span class="math-inline" data-tex="\iint w\varphi_{tx}=K">\iint w\varphi_{tx}=K</span>。時間分部積分後的兩項便為 <span class="math-inline" data-tex="-K">-K</span> 與 <span class="math-inline" data-tex="K">K</span>，空間分部積分只是改寫這兩個值。畫面以複合中點法計算 <span class="math-inline" data-tex="K">K</span>，利用 <span class="math-inline" data-tex="B">B</span> 的 Lipschitz 界給出離散誤差上界。公式在這個測試族的計算與上面的任意測試函數證明相互對照。</p></section><figure class="experiment nl-lab" id="test-proof-lab">
 <div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>測試中心 X <output data-x></output></span><input id="test-proof-x" type="range" min="-1.4" max="1.4" step="0.05" value="-0.3"></label><label><span>時間中心 T <output data-t></output></span><input id="test-proof-t" type="range" min="0" max="1.5" step="0.05" value="0.15"></label><label>證明步驟<select id="test-proof-stage"><option value="0">一 · 乘上 φₓ</option><option value="1">二 · 時間分部積分</option><option value="2">三 · 空間分部積分</option><option value="3">四 · 初始項恢復 g</option><option value="4">五 · 積分解恆等式</option></select></label></div>
 <div class="nl-actions"><button type="button" data-initial>讓測試碰到初始時間</button><button type="button" data-interior>把測試移到正時間</button></div>
-<figcaption><span data-formula></span><strong data-status></strong> 綠線是測試函數，橘線是空間導數，藍色虛線是時間導數。下方初始截面的高度決定邊界項是否出現。</figcaption></figure><section class="prose" id="dependencies"><h2>從初始資料到積分解</h2>
+<figcaption><span data-formula></span><strong data-status></strong> 綠線是測試函數，橘線是空間導數，藍色虛線是時間導數。下方初始截面的高度決定邊界項是否出現。</figcaption></figure><section class="prose" id="dependencies"><h2 id="toc-056fdbb3f9">從初始資料到積分解</h2>
 <nav class="hj-dependency" aria-label="Lax–Oleinik 數學依賴圖">
 <p><a href="./lax-oleinik.html#primitive">有界初值 g → Lipschitz 累積函數 h</a> → <a href="./legendre-transform.html#duality">V18 的 Legendre transform</a> → <a href="./hopf-lax.html#theorem">V19 的 Hopf–Lax 公式</a>。</p>
 <p><a href="./hj-uniqueness.html#theorem8">V20 的 Hamilton–Jacobi 弱解</a> → <a href="./lax-oleinik.html#inverse">最小化點存在與 L 的嚴格凸性</a> → <a href="./lax-oleinik.html#ordering">最佳出發點排序</a> → <a href="./lax-oleinik.html#countable">可數例外</a>。</p>
 <p><a href="./lax-oleinik.html#differentiate">最佳值微分</a> → <a href="./lax-oleinik.html#theorem">Lax–Oleinik 公式</a> → <a href="#theorem2">絕對連續性與分部積分</a> → <a href="./conservation-integral.html#integral">V21 的積分解</a>。</p>
 </nav>
-<h3 id="next">V23 · 為什麼大自然只接受某些震波？</h3>
+<h3 id="next"><a href="./entropy-estimate.html">V23 · 為什麼大自然只接受某些震波？</a></h3>
 <p>V21 已有兩個不同積分解滿足同一組初值。現在我們可以直接造出其中一個，接下來還要問，當解連分段光滑都未必具備時，如何表述一個能眷顧所有跳躍的熵條件？</p>
 <p>Burgers 的公式對這個問題給了線索。由 <span class="math-inline" data-tex="y(\cdot,t)">y(\cdot,t)</span> 單調不減，對 <span class="math-inline" data-tex="t&gt;0,z&gt;0">t&gt;0,z&gt;0</span> 及 (29) 選定的代表值，</p>
 <div class="math-block" data-tex="u(x+z,t)-u(x,t)=\frac{z-[y(x+z,t)-y(x,t)]}{t}\le\frac zt.">u(x+z,t)-u(x,t)=\frac{z-[y(x+z,t)-y(x,t)]}{t}\le\frac zt.</div>

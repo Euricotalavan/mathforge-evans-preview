@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從一條曲線建造整個解？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-VItHVSxVX7aFLih5l2dmtWMVKEq2z01j7f2ZZhh2SaQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從一條曲線建造整個解？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-VItHVSxVX7aFLih5l2dmtWMVKEq2z01j7f2ZZhh2SaQ=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -433,7 +435,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<body data-layout="preview" data-lesson="characteristic-local"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans §3.2.4–3.2.5 · 局部解與應用</p>
 <h1>如何從一條曲線建造整個解？</h1>
@@ -441,7 +443,7 @@ SOFTWARE.
 <p>等各組回報後，我們得回答兩個問題。可不可以從地圖上的某個位置找回唯一的測量員？他回報的坡度，又真的是拼起來的地形坡度嗎？</p>
 </header>
 <section id="flow">
-<div class="prose"><h2>從公路長出兩組刻度</h2>
+<div class="prose"><h2 id="toc-4612e04079">從公路長出兩組刻度</h2>
 <p>承接<a href="./characteristic-boundary.html#implicit">引理 1</a>，先在平坦邊界 <span class="math-inline" data-tex="x_n=0">x_n=0</span> 選定非特徵的相容三元組。對鄰近的每個 <span class="math-inline" data-tex="y=(y',0)">y=(y',0)</span>，以 <span class="math-inline" data-tex="(q(y),g(y),y)">(q(y),g(y),y)</span> 為初態解 (31)–(32)。沿用 Evans 記號 <span class="math-inline" data-tex="\mathbf p(y,s),z(y,s),\mathbf x(y,s)">\mathbf p(y,s),z(y,s),\mathbf x(y,s)</span>，其中 <span class="math-inline" data-tex="y'">y'</span> 提供 <span class="math-inline" data-tex="n-1">n-1</span> 個起點座標，<span class="math-inline" data-tex="s">s</span> 是第 <span class="math-inline" data-tex="n">n</span> 個座標。圖上用 <span class="math-inline" data-tex="a">a</span> 代表一維的 <span class="math-inline" data-tex="y'">y'</span>，用 <span class="math-inline" data-tex="X,Z,P">X,Z,P</span> 代替三個對應函數。</p>
 <p>光滑的 <span class="math-inline" data-tex="F">F</span> 給光滑向量場，光滑的 <span class="math-inline" data-tex="q,g">q,g</span> 給光滑初態。ODE 的局部存在、唯一性和對初態的光滑依賴讓我們在縮小的共同乘積鄰域 <span class="math-inline" data-tex="W\times I">W\times I</span> 內，同時解出這一族軌跡。以下依證明所需，<span class="math-inline" data-tex="F,g">F,g</span> 與邊界的圖取光滑；已在平坦座標時，<span class="math-inline" data-tex="F,g\in C^3">F,g\in C^3</span> 也足以使這裡的流達到 <span class="math-inline" data-tex="C^2">C^2</span>。</p>
 </div>
@@ -460,7 +462,7 @@ SOFTWARE.
 </div></section>
 
 <section class="prose" id="inverse">
-<h2>從地圖上的點找回兩個座標</h2>
+<h2 id="toc-20dbfd74c4">從地圖上的點找回兩個座標</h2>
 <p><strong>引理 2（局部可逆性）。</strong> 在 <span class="math-inline" data-tex="F_{p_n}(p^0,z^0,x^0)\ne0">F_{p_n}(p^0,z^0,x^0)\ne0</span> 下，可取含 <span class="math-inline" data-tex="0">0</span> 的開區間 <span class="math-inline" data-tex="I">I</span>、<span class="math-inline" data-tex="x^0">x^0</span> 在 <span class="math-inline" data-tex="\Gamma">\Gamma</span> 中的鄰域 <span class="math-inline" data-tex="W">W</span> 及 <span class="math-inline" data-tex="x^0">x^0</span> 在 <span class="math-inline" data-tex="\mathbb R^n">\mathbb R^n</span> 的鄰域 <span class="math-inline" data-tex="V">V</span>，使每個 <span class="math-inline" data-tex="x\in V">x\in V</span> 唯一對應 <span class="math-inline" data-tex="s\in I,y\in W">s\in I,y\in W</span>，滿足 <span class="math-inline" data-tex="x=\mathbf x(y,s)">x=\mathbf x(y,s)</span>。反查出的 <span class="math-inline" data-tex="y,s">y,s</span> 是 <span class="math-inline" data-tex="C^2">C^2</span>。</p>
 <p><strong>證明。</strong> <span class="math-inline" data-tex="\mathbf x(y,0)=(y',0)">\mathbf x(y,0)=(y',0)</span>，所以每一支初始切向欄向量是 <span class="math-inline" data-tex="e_i">e_i</span>，<span class="math-inline" data-tex="1\le i\lt n">1\le i\lt n</span>。最後一欄 <span class="math-inline" data-tex="\mathbf x_s(x^0,0)=D_p F(p^0,z^0,x^0)">\mathbf x_s(x^0,0)=D_p F(p^0,z^0,x^0)</span>，由 (31)(c) 給出。以 <span class="math-inline" data-tex="(y_1,\ldots,y_{n-1},s)">(y_1,\ldots,y_{n-1},s)</span> 為欄順序，矩陣和行列式為</p>
 <div class="math-block" data-tex="\begin{aligned}
@@ -486,9 +488,9 @@ u(x)&amp;=z(\mathbf y(x),s(x)),\\
 </section>
 
 <section class="prose" id="compatibility">
-<h2>拼起來的地圖，斜率對得上嗎？</h2>
+<h2 id="toc-8780d0d19f">拼起來的地圖，斜率對得上嗎？</h2>
 <p><strong>定理 2（局部存在性定理）。</strong> 在上述平坦邊界及光滑資料設定下，給定 <span class="math-inline" data-tex="x^0\in\Gamma">x^0\in\Gamma</span> 上一組非特徵的可容許初態。引理 1、2 與 (31)–(38) 構造的 <span class="math-inline" data-tex="u">u</span> 為 <span class="math-inline" data-tex="C^2(V)">C^2(V)</span>，在 <span class="math-inline" data-tex="V">V</span> 解 <span class="math-inline" data-tex="F(Du,u,x)=0">F(Du,u,x)=0</span>，且 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\Gamma\cap V">\Gamma\cap V</span>。回到原座標時，以 <span class="math-inline" data-tex="U\cap V">U\cap V</span> 為原邊值問題的局部區域。原書定理 2 的主張是存在性。</p>
-<h3>第一步 · 每條軌跡都留在 PDE 的零層</h3>
+<h3 id="toc-a8caa454dc">第一步 · 每條軌跡都留在 PDE 的零層</h3>
 <p>固定 <span class="math-inline" data-tex="y">y</span>，以 (32) 解 (31)。先令</p>
 <div class="math-block" data-tex="f(y,s)=F(\mathbf p(y,s),z(y,s),\mathbf x(y,s)).\tag{39}">f(y,s)=F(\mathbf p(y,s),z(y,s),\mathbf x(y,s)).\tag{39}</div>
 <p>由 (34)，<span class="math-inline" data-tex="f(y,0)=F(q(y),g(y),y)=0">f(y,0)=F(q(y),g(y),y)=0</span>（40）。再代入特徵方程，</p>
@@ -502,7 +504,7 @@ f_s&amp;=D_pF\cdot\mathbf p_s+F_z z_s+D_xF\cdot\mathbf x_s\\
    &amp;\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
 \end{aligned}</div>
 <p>因此 (39) 對整個 <span class="math-inline" data-tex="W\times I">W\times I</span> 恆為零。這比單獨一條軌跡合法還多了一點資訊：我們等會可以對出發位置微分這個恆等式。</p>
-<h3>第二步 · 比對每種移動方式的高度變化</h3>
+<h3 id="toc-6f84b55621">第二步 · 比對每種移動方式的高度變化</h3>
 <p>要證明的是 <span class="math-inline" data-tex="\mathbf p(x)=Du(x)">\mathbf p(x)=Du(x)</span>（41）。先在參數空間比對高程導數。沿著同一條特徵改變 <span class="math-inline" data-tex="s">s</span>，(31)(b)、(c) 直接給</p>
 <div class="math-block" data-tex="z_s=\mathbf p\cdot\mathbf x_s.\tag{42}">z_s=\mathbf p\cdot\mathbf x_s.\tag{42}</div>
 <p>現在固定 <span class="math-inline" data-tex="s">s</span> 改走到隔壁一條特徵。目標是 <span class="math-inline" data-tex="z_{y_i}=\mathbf p\cdot\mathbf x_{y_i}">z_{y_i}=\mathbf p\cdot\mathbf x_{y_i}</span>（43）。依原書固定 <span class="math-inline" data-tex="y">y</span> 與 <span class="math-inline" data-tex="i\lt n">i\lt n</span>，定義</p>
@@ -536,7 +538,7 @@ r_i'&amp;=\mathbf p_{y_i}\cdot\mathbf x_s-\mathbf p_s\cdot\mathbf x_{y_i}\\
 </div><figcaption><span data-formula></span> 左圖取上面的非線性解析特徵，同時畫直接讀到的 <span class="math-inline" data-tex="Z_a">Z_a</span> 和由 <span class="math-inline" data-tex="P\cdot X_a">P\cdot X_a</span> 算出的坡度。右圖是獨立的純量 ODE 類比，讓初始誤差單獨變動。</figcaption></figure>
 
 <section class="prose" id="gradient">
-<h3>第三步 · 把兩份微分拉回地圖</h3>
+<h3 id="toc-e089aba8a3">第三步 · 把兩份微分拉回地圖</h3>
 <p>由 (42)–(43) 及 (38) 的鏈鎖律，對每個 <span class="math-inline" data-tex="j=1,\ldots,n">j=1,\ldots,n</span>，</p>
 <div class="math-block" data-tex="\begin{aligned}
 u_{x_j}
@@ -554,9 +556,9 @@ u_{x_j}
 </section>
 
 <section id="applications">
-<div class="prose"><h2>局部的地圖，能畫到哪裡？</h2>
+<div class="prose"><h2 id="toc-eb37fca8dd">局部的地圖，能畫到哪裡？</h2>
 <p>原書 §3.2.5 用三類方程試驗上述方法。線性方程寫作 <span class="math-inline" data-tex="b(x)\cdot Du+c(x)u=0">b(x)\cdot Du+c(x)u=0</span>（49）。在給 <span class="math-inline" data-tex="u=g">u=g</span> 的 <span class="math-inline" data-tex="\Gamma">\Gamma</span>（51）上，(36) 化成 <span class="math-inline" data-tex="b(x^0)\cdot\nu(x^0)\ne0">b(x^0)\cdot\nu(x^0)\ne0</span>（50），所以法向梯度由線性方程唯一解出。存在後可用 (17) 的 <span class="math-inline" data-tex="\mathbf x_s=b,\ z_s=-cz">\mathbf x_s=b,\ z_s=-cz</span> 求它。空間 ODE 唯一性排除軌道橫向相交；這個事實仍無法單獨保證全域可從邊界到達。</p>
-<h3>例 4 · 同樣是線性的，三種截然不同的地圖</h3>
+<h3 id="toc-b325427d95">例 4 · 同樣是線性的，三種截然不同的地圖</h3>
 <p>原書 (52) 是 <span class="math-inline" data-tex="\mathbf x_s=b(\mathbf x)">\mathbf x_s=b(\mathbf x)</span>，(53) 是 <span class="math-inline" data-tex="b\cdot Du=0">b\cdot Du=0</span> 與 <span class="math-inline" data-tex="u=g">u=g</span> 於入流邊界。以下圖用可驗算的向量場重現書中三種幾何。</p>
 </div>
 <figure class="experiment nl-lab" id="inflow-lab">
@@ -569,7 +571,7 @@ u_{x_j}
 <p><strong>流向吸引點。</strong> 若流線都從邊界進入並趨向同一吸引點，<span class="math-inline" data-tex="u">u</span> 沿線等於各自的入流值；只要不同線的邊值不同，就無法在吸引點連續拼合。圖用單位圓盤的 <span class="math-inline" data-tex="b=-x,\ g(x)=x_1">b=-x,\ g(x)=x_1</span>，給 <span class="math-inline" data-tex="u=x_1/|x|">u=x_1/|x|</span>。直接檢查 <span class="math-inline" data-tex="x\cdot Du=0">x\cdot Du=0</span>，由兩側接近原點卻分別得到 <span class="math-inline" data-tex="1,-1">1,-1</span>。</p>
 <p><strong>穿過區域。</strong> 書中的軌道（除兩個相切點 <span class="math-inline" data-tex="A,B">A,B</span>）由 <span class="math-inline" data-tex="\{b\cdot\nu\lt 0\}">\{b\cdot\nu\lt 0\}</span> 進入一次並離開一次。每個內點沿唯一流線回到入流資料，得到光滑解。圖在圓盤取 <span class="math-inline" data-tex="b=(1,0)">b=(1,0)</span>，在左半邊界給 <span class="math-inline" data-tex="g(x)=x_2">g(x)=x_2</span>，故 <span class="math-inline" data-tex="u(x)=x_2">u(x)=x_2</span>。</p>
 <p><strong>擦過特徵邊界。</strong> 在書中第三種幾何，沿一支分界流線從兩側回溯，會分別讀到 <span class="math-inline" data-tex="B,D">B,D</span> 的值；當 <span class="math-inline" data-tex="g(B)\ne g(D)">g(B)\ne g(D)</span> 就無法連續，且 <span class="math-inline" data-tex="D">D</span> 是特徵點。圖用 <span class="math-inline" data-tex="0.42\lt |x|\lt 1,\ b=(1,0)">0.42\lt |x|\lt 1,\ b=(1,0)</span> 實現同樣機制：對右側觀察者，略高於內圓切線的流線回到外圓 <span class="math-inline" data-tex="B">B</span>，略低時回到內圓右側並趨近切點 <span class="math-inline" data-tex="D">D</span>。取兩個入流分支的值為 <span class="math-inline" data-tex="0,1">0,1</span>，便有跳躍。切線上的值只憑兩側資料無法連續選定；若兩值相等，只消除了這個跳躍障礙。</p>
-<h3>例 5 · 守恆律，以及上次碰撞的原因</h3>
+<h3 id="toc-71121d1b66">例 5 · 守恆律，以及上次碰撞的原因</h3>
 <p>擬線性式 <span class="math-inline" data-tex="b(x,u)\cdot Du+c(x,u)=0">b(x,u)\cdot Du+c(x,u)=0</span>（54）且 <span class="math-inline" data-tex="u=g">u=g</span>（55）時，以 <span class="math-inline" data-tex="z^0=g(x^0)">z^0=g(x^0)</span> 檢驗 <span class="math-inline" data-tex="b(x^0,z^0)\cdot\nu\ne0">b(x^0,z^0)\cdot\nu\ne0</span>。初始法向梯度仍由一次方程唯一決定，得局部唯一解；計算用 (21) 的 <span class="math-inline" data-tex="x,z">x,z</span> 系統。不同高度的投影速度可以不同，因此遠離初始區域後可能投影相交。</p>
 <p>在 <span class="math-inline" data-tex="\mathbb R^n\times(0,\infty)">\mathbb R^n\times(0,\infty)</span> 考慮通量 <span class="math-inline" data-tex="\mathbf F:\mathbb R\to\mathbb R^n">\mathbf F:\mathbb R\to\mathbb R^n</span> 與方程</p>
 <div class="math-block" data-tex="u_t+\operatorname{div}_x\mathbf F(u)
@@ -595,7 +597,7 @@ u_{x_j}
 <div class="nl-actions"><button type="button" data-play>播放</button><button type="button" data-critical>跳到首次退化</button></div>
 <figcaption><span data-formula></span> 此圖取 Burgers 通量 <span class="math-inline" data-tex="F(u)=u^2/2">F(u)=u^2/2</span>、初值 <span class="math-inline" data-tex="-A\sin a">-A\sin a</span>。左圖顯示特徵網格，右圖是選定時間的座標映射。超過臨界時間的虛線只畫 ODE 的形式延拓。</figcaption></figure>
 
-<div class="prose"><h3>例 6 · 兩條方程，先決定路怎麼走</h3>
+<div class="prose"><h3 id="toc-031a18354e">例 6 · 兩條方程，先決定路怎麼走</h3>
 <p>原書最後考察 <span class="math-inline" data-tex="u_t+H(D_xu,x)=0">u_t+H(D_xu,x)=0</span>（62）。若給 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="t=0">t=0</span>，初態 <span class="math-inline" data-tex="p=Dg(a),\ p_{n+1}=-H(Dg(a),a)">p=Dg(a),\ p_{n+1}=-H(Dg(a),a)</span>；時空式 <span class="math-inline" data-tex="G=p_{n+1}+H(p,x)">G=p_{n+1}+H(p,x)</span> 有 <span class="math-inline" data-tex="D_{(p,p_{n+1})}G=(D_pH,1)">D_{(p,p_{n+1})}G=(D_pH,1)</span>、<span class="math-inline" data-tex="D_{(x,t)}G=(D_xH,0)">D_{(x,t)}G=(D_xH,0)</span>、<span class="math-inline" data-tex="G_z=0">G_z=0</span>，故初始面非特徵。式 (63) 是 <span class="math-inline" data-tex="\dot x=D_pH,\dot t=1">\dot x=D_pH,\dot t=1</span>，(31)(a) 給 <span class="math-inline" data-tex="\dot p=-D_xH,\dot p_{n+1}=0">\dot p=-D_xH,\dot p_{n+1}=0</span>。在零層把 <span class="math-inline" data-tex="p_{n+1}=-H">p_{n+1}=-H</span> 代入 <span class="math-inline" data-tex="\dot z">\dot z</span>，得到</p>
 <div class="math-block" data-tex="\begin{aligned}
 \dot p&amp;=-D_xH,\\
@@ -610,7 +612,7 @@ u_{x_j}
 </div></section>
 
 <section class="prose" id="chain">
-<h2>從道路到地圖，回頭看每個工具做了什麼</h2>
+<h2 id="toc-31d8ecf739">從道路到地圖，回頭看每個工具做了什麼</h2>
 <ol>
 <li><a href="./characteristic-boundary.html#flatten">初始超曲面與函數資料</a> → <a href="./characteristic-boundary.html#admissible">切向梯度與 PDE 相容方程</a>。</li>
 <li><a href="./characteristic-boundary.html#transverse">非特徵橫截</a> → <a href="./characteristic-boundary.html#implicit">隱函數定理補上初始坡度</a>。</li>

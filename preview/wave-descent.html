@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>如果宇宙是二維的，聲音會有什麼不同？｜MathForge Evans</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-oOKLc681HjdEKK0mYcuApAiyABR1lTzIiN69a3Fsmm8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-oOKLc681HjdEKK0mYcuApAiyABR1lTzIiN69a3Fsmm8=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -57,6 +57,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -497,12 +499,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="wave-descent"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(c) · Kirchhoff、Poisson 與降維法</p>
 <h1>如果宇宙是二維的，聲音會有什麼不同？</h1><p>兩個宇宙同時響起短促的一聲拍手。波前分別是一個圓和一個球，兩者都需要時間抵達。等它們通過你身邊，三維的讀值可以回到精確的零，二維的讀值卻還在慢慢衰減。</p><p>差別藏在我們要讀哪一塊初始資料。先回到剛剛得到的球面平均，試著用上一章已經會解的一維方程來讀它。</p></header>
 <section id="transform" class="wd-first">
-<div class="prose"><h2>三維剛好能把幾何項收進乘積微分</h2><p>把時間拉大，看左邊的 <span class="math-inline" data-tex="U">U</span> 和右邊的 <span class="math-inline" data-tex="rU">rU</span> 怎麼長。選三維時，右圖可拆成兩個形狀不變的行波。換維度，看看同一個乘法留下多少殘差。</p></div>
+<div class="prose"><h2 id="toc-2274b58ff8">三維剛好能把幾何項收進乘積微分</h2><p>把時間拉大，看左邊的 <span class="math-inline" data-tex="U">U</span> 和右邊的 <span class="math-inline" data-tex="rU">rU</span> 怎麼長。選三維時，右圖可拆成兩個形狀不變的行波。換維度，看看同一個乘法留下多少殘差。</p></div>
 <figure class="experiment wd-plate" id="lift-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>空間維度<select id="lift-n"><option value="2">二維</option><option value="3" selected>三維</option><option value="5">五維</option></select></label>
 <label><span>時間 <output data-t></output></span><input id="lift-t" type="range" min="0" max="1.4" step="0.025" value="0.5"></label>
@@ -553,7 +555,7 @@ u(x,t)&amp;=M_{\partial B(x,t)}Q .
 <p>初位移 <span class="math-inline" data-tex="g">g</span> 項帶了一階微分。當球面上 <span class="math-inline" data-tex="g">g</span> 有值時，移動球面還可能讀到 <span class="math-inline" data-tex="g">g</span> 如何改變。驗證初值時，設 <span class="math-inline" data-tex="A_f(t)=M_{\partial B(0,1)}f(x+t\omega)">A_f(t)=M_{\partial B(0,1)}f(x+t\omega)</span>。它是偶函數，<span class="math-inline" data-tex="A_f(0)=f(x)">A_f(0)=f(x)</span>、<span class="math-inline" data-tex="A_f'(0)=0">A_f'(0)=0</span>（在 <span class="math-inline" data-tex="f\in C^1">f\in C^1</span> 時）。於是 <span class="math-inline" data-tex="u=A_g+tA_g'+tA_h">u=A_g+tA_g'+tA_h</span> 連續趨近 <span class="math-inline" data-tex="g">g</span>，<span class="math-inline" data-tex="u_t=2A_g'+tA_g''+A_h+tA_h'">u_t=2A_g'+tA_g''+A_h+tA_h'</span> 連續趨近 <span class="math-inline" data-tex="h">h</span>。這些極限在 <span class="math-inline" data-tex="x">x</span> 的任一局部緊集也成立。從已存在的 <span class="math-inline" data-tex="C^2">C^2</span> 解推出公式是本節的做法；下一篇 Theorem 2 在 <span class="math-inline" data-tex="g\in C^3,h\in C^2">g\in C^3,h\in C^2</span> 的條件下完整驗證公式產生 <span class="math-inline" data-tex="C^2">C^2</span> 解。</p>
 </div></section>
 <section id="kirchhoff">
-<div class="prose"><h2>球面走出那一小塊，訊號就結束了</h2><p>把時間從零慢慢拉大。當右側觀察者的反向球面第一次碰到支撐，才開始讀得到訊號。預設初位移為零。打開初位移後，留意它可能對最後讀值提供負的貢獻。</p></div>
+<div class="prose"><h2 id="toc-7db571f3d9">球面走出那一小塊，訊號就結束了</h2><p>把時間從零慢慢拉大。當右側觀察者的反向球面第一次碰到支撐，才開始讀得到訊號。預設初位移為零。打開初位移後，留意它可能對最後讀值提供負的貢獻。</p></div>
 <figure class="experiment wd-plate" id="shell-lab"><div class="wd-wide" data-drawing></div>
 <div class="controls wd-controls"><label><span>觀察者距離 <output data-d></output></span><input id="shell-d" type="range" min="2" max="5" step="0.05" value="2.65"></label>
 <label><span>擾動半徑 <output data-r></output></span><input id="shell-r" type="range" min="0.55" max="1.5" step="0.05" value="0.9"></label>
@@ -567,7 +569,7 @@ u(x,t)&amp;=M_{\partial B(x,t)}Q .
 <p>初位移若也用同一小丘，便對這個式子做時間微分，得到 <span class="math-inline" data-tex="[(d+t)b_R((d+t)^2)+(d-t)b_R((d-t)^2)]/(2d)">[(d+t)b_R((d+t)^2)+(d-t)b_R((d-t)^2)]/(2d)</span>。未相交、剛相切，以及球面完全走過之後，初速項都精確為零。這描述自由空間的線性、常係數模型；帶牆的房間還會有反射。</p></div>
 </section>
 <section id="projection">
-<div class="prose"><h2>把球面投到平面上，會蓋住整張圓盤</h2><p>想像三維的資料沿 <span class="math-inline" data-tex="z">z</span> 軸向上、向下複製，每一層平面讀到同樣的值。把兩個半球投影到平面，再把取樣點移向邊緣。剖面上的切線越接近垂直，投影壓掉的面積越多。</p></div>
+<div class="prose"><h2 id="toc-f388d865ab">把球面投到平面上，會蓋住整張圓盤</h2><p>想像三維的資料沿 <span class="math-inline" data-tex="z">z</span> 軸向上、向下複製，每一層平面讀到同樣的值。把兩個半球投影到平面，再把取樣點移向邊緣。剖面上的切線越接近垂直，投影壓掉的面積越多。</p></div>
 <figure class="experiment wd-plate" id="project-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>幾何視角<select id="project-view"><option value="cross">通過球心的剖面</option><option value="oblique">斜看投影</option></select></label>
 <label><span>離中心的相對半徑 <output data-q></output></span><input id="project-q" type="range" min="0" max="0.995" step="0.005" value="0.63"></label>
@@ -593,7 +595,7 @@ u(x,t)&amp;=M_{\partial B(x,t)}Q .
 <p>同一平面位置的資料在上下半球各讀一次。再除以球面面積 <span class="math-inline" data-tex="4\pi t^2">4\pi t^2</span>，得到 <span class="math-inline" data-tex="M_{\bar S}\bar f=\frac1{2\pi t}\int_B f(y)/\sqrt{t^2-|y-x|^2}\,dy">M_{\bar S}\bar f=\frac1{2\pi t}\int_B f(y)/\sqrt{t^2-|y-x|^2}\,dy</span>。用 <span class="math-inline" data-tex="\pi t^2">\pi t^2</span> 換成球內平均後是 <span class="math-inline" data-tex="(t/2)M_B(f/\sqrt{t^2-|y-x|^2})">(t/2)M_B(f/\sqrt{t^2-|y-x|^2})</span>。令 <span class="math-inline" data-tex="\lambda=|y-x|/t">\lambda=|y-x|/t</span>；常數資料的徑向權重是 <span class="math-inline" data-tex="\lambda\,d\lambda/\sqrt{1-\lambda^2}">\lambda\,d\lambda/\sqrt{1-\lambda^2}</span>。取 <span class="math-inline" data-tex="w=\sqrt{1-\lambda^2}">w=\sqrt{1-\lambda^2}</span> 後就是 <span class="math-inline" data-tex="-dw">-dw</span>，可見總質量是 1，奇異邊緣也可積。曲線所畫的累積質量為 <span class="math-inline" data-tex="1-\sqrt{1-\lambda^2}">1-\sqrt{1-\lambda^2}</span>。</p>
 </div></section>
 <section id="poisson" class="prose">
-<h2>二維要讀整張圓盤</h2>
+<h2 id="toc-f3d653b9f3">二維要讀整張圓盤</h2>
 <p>令 <span class="math-inline" data-tex="W_t(y)=1/\sqrt{t^2-|y-x|^2}">W_t(y)=1/\sqrt{t^2-|y-x|^2}</span>，以下 <span class="math-inline" data-tex="B=B_{\mathbb R^2}(x,t)">B=B_{\mathbb R^2}(x,t)</span>。把投影代回 (25)，保留 Evans 的球內平均寫法：</p>
 <div class="math-block" data-tex="\begin{aligned}
 u(x,t)&amp;=\tfrac12\partial_t[t^2M_B(gW_t)]\\
@@ -621,7 +623,7 @@ u(x,t)&amp;=\tfrac12 M_B(Q_t W_t).
 <p>再用 <span class="math-inline" data-tex="y=x+tz">y=x+tz</span> 看初值，正規化後的單位圓盤權重是 <span class="math-inline" data-tex="d\mu(z)=dz/(2\pi\sqrt{1-|z|^2})">d\mu(z)=dz/(2\pi\sqrt{1-|z|^2})</span>。它的總質量為 1、各座標一階矩為 0。寫 <span class="math-inline" data-tex="A_f(t)=\int f(x+tz)\,d\mu(z)">A_f(t)=\int f(x+tz)\,d\mu(z)</span>，解仍為 <span class="math-inline" data-tex="\partial_t(t A_g)+t A_h">\partial_t(t A_g)+t A_h</span>，且 <span class="math-inline" data-tex="A_g(0)=g(x)">A_g(0)=g(x)</span>、<span class="math-inline" data-tex="A'_g(0)=0">A'_g(0)=0</span>、<span class="math-inline" data-tex="A_h(0)=h(x)">A_h(0)=h(x)</span>。同樣可由局部支配與連續性得到 <span class="math-inline" data-tex="u,u_t">u,u_t</span> 的聯合初值極限。取 <span class="math-inline" data-tex="g\in C^3,h\in C^2">g\in C^3,h\in C^2</span> 時，三維定理提供的 <span class="math-inline" data-tex="C^2">C^2</span> 解沿第三座標保持常值，限制到平面便驗證了這個公式。</p>
 <p>這就是降維法。三維公式的球面測度，變成二維圓盤上帶權重的測度。兩邊的 Poisson 名字相同，這裡讀的是波的初值，<a href="./green-function.html">Laplace 方程的 Poisson 核</a>讀的則是邊界資料。</p></section>
 <section id="clap">
-<div class="prose"><h2>同一次拍手，哪個宇宙先安靜？</h2><p>按下播放。注意三維的橘線何時回到零，再試著用對數刻度看二維剩下多少。三維反向球面越過初始擾動以後，二維的反向圓盤還把整塊擾動包在裡面。</p></div>
+<div class="prose"><h2 id="toc-a0421ddd85">同一次拍手，哪個宇宙先安靜？</h2><p>按下播放。注意三維的橘線何時回到零，再試著用對數刻度看二維剩下多少。三維反向球面越過初始擾動以後，二維的反向圓盤還把整塊擾動包在裡面。</p></div>
 <figure class="experiment wd-plate" id="clap-lab"><div class="wd-trio" data-drawing></div>
 <div class="controls wd-controls"><label><span>觀察者距離 <output data-d></output></span><input id="clap-d" type="range" min="2.2" max="5.4" step="0.05" value="3"></label>
 <label><span>擾動半徑 <output data-r></output></span><input id="clap-r" type="range" min="0.55" max="1.6" step="0.05" value="1.05"></label>

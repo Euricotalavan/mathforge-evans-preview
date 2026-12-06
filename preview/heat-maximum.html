@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>最高溫為什麼只能往過去追？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-jBOM/d7TiPzIAe2eRrs4uVVvKAQo7tkHjz09hta9aA4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-jBOM/d7TiPzIAe2eRrs4uVVvKAQo7tkHjz09hta9aA4=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -381,7 +383,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat-maximum">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -392,7 +394,7 @@ SOFTWARE.
     </header>
 
     <section id="boundary" class="hm-first">
-      <div class="prose"><h2>房間的牆，還有一個起點</h2><p>把一間房從 <span class="math-inline" data-tex="t=0">t=0</span> 拍到 <span class="math-inline" data-tex="t=T">t=T</span>，把所有畫面向上疊起來。底面是剛開始拍的時刻，兩側是一直存在的牆。頂面是最後一張畫面。試著在兩種邊界之間切換。</p></div>
+      <div class="prose"><h2 id="toc-59a09412b7">房間的牆，還有一個起點</h2><p>把一間房從 <span class="math-inline" data-tex="t=0">t=0</span> 拍到 <span class="math-inline" data-tex="t=T">t=T</span>，把所有畫面向上疊起來。底面是剛開始拍的時刻，兩側是一直存在的牆。頂面是最後一張畫面。試著在兩種邊界之間切換。</p></div>
       <figure class="experiment" id="boundary-lab">
         <div data-drawing></div>
         <div class="controls hm-controls">
@@ -419,7 +421,7 @@ SOFTWARE.
     </section>
 
     <section id="maximum">
-      <div class="prose"><h2>追蹤整場最高溫的來源</h2><p>第一根棒一開始中間比較熱，兩端維持在 20。第二根棒的牆會越來越熱。調整觀察時間，看看最高溫究竟來自初始那張畫面，還是之後的牆。</p></div>
+      <div class="prose"><h2 id="toc-53a3c3dd25">追蹤整場最高溫的來源</h2><p>第一根棒一開始中間比較熱，兩端維持在 20。第二根棒的牆會越來越熱。調整觀察時間，看看最高溫究竟來自初始那張畫面，還是之後的牆。</p></div>
       <figure class="experiment" id="maximum-lab">
         <div data-drawing></div>
         <div class="controls hm-controls">
@@ -431,7 +433,7 @@ SOFTWARE.
       </figure>
       <div class="prose">
         <p>圖用兩個精確解 <span class="math-inline" data-tex="20+ae^{-\pi^2t}\sin(\pi x)">20+ae^{-\pi^2t}\sin(\pi x)</span> 與 <span class="math-inline" data-tex="20+a(e^{x+t}-1)">20+a(e^{x+t}-1)</span>，其中 <span class="math-inline" data-tex="a\ge0">a\ge0</span>、<span class="math-inline" data-tex="0\le x,t\le1">0\le x,t\le1</span>。對兩式微分都得到 <span class="math-inline" data-tex="u_t=u_{xx}">u_t=u_{xx}</span>。前者的最高值 <span class="math-inline" data-tex="20+a">20+a</span> 在起點中央取得。後者隨 <span class="math-inline" data-tex="t">t</span> 和 <span class="math-inline" data-tex="x">x</span> 上升，最高值 <span class="math-inline" data-tex="20+a(e^2-1)">20+a(e^2-1)</span> 出現在最後時刻的右端，仍屬側邊界。只看某個較早時刻時，該時刻右端的溫度就是當前最大值。</p>
-        <h3>Theorem 4 · 熱方程的強最大值原理</h3>
+        <h3 id="toc-9fe9512413">Theorem 4 · 熱方程的強最大值原理</h3>
         <p>令 <span class="math-inline" data-tex="U">U</span> 為有界開集，假設 <span class="math-inline" data-tex="u\in C^2_1(U_T)\cap C(\overline{U_T})">u\in C^2_1(U_T)\cap C(\overline{U_T})</span> 且在 <span class="math-inline" data-tex="U_T">U_T</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>。</p>
         <ol class="hm-claims">
           <li>最大值原理。 <span class="math-inline" data-tex="\max_{\overline{U_T}}u=\max_{\Gamma_T}u">\max_{\overline{U_T}}u=\max_{\Gamma_T}u</span>。</li>
@@ -446,7 +448,7 @@ SOFTWARE.
     </section>
 
     <section id="past">
-      <div class="prose"><h2>沿著過去的路，逐段把結論交出去</h2><p>橘點假設已達到全場最高溫。選一個更早的藍點，再拉動步驟，看每顆熱球如何把結論交給下一個頂點。把空間區域切成兩個分支，路中間會出現一道過不去的空隙。</p></div>
+      <div class="prose"><h2 id="toc-51f1f13b45">沿著過去的路，逐段把結論交出去</h2><p>橘點假設已達到全場最高溫。選一個更早的藍點，再拉動步驟，看每顆熱球如何把結論交給下一個頂點。把空間區域切成兩個分支，路中間會出現一道過不去的空隙。</p></div>
       <figure class="experiment" id="past-lab">
         <div data-drawing></div>
         <div class="controls hm-controls">
@@ -482,13 +484,13 @@ SOFTWARE.
     </section>
 
     <section id="compare" class="prose">
-      <h2>從空間的球，換成時空的熱球</h2>
+      <h2 id="toc-94aadfe8f8">從空間的球，換成時空的熱球</h2>
       <p>回到<a href="./heat-ball.html#scaling">可切換的幾何圖</a>，先把倍率設為 1，看普通圓和往過去延伸的熱球，再拉大倍率看時間軸。Laplace 方程用同一空間尺度的球面和球內平均，強最大值原理遍及連通區域。熱方程的權重平均選取的是過去時空，拋物邊界的底面和側面共同控制演化，強最大值結論一路延伸到起點。</p>
     </section>
 
     <section class="prose" id="next">
       <p class="reference">下篇 · Evans §2.3.3(a), Theorem 6</p>
-      <h2>熱能從無限遠處偷偷進來嗎？</h2>
+      <h2 id="toc-4e3f0f7764">熱能從無限遠處偷偷進來嗎？</h2>
       <p>有限房間可以盯著底面和牆。假如房間沒有牆，整個空間一開始又都是零，我們還能保證以後永遠是零嗎？下一篇從第 55 頁的 Cauchy 問題最大值原理開始。空間無界時，先問我們允許溫度在無限遠長得多快，再談唯一性。</p>
       <a class="next-lesson" href="./heat-cauchy.html">接著讀：熱能從無限遠處偷偷進來嗎？</a>
     </section>

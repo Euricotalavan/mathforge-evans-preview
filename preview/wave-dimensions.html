@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>為什麼奇數與偶數維度的宇宙如此不同？｜MathForge Evans</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-3615EZYHZF2D9EyDSdOSfM+5a8jSoaBctMgJZiYgBqA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-3615EZYHZF2D9EyDSdOSfM+5a8jSoaBctMgJZiYgBqA=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -57,6 +57,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -355,12 +357,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="wave-dimensions"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理</p>
 <h1>為什麼奇數與偶數維度的宇宙如此不同？</h1><p>三維的球面把訊號帶走，二維的圓盤把一部分訊號留下來。要知道五維或六維是哪一種，得先找出三維為什麼能乘上一個半徑，就變回一維。</p><p>接下來每做一次 <span class="math-inline" data-tex="r^{-1}\partial_r">r^{-1}\partial_r</span>，主要的半徑冪次就降兩階。這個規律一路走到底時，會再遇到 d’Alembert 的兩條特徵線。</p></header>
 <section id="machine" class="wd-first">
-<div class="prose"><h2>把多出來的半徑冪次逐步削掉</h2><p>切到五維、七維或九維，數一數從起始多項式走到最後的奇函數需要幾次微分。把半徑拉到零，程式會直接讀多項式。每次換維度會從第零步開始。</p></div>
+<div class="prose"><h2 id="toc-7fe31d3df3">把多出來的半徑冪次逐步削掉</h2><p>切到五維、七維或九維，數一數從起始多項式走到最後的奇函數需要幾次微分。把半徑拉到零，程式會直接讀多項式。每次換維度會從第零步開始。</p></div>
 <figure class="experiment wd-plate" id="steps-lab"><div class="wd-pair" data-drawing></div>
 <div class="controls wd-controls"><label>奇數維度<select id="steps-n"><option value="3">三維</option><option value="5">五維</option><option value="7" selected>七維</option><option value="9">九維</option></select></label>
 <label><span>已作用次數 <output data-j></output></span><input id="steps-j" type="range" min="0" max="3" step="1" value="0"></label>
@@ -372,8 +374,8 @@ SOFTWARE.
 <p>令 <span class="math-inline" data-tex="D=r^{-1}\partial_r">D=r^{-1}\partial_r</span>、<span class="math-inline" data-tex="T_k\phi=D^{k-1}(r^{2k-1}\phi)">T_k\phi=D^{k-1}(r^{2k-1}\phi)</span>。圖中用 <span class="math-inline" data-tex="r^p[a(1+nt^2)+br^2]">r^p[a(1+nt^2)+br^2]</span> 表示目前一步；再做一次 <span class="math-inline" data-tex="D">D</span> 時，<span class="math-inline" data-tex="a">a</span> 乘 <span class="math-inline" data-tex="p">p</span>，<span class="math-inline" data-tex="b">b</span> 乘 <span class="math-inline" data-tex="p+2">p+2</span>，而 <span class="math-inline" data-tex="p">p</span> 減二。起始是 <span class="math-inline" data-tex="p=n-2,a=b=1">p=n-2,a=b=1</span>。最後 <span class="math-inline" data-tex="p=1">p=1</span>，函數是奇的。對這組資料，最後的 <span class="math-inline" data-tex="V_{tt}=V_{rr}">V_{tt}=V_{rr}</span> 也可直接由係數驗證。</p>
 </div></section>
 <section id="lemma2" class="prose">
-<h2>為什麼這些微分能消去幾何項？</h2>
-<h3>Lemma 2 · 三個微分恆等式</h3>
+<h2 id="toc-3d04e28d04">為什麼這些微分能消去幾何項？</h2>
+<h3 id="toc-5f3233e670">Lemma 2 · 三個微分恆等式</h3>
 <p>設 <span class="math-inline" data-tex="k\ge1">k\ge1</span>，<span class="math-inline" data-tex="\phi\in C^{k+1}(\mathbb R)">\phi\in C^{k+1}(\mathbb R)</span>。含 <span class="math-inline" data-tex="D">D</span> 的表達式先在 <span class="math-inline" data-tex="r&gt;0">r&gt;0</span> 計算（同樣適用 <span class="math-inline" data-tex="r&lt;0">r&lt;0</span>）。Evans 留下的歸納證明如下補齊。</p>
 <div class="math-block" data-tex="\begin{aligned}
 \text{(i)}\quad (T_k\phi)''&amp;=D^k(r^{2k}\phi'),\\
@@ -410,7 +412,7 @@ L_{d-2}A_d\phi&amp;=r\phi'''+(2d-3)\phi''\\
 <p>證 (ii)–(iii) 時，從 <span class="math-inline" data-tex="T_1\phi=r\phi">T_1\phi=r\phi</span> 得 <span class="math-inline" data-tex="\beta_0^1=1">\beta_0^1=1</span>。又 <span class="math-inline" data-tex="(A_{2k+3}\phi)^{(j)}=(2k+1+j)\phi^{(j)}+r\phi^{(j+1)}">(A_{2k+3}\phi)^{(j)}=(2k+1+j)\phi^{(j)}+r\phi^{(j+1)}</span>。代入 (ii) 的歸納假設，逐項收集相同階數，得到 <span class="math-inline" data-tex="\beta_j^{k+1}=(2k+1+j)\beta_j^k+\beta_{j-1}^k">\beta_j^{k+1}=(2k+1+j)\beta_j^k+\beta_{j-1}^k</span>，索引超界的係數視為零。於是係數和 <span class="math-inline" data-tex="\phi">\phi</span> 無關，而第零項每步乘 <span class="math-inline" data-tex="2k+1">2k+1</span>，正好得到 (iii)。</p>
 </section>
 <section id="lemma3" class="prose">
-<h2>高維平均，最後變成一條固定端的繩</h2>
+<h2 id="toc-5cebca56a7">高維平均，最後變成一條固定端的繩</h2>
 <p>取奇數 <span class="math-inline" data-tex="n=2k+1">n=2k+1</span>、<span class="math-inline" data-tex="k\ge1">k\ge1</span>，並按原書先假設 <span class="math-inline" data-tex="u\in C^{k+1}">u\in C^{k+1}</span> 已解 (11)。固定觀察中心，用 (12)–(13) 的平均定義</p>
 <div class="math-block" data-tex="\begin{aligned}
 \widetilde U(r,t)&amp;=D^{k-1}(r^{2k-1}U(x;r,t)),\\
@@ -425,7 +427,7 @@ L_{d-2}A_d\phi&amp;=r\phi'''+(2d-3)\phi''\\
 <div class="math-block" data-tex="\widetilde U(r,0)=\widetilde G(r),\quad
   \widetilde U_t(r,0)=\widetilde H(r).\tag{29}">\widetilde U(r,0)=\widetilde G(r),\quad
   \widetilde U_t(r,0)=\widetilde H(r).\tag{29}</div>
-<h3>Lemma 3 · 轉換後的一維波動方程</h3>
+<h3 id="toc-fe46d6d7dd">Lemma 3 · 轉換後的一維波動方程</h3>
 <p>由 Lemma 2(i) 與 (14) 依序計算：</p>
 <div class="math-block" data-tex="\begin{aligned}
 \widetilde U_{rr}
@@ -454,7 +456,7 @@ L_{d-2}A_d\phi&amp;=r\phi'''+(2d-3)\phi''\\
 <p>由 Lemma 2(ii)–(iii)，<span class="math-inline" data-tex="\widetilde U/r=\beta_0^k U+\sum_{j\ge1}\beta_j^k r^j\partial_r^jU">\widetilde U/r=\beta_0^k U+\sum_{j\ge1}\beta_j^k r^j\partial_r^jU</span>，所以 <span class="math-inline" data-tex="r\downarrow0">r\downarrow0</span> 時 <span class="math-inline" data-tex="\widetilde U/(\beta_0^k r)\to u(x,t)">\widetilde U/(\beta_0^k r)\to u(x,t)</span>。式 (30) 除以同一因子後，取中心差商及區間平均的極限，便得到 <span class="math-inline" data-tex="(\widetilde G'(t)+\widetilde H(t))/\beta_0^k">(\widetilde G'(t)+\widetilde H(t))/\beta_0^k</span>。</p>
 </section>
 <section id="odd" class="prose">
-<h2>奇數維的解，只沿球面讀資料</h2>
+<h2 id="toc-367975a0c5">奇數維的解，只沿球面讀資料</h2>
 <p>寫 <span class="math-inline" data-tex="D_t=t^{-1}\partial_t">D_t=t^{-1}\partial_t</span>，<span class="math-inline" data-tex="M_f(t)=M_{\partial B(x,t)}f">M_f(t)=M_{\partial B(x,t)}f</span>，<span class="math-inline" data-tex="\gamma_n=(n-2)!!=1\cdot3\cdots(n-2)">\gamma_n=(n-2)!!=1\cdot3\cdots(n-2)</span>。用 <span class="math-inline" data-tex="\beta_0^k=\gamma_n">\beta_0^k=\gamma_n</span>、<span class="math-inline" data-tex="k-1=(n-3)/2">k-1=(n-3)/2</span> 將剛才的極限展開：</p>
 <div class="math-block" data-tex="\begin{aligned}
 P_f(x,t)&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
@@ -466,7 +468,7 @@ P_f(x,t)&amp;=\gamma_n^{-1}D_t^{(n-3)/2}
 u(x,t)&amp;=\partial_t P_g(x,t)+P_h(x,t).
 \end{aligned}\tag{31}</div>
 <p>這就是 Evans 的奇數維表示式。<span class="math-inline" data-tex="n=3">n=3</span> 時 <span class="math-inline" data-tex="\gamma_3=1">\gamma_3=1</span>，算子作用零次，<span class="math-inline" data-tex="P_f=tM_f(t)">P_f=tM_f(t)</span> 恰是 Kirchhoff 的 (21)。</p>
-<h3>Theorem 2 · 奇數維的波動方程解</h3>
+<h3 id="toc-b4967c2db0">Theorem 2 · 奇數維的波動方程解</h3>
 <p>設奇數 <span class="math-inline" data-tex="n\ge3">n\ge3</span>，<span class="math-inline" data-tex="m=(n+1)/2">m=(n+1)/2</span>，<span class="math-inline" data-tex="g\in C^{m+1}(\mathbb R^n)">g\in C^{m+1}(\mathbb R^n)</span>、<span class="math-inline" data-tex="h\in C^m(\mathbb R^n)">h\in C^m(\mathbb R^n)</span>。由 (31) 定義 <span class="math-inline" data-tex="u">u</span>，則 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n\times[0,\infty))">u\in C^2(\mathbb R^n\times[0,\infty))</span>，在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 滿足 <span class="math-inline" data-tex="u_{tt}-\Delta u=0">u_{tt}-\Delta u=0</span>，且對每個 <span class="math-inline" data-tex="x_0">x_0</span> 有 <span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時的聯合極限 <span class="math-inline" data-tex="u\to g(x_0)">u\to g(x_0)</span>、<span class="math-inline" data-tex="u_t\to h(x_0)">u_t\to h(x_0)</span>。</p>
 <p>前面先假設已有解來推導公式。現在反過來，直接證明公式產生的函數確實是解。當 <span class="math-inline" data-tex="g=0">g=0</span>，</p>
 <div class="math-block" data-tex="u=P_h=\gamma_n^{-1}D_t^{(n-3)/2}(t^{n-2}H).\tag{32}">u=P_h=\gamma_n^{-1}D_t^{(n-3)/2}(t^{n-2}H).\tag{32}</div>
@@ -489,7 +491,7 @@ u_{tt}
 <p>Evans 在此補充四點。球面上讀到的不只 <span class="math-inline" data-tex="g,h">g,h</span> 的值，也包含相應導數。相比一維公式，初位移的導數可能被讀進解裡，資料的不規則可以在日後聚焦，解的點態正則性未必和初位移一樣好；後續能量範數則不會因時間惡化。公式也再次給出有限傳播速度。原書 §4.3.3 還有一條以熱方程出發的推導。</p>
 </section>
 <section id="even" class="prose">
-<h2>偶數維，用新增一個座標來降維</h2>
+<h2 id="toc-69eeb07f23">偶數維，用新增一個座標來降維</h2>
 <p>令 <span class="math-inline" data-tex="n\ge2">n\ge2</span> 為偶數，先依原書假設 <span class="math-inline" data-tex="u\in C^{(n+2)/2}">u\in C^{(n+2)/2}</span> 已解 (11)，沿最後一個座標把解複製：</p>
 <div class="math-block" data-tex="\bar u(x,x_{n+1},t)=u(x,t).\tag{33}">\bar u(x,x_{n+1},t)=u(x,t).\tag{33}</div>
 <div class="math-block" data-tex="\bar g(x,x_{n+1})=g(x),\qquad
@@ -525,12 +527,12 @@ Q_f&amp;=\gamma_n^{-1}D_t^{(n-2)/2}
 u(x,t)&amp;=\partial_t Q_g+Q_h .
 \end{aligned}\tag{38}</div>
 <p><span class="math-inline" data-tex="n=2">n=2</span> 時 <span class="math-inline" data-tex="\gamma_2=2">\gamma_2=2</span>，微分算子的冪為零，立刻得到 (26)。把初位移的時間導數移入固定單位圓盤，也就得到 (27)。</p>
-<h3>Theorem 3 · 偶數維的波動方程解</h3>
+<h3 id="toc-435cb543bf">Theorem 3 · 偶數維的波動方程解</h3>
 <p>設偶數 <span class="math-inline" data-tex="n\ge2">n\ge2</span>，<span class="math-inline" data-tex="m=(n+2)/2">m=(n+2)/2</span>，<span class="math-inline" data-tex="g\in C^{m+1}(\mathbb R^n)">g\in C^{m+1}(\mathbb R^n)</span>、<span class="math-inline" data-tex="h\in C^m(\mathbb R^n)">h\in C^m(\mathbb R^n)</span>。由 (38) 定義 <span class="math-inline" data-tex="u">u</span>。則 <span class="math-inline" data-tex="u\in C^2(\mathbb R^n\times[0,\infty))">u\in C^2(\mathbb R^n\times[0,\infty))</span>，在 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 解齊次波動方程，對每個 <span class="math-inline" data-tex="x_0">x_0</span>，<span class="math-inline" data-tex="(x,t)\to(x_0,0)">(x,t)\to(x_0,0)</span>、<span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 時 <span class="math-inline" data-tex="u\to g(x_0)">u\to g(x_0)</span>、<span class="math-inline" data-tex="u_t\to h(x_0)">u_t\to h(x_0)</span>。</p>
 <p>證明是用 (34) 延拓資料，直接套 <span class="math-inline" data-tex="n+1">n+1</span> 維的 Theorem 2，因為正則性所用的 <span class="math-inline" data-tex="m=((n+1)+1)/2">m=((n+1)+1)/2</span> 恰好相同。球面平均寫成固定球面後，新增座標不出現在任何被積式，故所造的解對最後一軸保持常值。限制到 <span class="math-inline" data-tex="x_{n+1}=0">x_{n+1}=0</span>，掉了零的二階偏導，並繼承 <span class="math-inline" data-tex="C^2">C^2</span> 和初值聯合極限。式 (36)–(38) 已把這個限制寫成低一維的公式。原書最後指出，偶數維一般要知道整個球內的資料。</p>
 </section>
 <section id="huygens">
-<div class="prose"><h2>一個訊號能走多遠，和它走過後還留不留下來</h2>
+<div class="prose"><h2 id="toc-75cd4d3911">一個訊號能走多遠，和它走過後還留不留下來</h2>
 <p>切換維度，再把半徑拉到擾動區域之外。看幾何圖還剩哪一塊讀得到，以及右側箭頭對應哪種初始資料。</p></div>
 <figure class="experiment wd-plate" id="reach-lab"><div class="wd-wide" data-drawing></div>
 <div class="controls wd-controls"><label>維度<select id="reach-n"><option value="1">一維</option><option value="2">二維</option><option value="3">三維</option><option value="5" selected>一般奇數維（示例五維）</option><option value="4">一般偶數維（示例四維）</option></select></label>
@@ -542,7 +544,7 @@ u(x,t)&amp;=\partial_t Q_g+Q_h .
 <p>奇數維 <span class="math-inline" data-tex="n\ge3">n\ge3</span> 的自由波由 (31) 讀取球面上的資料與導數。對緊支撐的光滑擾動，只要整個球面和支撐分離，這一刻的解就精確為零。偶數維的 (38) 積分讀取整個球體，時間微分也不會一般性地消去球內的貢獻。<a href="./wave-descent.html#clap">二維拍手的尾部</a>是明確的正值例子。對任意偶數 <span class="math-inline" data-tex="n=2k">n=2k</span>，取 <span class="math-inline" data-tex="g=0">g=0</span>、<span class="math-inline" data-tex="h\ge0">h\ge0</span> 緊支撐且非零。當球已把支撐完全包住，式 (38) 中的 <span class="math-inline" data-tex="t^n M_B(hW_t)">t^n M_B(hW_t)</span> 等於 <span class="math-inline" data-tex="\alpha(n)^{-1}\int hW_t\,dy">\alpha(n)^{-1}\int hW_t\,dy</span>。固定支撐上，<span class="math-inline" data-tex="D_t^{k-1}W_t=(-1)^{k-1}(2k-3)!!(t^2-|y-x|^2)^{-(k-1/2)}">D_t^{k-1}W_t=(-1)^{k-1}(2k-3)!!(t^2-|y-x|^2)^{-(k-1/2)}</span>，空乘積為 1。故這個尾部有固定符號且非零。</p>
 <p><span class="math-inline" data-tex="n=1">n=1</span> 另外看 d’Alembert。初位移只讀兩端，初速度卻讀整個區間；區間包住初速支撐以後，仍可能留下初速總積分的一半。這是為什麼 Huygens 的奇數維敘述從 <span class="math-inline" data-tex="n=3">n=3</span> 開始。</p>
 </div></section>
-<section id="next" class="prose"><p class="reference">下篇 · Evans §2.4.2，p. 77</p><h2>聲音的能量究竟去了哪裡？</h2>
+<section id="next" class="prose"><p class="reference">下篇 · Evans §2.4.2，p. 77</p><h2 id="toc-282a2e984b">聲音的能量究竟去了哪裡？</h2>
 <p>目前的聲音都由初始位移或初始速度出發。如果音源一直在發聲，一開始的資料就只說了故事的第一秒。下一篇從 Duhamel 原理的外力響應開始，在自由波裡追蹤能量的去向。</p><p><a href="./wave-duhamel.html">下一篇 · 如果宇宙中不斷有人拍手？</a></p></section>
 <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#machine">微分機器</a><a href="#lemma2">Lemma 2</a><a href="#lemma3">Lemma 3</a><a href="#odd">Theorem 2</a><a href="#even">Theorem 3</a><a href="#huygens">Huygens 原理</a></nav>
 <p><a href="./wave-descent.html">上一篇 · 如果宇宙是二維的，聲音會有什麼不同？</a></p><p>§2.4.1(d)–(e)，pp. 71–77，(28)–(38)。依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed. 改寫與補證。章末習題另計。</p></footer>

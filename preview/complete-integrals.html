@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-yKH7+BXpzi8OsgaemoDs0QJVeah1LHFqOA/ln5kfhag=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當疊加原理失效，我們還能組裝解嗎？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-yKH7+BXpzi8OsgaemoDs0QJVeah1LHFqOA/ln5kfhag=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -53,6 +53,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -344,7 +346,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  --></head>
-<body><a class="skip" href="#lesson">跳到正文</a>
+<body data-layout="preview" data-lesson="complete-integrals"><a class="skip" href="#lesson">跳到正文</a>
 <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
 <main id="lesson">
 <header class="prose opening"><p class="reference">Evans Chapter 3 導入 · §3.1.1 完全積分</p>
@@ -368,7 +370,7 @@ SOFTWARE.
 </div></section>
 
 <section class="prose" id="equation">
-<h2>方程在檢查哪一部分的形狀？</h2>
+<h2 id="toc-d3b4afb138">方程在檢查哪一部分的形狀？</h2>
 <p>Evans 從開集 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 出發，給定光滑函數 <span class="math-inline" data-tex="F:\mathbb R^n\times\mathbb R\times\overline U\to\mathbb R">F:\mathbb R^n\times\mathbb R\times\overline U\to\mathbb R</span>，求 <span class="math-inline" data-tex="u:\overline U\to\mathbb R">u:\overline U\to\mathbb R</span>，令</p>
 <div class="math-block" data-tex="F(Du(x),u(x),x)=0\quad(x\in U).\tag{1}">F(Du(x),u(x),x)=0\quad(x\in U).\tag{1}</div>
 <p>把 <span class="math-inline" data-tex="F">F</span> 的三個插槽寫成 <span class="math-inline" data-tex="(p,z,x)">(p,z,x)</span>。第一個放坡度 <span class="math-inline" data-tex="p=Du(x)">p=Du(x)</span>，第二個放高度 <span class="math-inline" data-tex="z=u(x)">z=u(x)</span>，第三個放位置。<span class="math-inline" data-tex="D_pF=(F_{p_1},\ldots,F_{p_n})">D_pF=(F_{p_1},\ldots,F_{p_n})</span>、<span class="math-inline" data-tex="D_xF=(F_{x_1},\ldots,F_{x_n})">D_xF=(F_{x_1},\ldots,F_{x_n})</span> 是對各自插槽的偏微分，其他插槽固定。通常還給定 <span class="math-inline" data-tex="\Gamma\subseteq\partial U">\Gamma\subseteq\partial U</span> 與 <span class="math-inline" data-tex="g:\Gamma\to\mathbb R">g:\Gamma\to\mathbb R</span>，要求 <span class="math-inline" data-tex="u=g">u=g</span> 於 <span class="math-inline" data-tex="\Gamma">\Gamma</span>。例如在時空區域 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span>，初始平面可以是這樣一塊邊界。下文先建造滿足 (1) 的解，若另有指定資料，仍須檢查其邊界跡。</p>
@@ -377,7 +379,7 @@ SOFTWARE.
 </section>
 
 <section id="rank">
-<div class="prose"><h2>兩個旋鈕，真的控制兩件事嗎？</h2>
+<div class="prose"><h2 id="toc-f99bb2b0b6">兩個旋鈕，真的控制兩件事嗎？</h2>
 <p>先旋轉坡向，再調整高度。切到「冗餘」後，把兩個參數往相反方向挪同樣多，看看讀取的高度與梯度會不會有任何變化。</p></div>
 <figure class="experiment nl-lab" id="family-lab">
 <div class="nl-pair" data-drawing></div>
@@ -387,7 +389,7 @@ SOFTWARE.
 <label><span data-second>高度 c</span> <output data-b></output><input aria-label="第二個參數" id="family-b" type="range" min="-1.5" max="1.5" step="0.05" value="0.2"></label>
 </div><figcaption><span data-formula></span> 左圖是數值取樣的線框平面，原點上的箭頭標記坡向。右圖顯示坡向的變化方向及矩陣的秩。矩陣在觀察點 <span class="math-inline" data-tex="(1/2,-1/4)">(1/2,-1/4)</span> 計算。</figcaption></figure>
 <div class="prose">
-<h3>Evans 的完全積分（complete integral）</h3>
+<h3 id="toc-011525df75">Evans 的完全積分（complete integral）</h3>
 <p>令 <span class="math-inline" data-tex="A\subset\mathbb R^n">A\subset\mathbb R^n</span> 為開集。若 <span class="math-inline" data-tex="w(x;a)">w(x;a)</span> 在 <span class="math-inline" data-tex="U\times A">U\times A</span> 上聯合 <span class="math-inline" data-tex="C^2">C^2</span>，且每個固定 <span class="math-inline" data-tex="a">a</span> 的 <span class="math-inline" data-tex="w(\cdot;a)">w(\cdot;a)</span> 解 (1)，我們還要核對以下矩陣在每個 <span class="math-inline" data-tex="(x,a)">(x,a)</span> 的秩為 <span class="math-inline" data-tex="n">n</span>。</p>
 <div class="math-block" data-tex="M=\begin{pmatrix}
 w_{a_1}&amp;w_{x_1a_1}&amp;\cdots&amp;w_{x_na_1}\\
@@ -422,16 +424,16 @@ w_{a_n}&amp;w_{x_1a_n}&amp;\cdots&amp;w_{x_na_n}
 </div></section>
 
 <section class="prose" id="examples">
-<h2>原書的三個完全積分</h2>
-<h3>例 1 · Clairaut 方程</h3>
+<h2 id="toc-9f78312086">原書的三個完全積分</h2>
+<h3 id="toc-4a8bcc4809">例 1 · Clairaut 方程</h3>
 <p>給定光滑 <span class="math-inline" data-tex="f:\mathbb R^n\to\mathbb R">f:\mathbb R^n\to\mathbb R</span>。方程為 <span class="math-inline" data-tex="x\cdot Dw+f(Dw)=w">x\cdot Dw+f(Dw)=w</span>（4）。取 <span class="math-inline" data-tex="a\in\mathbb R^n">a\in\mathbb R^n</span>，構造</p>
 <div class="math-block" data-tex="w(x;a)=a\cdot x+f(a).\tag{5}">w(x;a)=a\cdot x+f(a).\tag{5}</div>
 <p>固定 <span class="math-inline" data-tex="a">a</span> 後 <span class="math-inline" data-tex="D_xw=a">D_xw=a</span>，所以左邊是 <span class="math-inline" data-tex="x\cdot a+f(a)">x\cdot a+f(a)</span>，正好等於右邊。矩陣 (2) 的梯度欄組是 <span class="math-inline" data-tex="I_n">I_n</span>，故滿秩，在原來的開集 <span class="math-inline" data-tex="U">U</span> 上都成立。若另外想取全參數包絡，需解 <span class="math-inline" data-tex="x+Df(a)=0">x+Df(a)=0</span>。例如 <span class="math-inline" data-tex="D^2f(a_0)">D^2f(a_0)</span> 可逆時，能在 <span class="math-inline" data-tex="x_0=-Df(a_0)">x_0=-Df(a_0)</span> 附近選出平滑的 <span class="math-inline" data-tex="a(x)">a(x)</span>。消去後得到 <span class="math-inline" data-tex="v=a(x)\cdot x+f(a(x))">v=a(x)\cdot x+f(a(x))</span>；鏈鎖律的 <span class="math-inline" data-tex="Da">Da</span> 項乘 <span class="math-inline" data-tex="x+Df(a)">x+Df(a)</span> 為零，故 <span class="math-inline" data-tex="Dv=a(x)">Dv=a(x)</span>，代回 (4) 即驗證。一般以這個隱式形式為止就足夠。</p>
-<h3>例 2 · 幾何光學的 Eikonal 方程</h3>
+<h3 id="toc-99c1df7da8">例 2 · 幾何光學的 Eikonal 方程</h3>
 <p>原書寫 <span class="math-inline" data-tex="|Dw|=1">|Dw|=1</span>（6）。前面用的平方式與它等價，並方便在任意梯度處使用光滑的 <span class="math-inline" data-tex="F">F</span>。Eikonal 的語源是希臘文的「像」。取 <span class="math-inline" data-tex="a\in\partial B(0,1)">a\in\partial B(0,1)</span>、<span class="math-inline" data-tex="b\in\mathbb R">b\in\mathbb R</span>，</p>
 <div class="math-block" data-tex="w(x;a,b)=a\cdot x+b.\tag{7}">w(x;a,b)=a\cdot x+b.\tag{7}</div>
 <p>每個 <span class="math-inline" data-tex="a">a</span> 都是單位向量，所以固定參數直接滿足 (6)。以球面的任一局部座標 <span class="math-inline" data-tex="\eta\in\mathbb R^{n-1}">\eta\in\mathbb R^{n-1}</span> 寫 <span class="math-inline" data-tex="a=a(\eta)">a=a(\eta)</span>，各 <span class="math-inline" data-tex="a_{\eta_j}">a_{\eta_j}</span> 是獨立的切向量；它們出現在 (2) 的梯度欄中。再加上 <span class="math-inline" data-tex="b">b</span> 的一列 <span class="math-inline" data-tex="(1,0,\ldots,0)">(1,0,\ldots,0)</span>，得到 <span class="math-inline" data-tex="n">n</span> 個獨立方向。球面的限制提供 <span class="math-inline" data-tex="n-1">n-1</span> 個坡向參數，再加 1 個高度參數。<span class="math-inline" data-tex="n=1">n=1</span> 時球面只有兩個方向，各方向上只需高度參數。下一篇會固定高度，從剩下的坡向中挑出相切的一支。</p>
-<h3>例 3 · Hamilton–Jacobi 方程</h3>
+<h3 id="toc-7f0b723013">例 3 · Hamilton–Jacobi 方程</h3>
 <p>令 <span class="math-inline" data-tex="t=x_{n+1}">t=x_{n+1}</span>，此例的 <span class="math-inline" data-tex="D_x">D_x</span> 只對前 <span class="math-inline" data-tex="n">n</span> 個座標求偏微分。給定光滑 <span class="math-inline" data-tex="H:\mathbb R^n\to\mathbb R">H:\mathbb R^n\to\mathbb R</span>，取 <span class="math-inline" data-tex="a\in\mathbb R^n,\ b\in\mathbb R">a\in\mathbb R^n,\ b\in\mathbb R</span>。</p>
 <div class="math-block" data-tex="\begin{aligned}
  w_t+H(D_x w)&amp;=0, &amp;&amp;\text{(8)}\\

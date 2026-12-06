@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如果時間也有形狀呢？｜MathForge Evans</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-O3KCd+qcm/KkcK503eKOf3exp94yEirFDBsgAn5av5M=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-O3KCd+qcm/KkcK503eKOf3exp94yEirFDBsgAn5av5M=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
 <script>(() => {
   const key = 'mathforge-reading-theme';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -58,6 +58,8 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-ZaOJSCOhCir1lIAPkW0LAWfHwuwtJn9wg+klUc1Xaeg="></script>
 <link rel="stylesheet" href="./katex.min.css">
 <style>:root {
   color-scheme: light;
@@ -494,7 +496,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 </head>
-<body>
+<body data-layout="preview" data-lesson="heat-ball">
   <a class="skip" href="#lesson">跳到正文</a>
   <header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
   <main id="lesson">
@@ -505,7 +507,7 @@ SOFTWARE.
     </header>
 
     <section id="snapshot" class="hb-first">
-      <div class="prose"><h2>只看一秒，漏掉了什麼？</h2><p>先量一段已經平衡的棒，再切到正在變化的棒。把平均區間拉寬，看看平均讀數會不會跟中心分開。</p></div>
+      <div class="prose"><h2 id="toc-f9e57e67cb">只看一秒，漏掉了什麼？</h2><p>先量一段已經平衡的棒，再切到正在變化的棒。把平均區間拉寬，看看平均讀數會不會跟中心分開。</p></div>
       <figure class="experiment" id="snapshot-lab">
         <div data-drawing></div>
         <div class="controls hb-controls">
@@ -524,7 +526,7 @@ SOFTWARE.
     </section>
 
     <section id="scaling">
-      <div class="prose"><h2>把時間當成普通座標試試看</h2><p>兩格圖的刻度相同。把倍率拉到 2，左圖將兩軸都放大兩倍；右圖遵守熱方程的尺度，時間軸會拉長到四倍。也可以切換原本用來測量的形狀。</p></div>
+      <div class="prose"><h2 id="toc-cf4d260442">把時間當成普通座標試試看</h2><p>兩格圖的刻度相同。把倍率拉到 2，左圖將兩軸都放大兩倍；右圖遵守熱方程的尺度，時間軸會拉長到四倍。也可以切換原本用來測量的形狀。</p></div>
       <figure class="experiment" id="scale-lab">
         <div class="hb-pair" data-drawing></div>
         <div class="controls hb-controls">
@@ -539,7 +541,7 @@ SOFTWARE.
     </section>
 
     <section id="geometry">
-      <div class="prose"><h2>讓熱核決定哪些點入選</h2><p>固定此刻的觀察點。往回問每一個位置：「假如你在那個時刻給一點熱，到現在還剩多少影響？」熱核給了每個過去時空點一個讀數。我們選個門檻，只留下達到門檻的位置。</p></div>
+      <div class="prose"><h2 id="toc-fd2b581967">讓熱核決定哪些點入選</h2><p>固定此刻的觀察點。往回問每一個位置：「假如你在那個時刻給一點熱，到現在還剩多少影響？」熱核給了每個過去時空點一個讀數。我們選個門檻，只留下達到門檻的位置。</p></div>
       <figure class="experiment" id="geometry-lab">
         <div class="hb-pair" data-drawing></div>
         <div class="controls hb-controls">
@@ -572,7 +574,7 @@ SOFTWARE.
     </section>
 
     <section id="weights">
-      <div class="prose"><h2>球裡的點，該各投一票嗎？</h2><p>選 <span class="math-inline" data-tex="y^2+2s">y^2+2s</span> 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
+      <div class="prose"><h2 id="toc-608446eb96">球裡的點，該各投一票嗎？</h2><p>選 <span class="math-inline" data-tex="y^2+2s">y^2+2s</span> 先猜猜看。把熱球內的讀數都算一樣重，答案會和頂點的精確值一致嗎？再切換到常數與一次函數，看看哪些特殊形狀會讓兩種平均碰巧相同。</p></div>
       <figure class="experiment" id="weight-lab">
         <div class="hb-triptych" data-drawing></div>
         <div class="controls hb-controls">
@@ -592,8 +594,8 @@ SOFTWARE.
 
     <section id="proof">
       <div class="prose">
-        <h2>為什麼改了尺度，答案仍然一樣？</h2>
-        <h3>Theorem 3 · 熱方程的平均值公式</h3>
+        <h2 id="toc-04241a9200">為什麼改了尺度，答案仍然一樣？</h2>
+        <h3 id="toc-72d27bab8a">Theorem 3 · 熱方程的平均值公式</h3>
         <p>設 <span class="math-inline" data-tex="U\subset\mathbb R^n">U\subset\mathbb R^n</span> 為有界開集，<span class="math-inline" data-tex="T&gt;0">T&gt;0</span>，<span class="math-inline" data-tex="U_T=U\times(0,T]">U_T=U\times(0,T]</span>。若 <span class="math-inline" data-tex="u\in C^2_1(U_T)">u\in C^2_1(U_T)</span> 滿足 <span class="math-inline" data-tex="u_t-\Delta u=0">u_t-\Delta u=0</span>，則對每個 <span class="math-inline" data-tex="E=E(x,t;r)\subset U_T">E=E(x,t;r)\subset U_T</span>，</p>
         <div class="math-block" data-tex="\begin{aligned}
         u(x,t)&amp;=\frac1{4r^n}\iint_E u(y,s)W(y,s)\,dy\,ds,\\
@@ -675,7 +677,7 @@ SOFTWARE.
         <p><a href="./mean-value.html#why">Laplace 方程</a>也曾把平均值對尺度微分。這裡仍是把導數證成零，熱核的等值邊界與時間分部積分一起決定了新的平均方式。</p>
       </div>
     </section>
-    <section id="next" class="prose"><h2>那麼，最高溫可以從哪裡來？</h2><p>如果一個時空點已經達到全場最高溫，它的過去熱球裡還能有比較冷的點嗎？平均式將讓我們一路往過去追。</p><a class="next-lesson" href="./heat-maximum.html">接著讀：最高溫為什麼只能往過去追？</a></section>
+    <section id="next" class="prose"><h2 id="toc-8b76ee946e">那麼，最高溫可以從哪裡來？</h2><p>如果一個時空點已經達到全場最高溫，它的過去熱球裡還能有比較冷的點嗎？平均式將讓我們一路往過去追。</p><a class="next-lesson" href="./heat-maximum.html">接著讀：最高溫為什麼只能往過去追？</a></section>
     <footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#snapshot">同時刻平均</a><a href="#scaling">兩種縮放</a><a href="#geometry">熱球的形狀</a><a href="#weights">兩種平均</a><a href="#proof">定理與證明</a></nav>
       <p><a href="./heat.html">上一篇 · 熱核</a> · <a href="./heat-maximum.html">下一篇 · 拋物最大值原理</a></p>
       <p>依據 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 49–52，§2.3.2。截面極值、正規化與截斷細節為教學補充。</p>
