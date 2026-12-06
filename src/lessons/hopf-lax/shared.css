@@ -1,0 +1,5 @@
+.hl-candidates { width: 100%; margin: .45rem 0 .65rem; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.hl-candidates :is(th,td) { padding: .2em .32em; text-align: start; border-bottom: 1px solid var(--line); }
+.hl-candidates th { font-weight: 650; color: var(--ink); }
+.hl-candidates [data-best] { color: var(--shore); font-weight: 650; }
+.hl-candidates caption { text-align: start; color: var(--muted); }

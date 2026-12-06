@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一段旅程為什麼可以拆成兩段？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.2(b) · Dynamic programming、Lipschitz continuity</p><h1>一段旅程為什麼可以拆成兩段？</h1><p>如果你得在傍晚抵達目的地，能不能先算中午抵達各個城市要多少錢，再接上下午的旅程？把橘色中繼點拖離直線，看看同一趟路拆成兩段後，多付了多少。</p></header>
+<section class="nl-opening" id="stages"><div class="prose"><h2>中繼點放在哪裡，兩段速度才一樣？</h2>
+<p>先固定起點 \(y\)、中繼點 \(z\)、終點 \(x\)，時間各為 \(0,s,t\)。兩段各取等速，總費用為 \(sL((z-y)/s)+(t-s)L((x-z)/(t-s))\)。因為 \((x-y)/t\) 是這兩段速度依時間比例取的加權平均，凸性給</p>
+\[tL((x-y)/t)\le sL((z-y)/s)+(t-s)L((x-z)/(t-s)).\]
+<p>取 \(z=y+\frac{s}{t}(x-y)\)，兩段速度就一樣，達到等號。再把 \(g(y)\) 加回來，讓起點也可以變。抵達 \(z\) 的前半段最低價格是 \(u(z,s)\)。</p></div>
+<figure class="experiment nl-lab" id="stages-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label>加入哪種初始成本<select id="stages-g"><option value="zero">平坦 · 0</option><option value="up">向上尖角 · |y|</option><option value="down">向下尖角 · −|y|</option></select></label><label><span>暫時固定的起點 y <output data-y></output></span><input id="stages-y" type="range" min="-5.2" max="5.2" step="any" value="-1"></label><label><span>終點 x <output data-x></output></span><input id="stages-x" type="range" min="-2" max="2" step="0.01" value="0.8"></label><label><span>總時間 t <output data-t></output></span><input id="stages-t" type="range" min="0.5" max="3" step="0.01" value="2"></label><label><span>切分比例 s/t <output data-split></output></span><input id="stages-split" type="range" min="0.2" max="0.8" step="0.01" value="0.45"></label><label><span>中繼位置 z <output data-z></output></span><input id="stages-z" type="range" min="-4.5" max="4.5" step="any" value="0.65"></label></div><div class="nl-actions"><button type="button" data-align>讓固定起點的兩段等速</button><button type="button" data-best>選全程最佳方案</button></div>
+<figcaption><span data-formula></span>拖曳左圖橘點改變中繼位置。右圖比較固定起點的兩段成本，以及先對出發點最佳化後的兩段成本。兩個按鈕分別對應這兩種問題。</figcaption></figure>
+</section>
+<section class="prose" id="identity"><h2>引理 1 · A functional identity</h2>
+<p>定義 \(u(x,0)=g(x)\)。對 \(x\in\mathbb R^n\) 及 \(0\le s<t\)，原書用 \(y\) 表中繼點，\(z,w\) 表最初的出發點。時間分割公式為</p>
+\[u(x,t)=\min_y\left\{(t-s)L\left(\frac{x-y}{t-s}\right)+u(y,s)\right\}.\tag{22}\]
+<p>當 \(s=0\)，這就是 (21)。令 \(0\lt s\lt t\)。先任取中繼點 \(y\)，由定理 4 選一個使前段最優的出發點 \(z\)，所以</p>
+\[u(y,s)=sL((y-z)/s)+g(z).\tag{23}\]
+<p>以 \(z\) 作為全程候選點。由 \((x-z)/t=\frac{s}{t}(y-z)/s+\frac{t-s}{t}(x-y)/(t-s)\) 和凸性，</p>
+\[\begin{aligned}
+u(x,t)&\le tL((x-z)/t)+g(z)\\
+&\le (t-s)L((x-y)/(t-s))\\
+&\quad+sL((y-z)/s)+g(z)\\
+&=(t-s)L((x-y)/(t-s))+u(y,s).
+\end{aligned}\]
+<p>對任意 \(y\) 都成立，故</p>
+\[u(x,t)\le\inf_y\{(t-s)L((x-y)/(t-s))+u(y,s)\}.\tag{24}\]
+<p>反向先從 (21) 固定全程的最優出發點 \(w\)，即</p>
+\[u(x,t)=tL((x-w)/t)+g(w).\tag{25}\]
+<p>令 \(y=\frac{s}{t}x+(1-\frac{s}{t})w\)。此時 \((x-y)/(t-s)=(x-w)/t=(y-w)/s\)。用 \(w\) 當作抵達 \(y\) 的候選起點，</p>
+\[\begin{aligned}
+&(t-s)L((x-y)/(t-s))+u(y,s)\\
+&\ \le(t-s)L((x-y)/(t-s))+sL((y-w)/s)+g(w)\\
+&\ =tL((x-w)/t)+g(w)=u(x,t).
+\end{aligned}\]
+<p>與 (24) 一比，這個明確選出的 \(y\) 已取到最小值，並給</p>
+\[\min_y\{(t-s)L((x-y)/(t-s))+u(y,s)\}\le u(x,t).\tag{26}\]
+<p>原書在 (24) 先寫最小值並預引下一個引理的連續性。此處先保留 \(\inf\)，由 (25) 的直線中繼點一併證明最小值取得。另一個方式是用下節的空間 Lipschitz 界，再套定理 4 的強制性論證。</p></section>
+<section class="prose" id="lipschitz"><h2>引理 2 · Lipschitz continuity</h2>
+<p>\(u\) 在 \(\mathbb R^n\times[0,\infty)\) 全域 Lipschitz，且 \(u(x,0)=g(x)\) 為連續的初值跡。先固定 \(t>0\)，挑出使 \(u(x,t)\) 最小的 \(y\)，即</p>
+\[tL((x-y)/t)+g(y)=u(x,t).\tag{27}\]
+<p>若終點變成 \(\widehat x\)，比較用的起點也平移成 \(y+\widehat x-x\)。這樣途中速度完全相同，故 \(u(\widehat x,t)-u(x,t)\le g(y+\widehat x-x)-g(y)\le K|\widehat x-x|\)。再從 \(\widehat x\) 的最優起點做反向比較，得到</p>
+\[|u(x,t)-u(\widehat x,t)|\le K|x-\widehat x|.\tag{28}\]
+<p>接著只動時間。以 \(y=x\) 比較，得到</p>
+\[u(x,t)\le tL(0)+g(x).\tag{29}\]
+<p>另一方向，由 \(g(y)\ge g(x)-K|x-y|\)，並以 \(v=(x-y)/t\) 改變最小化變數，</p>
+\[\begin{aligned}
+u(x,t)&\ge g(x)-t\max_v\{K|v|-L(v)\}\\
+ &=g(x)-t\max_{|p|\le K}\max_v\{p\cdot v-L(v)\}\\
+ &=g(x)-t\max_{|p|\le K}H(p).
+\end{aligned}\]
+<p>第二行用 \(K|v|=\max_{|p|\le K}p\cdot v\)，交換兩個 supremum 是因為兩者等於對所有組合取 supremum。超線性保證內部最大值取得，\(H\) 的連續性保證在閉球上也取到最大值。即使 \(K=0\)，閉球仍有 \(p=0\)。因此 \(|u(x,t)-g(x)|\le Ct\)，其中原書選</p>
+\[C=\max\{|L(0)|,\ \max_{|p|\le K}|H(p)|\}.\tag{30}\]
+<p>所以 \(u(x,t)\) 一致趨近 \(g(x)\)。對 \(0\lt\widehat t\lt t\)，引理 1 將 \(u(\cdot,\widehat t)\) 當作新初值。由 (28)，它的 Lipschitz 常數不超過 \(K\)，照搬 (29)–(30) 得 \(|u(x,t)-u(x,\widehat t)|\le C|t-\widehat t|\)。在 \(\widehat t=0\) 時，這正是初值估計。兩個方向用三角不等式拼起來，得到 \(K|x-\widehat x|+C|t-\widehat t|\) 的時空界。</p>
+<h3>補充 · 最佳速度有多大？</h3>
+<p>對任意最小化點 \(y\)，以 \(y=x\) 為比較點並用 \(g(y)\ge g(x)-K|x-y|\)，可得 \(L(v)-K|v|\le L(0)\)，其中 \(v=(x-y)/t\)。超線性讓這個次水平集有界。故有只依 \(L,K\) 的半徑 \(R\)，使每個最優速度 \(|v|\le R\)，且 \(|x-y|\le Rt\)。若從 \(\widehat t\) 延伸到 \(t\)，同樣用 \(u(\cdot,\widehat t)\) 作初值，得到 \(|x-y|\le R(t-\widehat t)\)。Evans 的時間估計直接用對偶公式 (30)，這個位移界補充說明最佳出發點如何靠近終點。</p></section>
+<section id="corners"><div class="prose"><h2>一個尖角磨圓了，另一個留在原地</h2><p>教學補充取 \(H(p)=p^2/2\)。先試 \(g(y)=|y|\)。對 \(y\ge0\)，候選成本的二次函數頂點在 \(x-t\)，而對 \(y\le0\) 則在 \(x+t\)。各自截到允許的半直線，再比較兩邊。因此當 \(|x|\le t\) 時，\(y^*=0\)。當 \(|x|>t\) 時，\(y^*=x-t\operatorname{sgn}(x)\)。代入 (21) 得</p>
+\[u(x,t)=\begin{cases}x^2/(2t)& |x|\le t,\\ |x|-t/2& |x|\ge t.\end{cases}\]
+<p>兩支在 \(|x|=t\) 的值和一階導數都吻合。內側 \(u_{xx}=1/t\)，外側 \(u_{xx}=0\)。正時間的解是 \(C^1\)，交界處出現二階導數的跳變，和熱方程的高階平滑不同。</p></div>
+<figure class="experiment nl-lab" id="corners-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label>初始尖角<select id="corners-g"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option></select></label><label><span>觀察位置 x <output data-x></output></span><input id="corners-x" type="range" min="-3" max="3" step="0.01" value="0.5"></label><label><span>經過時間 t <output data-t></output></span><input id="corners-t" type="range" min="0" max="2.5" step="0.01" value="1"></label></div><div class="nl-actions"><button type="button" data-origin>移到 x = 0</button></div>
+<figcaption><span data-formula></span>第一圖疊畫初值與演化後的函數。第二圖畫導數，空心點表示該點的古典導數未定義。正時間下第三圖比較候選成本與所有最小化點。</figcaption></figure>
+<div class="prose"><p>換成 \(g(y)=-|y|\)。可在兩半線配方，頂點在 \(x+t\) 與 \(x-t\)。若 \(x>0\)，對任意 \(y<0\)，反射為 \(-y\) 保持初始成本並減少移動費。故最優為 \(x+t\)。\(x<0\) 時由對稱性，最優為 \(x-t\)。\(x=0\) 時兩個頂點 \(\pm t\) 同優。代入可得 \(u(x,t)=-|x|-t/2\)。它仍連續，也保留原點的尖角。</p></div></section>
+<section id="switch"><div class="prose"><h2>同價的兩條路，可能留下兩個斜率</h2><p>讓終點從左往右通過 \(0\)。比較兩側的成本谷底。觀察最優起點跳過一段距離時，右邊的最小成本是否也發生跳躍。</p></div>
+<figure class="experiment nl-lab" id="switch-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label><span>慢慢讓終點穿過 0 <output data-x></output></span><input id="switch-x" type="range" min="-2" max="2" step="0.01" value="0"></label><label><span>抵達時間 t <output data-t></output></span><input id="switch-t" type="range" min="0.25" max="2.5" step="0.01" value="1.2"></label></div><div class="nl-actions"><button type="button" data-tie>讓兩條路同價</button></div>
+<figcaption><span data-formula></span>左圖看向下尖角初值的兩側成本谷底，橘點是全域最小化點，藍點是另一側半線的最低點。右圖追蹤最小成本。</figcaption></figure>
+<div class="prose"><p>當 \(|x|\le t\)，左右兩個半線各自的最低成本是 \(x-t/2\) 與 \(-x-t/2\)。較小的一支在 \(x=0\) 換手。這兩支在交會點成本相等，導數則分別為 \(1\) 和 \(-1\)，所以最小值連續但在原點無古典導數。多個最小化點仍只給一個最小值。一般若分支導數相同，多重最小化點本身不足以推出不可微，必須檢查活躍分支的斜率。</p></div></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#stages">中繼點</a><a href="#identity">引理 1</a><a href="#lipschitz">引理 2</a><a href="#corners">尖角解析解</a><a href="#switch">最優出發點換手</a></nav>
+<p><a href="@lesson:hopf-lax@">上一篇 · 如何從無數條路中選出答案？</a></p><p><a href="@lesson:hopf-lax-solution@">下一篇 · 特徵線相撞之後，數學還能繼續嗎？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 120–122，§3.3.2(b)、引理 1–2、式 (22)–(30)。</p></footer>
+</main></body></html>

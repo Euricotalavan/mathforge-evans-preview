@@ -23,7 +23,14 @@ const characteristicsModel = 'src/lessons/characteristic-collision/model.js';
 const characteristicsStyles = 'src/lessons/characteristic-collision/shared.css';
 const hamiltonModel = 'src/lessons/path-action/model.js';
 const hamiltonStyles = 'src/lessons/path-action/shared.css';
+const hopfModel = 'src/lessons/hopf-lax/model.js';
+const hopfUI = 'src/lessons/hopf-lax/ui.js';
+const hopfStyles = [hamiltonStyles, 'src/lessons/hopf-lax/shared.css'];
+const hopfOther = {'../hopf-lax/model.js': hopfModel, '../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'};
 const chapters = {
+  'hopf-lax': {'./model.js': hopfModel, './ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'},
+  'hopf-lax-dynamic': hopfOther,
+  'hopf-lax-solution': hopfOther,
   'path-action': {'./model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
   'hamilton-ode': {'../path-action/model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
   'legendre-transform': {'../path-action/model.js': hamiltonModel, '../figures.js': 'src/lessons/figures.js'},
@@ -55,6 +62,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'hopf-lax': hopfStyles,
+  'hopf-lax-dynamic': hopfStyles,
+  'hopf-lax-solution': hopfStyles,
   'path-action': hamiltonStyles,
   'hamilton-ode': hamiltonStyles,
   'legendre-transform': hamiltonStyles,
@@ -112,7 +122,7 @@ async function buildChapter(chapter, context) {
   const stylePath = interactiveProblems ? 'src/lessons/problems/problems.css' : sharedStyles[chapter] ?? dir + chapter + '.css';
   const [source, entry, extraCss] = await Promise.all([
     read(dir + 'index.html'), read(entryPath),
-    chapter === 'river' ? '' : read(stylePath),
+    chapter === 'river' ? '' : Promise.all([stylePath].flat().map(read)).then(styles => styles.join('\n')),
   ]);
   const imports = {'../math.js': 'src/lessons/math.js', ...chapters[chapter]};
   const urls = await Promise.all(Object.entries(imports).map(async ([specifier, path]) => {

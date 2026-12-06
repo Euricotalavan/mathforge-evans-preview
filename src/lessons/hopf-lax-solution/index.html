@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>特徵線相撞之後，數學還能繼續嗎？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.2(b) · Almost-everywhere solution</p><h1>特徵線相撞之後，數學還能繼續嗎？</h1><p>如果兩條路在同一個地方碰頭，而兩條都一樣便宜，那個地方的斜率可能沒有單一答案。把視線移開一點，斜率又可能回來。現在要問的是，這個選路公式在每個斜率存在的位置，究竟遵守哪條方程？</p></header>
+<section class="prose" id="ae"><h2>幾乎處處能微分，有多大的例外？</h2>
+<p>Lipschitz 的意思是，任兩處的高度差有距離乘上一個統一常數作上界。絕對值函數 \(|x|\) 就符合這個要求，即使在 \(0\) 沒有導數。<strong>Rademacher 定理</strong>說，開集 \(U\subset\mathbb R^m\) 上的局部 Lipschitz 函數在 \(U\) 幾乎處處可微，指其可能不可微的集合具有 \(m\) 維 Lebesgue 測度零。Evans 在此引用結果，證明放在 §5.8.3。</p>
+<p>由引理 2，令 \(m=n+1\)、\(U=\mathbb R^n\times(0,\infty)\)，便能對 \(u(x,t)\) 使用定理。這裡的可微是時空聯合可微，允許沿任意固定時空方向展開。前篇的 \(-|x|-t/2\) 在 \(x=0\) 的整條正時間直線上都沒有空間導數，這條線在時空平面面積仍為零。有些問題恰好依賴那些例外點，稍後談唯一性時還會回到它們。</p></section>
+<section id="short"><div class="prose"><h2>從眼前出發，只走一小步</h2><p>定理 5（<strong>Solving the Hamilton–Jacobi equation</strong>）說，若 (21) 的 \(u\) 在 \((x,t)\)、\(t>0\) 可微，就有 \(u_t(x,t)+H(D_xu(x,t))=0\)。下面先看任選一條短路與最佳短路的差距，再分別證明兩個方向。</p></div>
+<figure class="experiment nl-lab" id="short-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label>初值<select id="short-g"><option value="up">向上尖角 · |x|</option><option value="down">向下尖角 · −|x|</option></select></label><label>比較方向<select id="short-dir"><option value="forward">向前 · 原書第一步</option><option value="backward">向後 · 從終點回看</option></select></label><label><span>觀察點 x <output data-x></output></span><input id="short-x" type="range" min="-2.5" max="2.5" step="0.01" value="0.55"></label><label><span>觀察時間 t <output data-t></output></span><input id="short-t" type="range" min="0.3" max="2.5" step="0.01" value="1"></label><label><span>短時間 h <output data-h></output></span><input id="short-h" type="range" min="0.01" max="0.8" step="0.01" value="0.14"></label><label><span>候選速度 v <output data-v></output></span><input id="short-v" type="range" min="-2" max="2" step="any" value="0"></label></div><div class="nl-actions"><button type="button" data-best>選擇最佳速度</button><button type="button" data-origin>移到 x = 0</button></div>
+<figcaption><span data-formula></span>藍線是你選的短路，橘線從目前的最佳出發點走到觀察點。移動速度會改變短時間差商，但只有在古典導數存在時才顯示 PDE 殘差與 Fenchel–Young 差值。</figcaption></figure>
+</section>
+<section class="prose" id="upper"><h2>上界 · 任意速度都能當候選</h2>
+<p>原書先任取 \(v\in\mathbb R^n\) 與 \(h>0\)，比較從 \((x,t)\) 出發，到 \((x+hv,t+h)\) 的短路。在 (22) 以 \(x\) 為候選中繼點，</p>
+\[\begin{aligned}
+u(x+hv,t+h)
+&=\min_y\{hL((x+hv-y)/h)+u(y,t)\}\\
+&\le hL(v)+u(x,t).
+\end{aligned}\]
+<p>最小值至多是任選方案的成本，所以上界只用一個候選點就夠。兩邊減去 \(u(x,t)\) 除以 \(h\)。在觀察點用可微性，令 \(h\downarrow0\)，得到 \(u_t+D_xu\cdot v\le L(v)\)。若改從終點回看，也可用候選中繼點 \(x-hv\) 比較 \(u(x,t)-u(x-hv,t-h)\le hL(v)\)，差商給同一個極限上界。</p>
+<p>每個 \(v\) 都可選，從 \(u_t + D_xu\cdot v-L(v)\le0\) 取上確界，再用 \(H=L^*\)，得</p>
+\[\begin{aligned}
+u_t+H(D_xu)
+ &= u_t+\max_v\{D_xu\cdot v-L(v)\}\\
+ &\le 0.
+\end{aligned}\tag{31}\]
+<p>舉例來說，當 \(H(p)=p^2/2\)，令 \(p=D_xu\)，Fenchel–Young 的差值是 \(H(p)+L(v)-pv=(v-p)^2/2\)。它量出挑錯速度時，取上確界以前留下多少餘裕。</p></section>
+<section class="prose" id="lower"><h2>下界 · 固定全程最優的出發點</h2>
+<p>原書在這一步用定理 4，固定一個最優出發點 \(z\)，令 \(v_*=(x-z)/t\)，則 \(u(x,t)=tL(v_*)+g(z)\)。取 \(0\lt h\lt t\)、\(s=t-h\)，中繼位置取直線上的 \(y=\frac{s}{t}x+(1-\frac{s}{t})z=x-hv_*\)。於是 \((y-z)/s=v_*\)。用同一個 \(z\) 作為抵達 \(y\) 的候選起點，</p>
+\[\begin{aligned}
+u(x,t)-u(y,s)
+&\ge tL(v_*)+g(z)-[sL(v_*)+g(z)]\\
+&=hL(v_*).
+\end{aligned}\]
+<p>第一行的方向來自 (21) 對前段取最小值。同時，由引理 1 以 \(y\) 為中繼點，又有 \(u(x,t)\le hL(v_*)+u(y,s)\)。因此此最佳路徑的短段差額其實恰為 \(hL(v_*)\)。原書只用上面的一側就足夠。</p>
+<p>除以 \(h\)，用聯合可微性令 \(h\downarrow0\)，得到 \(u_t+v_*\cdot D_xu\ge L(v_*)\)。從頭就固定同一個 \(z\)，因此 \(v_*\) 在這個極限中固定。再用 \(H(D_xu)\ge v_*\cdot D_xu-L(v_*)\)，推出 \(u_t+H(D_xu)\ge0\)。與 (31) 合併，定理 5 得證。兩個方向分別使用了最小值對任一候選的比較，以及某條路已經取得最小值的資訊。</p></section>
+<section class="prose" id="theorem"><h2>定理 6 · Hopf–Lax formula as solution</h2>
+<p>在 (19)–(20) 的假設下，以 (21) 定義的 \(u\) 在 \(\mathbb R^n\times[0,\infty)\) 為 Lipschitz，在 \(\mathbb R^n\times(0,\infty)\) 幾乎處處可微，且</p>
+\[\begin{cases}
+u_t+H(D_xu)=0
+ &\text{幾乎處處於 }\mathbb R^n\times(0,\infty),\\
+u=g &\text{於 }\mathbb R^n\times\{0\}.
+\end{cases}\tag{32}\]
+<p>Lipschitz 及初值來自引理 2，可微性來自 Rademacher 定理，PDE 來自每一個可微點上的定理 5。這些結論保證我們得到一個具有指定性質的函數。是否能用這些性質唯一挑出它，是下一節的問題。</p></section>
+<section id="collision"><div class="prose"><h2>特徵線給了好幾個候選，價格只留下最低的一批</h2><p>回到 <a href="@lesson:characteristic-collision@">V16 的特徵碰撞</a>與 <a href="@lesson:characteristic-local@#fold">V17 的折疊</a>。教學例子取 \(H(p)=p^2/2,\ g(y)=A\cos y\)。起始梯度 \(p=-A\sin y\) 沿線固定，所以</p>
+\[X(y,t)=y-At\sin y,\qquad X_y(y,t)=1-At\cos y.\]
+<p>首次退化在 \(t_*=1/A\) 且 \(y=2k\pi\)。剛好 \(t=t_*\) 時映射仍嚴格遞增，但在該點的導數為零。再往後，映射折回，數條路可投影到同一個終點。每條路帶來的高度是 \(A\cos y+tA^2\sin^2 y/2\)。</p></div>
+<figure class="experiment nl-lab" id="collision-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label><span>初始振幅 A <output data-a></output></span><input id="collision-a" type="range" min="0.5" max="2" step="0.01" value="1"></label><label><span>觀察時間 t <output data-t></output></span><input id="collision-t" type="range" min="0" max="3" step="any" value="1.4"></label><label><span>看看抵達 x 的分支 <output data-x></output></span><input id="collision-x" type="range" min="-3.14" max="3.14" step="0.01" value="0"></label></div><div class="nl-actions"><button type="button" data-critical>跳到首次退化</button><button type="button" data-origin>移到碰撞中心</button><button type="button" data-play aria-pressed="false">播放</button></div>
+<figcaption><span data-formula></span>依序比較特徵線、特徵映射和抵達終點的候選成本。另有最小成本、局部斜率與 Jacobian 的對照圖。橘點為保留分支，灰點為淘汰分支。<div data-candidates></div></figcaption></figure>
+<div class="prose"><p>Hopf–Lax 比較 \(C(y)=A\cos y+(x-y)^2/(2t)\)。每個最小化點必滿足 \(C'(y)=0\)，即 \(X(y,t)=x\)，所以 \(|y-x|\le At\)。我們在這個有限區間枚舉根。當 \(At>1\) 時，先用 \(X_y=0\) 的點 \(2k\pi\pm\arccos(1/(At))\) 切成單調段，再用含根的端點或夾逼二分找候選點。非切觸根的二分括區寬度在目前顯示範圍控制到 \(10^{-12}\) 量級。切觸點按折點位置檢查。</p>
+<h3>如何確認沒有漏掉同價的全域最小點？</h3>
+<p>利用週期和平移，把終點搬到 \([-\pi,\pi]\)，再用偶對稱考慮 \(0\le x\le\pi\)。當 \(0\lt x\lt \pi\)，任何 \(y\) 都能沿著保留 \( \cos y\) 的平移或反射折進 \([0,\pi]\)。折進後與 \(x\) 的距離更短，除非 \(y\) 原本在這個區間。寫成 \(q=\arccos(\cos y)\in[0,\pi]\) 時，所有同餘候選為 \(\pm q+2k\pi\)。最接近 \(x\) 的就是 \(q\)。在 \([0,\pi]\)，若 \(At\le1\)，\(X\) 嚴格遞增。若 \(At>1\)，它先從 0 下降，再上升到 \(\pi\)，因此 \(X=x>0\) 也只有一個根。\(x=\pi\) 時 \(y=\pi\) 同時給最小初值和零移動費。</p>
+<p>當 \(x=0\)，最接近的兩個折疊代表是 \(\pm q\)。若 \(At\le1\)，\(q=0\) 為唯一最小點。若 \(At>1\)，正半線靠近 0 時 \(C'\) 為負，之後只穿過零一次，在唯一正根 \(q\) 取得最小值，對稱的 \(-q\) 同價。這個分類和所有駐點的成本比較互相核對，無須靠成本四捨五入來判斷是否同價。</p>
+<p>在唯一最小點 \(y^*\) 的區域，空間斜率為 \((x-y^*)/t\)。可用同一候選點比較鄰近終點的上界，再反向用鄰近最小化點作比較。區間有界且最小點唯一，使鄰近最小化點趨向 \(y^*\)，兩側差商夾出該斜率。在 \(At>1,\ x=2k\pi\) 時，兩個最小化點給相反且非零的斜率，圖中的導數留空並顯示兩個單側值。解的圖直接取最小成本，尖角仍留著。</p></div></section>
+<section class="prose" id="next"><h2>V20 · 當最好的路不只一條，誰才是正確答案？</h2>
+<p>我們已經可以在特徵線相撞後定義一個全域 Lipschitz 的答案，並在幾乎處處驗證方程。假如另一個函數有同樣的初值、也 Lipschitz、也幾乎處處滿足 PDE，它一定會和這個答案一樣嗎？</p>
+<p>下一篇從 Evans 第二版第 124 頁 §3.3.3「Weak solutions, uniqueness」開頭與 (a)「Semiconcavity」開始。原書會先用一個例子指出只要求幾乎處處成立會遇到什麼問題，再找出能夠挑選解的額外條件。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#ae">幾乎處處</a><a href="#short">短路實驗</a><a href="#upper">第一個 PDE 不等式</a><a href="#lower">第二個 PDE 不等式</a><a href="#theorem">定理 6</a><a href="#collision">特徵碰撞</a><a href="#next">下篇</a></nav>
+<p><a href="@lesson:hopf-lax-dynamic@">上一篇 · 一段旅程為什麼可以拆成兩段？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 122–123，§3.3.2(b) 結尾、定理 5–6、式 (31)–(32)。</p></footer>
+</main></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從無數條路中選出答案？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.3.2(b) · Hopf–Lax formula</p><h1>如何從無數條路中選出答案？</h1><p>想像你要在指定時間抵達一個地方。你可以從任何城市出發，每座城市的出發成本各不相同，走在路上還得另外付費。</p>
+<p>一條路比較短，出發卻很貴。另一條路得繞遠一點，出發幾乎不用錢。你會從哪裡走？試著移動下面的藍點，看看差了多少。</p></header>
+<section id="departure" class="nl-opening"><div class="prose"><h2>距離和出發成本要一起算</h2><p>先取 \(H(p)=p^2/2,\ L(v)=v^2/2\)。假設從 \(y\) 等速走到 \(x\)，途中成本是 \((x-y)^2/(2t)\)。選了終點和時間之後，還留著一個可以調整的數字 \(y\)。先比較 \(g(y)=|y|\) 和 \(g(y)=-|y|\)，再用 \(g(y)=\cos y\) 讓成本出現多個谷底。</p></div>
+<figure class="experiment nl-lab" id="departure-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label>初始成本<select id="departure-g"><option value="up">向上尖角 · |y|</option><option value="down">向下尖角 · −|y|</option><option value="cosine">週期起伏 · cos y</option><option value="zero">平坦 · 0</option></select></label><label><span>終點 x <output data-x></output></span><input id="departure-x" type="range" min="-3" max="3" step="0.01" value="0.4"></label><label><span>抵達時間 t <output data-t></output></span><input id="departure-t" type="range" min="0.15" max="3.5" step="0.01" value="1.2"></label><label><span>試一個出發點 y <output data-y></output></span><input id="departure-y" type="range" min="-7" max="7" step="any" value="0"></label></div><div class="nl-actions"><button type="button" data-best>移到一個最佳出發點</button></div>
+<figcaption><span data-formula></span>橘點標出所有最低成本的位置，藍點是你選的出發點。左圖把初始成本 \(g\) 和移動成本分開，兩項相加得到右圖。</figcaption></figure>
+<div class="prose"><p>選 \(-|y|\)、把終點放在 \(0\)。直接留在 \(0\) 的總成本是 \(0\)，從 \(y=\pm t\) 出發卻都只要 \(-t/2\)。兩個不同的出發點可以同價。絕對值和餘弦是教學例子，平坦資料則可用作核對，因為 \(g=0\) 時最近的出發點 \(y=x\) 給成本零。</p></div></section>
+<section class="prose" id="characteristics"><h2>原來特徵線沿路也在記帳</h2>
+<p>回到 <a href="@lesson:characteristic-odes@">V16 的特徵 ODE</a>、<a href="@lesson:characteristic-local@#fold">V17 與 Evans §3.2.5 式 (64)</a>、以及 <a href="@lesson:hamilton-ode@#characteristics">V18 的 Hamilton 系統</a>。Hamiltonian 現在只依賴空間梯度 \(p\)。時空方程函數為 \(F=p_t+H(p)\)，其中 \(p_t\) 表空間梯度以外的時間導數分量。沿特徵線，時間座標的速度為 \(F_{p_t}=1\)。以 \(s\) 作經過時間，位置 \(\mathbf x\)、空間梯度 \(\mathbf p\)、函數值 \(z\) 滿足</p>
+\[\dot{\mathbf p}=0,\qquad \dot{\mathbf x}=DH(\mathbf p),\]
+\[\dot z=\mathbf p\cdot DH(\mathbf p)-H(\mathbf p).\]
+<p>\(\dot{\mathbf p}=0\) 來自 \(H\) 不顯含位置，且 \(F\) 不依賴高度 \(z\)。高度式用的是 \(p_t=-H(p)\)。由 <a href="@lesson:legendre-transform@#duality">§3.3.2(a) 式 (16)</a> 的支撐關係，\(v=DH(p)\) 給 \(L(v)=p\cdot v-H(p)\)。這裡光滑的 \(H\) 已足夠，因為 \(DH(p)\) 是 \(H\) 的支撐斜率。代入得到 \(\dot z=L(\dot{\mathbf x})\)。</p>
+<p>在古典解能沿整條特徵線讀取的時間區間，\(z(t)=u(\mathbf x(t),t)\) 且 \(z(0)=g(\mathbf x(0))\)，所以</p>
+\[u(\mathbf x(t),t)=g(\mathbf x(0))+\int_0^t L(\dot{\mathbf x}(s))\,ds.\]
+<p>左邊是沿特徵線走到終點時讀出的函數值。右邊是初始成本加沿途累積的作用量。特徵投影相撞後，無法直接用這個古典推導指定該讀哪個值。Evans 改問所有可到達終點的路各要花多少。</p></section>
+<section class="prose" id="variational"><h2>終點指定，出發地由你選</h2>
+<p>固定 \(x\in\mathbb R^n\) 與 \(t>0\)。可容許曲線是 \(w\in C^1([0,t];\mathbb R^n)\) 且 \(w(t)=x\)。曲線和 \(w(0)\) 都可以改動。V18 的作用量問題固定兩端，此處由 \(g(w(0))\) 記帳。</p>
+\[\begin{aligned}
+u(x,t):=\inf_{\substack{w\in C^1\\w(t)=x}}
+\left\{\int_0^t L(\dot w(s))\,ds+g(w(0))\right\}.
+\end{aligned}\tag{17}\]
+<p>這先定義一個最佳成本，接著才檢查它與 PDE 的關係。原書指向第 10 章，屆時會更深入說明此種構造。要驗證的初值問題是</p>
+\[\begin{cases}
+u_t+H(D_xu)=0 &\text{在 }\mathbb R^n\times(0,\infty),\\
+u=g &\text{在 }\mathbb R^n\times\{0\}.
+\end{cases}\tag{18}\]
+<p>原書取 \(H:\mathbb R^n\to\mathbb R\) 光滑，並假設</p>
+\[H\text{ 凸},\qquad \lim_{|p|\to\infty}\frac{H(p)}{|p|}=+\infty.\tag{19}\]
+<p>由 V18 的定理 3，\(L=H^*\) 有限、凸、連續、超線性，且 \(H=L^*\)。此處容許 \(L\) 不可微，也容許凸函數有平坦段。另假設</p>
+\[g:\mathbb R^n\to\mathbb R\text{ 為 Lipschitz 函數},\tag{20}\]
+\[K:=\operatorname{Lip}(g)=\sup_{x\ne y}\frac{|g(x)-g(y)|}{|x-y|}<\infty.\]
+<p>例如 \(g(y)=-|y|\) 雖然往下無界，斜率的大小仍至多是 1。原書假設控制的是初值變化率。</p></section>
+<section id="straight"><div class="prose"><h2>先把兩端固定，還需要找一整條曲線嗎？</h2>
+<p>把實驗切到二次成本後亂拖，看看多出的成本在哪裡。接著用平坦成本，找兩種不同速度卻同樣便宜的走法。互動採用分段等速曲線，正式證明對 (17) 的 \(C^1\) 曲線成立。</p></div>
+<figure class="experiment nl-lab" id="straight-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label>每刻的速度成本<select id="straight-kind"><option value="square">二次 · 嚴格凸</option><option value="flat">中間平坦 · 凸</option></select></label><label><span>抵達時間 t <output data-t></output></span><input id="straight-t" type="range" min="0.7" max="3" step="0.01" value="2"></label><label><span>固定起點 y <output data-y></output></span><input id="straight-y" type="range" min="-1.2" max="1.2" step="0.01" value="-0.6"></label><label><span>固定終點 x <output data-x></output></span><input id="straight-x" type="range" min="-1.2" max="1.2" step="0.01" value="0.6"></label><label><span>第一個中途位置 <output data-one></output></span><input id="straight-one" type="range" min="-1.8" max="1.8" step="any" value="-0.6"></label><label><span>第二個中途位置 <output data-two></output></span><input id="straight-two" type="range" min="-1.8" max="1.8" step="any" value="0.9"></label></div><div class="nl-actions"><button type="button" data-straight>設成等速直線</button></div>
+<figcaption><span data-formula></span>拖曳左圖橘點改變中途位置。橫軸是時間，線段斜率是速度。右圖藍點是各段速度，橘點是平均速度，橘色虛線的高度是各段成本的加權平均。</figcaption></figure>
+<div class="prose"><p>若 \(w(0)=y,\ w(t)=x\)，由微積分基本定理，平均速度為 \(\bar v=t^{-1}\int_0^t\dot w(s)\,ds=(x-y)/t\)。以 \(ds/t\) 作機率測度，Jensen 不等式（附錄 §B.1）給</p>
+\[L(\bar v)\le \frac1t\int_0^t L(\dot w(s))\,ds.\]
+<p>沿等速直線 \(\dot w=\bar v\)，上式達到等號。若 \(L\) 嚴格凸，等號迫使速度幾乎處處相同。單純凸性容許多條最優路徑，例如成本在一段速度區間恆為零，速度一直在該區間內變動也可能等價。對 \(L(v,x)\) 還依賴位置的問題，速度的平均無法吸收空間成本，最優路徑可能彎曲。</p></div></section>
+<section class="prose" id="theorem"><h2>定理 4 · Hopf–Lax formula</h2>
+<p>在 (19)–(20) 的假設下，(17) 可寫成</p>
+\[u(x,t)=\min_{y\in\mathbb R^n}\left\{tL\left(\frac{x-y}{t}\right)+g(y)\right\}.\tag{21}\]
+<p><strong>第一步，從出發點造路。</strong> 任取 \(y\)，令 \(w(s)=y+\frac{s}{t}(x-y)\)。這是合法的 \(C^1\) 路徑，它的成本就是右側大括號內的值，故 \(u(x,t)\) 小於等於這些值的下確界。</p>
+<p><strong>第二步，從路讀出出發點。</strong> 任取合法 \(w\)，令 \(y=w(0)\)。上一節的 Jensen 不等式顯示這條路的總成本至少是 \(tL((x-y)/t)+g(y)\)，後者又至少是右側的下確界。對 \(w\) 取下確界，得到另一方向。</p>
+<p><strong>第三步，證明有出發點達到下確界。</strong> 原書把這一步留作練習。依 (20) 有 \(g(y)\ge g(x)-K|x-y|\)。以 \(v=(x-y)/t\) 改寫可得</p>
+\[tL(v)+g(y)\ge g(x)+t\big(L(v)-K|v|\big).\]
+<p>固定 \(x,t\)，當 \(|y|\to\infty\)，有 \(|v|\to\infty\)。超線性保證 \(L(v)-K|v|\to+\infty\)，例如遠處 \(L(v)/|v|\ge K+1\)。因此外面夠遠的點都比 \(y=x\) 貴。總成本連續，限制在夠大的閉球以後，由緊性取得最小值。至此才把下確界改成最小值。Evans 將 (21) 右側稱為 Hopf–Lax formula。</p></section>
+<section id="coercive"><div class="prose"><h2>出發成本再低，遠處也會輸嗎？</h2>
+<p>教學模型取 \(x=0,\ g(y)=-K|y|,\ L(v)=|v|^q/q\)，其中 \(q>1\)。初值以 Lipschitz 允許的最大速度往下掉，移動費仍會在遠處追過它。</p></div>
+<figure class="experiment nl-lab" id="coercive-lab"><div class="nl-pair hl-plots" data-drawing></div>
+<div class="controls nl-controls"><label><span>初值的 Lipschitz 常數 K <output data-k></output></span><input id="coercive-k" type="range" min="0" max="2" step="0.05" value="1"></label><label><span>抵達時間 t <output data-t></output></span><input id="coercive-t" type="range" min="0.4" max="3" step="0.01" value="1.25"></label><label><span>移動成本的成長次方 q <output data-q></output></span><input id="coercive-q" type="range" min="1.5" max="4" step="0.05" value="2"></label><label><span>搜尋視窗半徑 <output data-span></output></span><input id="coercive-span" type="range" min="1" max="32" step="0.1" value="4"></label></div>
+<figcaption><span data-formula></span>水平零線是從終點出發的成本。陰影從可排除邊界之外開始。調窄視窗只改變畫面，仍會顯示解析計算的全部最小化點。</figcaption></figure>
+<div class="prose"><p>把 \(a=|y|/t\) 代入，\(C(y)=t(a^q/q-Ka)\)。與候選點 \(y=0\) 比較，若 \(|y|>t(qK)^{1/(q-1)}\)，就有 \(C(y)>0\)，可直接排除。真正的最佳點在 \(|y|=tK^{1/(q-1)}\)，來自 \(a^{q-1}=K\) 及凸性；\(K=0\) 時只有原點。這裡用的是可證明的範圍，和作圖視窗是兩回事。<a href="@lesson:heat-cauchy@#barrier">V9 的無界域比較</a>也先控制遠方再縮到有限區域，當時控制的是比較函數在大圓柱邊界的大小。</p></div></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#departure">出發成本</a><a href="#characteristics">特徵線與作用量</a><a href="#variational">路徑問題</a><a href="#straight">等速直線</a><a href="#theorem">定理 4</a><a href="#coercive">最小值存在性</a></nav>
+<p><a href="@lesson:legendre-transform@">上一篇 · 一條曲線如何用無數條直線重新描述？</a></p><p><a href="@lesson:hopf-lax-dynamic@">下一篇 · 一段旅程為什麼可以拆成兩段？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 118–120，§3.3.2(b) 開頭、式 (17)–(21) 與定理 4。</p></footer>
+</main></body></html>
