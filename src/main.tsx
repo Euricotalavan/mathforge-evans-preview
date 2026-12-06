@@ -60,6 +60,8 @@ function River() {
     <p><a href="./envelopes/index.html">閱讀包絡面〈一群直線如何創造一條曲線？〉</a></p>
     <p><a href="./characteristic-collision/index.html">追蹤〈兩條命運線相撞的那一刻〉</a></p>
     <p><a href="./characteristic-odes/index.html">閱讀〈如何把非線性 PDE 變成一組 ODE？〉</a></p>
+    <p><a href="./characteristic-boundary/index.html">閱讀〈一條曲線，真的能決定整個世界嗎？〉</a></p>
+    <p><a href="./characteristic-local/index.html">閱讀〈如何從一條曲線建造整個解？〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

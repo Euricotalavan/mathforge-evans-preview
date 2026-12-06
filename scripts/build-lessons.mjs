@@ -46,6 +46,8 @@ const chapters = {
   envelopes: {'../complete-integrals/model.js': nonlinearModel, '../figures.js': 'src/lessons/figures.js'},
   'characteristic-collision': {'./model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
   'characteristic-odes': {'../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
+  'characteristic-boundary': {'./model.js': 'src/lessons/characteristic-boundary/model.js', '../figures.js': 'src/lessons/figures.js'},
+  'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
   'wave-spheres': sphericalStyles,
@@ -58,6 +60,8 @@ const sharedStyles = {
   envelopes: nonlinearStyles,
   'characteristic-collision': characteristicsStyles,
   'characteristic-odes': characteristicsStyles,
+  'characteristic-boundary': characteristicsStyles,
+  'characteristic-local': characteristicsStyles,
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');

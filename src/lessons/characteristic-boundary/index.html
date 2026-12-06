@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條曲線，真的能決定整個世界嗎？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening">
+<p class="reference">Evans §3.2.3 · 邊界條件</p>
+<h1>一條曲線，真的能決定整個世界嗎？</h1>
+<p>你拿到一張空白地圖，上頭只有一條公路。每個里程碑的海拔都標好了，旁邊的山谷卻一筆也沒畫。你站在路上，能知道向前走是上坡還是下坡。可如果你往左跨一步，腳會踩到哪裡？</p>
+<p>把同一條公路架在幾種不同的地形上。沿著道路移動，再試著改變垂直道路的坡度。</p>
+</header>
+<section class="nl-opening" id="road">
+<figure class="experiment nl-lab" id="road-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>路上的位置 <output data-a></output></span><input id="road-a" type="range" min="-1.5" max="1.5" step=".01" value=".65"></label>
+<label><span>離開道路的坡度 <output data-q></output></span><input id="road-q" type="range" min="-1.5" max="1.5" step=".05" value=".6"></label>
+</div><figcaption><span data-formula></span> 左圖沿路看。右圖是同一點的橫剖面，虛線是另外兩種可能坡度。縱軸都是高度。</figcaption></figure>
+<div class="prose">
+<h2>道路只告訴你沿路的斜率</h2>
+<p>在 \(y=0\) 給 \(u(x,0)=g(x)\)，沿路微分就知道 \(u_x(x,0)=g'(x)\)。但所有 \(u(x,y)=g(x)+q\,y\) 的路面高度都相同，橫向坡度卻是各自的 \(q\)。在 \(x=a\) 的切平面寫成 \(g(a)+g'(a)(x-a)+q\,y\)。圖中右側的剖面就是把 \(x\) 固定在 \(a\)。</p>
+<p>在 \(n\) 維中，若資料給在光滑的 \((n-1)\) 維超曲面 \(\Gamma\)，在曲面內走的每個方向都能用 \(g\) 求導。總共還缺一個方向，垂直於曲面的法向。PDE 會對這最後一個分量提出什麼要求？</p>
+</div></section>
+
+<section id="roots">
+<div class="prose"><h2>用一條方程找最後一個坡度</h2>
+<p>試試 Eikonal 方程 \(F=\tfrac12(|p|^2-1)\) 和邊值 \(g(x)=a x\)。在坡度平面上，方程要求 \(p\) 落在單位圓，而道路要求 \(p_1=a\)。把直線向右拖過圓的邊緣，看交點和實際的特徵方向一起變化。</p></div>
+<figure class="experiment nl-lab" id="roots-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>沿路坡度 <output data-a></output></span><input id="roots-a" type="range" min="-1.4" max="1.4" step=".01" value=".6"></label>
+<label>觀看分支<select id="roots-branch"><option value="0">上方根</option><option value="1">下方根</option></select></label>
+</div><div class="nl-actions"><button type="button" data-tangent>移到相切</button></div>
+<figcaption><span data-formula></span> 左圖是坡度空間。右圖是物理空間的俯視圖，箭頭為所有相容候選的特徵方向，實線標出選定分支。</figcaption></figure>
+<div class="prose">
+<p>當 \(|a|\lt 1\)，有兩個根 \(p_2=\pm\sqrt{1-a^2}\)。其切平面 \(u=a x+p_2 y\) 在這個例子裡也各自是全域古典解。當 \(|a|=1\)，只剩 \(p_2=0\)，平面 \(u=a x\) 仍存在，但特徵方向 \(D_pF=(a,0)\) 沿著公路。當 \(|a|>1\)，沒有實根，所以沒有能以 \(C^1\) 正則性到達邊界並符合資料的解。這是一個教學例子。</p>
+</div></section>
+
+<section class="prose" id="flatten">
+<h2>把曲路拉直，方程也得跟著換座標</h2>
+<p>原書在開集 \(U\) 內求 \(F(Du,u,x)=0\)，在光滑邊界片 \(\Gamma\subset\partial U\) 上給 \(u=g\)。沿用 §3.2.1 的光滑 \(F,g\)；邊界附近的平坦化依附錄 §C.1。先平移、旋轉使局部邊界能寫成 \(x_n=\gamma(x')\)，再取 \(y=\Phi(x)=(x',x_n-\gamma(x'))\)，其逆為 \(\Psi(y)=(y',y_n+\gamma(y'))\)。因此邊界落在 \(y_n=0\)。以下都在基準點的小鄰域內取圖。</p>
+<p>記 \(V=\Phi(U)\)、\(\Delta=\Phi(\Gamma)\)。原書 (24)–(25) 的換元是</p>
+\[
+v(y)=u(\Psi(y)),\quad y\in V.\tag{24}
+\]
+\[u(x)=v(\Phi(x)).\tag{25}\]
+<p>用行向量表示梯度。把 (25) 對 \(x_i\) 微分，得 \(u_{x_i}=\sum_k v_{y_k}(\Phi(x))\,\Phi^k_{x_i}(x)\)。因此 \(Du=Dv\,D\Phi\)，原方程成為</p>
+\[
+F(Dv(y)D\Phi(\Psi(y)),v(y),\Psi(y))=0.\tag{26}
+\]
+<p>定義 \(G(q,z,y)=F(qD\Phi(\Psi(y)),z,\Psi(y))\) 及 \(h(y)=g(\Psi(y))\)。於是</p>
+\[
+\begin{cases}
+G(Dv,v,y)=0 & \text{in }V,\\
+v=h & \text{on }\Delta .
+\end{cases}\tag{27}
+\]
+<p>反向用 \(u=v\circ\Phi\) 也成立。平坦化保留了問題的形式，後面便在 \(x_n=0\) 的座標裡說明。</p>
+</section>
+
+<section class="prose" id="admissible">
+<h2>什麼叫一組可容許的資料？</h2>
+<p>對基準點 \(x^0\in\Gamma\)，原書 (28) 的特徵初態是 \((\mathbf p(0),z(0),\mathbf x(0))=(p^0,z^0,x^0)\)。由 \(u=g\) 得</p>
+\[z^0=g(x^0).\tag{29}\]
+<p>沿 \(x_i\) 方向微分邊值，再要求 PDE 在初態成立，得到</p>
+\[
+\begin{cases}
+p_i^0=g_{x_i}(x^0), &1\le i\lt n,\\
+F(p^0,z^0,x^0)=0 .
+\end{cases}\tag{30}
+\]
+<p>(29)–(30) 是<strong>相容性條件</strong>。滿足它們的 \((p^0,z^0,x^0)\in\mathbb R^{2n+1}\) 稱為可容許三元組（admissible triple）。最後一式給 \(p_n^0\) 的方程，可能無根，也可能有多個根。彎曲邊界上，座標無關的說法是 \(p^0\cdot\tau=d g_{x^0}(\tau)\) 對每個切向量 \(\tau\) 成立。</p>
+</section>
+
+<section id="transverse">
+<div class="prose"><h2>你的起跑線，有沒有讓路線離開？</h2>
+<p>在線性方程 \(b\cdot Du=0\) 裡，特徵方向固定是 \(b\)。轉動道路或特徵方向，看同一段道路和同一段演化距離掃過多少面積。</p></div>
+<figure class="experiment nl-lab" id="cross-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>道路角度 <output data-road></output></span><input id="cross-road" type="range" min="-90" max="90" step="1" value="0"></label>
+<label><span>特徵方向 <output data-flow></output></span><input id="cross-flow" type="range" min="-180" max="180" step="1" value="60"></label>
+<label><span>延伸距離 <output data-length></output></span><input id="cross-len" type="range" min=".1" max="1.3" step=".05" value=".95"></label>
+<label>道路資料<select id="cross-shape"><option value="line">線性坡道</option><option value="wave">起伏坡道</option><option value="zero">平坦零高度</option></select></label>
+</div><div class="nl-actions"><button type="button" data-parallel>讓道路平行於特徵線</button></div>
+<figcaption><span data-formula></span> 左圖實線為道路，虛線為法向，箭頭沿特徵方向。右圖以道路的弧長座標畫出 \(g\)。</figcaption></figure>
+<div class="prose">
+<p>當 \(b=(1,0)\)，在 \(y=0\) 給 \(g(x)=x\) 會要求 \(u_x=1\)；PDE 卻要求 \(u_x=0\)，故無解。在同一條路上給 \(g(x)=0\)，任何光滑的 \(u(x,y)=h(y)\)、\(h(0)=0\) 都解問題。特徵邊界少了一個可用的條件，究竟會發生什麼事還要看資料。</p></div>
+</section>
+
+<section class="prose" id="implicit">
+<h2>同一個非零導數，做了兩件事</h2>
+<p>為了同時從附近所有邊界點起跑，依原書 (31) 用完整特徵系統</p>
+\[
+\begin{aligned}
+\dot{\mathbf p}&=-D_xF-F_z\mathbf p,\\
+\dot z&=D_pF\cdot\mathbf p,\\
+\dot{\mathbf x}&=D_pF.
+\end{aligned}\tag{31}
+\]
+<p>各偏導都在 \((\mathbf p,z,\mathbf x)\) 評估。給附近的每個 \(y=(y',0)\) 指定起值</p>
+\[(\mathbf p,z,\mathbf x)(0)=(q(y),g(y),y).\tag{32}\]
+<p>接下來要選 \(q(x^0)=p^0\)（33），且對所有這些 \(y\) 要求</p>
+\[
+\begin{cases}
+q_i(y)=g_{x_i}(y),&1\le i\lt n,\\
+F(q(y),g(y),y)=0 .
+\end{cases}\tag{34}
+\]
+<p><strong>引理 1（非特徵邊界條件）。</strong> 給定相容三元組，若</p>
+\[F_{p_n}(p^0,z^0,x^0)\ne0,\tag{35}\]
+<p>則在 \(x^0\) 附近有唯一接到該 \(p^0\) 分支的光滑 \(q\) 滿足 (33)–(34)。具體地，把切向分量代入，寫 \(\mathcal H(y',r)=F((D_{\rm tan}g(y),r),g(y),y)\)。它在 \(((x^0)',p_n^0)\) 為零，且 \(\partial_r\mathcal H=F_{p_n}\ne0\)。隱函數定理（§C.7）給唯一的局部圖 \(r=q_n(y)\)。光滑 \(F,g\) 給光滑 \(q\)，例如 \(F,g\) 均 \(C^3\) 時已能取得 \(C^2\) 的 \(q\)。Eikonal 的兩個根可各自啟用一次此引理，唯一性各自只在對應根的鄰域內成立。</p>
+<p>滿足 (35) 的相容三元組稱為<strong>非特徵</strong>。一般邊界的版本（原書另參見本章第 7 題）是</p>
+\[D_pF(p^0,z^0,x^0)\cdot\nu(x^0)\ne0,\tag{36}\]
+<p>其中 \(\nu\) 為外單位法向。由 \(G(q,z,y)=F(qD\Phi,z,\Psi(y))\)，可知 \(G_{q_n}=D_pF\cdot\nabla_x\Phi^n\)。\(\nabla_x\Phi^n\) 與邊界法向平行，正負號不影響是否為零。從 ODE 看，這同時是 \(\dot{\mathbf x}\) 的法向分量非零，所以路線會穿越道路。上一圖的 \(b\cdot\nu\) 正是線性特例。</p>
+
+<p>現在每個路點都有位置、高度和足夠的坡度，可以真的開始畫地圖了。下一篇把這些軌跡接成一張網，還要檢查網上的坡度和建出的地形吻不吻合。</p>
+<p><a href="@lesson:characteristic-local@">下一篇 · 如何從一條曲線建造整個解？</a></p>
+</section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#road">切向與法向</a><a href="#roots">坡度多分支</a><a href="#flatten">平坦化</a><a href="#admissible">相容資料</a><a href="#transverse">橫截性</a><a href="#implicit">隱函數定理</a></nav><p><a href="@lesson:characteristic-odes@">上一篇 · 如何把非線性 PDE 變成一組 ODE？</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 99–101，§3.2.3、式 (24)–(36) 與引理 1。</p></footer>
+</main></body></html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何從一條曲線建造整個解？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson">
+<header class="prose opening"><p class="reference">Evans §3.2.4–3.2.5 · 局部解與應用</p>
+<h1>如何從一條曲線建造整個解？</h1>
+<p>回到那張只有一條道路的地圖。上一篇補出了起點的斜率。現在讓道路上每個點各派一個測量員出發，一邊走，一邊照特徵方程記下位置、高度和坡度。</p>
+<p>等各組回報後，我們得回答兩個問題。可不可以從地圖上的某個位置找回唯一的測量員？他回報的坡度，又真的是拼起來的地形坡度嗎？</p>
+</header>
+<section id="flow">
+<div class="prose"><h2>從公路長出兩組刻度</h2>
+<p>承接<a href="@lesson:characteristic-boundary@#implicit">引理 1</a>，先在平坦邊界 \(x_n=0\) 選定非特徵的相容三元組。對鄰近的每個 \(y=(y',0)\)，以 \((q(y),g(y),y)\) 為初態解 (31)–(32)。沿用 Evans 記號 \(\mathbf p(y,s),z(y,s),\mathbf x(y,s)\)，其中 \(y'\) 提供 \(n-1\) 個起點座標，\(s\) 是第 \(n\) 個座標。圖上用 \(a\) 代表一維的 \(y'\)，用 \(X,Z,P\) 代替三個對應函數。</p>
+<p>光滑的 \(F\) 給光滑向量場，光滑的 \(q,g\) 給光滑初態。ODE 的局部存在、唯一性和對初態的光滑依賴讓我們在縮小的共同乘積鄰域 \(W\times I\) 內，同時解出這一族軌跡。以下依證明所需，\(F,g\) 與邊界的圖取光滑；已在平坦座標時，\(F,g\in C^3\) 也足以使這裡的流達到 \(C^2\)。</p>
+</div>
+<figure class="experiment nl-lab" id="grid-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>方程<select id="grid-kind"><option value="linear">常係數傳輸</option><option value="nonlinear" selected>斜率決定速度</option></select></label>
+<label>視角<select id="grid-view"><option value="both">並排對照</option><option value="parameter">只看參數</option><option value="physical">只看物理空間</option></select></label>
+<label><span>出發位置 <output data-a></output></span><input id="grid-a" type="range" min="-1" max="1" step=".02" value=".48"></label>
+<label><span>行進參數 <output data-s></output></span><input id="grid-s" type="range" min="0" max="1" step=".02" value=".54"></label>
+<label><span>方向角或係數 <output data-bend></output></span><input id="grid-bend" type="range" min="0" max="90" step="1" value="50"></label>
+</div><figcaption><span data-formula></span> 橘色小方格有固定的參數面積；物理圖的填色是小方格的切線近似。藍線同出發點，灰虛線同 \(s\)。</figcaption></figure>
+<div class="prose">
+<p>線性圖取 \(b=(\cos\beta,\sin\beta)\)、\(g(a)=0.35a\)，映射 \(X(a,s)=(a+s b_1,s b_2)\)。當 \(b_2\ne0\)，反解得 \(s=x_2/b_2,\ a=x_1-s b_1\)，從而 \(u=0.35(x_1-x_2 b_1/b_2)\)。直接微分可核對 \(b\cdot Du=0\)。挑 \(\beta=0\) 看面積何時歸零。</p>
+<p>非線性圖用 \(F=p_2+\tfrac12p_1^2+cz\)、\(g(a)=0.65\cos a\)。記 \(q=g'(a)\)、\(E=e^{-cs}\)、\(B=\int_0^s e^{-c\sigma}\,d\sigma\)，則 \(X=(a+qB,s)\)、\(Z=E(g+\tfrac12 q^2 B)\)、\(P=(q,-q^2/2-cg)E\)。代入得 \(P_s=-cP\)、\(X_s=(P_1,1)\)、\(Z_s=P_1^2+P_2\)。用 \(cB=1-E\) 又可得 \(F(P,Z,X)=0\)。圖裡反查非線性的 \(a\) 時，對已知單調的映射二分；整張圖及所有導數均依這組解析式繪製。</p>
+</div></section>
+
+<section class="prose" id="inverse">
+<h2>從地圖上的點找回兩個座標</h2>
+<p><strong>引理 2（局部可逆性）。</strong> 在 \(F_{p_n}(p^0,z^0,x^0)\ne0\) 下，可取含 \(0\) 的開區間 \(I\)、\(x^0\) 在 \(\Gamma\) 中的鄰域 \(W\) 及 \(x^0\) 在 \(\mathbb R^n\) 的鄰域 \(V\)，使每個 \(x\in V\) 唯一對應 \(s\in I,y\in W\)，滿足 \(x=\mathbf x(y,s)\)。反查出的 \(y,s\) 是 \(C^2\)。</p>
+<p><strong>證明。</strong> \(\mathbf x(y,0)=(y',0)\)，所以每一支初始切向欄向量是 \(e_i\)，\(1\le i\lt n\)。最後一欄 \(\mathbf x_s(x^0,0)=D_p F(p^0,z^0,x^0)\)，由 (31)(c) 給出。以 \((y_1,\ldots,y_{n-1},s)\) 為欄順序，矩陣和行列式為</p>
+\[
+\begin{aligned}
+D_{(y',s)}\mathbf x(x^0,0)
+  &=\begin{pmatrix}I_{n-1}&(D_p F)'\\ 0& F_{p_n}\end{pmatrix},\\
+\det D\mathbf x(x^0,0)&=F_{p_n}.
+\end{aligned}
+\]
+<p>行列式不為零。逆函數定理（§C.6）先給一對互逆的開鄰域；取其中的乘積鄰域 \(W\times I\)，令 \(V\) 為它的像，便有引理的唯一座標與正則性。圖中兩個邊向量就是矩陣的兩欄，行列式絕對值是微小面積的放大率。原書 (37) 是這個反查：</p>
+\[x=\mathbf x(y,s)\ \Longrightarrow\ y=\mathbf y(x),\quad s=s(x).\tag{37}\]
+<p>接著定義候選函數和回報的坡度</p>
+\[
+\begin{aligned}
+u(x)&=z(\mathbf y(x),s(x)),\\
+\mathbf p(x)&=\mathbf p(\mathbf y(x),s(x)).
+\end{aligned}\tag{38}
+\]
+<p>到這裡，只是得到一個單值函數和一個坡度場。還需要把兩者接起來。</p>
+</section>
+
+<section class="prose" id="compatibility">
+<h2>拼起來的地圖，斜率對得上嗎？</h2>
+<p><strong>定理 2（局部存在性定理）。</strong> 在上述平坦邊界及光滑資料設定下，給定 \(x^0\in\Gamma\) 上一組非特徵的可容許初態。引理 1、2 與 (31)–(38) 構造的 \(u\) 為 \(C^2(V)\)，在 \(V\) 解 \(F(Du,u,x)=0\)，且 \(u=g\) 於 \(\Gamma\cap V\)。回到原座標時，以 \(U\cap V\) 為原邊值問題的局部區域。原書定理 2 的主張是存在性。</p>
+<h3>第一步 · 每條軌跡都留在 PDE 的零層</h3>
+<p>固定 \(y\)，以 (32) 解 (31)。先令</p>
+\[ f(y,s)=F(\mathbf p(y,s),z(y,s),\mathbf x(y,s)).\tag{39}\]
+<p>由 (34)，\(f(y,0)=F(q(y),g(y),y)=0\)（40）。再代入特徵方程，</p>
+\[
+\begin{aligned}
+f_s&=D_pF\cdot\mathbf p_s+F_z z_s+D_xF\cdot\mathbf x_s\\
+   &=-D_pF\cdot D_xF-F_zD_pF\cdot\mathbf p\\
+   &\quad+F_zD_pF\cdot\mathbf p+D_xF\cdot D_pF=0.
+\end{aligned}
+\]
+<p>因此 (39) 對整個 \(W\times I\) 恆為零。這比單獨一條軌跡合法還多了一點資訊：我們等會可以對出發位置微分這個恆等式。</p>
+<h3>第二步 · 比對每種移動方式的高度變化</h3>
+<p>要證明的是 \(\mathbf p(x)=Du(x)\)（41）。先在參數空間比對高程導數。沿著同一條特徵改變 \(s\)，(31)(b)、(c) 直接給</p>
+\[z_s=\mathbf p\cdot\mathbf x_s.\tag{42}\]
+<p>現在固定 \(s\) 改走到隔壁一條特徵。目標是 \(z_{y_i}=\mathbf p\cdot\mathbf x_{y_i}\)（43）。依原書固定 \(y\) 與 \(i\lt n\)，定義</p>
+\[r_i(s)=z_{y_i}-\mathbf p\cdot\mathbf x_{y_i}.\tag{44}\]
+<p>起點 \(r_i(0)=g_{x_i}(y)-q_i(y)=0\)，用到初始切向相容性。流對 \(y,s\) 為 \(C^2\)，所以可求混合偏導、交換順序。對 (44) 做乘積法則</p>
+\[r_i'=z_{y_i s}-\mathbf p_s\cdot\mathbf x_{y_i}-\mathbf p\cdot\mathbf x_{y_i s}.\tag{45}\]
+<p>再對 (42) 取 \(y_i\) 導數</p>
+\[z_{s y_i}=\mathbf p_{y_i}\cdot\mathbf x_s+\mathbf p\cdot\mathbf x_{s y_i}.\tag{46}\]
+<p>兩個混合項抵消。把 (31) 放回剩下的項，得</p>
+\[
+\begin{aligned}
+r_i'&=\mathbf p_{y_i}\cdot\mathbf x_s-\mathbf p_s\cdot\mathbf x_{y_i}\\
+    &=D_pF\cdot\mathbf p_{y_i}+D_xF\cdot\mathbf x_{y_i}\\
+    &\quad+ F_z\mathbf p\cdot\mathbf x_{y_i}.
+\end{aligned}\tag{47}
+\]
+<p>現在對 (39) 微分：\(0=f_{y_i}=D_pF\cdot\mathbf p_{y_i}+F_z z_{y_i}+D_xF\cdot\mathbf x_{y_i}\)。代入 (47) 得 \(r_i'=f_{y_i}-F_z r_i\)，所以</p>
+\[r_i'=-F_z r_i.\tag{48}\]
+<p>這是係數連續的純量線性 ODE，零初值的唯一解是 \(r_i\equiv0\)，完成 (43)。</p>
+</section>
+
+<figure class="experiment nl-lab" id="error-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>出發位置 <output data-a></output></span><input id="error-a" type="range" min="-1.2" max="1.2" step=".01" value=".6"></label>
+<label><span>行進參數 <output data-s></output></span><input id="error-s" type="range" min="0" max="1" step=".02" value=".55"></label>
+<label><span>係數 <output data-c></output></span><input id="error-c" type="range" min="-.25" max="1" step=".05" value=".6"></label>
+<label><span>示意初始誤差 <output data-q></output></span><input id="error-q" type="range" min="-.5" max=".5" step=".05" value="0"></label>
+</div><figcaption><span data-formula></span> 左圖取上面的非線性解析特徵，同時畫直接讀到的 \(Z_a\) 和由 \(P\cdot X_a\) 算出的坡度。右圖是獨立的純量 ODE 類比，讓初始誤差單獨變動。</figcaption></figure>
+
+<section class="prose" id="gradient">
+<h3>第三步 · 把兩份微分拉回地圖</h3>
+<p>由 (42)–(43) 及 (38) 的鏈鎖律，對每個 \(j=1,\ldots,n\)，</p>
+\[
+\begin{aligned}
+u_{x_j}
+ &=z_s s_{x_j}+\sum_{i\lt n} z_{y_i} y^i_{x_j}\\
+ &=\sum_k p_k\Big(\mathbf x_s^k s_{x_j}\\
+ &\hspace{5em}+\sum_{i\lt n}\mathbf x_{y_i}^k y^i_{x_j}\Big).
+\end{aligned}
+\]
+<p>括號內是 \(\mathbf x^k(\mathbf y(x),s(x))=x_k\) 對 \(x_j\) 的導數 \(\delta_{kj}\)。所以 \(u_{x_j}=p_j\)。這裡正是靠引理 2 的可逆座標，所有物理空間的方向才都涵蓋到了。現在 (39) 給 \(F(Du,u,x)=0\)。在平坦邊界附近，\((y,s)=(x',0)\) 是唯一座標，故 \(u=z(x',0)=g(x)\)。\(C^2\) 來自流與反函數的合成，彎曲邊界再用 (25) 換回去。</p>
+<p><strong>唯一性的範圍。</strong> 額外固定基準梯度 \(Du(x^0)=p^0\)，任何其他 \(C^2\) 解的邊界梯度由引理 1 在同一局部分支唯一決定。沿該解的投影特徵線，由定理 1 提升成 (31) 的同初態解。ODE 唯一性使它與上述軌跡一致；局部可逆性再把相同高度送回空間。若只固定 \(g\)，仍可能有多個根，例如<a href="@lesson:characteristic-boundary@#roots">Eikonal 的上下兩支</a>。</p>
+</section>
+
+<section id="applications">
+<div class="prose"><h2>局部的地圖，能畫到哪裡？</h2>
+<p>原書 §3.2.5 用三類方程試驗上述方法。線性方程寫作 \(b(x)\cdot Du+c(x)u=0\)（49）。在給 \(u=g\) 的 \(\Gamma\)（51）上，(36) 化成 \(b(x^0)\cdot\nu(x^0)\ne0\)（50），所以法向梯度由線性方程唯一解出。存在後可用 (17) 的 \(\mathbf x_s=b,\ z_s=-cz\) 求它。空間 ODE 唯一性排除軌道橫向相交；這個事實仍無法單獨保證全域可從邊界到達。</p>
+<h3>例 4 · 同樣是線性的，三種截然不同的地圖</h3>
+<p>原書 (52) 是 \(\mathbf x_s=b(\mathbf x)\)，(53) 是 \(b\cdot Du=0\) 與 \(u=g\) 於入流邊界。以下圖用可驗算的向量場重現書中三種幾何。</p>
+</div>
+<figure class="experiment nl-lab" id="inflow-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label>流場<select id="inflow-kind"><option value="attract">流向吸引點</option><option value="across">穿過區域</option><option value="split">擦過特徵邊界</option></select></label>
+<label><span>觀察位置 <output data-a></output></span><input id="inflow-a" type="range" min="-.55" max=".55" step=".01" value=".25"></label>
+</div><figcaption><span data-formula></span> 左圖是俯視流線，橘線回溯邊界。右圖沿觀察路徑讀高度。在吸引點情境中滑桿控制橫座標，另兩種情境控制高度座標。幾何是三個原書情境的解析示範。</figcaption></figure>
+<div class="prose">
+<p><strong>流向吸引點。</strong> 若流線都從邊界進入並趨向同一吸引點，\(u\) 沿線等於各自的入流值；只要不同線的邊值不同，就無法在吸引點連續拼合。圖用單位圓盤的 \(b=-x,\ g(x)=x_1\)，給 \(u=x_1/|x|\)。直接檢查 \(x\cdot Du=0\)，由兩側接近原點卻分別得到 \(1,-1\)。</p>
+<p><strong>穿過區域。</strong> 書中的軌道（除兩個相切點 \(A,B\)）由 \(\{b\cdot\nu\lt 0\}\) 進入一次並離開一次。每個內點沿唯一流線回到入流資料，得到光滑解。圖在圓盤取 \(b=(1,0)\)，在左半邊界給 \(g(x)=x_2\)，故 \(u(x)=x_2\)。</p>
+<p><strong>擦過特徵邊界。</strong> 在書中第三種幾何，沿一支分界流線從兩側回溯，會分別讀到 \(B,D\) 的值；當 \(g(B)\ne g(D)\) 就無法連續，且 \(D\) 是特徵點。圖用 \(0.42\lt |x|\lt 1,\ b=(1,0)\) 實現同樣機制：對右側觀察者，略高於內圓切線的流線回到外圓 \(B\)，略低時回到內圓右側並趨近切點 \(D\)。取兩個入流分支的值為 \(0,1\)，便有跳躍。切線上的值只憑兩側資料無法連續選定；若兩值相等，只消除了這個跳躍障礙。</p>
+<h3>例 5 · 守恆律，以及上次碰撞的原因</h3>
+<p>擬線性式 \(b(x,u)\cdot Du+c(x,u)=0\)（54）且 \(u=g\)（55）時，以 \(z^0=g(x^0)\) 檢驗 \(b(x^0,z^0)\cdot\nu\ne0\)。初始法向梯度仍由一次方程唯一決定，得局部唯一解；計算用 (21) 的 \(x,z\) 系統。不同高度的投影速度可以不同，因此遠離初始區域後可能投影相交。</p>
+<p>在 \(\mathbb R^n\times(0,\infty)\) 考慮通量 \(\mathbf F:\mathbb R\to\mathbb R^n\) 與方程</p>
+\[
+u_t+\operatorname{div}_x\mathbf F(u)
+ =u_t+\mathbf F'(u)\cdot D_xu=0.\tag{56}
+\]
+<p>在 \(t=0\) 給 \(u=g\)（57）。時空梯度 \((p,p_{n+1})\) 的方程函數 \(G=p_{n+1}+\mathbf F'(z)\cdot p\) 對最後分量偏導為 1，故自動非特徵。初態 \(p=Dg(a)\)、\(p_{n+1}=-\mathbf F'(g(a))\cdot Dg(a)\)；\(D_{(x,t)}G=0,\ G_z=\mathbf F''(z)\cdot p\)，完整梯度沿線滿足 \(\dot{\mathbf p}_{\rm full}=-G_z\mathbf p_{\rm full}\)。在零層上，空間速度是 \(\mathbf F'(z)\)、\(\dot t=1\)（58），而 \(\dot z=0\)。所以</p>
+\[z(s)=g(a),\tag{59}\]
+\[\mathbf x(s)=a+s\mathbf F'(g(a)),\quad t=s.\tag{60}\]
+<p>消去 \(a\) 得</p>
+\[u=g(x-t\mathbf F'(u)).\tag{61}\]
+<p>若 \(A=1+tDg(x-t\mathbf F'(u))\cdot\mathbf F''(u)\ne0\)，隱式微分給 \(A D_xu=Dg\)、\(A u_t=-Dg\cdot\mathbf F'(u)\)，兩式相加核對 (56)，且 \(t=0\) 恢復 \(g\)。座標映射的空間 Jacobian 為 \(I+t\mathbf F''(g(a))\otimes Dg(a)\)，其行列式正是 \(A\)。一維時只要某個 \(a\) 有 \(g'(a)\mathbf F''(g(a))\lt 0\)，該線在正時間失去光滑反解。若交會的兩線攜帶不同高度，就不能同時屬於一個單值古典解。§3.4 會再討論如何延伸。</p>
+</div>
+</section>
+
+<section id="fold">
+<figure class="experiment nl-lab" id="fold-lab">
+<div class="nl-pair" data-drawing></div>
+<div class="controls nl-controls">
+<label><span>初值振幅 <output data-A></output></span><input id="fold-A" type="range" min=".4" max="2" step=".05" value="1"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="fold-t" type="range" min="0" max="1.55" step="any" value=".52"></label>
+<label><span>出發位置 <output data-a></output></span><input id="fold-a" type="range" min="-1.45" max="1.45" step=".01" value="0"></label>
+</div>
+<div class="nl-actions"><button type="button" data-play>播放</button><button type="button" data-critical>跳到首次退化</button></div>
+<figcaption><span data-formula></span> 此圖取 Burgers 通量 \(F(u)=u^2/2\)、初值 \(-A\sin a\)。左圖顯示特徵網格，右圖是選定時間的座標映射。超過臨界時間的虛線只畫 ODE 的形式延拓。</figcaption></figure>
+
+<div class="prose"><h3>例 6 · 兩條方程，先決定路怎麼走</h3>
+<p>原書最後考察 \(u_t+H(D_xu,x)=0\)（62）。若給 \(u=g\) 於 \(t=0\)，初態 \(p=Dg(a),\ p_{n+1}=-H(Dg(a),a)\)；時空式 \(G=p_{n+1}+H(p,x)\) 有 \(D_{(p,p_{n+1})}G=(D_pH,1)\)、\(D_{(x,t)}G=(D_xH,0)\)、\(G_z=0\)，故初始面非特徵。式 (63) 是 \(\dot x=D_pH,\dot t=1\)，(31)(a) 給 \(\dot p=-D_xH,\dot p_{n+1}=0\)。在零層把 \(p_{n+1}=-H\) 代入 \(\dot z\)，得到</p>
+\[
+\begin{aligned}
+\dot p&=-D_xH,\\
+\dot z&=D_pH\cdot p-H,\\
+\dot x&=D_pH .
+\end{aligned}\tag{64}
+\]
+<p>只取 \(\dot x=D_pH,\ \dot p=-D_xH\) 就是 Hamilton 方程（65）。給定初始位置和坡度，先解這兩條，再沿線積分 \(\dot z\)。局部反查投影後取 \(u=z\)，由定理 2 已證的 \(Du=\mathbf p\) 核對 \(u_t=p_{n+1}=-H\)。上方非線性圖取 \(c=0\) 就是 \(H(p)=p^2/2\) 的解析例子。一般不能假設光滑解能走到任意晚的時間。</p>
+</div></section>
+
+<section class="prose" id="chain">
+<h2>從道路到地圖，回頭看每個工具做了什麼</h2>
+<ol>
+<li><a href="@lesson:characteristic-boundary@#flatten">初始超曲面與函數資料</a> → <a href="@lesson:characteristic-boundary@#admissible">切向梯度與 PDE 相容方程</a>。</li>
+<li><a href="@lesson:characteristic-boundary@#transverse">非特徵橫截</a> → <a href="@lesson:characteristic-boundary@#implicit">隱函數定理補上初始坡度</a>。</li>
+<li><a href="#flow">特徵 ODE 產生座標映射</a> → <a href="#inverse">逆函數定理從位置找回參數</a> → <a href="#inverse">定義候選函數 \(u\)</a>。</li>
+<li><a href="#compatibility">ODE 唯一性保持微分相容性</a> → <a href="#gradient">\(Du=\mathbf p\)</a> → <a href="#gradient">\(F(Du,u,x)=0\)</a>。</li>
+</ol>
+<p>當許多軌跡都抵達同一個地方，這套局部配對可能走不下去。能不能換個問題，從這些路線裡選出一條值得留下的？下一篇〈大自然如何選擇自己的路？〉從第 110 頁的 §3.3 Introduction to Hamilton–Jacobi Equations 開始。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#flow">特徵網格</a><a href="#inverse">局部反解</a><a href="#compatibility">梯度相容性</a><a href="#applications">原書例 4–6</a><a href="#chain">數學依賴</a></nav><p><a href="@lesson:characteristic-boundary@">上一篇 · 一條曲線，真的能決定整個世界嗎？</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 102–110，§3.2.4–3.2.5、引理 2、定理 2、式 (37)–(65) 及例 4–6。</p></footer>
+</main></body></html>
