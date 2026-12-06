@@ -56,3 +56,5 @@ V20 完整收錄 Evans 第二版 pp. 124–130 的 §3.3.3。semiconcavity 覆�
 實驗是 MathForge 原創的教學示例，主題參考 Lawrence C. Evans, *Partial Differential Equations*, 2nd ed.。這不是教科書的電子版或完整課程；不含教材 PDF、題庫、帳號、私有網站程式或學習資料。
 
 V21 核對 Evans 第二版 pp. 130–138，從 §3.4 導入至 §3.4.1(b) 結束。conservation-integral 覆蓋式 (1)–(4) 與積分解定義，rankine-hugoniot 覆蓋式 (5)–(14) 與原書例 1，shock-entropy 覆蓋式 (15)–(21)、熵條件與震波定義，以及原書例 2–3。本段未另列 Remark，並收錄原書對反向特徵、熱力學類比及速度與跡值可變的說明。V22 從第 138 頁 §3.4.2「Lax–Oleinik formula」開頭接續，首個編號公式為 (22)。
+
+V22 核對 Evans 第二版 pp. 138–142 的 §3.4.2。lax-oleinik 覆蓋式 (22)–(33)、定理 1 三項結論與四步證明。lax-oleinik-integral 覆蓋式 (34)–(35)、定理 2 的積分解證明及靜止震波與方形脈衝補充。V23 從第 142 頁 §3.4.3「Weak solutions, uniqueness」開頭接續，首個編號公式是 (36)。

@@ -34,7 +34,12 @@ const conservationUI = 'src/lessons/conservation-integral/ui.js';
 const conservationCommon = {'../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'};
 const conservationOther = {...conservationCommon,
   '../conservation-integral/model.js': conservationModel, '../conservation-integral/ui.js': conservationUI};
+const oleinikModel = 'src/lessons/lax-oleinik/model.js';
+const oleinikUI = 'src/lessons/lax-oleinik/ui.js';
 const chapters = {
+  'lax-oleinik': {...conservationOther, './model.js': oleinikModel, './ui.js': oleinikUI},
+  'lax-oleinik-integral': {...conservationOther,
+    '../lax-oleinik/model.js': oleinikModel, '../lax-oleinik/ui.js': oleinikUI},
   'conservation-integral': {...conservationCommon, './model.js': conservationModel, './ui.js': conservationUI},
   'rankine-hugoniot': conservationOther,
   'shock-entropy': conservationOther,
@@ -75,6 +80,8 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'lax-oleinik': hamiltonStyles,
+  'lax-oleinik-integral': hamiltonStyles,
   'conservation-integral': hamiltonStyles,
   'rankine-hugoniot': hamiltonStyles,
   'shock-entropy': hamiltonStyles,

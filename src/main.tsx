@@ -74,6 +74,8 @@ function River() {
     <p><a href="./conservation-integral/index.html">閱讀〈為什麼塞車會向後移動？〉</a></p>
     <p><a href="./rankine-hugoniot/index.html">閱讀〈一條割線如何預測震波的速度？〉</a></p>
     <p><a href="./shock-entropy/index.html">閱讀〈方程式沒有錯，錯的是我們對解的定義〉</a></p>
+    <p><a href="./lax-oleinik/index.html">閱讀〈如何預測震波的未來？〉</a></p>
+    <p><a href="./lax-oleinik-integral/index.html">閱讀〈不必追蹤碰撞，也能知道答案〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

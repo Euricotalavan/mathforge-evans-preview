@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何預測震波的未來？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.2 · Lax–Oleinik 公式與定理 1</p><h1>如何預測震波的未來？</h1><p>想像一條高速公路上同時有幾百處塞車。有些剛形成，有些快散開，還有幾股密度波即將相撞。如果要知道一小時後的狀態，難道得一條一條追蹤震波？換個角度看看。車流密度會突然跳躍，沿路累積的車數卻仍然連續。從累積量下手，就能把前面熟悉的 Hamilton–Jacobi 理論帶回來。</p></header>
+<section class="prose" id="primitive"><h2>把會跳躍的初值，變成連續的累積量</h2>
+<p>回到一維純量守恆律 \(u_t+(F(u))_x=0\)，初值 \(g\in L^\infty(\mathbb R)\)。本節取 \(F:\mathbb R\to\mathbb R\) 光滑且一致凸，亦即 \(F''(p)\ge\theta>0\)。通量加減常數不改變 \((F(u))_x\)；在積分解的式子裡，這個常數乘上測試函數的空間導數，積分也等於零。因此可以正規化為</p>
+\[F(0)=0.\tag{22}\]
+<p>道路的例子只幫我們想像累積量。<a href="@lesson:conservation-integral@#traffic">V21 的交通通量</a> \(F(\rho)=\rho(1-\rho)\) 是凹的，本節以下的定理使用一致凸通量。令</p>
+\[h(x)=\int_0^x g(y)\,dy \qquad (x\in\mathbb R).\tag{23}\]
+<p>當 \(x\lt0\)，\(\int_0^x g=-\int_x^0g\)，圖上的面積要帶上方向。若 \(x_1\le x_2\)，則</p>
+\[|h(x_2)-h(x_1)|=\left|\int_{x_1}^{x_2}g(y)\,dy\right|
+ \le \|g\|_{L^\infty}|x_2-x_1|.\]
+<p>所以 \(h\) 全域 Lipschitz，而且在每個有界區間絕對連續。由 Lebesgue 積分的微積分基本定理，\(h'=g\) 幾乎處處。改動 \(g\) 在零測集上的值，不會改變 \(h\)。分段常數的 \(g\) 讓 \(h\) 分段線性，跳躍位置的兩側斜率可能不同。</p></section><figure class="experiment nl-lab" id="primitive-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>觀察位置 x <output data-x></output></span><input id="primitive-x" type="range" min="-1.5" max="2.5" step="0.05" value="0.5"></label><label><span>左界 a <output data-a></output></span><input id="primitive-a" type="range" min="-1.3" max="1.1" step="0.05" value="0"></label><label><span>右界 b <output data-b></output></span><input id="primitive-b" type="range" min="-0.9" max="2.3" step="0.05" value="1"></label><label><span>左區值 <output data-left></output></span><input id="primitive-left" type="range" min="-1" max="1.5" step="0.05" value="0"></label><label><span>中區值 <output data-inner></output></span><input id="primitive-inner" type="range" min="-1" max="1.5" step="0.05" value="1"></label><label><span>右區值 <output data-right></output></span><input id="primitive-right" type="range" min="-1" max="1.5" step="0.05" value="0"></label></div>
+<div class="nl-actions"><button type="button" data-preset>回到方形脈衝</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 上圖的底色表示從 0 到探針的有號面積，綠色為正、橘色為負。下圖的橘點是累積值。</figcaption></figure><section class="prose" id="hamilton-jacobi"><h2>先讓累積量演化</h2>
+<p>將初始積分當成 Hamilton–Jacobi 的初值。用 <a href="@lesson:hopf-lax@#theorem">V19 的 Hopf–Lax 公式</a>設定</p>
+\[w(x,t)=\min_{y\in\mathbb R}\left\{tL\!\left(\frac{x-y}{t}\right)+h(y)\right\},
+  \qquad x\in\mathbb R,\ t>0,\tag{24}\]
+<p>其中共軛函數是</p>
+\[L=F^*.\tag{25}\]
+<p>由一致凸性 \(F(p)\ge F(0)+F'(0)p+\theta p^2/2\)，所以 \(F\) 超線性。\(h\) 也已證明是 Lipschitz 函數，因此可用 <a href="@lesson:hj-uniqueness@#theorem8">V20 的定理 8</a>。這個 \(w\) 是下述 Hamilton–Jacobi 初值問題在該節定義下的唯一弱解：</p>
+\[\begin{cases}
+ w_t+F(w_x)=0&\text{於 }\mathbb R\times(0,\infty),\\
+ w=h&\text{於 }\mathbb R\times\{0\}.
+\end{cases}\tag{26}\]
+<p>暫且假設 \(w\) 夠光滑，或者只在古典導數存在的區域考察，把 (26) 對 \(x\) 微分，便寫成</p>
+\[\begin{cases}
+ w_{xt}+(F(w_x))_x=0&\text{於 }\mathbb R\times(0,\infty),\\
+ w_x=g&\text{於 }t=0 .
+\end{cases}\]
+<p>所以 \(u=w_x\) 正好是守恆律的候選解。這一步是<strong>形式推導</strong>。在一般情況，\(w\) 只有 Lipschitz 正則性，並無可直接使用的古典混合二階導數。這時仍能在幾乎處處定義</p>
+\[u(x,t)=\frac{\partial}{\partial x}\left[\min_y
+ \left\{tL\!\left(\frac{x-y}{t}\right)+h(y)\right\}\right].\tag{27}\]
+<p>接下來有兩件事要做。先把 (27) 改寫為容易計算的公式，再到<a href="@lesson:lax-oleinik-integral@#theorem2">下一篇的定理 2</a>證明它滿足積分解的恆等式。</p></section><section class="prose" id="pipeline"><h2>同一個方形脈衝，經過四個階段</h2>
+<p>先預覽 Burgers 的情況。\(F(u)=u^2/2\)，共軛為 \(L(v)=v^2/2\)。取在 \(0\lt x\lt1\) 上為 \(1\)、其他位置為 \(0\) 的初值。初始階梯 \(g\) 變成連續的折線 \(h\)。最佳化後仍得到連續的 \(w\)，而它的空間斜率可以在震波處跳躍。<a href="@lesson:lax-oleinik-integral@#pulse">下一篇</a>會算出每段的精確公式。</p></section><figure class="experiment nl-lab" id="pipeline-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>觀察位置 x <output data-x></output></span><input id="pipeline-x" type="range" min="-1" max="4.5" step="0.05" value="1.25"></label><label><span>時間 t <output data-t></output></span><input id="pipeline-t" type="range" min="0.05" max="6" step="0.05" value="1"></label><label>顯示階段<select id="pipeline-stage"><option value="all">並排看四個階段</option><option value="0">一 · 原始初值 g</option><option value="1">二 · 累積初值 h</option><option value="2">三 · 最佳值 w</option><option value="3">四 · 狀態 u</option></select></label></div>
+
+<figcaption><span data-formula></span><strong data-status></strong> 灰色直線跟著觀察位置。狀態圖的兩個空心點給震波的左右跡值，折線在跳點斷開。</figcaption></figure><section class="prose" id="theorem"><h2>定理 1 · Lax–Oleinik 公式</h2>
+<p>記</p>
+\[G=(F')^{-1}.\tag{28}\]
+<p>設 \(F:\mathbb R\to\mathbb R\) 光滑且一致凸，\(g\in L^\infty(\mathbb R)\)。固定任意 \(t>0\)，有以下三項結論：</p>
+<ol><li>除了至多可數個 \(x\) 以外，存在唯一出發點 \(y(x,t)\) 使
+\[\min_y \left\{tL\!\left(\frac{x-y}{t}\right)+h(y)\right\}
+=tL\!\left(\frac{x-y(x,t)}{t}\right)+h(y(x,t)).\]</li>
+<li>當有多個最小化點時取最小者。這個選擇使 \(x\mapsto y(x,t)\) 單調不減。</li>
+<li>對幾乎所有 \(x\)，(27) 所定義的 \(u\) 可寫成下式。此式也在時空中幾乎處處成立。
+\[u(x,t)=G\!\left(\frac{x-y(x,t)}{t}\right).\tag{29}\]</li></ol>
+<p>Evans 稱 (29) 為<strong>Lax–Oleinik 公式</strong>，其中 \(h,L\) 分別由 (23)、(25) 給出。選最小出發點讓公式在同價處也有明確的代表值。可數性說的是每個固定時間的空間切片。震波可在不同時間經過無窮多個時空點。</p></section><section class="prose" id="inverse"><h2>證明第 1 步 · 移動速度如何換回狀態？</h2>
+<p>若 \(p_2>p_1\)，則 \(F'(p_2)-F'(p_1)\ge\theta(p_2-p_1)>0\)。向正無窮有 \(F'(p)\ge F'(0)+\theta p\)，向負無窮有 \(F'(p)\le F'(0)+\theta p\)。故 \(F'\) 嚴格遞增且值域為整條實線。由反函數定理，\(G'(v)=1/F''(G(v))>0\)。</p>
+<p>回收 <a href="@lesson:legendre-transform@#duality">V18 的 Legendre transform</a>。對每個 \(v\)，嚴格凹函數 \(p\mapsto vp-F(p)\) 在兩端趨向負無窮，有且只有一個最大化點 \(p^*\)。一階條件給 \(F'(p^*)=v\)，所以 \(p^*=G(v)\)，且</p>
+\[L(v)=\max_p(vp-F(p))=vG(v)-F(G(v)).\]
+<p>對上式微分，兩項帶 \(G'\) 的部分因 \(F'(G(v))=v\) 抵消，得到</p>
+\[L'(v)=G(v)+vG'(v)-F'(G(v))G'(v)=G(v).\tag{30}\]
+<p>因此 \(L\in C^2\)，且 \(L''(v)=G'(v)>0\)，給出嚴格凸性。在共軛的極大值問題選 \(p=0\)，由 (22) 得 \(L(v)\ge0\)。此外，對任何 \(M>0\)，選 \(p=M\,\operatorname{sgn}v\)，就有 \(L(v)\ge M|v|-\max\{F(M),F(-M)\}\)，因而 \(L\) 超線性。</p>
+<p>對 (24) 的成本，令 \(B=\|g\|_{L^\infty}\) 及 \(v=(x-y)/t\)。由 \(h(y)\ge h(x)-Bt|v|\)，成本至少是 \(h(x)+t(L(v)-B|v|)\)。對固定 \(x,t>0\)，當 \(|y|\to\infty\) 此下界趨向無窮。成本連續，故最小化點集合非空且緊緻。</p></section><figure class="experiment nl-lab" id="velocity-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>平均速度 v <output data-v></output></span><input id="velocity-v" type="range" min="-2.75" max="2.75" step="0.05" value="1"></label><label>通量<select id="velocity-kind"><option value="burgers">F(p) = p²/2</option><option value="scaled">F(p) = ap²/2</option><option value="quartic">F(p) = p²/2 + p⁴/4</option></select></label><label><span>二次係數 a <output data-a></output></span><input id="velocity-a" type="range" min="0.25" max="3" step="0.05" value="1.5"></label></div>
+
+<figcaption><span data-formula></span><strong data-status></strong> 兩張右側對應的圖把同一個 v 送進 G 與 L。L 的橘色切線斜率等於 G(v)。四次通量以二分法解 p + p³ = v，初始區間端點為 0 和 v。</figcaption></figure><section class="prose" id="ordering"><h2>證明第 2 步 · 最佳路徑不能交換順序</h2>
+<p>先用 \(L(v)=v^2/2\) 做幾何實驗。設 \(x_1\lt x_2\)、\(y\lt y_1\)。交叉配對是 \((y_1,x_1),(y,x_2)\)，交換終點後是 \((y,x_1),(y_1,x_2)\)。每條路徑的等速移動成本是位移平方除以 \(2t\)。展開四項平方，得到</p>
+\[A_{\times}-A_{\parallel}=\frac{(x_2-x_1)(y_1-y)}{t}>0.\]
+<p>兩種配對仍從同樣兩個起點出發，故初始成本總和 \(h(y)+h(y_1)\) 相同。若交叉配對的兩條路都各自最便宜，換完後不可能讓總成本更低。以下用嚴格凸性把這件事推廣到任意本節的 \(L\)。</p></section><figure class="experiment nl-lab" id="pairing-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>終點 x₁ <output data-x1></output></span><input id="pairing-x1" type="range" min="-2" max="2" step="0.05" value="-0.85"></label><label><span>終點 x₂ <output data-x2></output></span><input id="pairing-x2" type="range" min="-2" max="2" step="0.05" value="1.25"></label><label><span>起點 y <output data-y0></output></span><input id="pairing-y0" type="range" min="-2" max="2" step="0.05" value="-1.15"></label><label><span>起點 y₁ <output data-y1></output></span><input id="pairing-y1" type="range" min="-2" max="2" step="0.05" value="0.65"></label><label><span>時間 t <output data-t></output></span><input id="pairing-t" type="range" min="0.25" max="3" step="0.05" value="1"></label></div>
+<div class="nl-actions"><button type="button" data-reset>重設路徑</button></div>
+<figcaption><span data-formula></span>左圖的四個點可以拖曳，也可用下方滑桿操作。每組起點與終點都維持原有左右次序。兩圖的每條路徑依序讀出位移、速度和 Action。</figcaption></figure><section class="prose" id="convex-proof"><h2>用兩個凸組合排除交叉</h2>
+<p>固定 \(t>0\) 與 \(x_1\lt x_2\)。令 \(y_1\) 是 \(x_1\) 的任一最小化點：</p>
+\[\left\{tL\!\left(\frac{x_1-y_1}{t}\right)+h(y_1)\right\}
+ =\min_y\left\{tL\!\left(\frac{x_1-y}{t}\right)+h(y)\right\}.\tag{31}\]
+<p>原書接著要證明，如果 \(y\lt y_1\)，那麼對 \(x_2\) 而言，從 \(y_1\) 出發必定比從 \(y\) 出發便宜：</p>
+\[tL\!\left(\frac{x_2-y_1}{t}\right)+h(y_1)
+  \lt tL\!\left(\frac{x_2-y}{t}\right)+h(y).\tag{32}\]
+<p>令 \(a=x_1-y_1\)、\(b=x_2-y\)，則 \(b-a=x_2-x_1+y_1-y>y_1-y>0\)。令 \(\tau=(y_1-y)/(b-a)\)，所以 \(0\lt\tau\lt1\)。直接相減便得</p>
+\[\begin{aligned}
+ x_2-y_1&=b-(y_1-y)=\tau a+(1-\tau)b,\\
+ x_1-y&=a+(y_1-y)=(1-\tau)a+\tau b.
+\end{aligned}\]
+<p>除以 \(t\) 並分別用嚴格凸性，第一個 \(L\) 小於 \(\tau L(a/t)+(1-\tau)L(b/t)\)，第二個 \(L\) 小於 \((1-\tau)L(a/t)+\tau L(b/t)\)。相加即得</p>
+\[L\!\left(\frac{x_2-y_1}{t}\right)+L\!\left(\frac{x_1-y}{t}\right)
+ \lt L\!\left(\frac{x_1-y_1}{t}\right)+L\!\left(\frac{x_2-y}{t}\right).\tag{33}\]
+<p>乘以 \(t\) 並加上 \(h(y)+h(y_1)\)。右邊的第一條路是 \(x_1\) 的最優路，依 (31) 它的成本不大於左邊抵達 \(x_1\) 的路。移去這兩項就得到 (32)。因此任何比 \(y_1\) 小的 \(y\) 都不能是 \(x_2\) 的最小化點。這證明了更強的排序：\(x_1\) 的<strong>每一個</strong>最小化點，都不大於 \(x_2\) 的<strong>每一個</strong>最小化點。</p></section><section class="prose" id="countable"><h2>證明第 3 步 · 哪些位置會出現兩個答案？</h2>
+<p>每個 \(x,t\) 取最小化點集合的最小元素為 \(y(x,t)\)。依第 2 步，固定 \(t\) 的 \(y(\cdot,t)\) 單調不減。如果在 \(x\) 有兩個最小化點 \(a\lt b\)，可令 \(a\) 是最小者。對任何 \(x'>x\)，強排序給 \(y(x',t)\ge b\)，而 \(y(x,t)=a\)。因此 \(y(\cdot,t)\) 在 \(x\) 不連續。</p>
+<p>單調函數在每個有限位置有左右極限。每個不連續點的左右極限之間有一個非空開區間，可在其中選一個有理數。不同不連續點所得的開區間互不相交，故可用不同有理數標記，總數至多可數。這就證明每個固定時刻只有至多可數個最小化點不唯一的位置。</p></section><section class="prose" id="differentiate"><h2>證明第 4 步 · 只對最佳值做合法的微分</h2>
+<p>固定 \(t>0\)。由 Hopf–Lax 理論 \(w(\cdot,t)\) 是 Lipschitz，故幾乎處處可微。由單調函數的微分定理，\(y(\cdot,t)\) 也幾乎處處可微。在兩者共同可微的 \(x\)，縮寫 \(y=y(x,t)\) 與 \(v=(x-y)/t\)。因為</p>
+\[h(y(x,t))=w(x,t)-tL\!\left(\frac{x-y(x,t)}t\right),\]
+<p>右邊兩項都可微，所以左邊的<strong>整個複合函數</strong>在 \(x\) 可微。即使 \(h\) 在 \(y\) 本身沒有導數，也能走這一步。記 \(D=(d/dx)[h(y(x,t))]\)，對最佳值表示式微分得</p>
+\[w_x=L'(v)(1-y_x)+D.\]
+<p>此刻將終點 \(x\) 固定，定義 \(q(z)=tL((x-y(z,t))/t)+h(y(z,t))\)。由最小化定義，任何 \(y(z,t)\) 都只是這個固定終點可用的起點，所以 \(q(z)\ge q(x)\)。剛才已證相關兩項在 \(z=x\) 可微，故 \(0=q'(x)=-L'(v)y_x+D\)。代回，得到</p>
+\[w_x=L'(v)=G(v).\]
+<p>整段計算沒有把 \(D\) 換成 \(g(y)y_x\)。特別是當一整段終點選到同一個尖角出發點時，直接對 \(h\) 在該點套鏈式法則會沒有依據。</p>
+<p>要把切片結論提升到時空，還需要可測性。比較 (24) 中 \(y=x\) 的候選，任一最小化點的速度都滿足 \(L(v)-B|v|\le L(0)\)，所以超線性給一個與 \(x,t\) 無關的速度界。在任意收斂於正時間的 \((x_j,t_j)\) 序列，選定的 \(y(x_j,t_j)\) 因此有界。取達下極限的子序列，將「成本不大於任一固定候選」取極限，得到極限點仍是 \((x,t)\) 的最小化點。最小者 \(y(x,t)\) 不大於該極限，所以這個選擇下半連續，因而 Borel 可測。\(w_x\) 在存在處可用可測差商的極限表示，亦可取可測代表。於是可用 Fubini，對每個固定 \(t>0\) 的零測例外積分，得到 (29) 在正時間時空幾乎處處成立。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#primitive">把初值積分</a><a href="#hamilton-jacobi">形式微分</a><a href="#pipeline">四階段實驗</a><a href="#theorem">定理 1</a><a href="#inverse">證明 1 · 凸共軛</a><a href="#ordering">證明 2 · 不能交叉</a><a href="#countable">證明 3 · 可數例外</a><a href="#differentiate">證明 4 · 最佳值微分</a></nav>
+<p><a href="@lesson:shock-entropy@">上一篇 · 方程式沒有錯，錯的是我們對解的定義</a></p>
+<p><a href="@lesson:lax-oleinik-integral@">下一篇 · 不必追蹤碰撞，也能知道答案</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 138–141，式 (22)–(33) 與定理 1。</p></footer>
+</main></body></html>
