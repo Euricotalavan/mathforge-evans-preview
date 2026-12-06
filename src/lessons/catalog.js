@@ -84,7 +84,7 @@
             const link=anchor(href(item.slug),item.title,item===entry?'page':undefined);
             li.append(link);
             if(item.intro)li.append(make('small',item.intro));
-            for(const target of targets)
+            for(const target of query?targets:item.targets.filter(target=>target.featured))
               li.append(anchor(href(item.slug)+'#'+target.id,target.title));
             list.append(li);
           }

@@ -21,6 +21,9 @@ const sections = [
       'lax-oleinik:3.4.2 Lax–Oleinik','lax-oleinik-integral:3.4.2 Lax–Oleinik',
       'entropy-estimate:3.4.3 Lemma Entropy condition','entropy-duality:3.4.3 Theorem 3 adjoint',
       'entropy-uniqueness:3.4.3 Theorem 3 Total variation',
+      "riemann-problem:3.4.4 Riemann Theorem 4 shock rarefaction",
+      "decay-sup:3.4.5 Long time behavior Theorem 5 L infinity",
+      "n-wave:3.4.5 Long time behavior Theorem 6 N-wave 正文覆蓋審計",
     ]],
     ['3.5','Problems',[]],
   ]],
@@ -59,7 +62,7 @@ function indexPage(slug, source) {
         for(let n=2;ids.has(id);n++)id=base+'-'+n;
         ids.add(id);
       }
-      targets.push({id,title:name,level:Number(level)});
+      targets.push({id,title:name,level:Number(level),...(attrs.includes('data-catalog-feature')?{featured:true}:{})});
       if(level==='2') latest=name;
       return attribute(attrs,'id')?whole:whole.replace(/^<h[2-4]/,'$& id="'+id+'"');
     });

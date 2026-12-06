@@ -62,3 +62,5 @@ V22 核對 Evans 第二版 pp. 138–142 的 §3.4.2。lax-oleinik 覆蓋式 (22
 V23 從 Evans 第二版 §3.4.3 開頭讀到第 147 頁 §3.4.4 之前。entropy-estimate 收錄 (36)–(37)、跳躍估計與熵解定義。同節定理 3 的七步證明分在 entropy-duality 與 entropy-uniqueness，收錄 (38)–(52)。V24 從 §3.4.4〈Riemann’s problem〉及 (53) 開始，再接 §3.4.5〈Long time behavior〉。
 
 全書入口為 preview/index.html。React 首頁及兩種建置中的各篇教材使用同一份目錄。更新章節歸屬、教材順序與搜尋關鍵字時編輯 scripts/catalog.mjs。目錄從教材原始標題、互動和題號建立，使用 node scripts/check-catalog.mjs 驗證兩種建置的目錄與錨點。
+
+V24 核對 Evans 第二版 pp. 147–154 的 §3.4.4–§3.4.5。riemann-problem 收錄 (53)–(56) 及定理 4，decay-sup 收錄 (57)–(62) 及定理 5，n-wave 收錄 (63)–(78)、定理 6 五步、例 3 續及 Chapter 2–3 正文審計。全書目錄可直接進入審計。§3.5 Problems 自第 154 頁由 V25 接續。

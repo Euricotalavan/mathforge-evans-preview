@@ -39,7 +39,12 @@ const oleinikModel = 'src/lessons/lax-oleinik/model.js';
 const oleinikUI = 'src/lessons/lax-oleinik/ui.js';
 const entropyModel = 'src/lessons/entropy-estimate/model.js';
 const entropyCommon = {...conservationOther, '../lax-oleinik/model.js': oleinikModel};
+const riemannModel = 'src/lessons/riemann-problem/model.js';
+const longWaveCommon = {...entropyCommon, '../riemann-problem/model.js': riemannModel};
 const chapters = {
+  'riemann-problem': {...entropyCommon, './model.js': riemannModel},
+  'decay-sup': longWaveCommon,
+  'n-wave': longWaveCommon,
   'entropy-estimate': {...entropyCommon, './model.js': entropyModel},
   'entropy-duality': {...entropyCommon, '../entropy-estimate/model.js': entropyModel},
   'entropy-uniqueness': {...entropyCommon, '../entropy-estimate/model.js': entropyModel},
@@ -86,6 +91,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'riemann-problem': hamiltonStyles,
+  'decay-sup': hamiltonStyles,
+  'n-wave': hamiltonStyles,
   'entropy-estimate': hamiltonStyles,
   'entropy-duality': hamiltonStyles,
   'entropy-uniqueness': hamiltonStyles,

@@ -12,7 +12,8 @@ const expected=names.filter(name=>name.endsWith('.html')&&name!=='index.html').m
 assert.deepEqual(entries.map(item=>item.slug).sort(),expected,'All standalone lessons registered');
 assert.ok(data.some(chapter=>chapter.groups.some(group=>group.section==='3.5'&&group.entries.length===0)));
 const integrity='sha256-'+createHash('sha256').update(preview).digest('base64');
-let anchors=0,questions=0;
+let anchors=0,questions=0,links=0;
+const routes=new Map();
 for(const entry of entries){
   const [source,site]=await Promise.all([
     file('preview',entry.slug+'.html'),
@@ -23,13 +24,28 @@ for(const entry of entries){
     assert.ok(page.includes('data-layout="'+layout+'" data-lesson="'+entry.slug+'"'));
     assert.ok(page.includes('src="'+root+'/catalog.js" integrity="'+integrity+'"'),entry.slug+' catalog script');
     const ids=new Set([...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
+    const route=layout+':'+entry.slug;
+    const hrefs=[...page.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m=>m[1]);
+    routes.set(route,{ids,hrefs});
     for(const target of entry.targets)assert.ok(ids.has(target.id),entry.slug+' missing #'+target.id);
   }
   anchors+=entry.targets.length;
   questions+=entry.targets.filter(target=>target.question).length;
   assert.equal(new Set(entry.targets.map(target=>target.id)).size,entry.targets.length);
 }
+for(const [route,{hrefs}] of routes)for(const href of hrefs){
+  const layout=route.split(':')[0];
+  const external=/^[a-z]+:/i.test(href);
+  if(external)continue;
+  const [path,anchor]=href.split('#');
+  const slug=path.match(/^(?:\.\/|\.\.\/)([\w-]+)(?:\.html|\/index\.html)$/)?.[1];
+  if(path&&!slug)throw new Error(route+' unexpected relative link '+href);
+  const target=slug?routes.get(layout+':'+slug):routes.get(route);
+  assert.ok(target&&(!anchor||target.ids.has(decodeURIComponent(anchor))),route+' invalid '+href);
+  links++;
+}
+assert.ok(entries.find(entry=>entry.slug==='n-wave').targets.some(target=>target.id==='audit-heading'&&target.featured));
 const [start,home]=await Promise.all([file('preview','index.html'),file('dist','index.html')]);
 assert.ok(start.includes('data-catalog-landing'));
 assert.ok(home.includes('integrity="'+integrity+'"'));
-console.log(entries.length+' lessons · '+anchors+' catalog anchors · '+questions+' exercise anchors · same catalog in both builds');
+console.log(entries.length+' lessons · '+anchors+' catalog anchors · '+questions+' exercise anchors · '+links+' lesson links · same catalog in both builds');

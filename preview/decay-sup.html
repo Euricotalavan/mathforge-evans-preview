@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>波越來越矮，為什麼總量沒有消失？｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zdaY3czc4eZ8It8PKQ5IE2K4AsxB7gjO7uefAkS+lzI=' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-V9MjjfIATEzeMPYXeL805hH809oaH76OGCTe09D2GiU=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./catalog.css">
+<script defer src="./catalog.js" integrity="sha256-zdaY3czc4eZ8It8PKQ5IE2K4AsxB7gjO7uefAkS+lzI="></script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+
+.nl-opening { margin-block-start: 1.5rem; }
+.nl-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.nl-controls label { flex-basis: 10rem; }
+.nl-controls select { display: block; width: 100%; min-height: 2.4rem; padding: .2rem .35rem; color: var(--ink); background: var(--paper); border: 1px solid var(--track); border-radius: .25rem; font: inherit; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.nl-actions button { min-height: 2.5rem; padding: .25rem .7rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--boat); background: var(--paper); cursor: pointer; }
+.nl-lab [data-formula] { display: block; margin-bottom: .45rem; color: var(--ink); }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hj-handle { touch-action: none; cursor: grab; }
+.hj-handle:active { cursor: grabbing; }
+.hj-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
+.hj-compare > div, .hj-dependency { border: 1px solid var(--line); padding: .75rem; background: var(--chart); }
+.hj-number-line { height: 1.5rem; position: relative; margin-block: .35rem; }
+.hj-number-line::before { position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--track); content: ""; }
+.hj-number-line span { position: absolute; inset: calc(50% - .25rem) auto auto 57%; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--shore); }
+.hj-route-sample { display: flex; justify-content: space-between; color: var(--boat); margin-block: .35rem; }
+.hj-dependency a { display: inline; }
+#next { scroll-margin-top: 4.3rem; }
+@media (max-width: 640px) {
+  .nl-pair, .hj-compare { grid-template-columns: 1fr; }
+  .nl-pair svg { max-width: 27rem; margin-inline: auto; }
+  .nl-controls label { flex-basis: 8rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import * as fns from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {plotTools} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiBwbG90VG9vbHMoe2dyYXBoLHNlcSxzaG93LHN0cm9rZSxwYXRoLGRhc2hlZCxsaW5lLGRvdCxhcnJvd30pIHsKICBmdW5jdGlvbiBjaGFydCh7aGVhZGluZyxkb21haW4sc2VyaWVzPVtdLG1hcmtzPVtdLGluY2x1ZGU9W10seWxpbSx4dGlja3MseXRpY2tzLGRlY29yYXRlfSkgewogICAgY29uc3QgdmFsdWVzID0gWy4uLnNlcmllcy5mbGF0TWFwKCh7cG9pbnRzfSk9PnBvaW50cy5tYXAocG9pbnQ9PnBvaW50Py5bMV0pLmZpbHRlcihOdW1iZXIuaXNGaW5pdGUpKSwKICAgICAgLi4ubWFya3MubWFwKG1hcms9Pm1hcmtbMV0pLCAuLi5pbmNsdWRlXTsKICAgIGxldCBib3R0b20gPSBNYXRoLm1pbigwLC4uLnZhbHVlcyksIHRvcCA9IE1hdGgubWF4KDAsLi4udmFsdWVzKTsKICAgIGlmICh5bGltKSBbYm90dG9tLHRvcF0gPSB5bGltOwogICAgY29uc3Qgc3BhbiA9IE1hdGgubWF4KC4wMSwgdG9wLWJvdHRvbSk7CiAgICBjb25zdCBsb3cgPSBib3R0b20tLjEqc3BhbiwgaGlnaCA9IHRvcCsuMSpzcGFuOwogICAgY29uc3QgZHggPSBkb21haW5bMV0tZG9tYWluWzBdOwogICAgY29uc3Qgc3RlcCA9IG5pY2VTdGVwKHNwYW4vMyk7CiAgICBjb25zdCB0aWNrcyA9IFtdOwogICAgZm9yKGxldCBqPU1hdGguY2VpbChib3R0b20vc3RlcCk7IGo8PU1hdGguZmxvb3IodG9wL3N0ZXApO2orKykgdGlja3MucHVzaChqKnN0ZXApOwogICAgcmV0dXJuIGdyYXBoKHtoZWFkaW5nLHhEb21haW46ZG9tYWluLHlEb21haW46W2xvdyxoaWdoXSwKICAgICAgeHRpY2tzOih4dGlja3MgPz8gW2RvbWFpblswXSxkb21haW5bMF0rZHgvMixkb21haW5bMV1dKS5tYXAoeD0+W3gsbnVtYmVyKHgpXSksCiAgICAgIHl0aWNrczp5dGlja3M/P3RpY2tzLGZvcm1hdFk6bnVtYmVyLGN1cnZlczpbXSwKICAgICAgZXh0cmFzOihYLFksdG9wUGl4ZWwsYm90dG9tUGl4ZWwpPT57CiAgICAgICAgY29uc3Qgdmlld3BvcnQgPSB7WCxZLHRvcFBpeGVsLGJvdHRvbVBpeGVsLGxvdyxoaWdofTsKICAgICAgICBjb25zdCBkZWNvcmF0aW9uID0gZGVjb3JhdGU/Lih2aWV3cG9ydCk/P3t9OwogICAgICAgIHJldHVybiAoZGVjb3JhdGlvbi5iZWhpbmQ/PycnKSArCiAgICAgICAgICBzZXJpZXMubWFwKCh7cG9pbnRzLGNvbG9yLGdob3N0fSk9PmRyYXdTZXJpZXMocG9pbnRzLFgsWSxnaG9zdD9kYXNoZWQoY29sb3IpOnN0cm9rZShjb2xvciwyLjUpKSkuam9pbignJykgKwogICAgICAgICAgbWFya3MuZmlsdGVyKChbeF0pPT54Pj1kb21haW5bMF0mJng8PWRvbWFpblsxXSkubWFwKChbeCx5LGNvbG9yLGhvbGxvd10pPT5kb3QoWCh4KSxZKHkpLDQuNiwKICAgICAgICAgICAgaG9sbG93PydmaWxsPSJ2YXIoLS1jaGFydCkiICcrc3Ryb2tlKGNvbG9yLDIpOidmaWxsPSInK2NvbG9yKyciIHN0cm9rZT0idmFyKC0tY2hhcnQpIiBzdHJva2Utd2lkdGg9IjEuMyInKSkuam9pbignJykgKwogICAgICAgICAgKGRlY29yYXRpb24uZnJvbnQ/PycnKTsKICAgICAgfX0pOwogIH0KCiAgZnVuY3Rpb24gZHJhd1Nlcmllcyhwb2ludHMsWCxZLGF0dHJzKSB7CiAgICBjb25zdCBzZWdtZW50cz1bW11dOwogICAgZm9yKGNvbnN0IHBvaW50IG9mIHBvaW50cykgewogICAgICBpZiAocG9pbnQgPT09IG51bGwpIHNlZ21lbnRzLnB1c2goW10pOwogICAgICBlbHNlIHNlZ21lbnRzLmF0KC0xKS5wdXNoKFtYKHBvaW50WzBdKSxZKHBvaW50WzFdKV0pOwogICAgfQogICAgcmV0dXJuIHNlZ21lbnRzLmZpbHRlcihwb2ludHM9PnBvaW50cy5sZW5ndGg+MSkubWFwKHBvaW50cz0+cGF0aChwb2ludHMsYXR0cnMpKS5qb2luKCcnKTsKICB9CgogIGZ1bmN0aW9uIG51bWJlcih4KSB7CiAgICByZXR1cm4gTWF0aC5hYnMoeCk+PTEwMCA/IHNob3coeCwwKSA6IE1hdGguYWJzKHgpPj0xMCA/IHNob3coeCwxKSA6IHNob3coeCwyKTsKICB9CgogIGZ1bmN0aW9uIG5pY2VTdGVwKHgpIHsKICAgIGNvbnN0IHBsYWNlPTEwKipNYXRoLmZsb29yKE1hdGgubG9nMTAoeCkpOwogICAgcmV0dXJuIChbMSwyLDUsMTBdLmZpbmQobj0+bipwbGFjZT49eCk/PzEwKSpwbGFjZTsKICB9CgogIGNvbnN0IGN1cnZlID0gKGRvbWFpbixmbixjb2xvcixnaG9zdD1mYWxzZSxuPTEwMCkgPT4gKHtjb2xvcixnaG9zdCxwb2ludHM6c2VxKC4uLmRvbWFpbixuKS5tYXAoeD0+W3gsZm4oeCldKX0pOwogIGNvbnN0IGN1cnNvciA9ICh4LHtYLHRvcFBpeGVsLGJvdHRvbVBpeGVsfSxjb2xvcikgPT4gbGluZShYKHgpLHRvcFBpeGVsLFgoeCksYm90dG9tUGl4ZWwsZGFzaGVkKGNvbG9yKSk7CiAgY29uc3QgaGFuZGxlID0gKGF0LGtleSxjb2xvcikgPT4gZG90KC4uLmF0LDE0LCdkYXRhLWhhbmRsZT0iJytrZXkrJyIgY2xhc3M9ImhqLWhhbmRsZSIgZmlsbD0idHJhbnNwYXJlbnQiJykgKwogICAgZG90KC4uLmF0LDYuNSwnZmlsbD0iJytjb2xvcisnIiBwb2ludGVyLWV2ZW50cz0ibm9uZSInKTsKCiAgZnVuY3Rpb24gc2V0KHBsYXRlLHZhbHVlcykgewogICAgZm9yKGNvbnN0IFtrZXksdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIHBsYXRlLmNvbnRyb2woa2V5KS52YWx1ZT1TdHJpbmcodmFsdWUpOwogICAgcGxhdGUuY29udHJvbChPYmplY3Qua2V5cyh2YWx1ZXMpLmF0KC0xKSkuZGlzcGF0Y2hFdmVudChuZXcgRXZlbnQoJ2lucHV0JykpOwogIH0KCiAgZnVuY3Rpb24gZHJhZ1Bvc2l0aW9uKHBsYXRlLCBwb3NpdGlvbkZyb21GcmFjdGlvbikgewogICAgY29uc3QgZHJhd2luZz1wbGF0ZS5lbCgnZHJhd2luZycpOwogICAgbGV0IGFjdGl2ZT1udWxsOwogICAgZHJhd2luZy5hZGRFdmVudExpc3RlbmVyKCdwb2ludGVyZG93bicsZXZlbnQ9PnsKICAgICAgY29uc3QgZ3JpcD1ldmVudC50YXJnZXQuY2xvc2VzdCgnW2RhdGEtaGFuZGxlXScpOwogICAgICBpZighZ3JpcHx8YWN0aXZlfHxldmVudC5idXR0b24hPT0wKSByZXR1cm47CiAgICAgIGFjdGl2ZT17a2V5OmdyaXAuZGF0YXNldC5oYW5kbGUscG9pbnRlcjpldmVudC5wb2ludGVySWR9OwogICAgICBkcmF3aW5nLnNldFBvaW50ZXJDYXB0dXJlKGV2ZW50LnBvaW50ZXJJZCk7CiAgICB9KTsKICAgIGRyYXdpbmcuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcm1vdmUnLGV2ZW50PT57CiAgICAgIGlmKGFjdGl2ZT8ucG9pbnRlciE9PWV2ZW50LnBvaW50ZXJJZCkgcmV0dXJuOwogICAgICBjb25zdCBzdmc9ZHJhd2luZy5xdWVyeVNlbGVjdG9yKCdzdmcnKTsKICAgICAgY29uc3QgcG9pbnQ9bmV3IERPTVBvaW50KGV2ZW50LmNsaWVudFgsZXZlbnQuY2xpZW50WSkubWF0cml4VHJhbnNmb3JtKHN2Zy5nZXRTY3JlZW5DVE0oKS5pbnZlcnNlKCkpOwogICAgICBjb25zdCBpbnB1dD1wbGF0ZS5jb250cm9sKGFjdGl2ZS5rZXkpOwogICAgICBjb25zdCB5PU1hdGgubWF4KE51bWJlcihpbnB1dC5taW4pLE1hdGgubWluKE51bWJlcihpbnB1dC5tYXgpLHBvc2l0aW9uRnJvbUZyYWN0aW9uKCgyMDUtcG9pbnQueSkvMTYwKSkpOwogICAgICBzZXQocGxhdGUse1thY3RpdmUua2V5XTpNYXRoLnJvdW5kKHkqMTAwMCkvMTAwMH0pOwogICAgfSk7CiAgICBkcmF3aW5nLmFkZEV2ZW50TGlzdGVuZXIoJ2xvc3Rwb2ludGVyY2FwdHVyZScsZXZlbnQ9PnsKICAgICAgaWYoYWN0aXZlPy5wb2ludGVyPT09ZXZlbnQucG9pbnRlcklkKSBhY3RpdmU9bnVsbDsKICAgIH0pOwogIH0KCiAgcmV0dXJuIHtjaGFydCxjdXJ2ZSxjdXJzb3IsaGFuZGxlLGFycm93LHNldCxkcmFnUG9zaXRpb259Owp9Cg==';
+import {wavePlots} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiB3YXZlUGxvdHMoZmlndXJlcywgcGxvdFRvb2xzKSB7CiAgY29uc3Qge2dyYXBoLCBzZXEsIHNob3csIHN0cm9rZSwgcGF0aCwgZGFzaGVkLCBsaW5lLCBkb3QsIGFycm93LCB0ZXh0LCB0ZWFsLCBibHVlLCB3YXJtLCBncmF5fSA9IGZpZ3VyZXM7CiAgY29uc3Qge2NoYXJ0LCBjdXJzb3J9ID0gcGxvdFRvb2xzKGZpZ3VyZXMpOwogIGNvbnN0IHNlcmllcyA9IChwb2ludHMsIGNvbG9yLCBnaG9zdCA9IGZhbHNlKSA9PiAoe3BvaW50cywgY29sb3IsIGdob3N0fSk7CiAgY29uc3Qgc2VnbWVudCA9IChzdGFydCwgZW5kLCB2YWx1ZSkgPT4gW1tzdGFydCwgdmFsdWVdLCBbZW5kLCB2YWx1ZV1dOwogIGNvbnN0IHN0ZXAgPSAoZG9tYWluLCBhdCwgbGVmdCwgcmlnaHQpID0+IFsKICAgIC4uLnNlZ21lbnQoZG9tYWluWzBdLCBhdCwgbGVmdCksIG51bGwsIC4uLnNlZ21lbnQoYXQsIGRvbWFpblsxXSwgcmlnaHQpLAogIF07CiAgY29uc3QganVtcE1hcmtzID0gKGF0LCBsZWZ0LCByaWdodCkgPT4gW1thdCwgbGVmdCwgd2FybSwgdHJ1ZV0sIFthdCwgcmlnaHQsIHdhcm0sIHRydWVdXTsKICBjb25zdCBwcm9maWxlID0gKHtoZWFkaW5nLCBkb21haW4sIHBvaW50cywgYXQsIGp1bXBzID0gW10sIG1hcmtzID0gW10sIGV4dHJhID0gW119KSA9PgogICAgY2hhcnQoe2hlYWRpbmcsIGRvbWFpbiwgeWxpbTogWy0uMDUsIDEuMV0sIHl0aWNrczogWzAsIC41LCAxXSwKICAgICAgc2VyaWVzOiBbLi4uZXh0cmEsIHNlcmllcyhwb2ludHMsIHRlYWwpXSwgbWFya3M6IFsuLi5qdW1wcywgLi4ubWFya3NdLAogICAgICBkZWNvcmF0ZTogdmlld3BvcnQgPT4gKHtiZWhpbmQ6IE51bWJlci5pc0Zpbml0ZShhdCkgPyBjdXJzb3IoYXQsIHZpZXdwb3J0LCBncmF5KSA6ICcnfSl9KTsKCiAgZnVuY3Rpb24gdGltZWxpbmUoe2lkLCBoZWFkaW5nLCBkb21haW4sIGhlaWdodCwgdGltZSwgcmF5cywgZWRnZXMgPSBbXSwgc2hvY2ssIHJlZ2lvbiwgbWFya2VyLCBub3RlfSkgewogICAgcmV0dXJuIGdyYXBoKHt4RG9tYWluOiBkb21haW4sIHlEb21haW46IFswLCBoZWlnaHRdLCBoZWFkaW5nLCBjdXJ2ZXM6IFtdLAogICAgICB4dGlja3M6IFtkb21haW5bMF0sIDAsIGRvbWFpblsxXV0ubWFwKHggPT4gW3gsIHNob3coeCldKSwgeXRpY2tzOiBbMCwgaGVpZ2h0IC8gMiwgaGVpZ2h0XSwKICAgICAgZXh0cmFzOiAoWCwgWSwgdG9wLCBib3R0b20pID0+IHsKICAgICAgICBjb25zdCBjbGlwSWQgPSAnY2wtJyArIGlkOwogICAgICAgIGNvbnN0IHh5ID0gKFt4LCB0XSkgPT4gW1goeCksIFkodCldOwogICAgICAgIGNvbnN0IGNoYXJ0QXJlYSA9ICc8ZGVmcz48Y2xpcFBhdGggaWQ9IicgKyBjbGlwSWQgKyAnIj48cmVjdCB4PSInICsgWChkb21haW5bMF0pICsKICAgICAgICAgICciIHk9IicgKyB0b3AgKyAnIiB3aWR0aD0iJyArIChYKGRvbWFpblsxXSkgLSBYKGRvbWFpblswXSkpICsKICAgICAgICAgICciIGhlaWdodD0iJyArIChib3R0b20gLSB0b3ApICsgJyIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCMnICsgY2xpcElkICsgJykiPic7CiAgICAgICAgbGV0IGFydCA9IHJlZ2lvbiA/IHBhdGgocmVnaW9uLm1hcCh4eSksICdmaWxsPSInK2JsdWUrJyIgZmlsbC1vcGFjaXR5PSIuMTYiJykgOiAnJzsKICAgICAgICBmb3IgKGNvbnN0IHtzdGFydCwgZW5kLCBjb2xvciwgZ2hvc3QsIGRpcmVjdGVkfSBvZiByYXlzKSB7CiAgICAgICAgICBjb25zdCBmcm9tID0geHkoc3RhcnQpLCB0byA9IHh5KGVuZCk7CiAgICAgICAgICBhcnQgKz0gZGlyZWN0ZWQgPyBhcnJvdyhmcm9tLCB0bywgY29sb3IpIDoKICAgICAgICAgICAgbGluZSguLi5mcm9tLCAuLi50bywgZ2hvc3QgPyBkYXNoZWQoY29sb3IpIDogc3Ryb2tlKGNvbG9yLCAxLjQpKTsKICAgICAgICB9CiAgICAgICAgZm9yIChjb25zdCBwb2ludHMgb2YgZWRnZXMpIGFydCArPSBwYXRoKHBvaW50cy5tYXAoeHkpLCBkYXNoZWQoYmx1ZSkpOwogICAgICAgIGlmIChzaG9jaykgYXJ0ICs9IHBhdGgoc2hvY2subWFwKHh5KSwgc3Ryb2tlKHdhcm0sIDMuMikpOwogICAgICAgIGlmIChOdW1iZXIuaXNGaW5pdGUodGltZSkpIGFydCArPSBsaW5lKFgoZG9tYWluWzBdKSwgWSh0aW1lKSwgWChkb21haW5bMV0pLCBZKHRpbWUpLCBkYXNoZWQoZ3JheSkpOwogICAgICAgIGlmIChtYXJrZXIpIGFydCArPSBkb3QoLi4ueHkobWFya2VyKSwgNCwgJ2ZpbGw9Iicrd2FybSsnIiBzdHJva2U9InZhcigtLWNoYXJ0KSInKTsKICAgICAgICBpZiAobm90ZSkgYXJ0ICs9IHRleHQoWChub3RlWzBdKSs3LCBZKG5vdGVbMV0pLTUsIG5vdGVbMl0pOwogICAgICAgIHJldHVybiBjaGFydEFyZWEgKyBhcnQgKyAnPC9nPic7CiAgICAgIH0sCiAgICB9KTsKICB9CgogIGZ1bmN0aW9uIGp1bXBSYXlzKGRvbWFpbiwgaGVpZ2h0LCBqdW1wKSB7CiAgICBjb25zdCB7YSwgYiwgc3BlZWR9ID0ganVtcDsKICAgIGNvbnN0IG1ha2UgPSAodiwgc2lkZSwgY29sb3IpID0+IHsKICAgICAgY29uc3QgaW5pdGlhbCA9IHNlcShzaWRlIDwgMCA/IGRvbWFpblswXSA6IC4yMiwgc2lkZSA8IDAgPyAtLjIyIDogZG9tYWluWzFdLCA5KTsKICAgICAgY29uc3QgcmF5cyA9IGluaXRpYWwubWFwKHkgPT4gewogICAgICAgIGNvbnN0IGhpdCA9IC15IC8gKHYgLSBzcGVlZCk7CiAgICAgICAgY29uc3QgZW5kID0gaGl0ID4gMCA/IE1hdGgubWluKGhpdCwgaGVpZ2h0KSA6IGhlaWdodDsKICAgICAgICByZXR1cm4ge3N0YXJ0Olt5LCAwXSwgZW5kOlt5ICsgdiAqIGVuZCwgZW5kXSwgY29sb3IsIGRpcmVjdGVkOnRydWV9OwogICAgICB9KTsKICAgICAgaWYgKHNpZGUgKiAodiAtIHNwZWVkKSA+IDApIHsKICAgICAgICBmb3IgKGNvbnN0IHQgb2Ygc2VxKGhlaWdodCAvIDcsIGhlaWdodCAqIDUgLyA3LCA0KSkgewogICAgICAgICAgcmF5cy5wdXNoKHtzdGFydDpbc3BlZWQgKiB0LCB0XSwgZW5kOltzcGVlZCAqIHQgKyB2ICogKGhlaWdodC10KSwgaGVpZ2h0XSwKICAgICAgICAgICAgY29sb3IsIGRpcmVjdGVkOnRydWV9KTsKICAgICAgICB9CiAgICAgIH0KICAgICAgcmV0dXJuIHJheXM7CiAgICB9OwogICAgcmV0dXJuIFsuLi5tYWtlKGEsIC0xLCB0ZWFsKSwgLi4ubWFrZShiLCAxLCBibHVlKV07CiAgfQoKICBmdW5jdGlvbiBwbGF5KGYsIHNldCwga2V5LCByYXRlKSB7CiAgICBjb25zdCBidXR0b24gPSBmLmVsKCdwbGF5Jyk7CiAgICBsZXQgZnJhbWUgPSAwLCBzdGFydGVkOwogICAgY29uc3QgaW5wdXQgPSBmLmNvbnRyb2woa2V5KTsKICAgIGNvbnN0IGxhYmVsID0gYnV0dG9uLnRleHRDb250ZW50OwogICAgY29uc3Qgc3RvcCA9ICgpID0+IHsKICAgICAgY2FuY2VsQW5pbWF0aW9uRnJhbWUoZnJhbWUpOwogICAgICBmcmFtZSA9IDA7CiAgICAgIGJ1dHRvbi50ZXh0Q29udGVudCA9IGxhYmVsOwogICAgICBidXR0b24uc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLCdmYWxzZScpOwogICAgfTsKICAgIGJ1dHRvbi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsICgpID0+IHsKICAgICAgaWYgKGZyYW1lKSByZXR1cm4gc3RvcCgpOwogICAgICBsZXQgc3RhcnRWYWx1ZSA9IGYubnVtYmVyKGtleSk7CiAgICAgIGlmIChzdGFydFZhbHVlID49IE51bWJlcihpbnB1dC5tYXgpKSBzdGFydFZhbHVlID0gTnVtYmVyKGlucHV0Lm1pbik7CiAgICAgIHN0YXJ0ZWQgPSB1bmRlZmluZWQ7CiAgICAgIGJ1dHRvbi50ZXh0Q29udGVudCA9ICfmmqvlgZwnOwogICAgICBidXR0b24uc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLCd0cnVlJyk7CiAgICAgIGZ1bmN0aW9uIHRpY2sobm93KSB7CiAgICAgICAgc3RhcnRlZCA/Pz0gbm93OwogICAgICAgIGNvbnN0IHQgPSBNYXRoLm1pbihOdW1iZXIoaW5wdXQubWF4KSwgc3RhcnRWYWx1ZSArIHJhdGUqKG5vdy1zdGFydGVkKS8xMDAwKTsKICAgICAgICBzZXQoZiwge1trZXldOiB0fSk7CiAgICAgICAgaWYgKHQgPT09IE51bWJlcihpbnB1dC5tYXgpKSBzdG9wKCk7CiAgICAgICAgZWxzZSBmcmFtZSA9IHJlcXVlc3RBbmltYXRpb25GcmFtZSh0aWNrKTsKICAgICAgfQogICAgICBmcmFtZSA9IHJlcXVlc3RBbmltYXRpb25GcmFtZSh0aWNrKTsKICAgIH0pOwogICAgaW5wdXQuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcmRvd24nLCBzdG9wKTsKICAgIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLCBzdG9wKTsKICAgIHJldHVybiBzdG9wOwogIH0KCiAgcmV0dXJuIHtzZXJpZXMsIHNlZ21lbnQsIHN0ZXAsIGp1bXBNYXJrcywgcHJvZmlsZSwgdGltZWxpbmUsIGp1bXBSYXlzLCBwbGF5fTsKfQo=';
+import {pulseScale} from 'data:text/javascript;base64,ZXhwb3J0IGZ1bmN0aW9uIHJpZW1hbm4obGVmdCxyaWdodCx7Zmx1eCx2ZWxvY2l0eSxpbnZlcnNlfSkgewogIGNvbnN0IGE9dmVsb2NpdHkobGVmdCksYj12ZWxvY2l0eShyaWdodCk7CiAgY29uc3Qgc3BlZWQ9bGVmdD09PXJpZ2h0P2E6KGZsdXgobGVmdCktZmx1eChyaWdodCkpLyhsZWZ0LXJpZ2h0KTsKICBjb25zdCBraW5kPWxlZnQ+cmlnaHQ/J3Nob2NrJzpsZWZ0PHJpZ2h0PydmYW4nOidjb25zdGFudCc7CiAgY29uc3Qgc3RhdGU9dj0+a2luZD09PSdzaG9jayc/KHY8PXNwZWVkP2xlZnQ6cmlnaHQpOnY8PWE/bGVmdDp2Pj1iP3JpZ2h0OmludmVyc2Uodik7CiAgcmV0dXJuIHthLGIsc3BlZWQsa2luZCxzdGF0ZX07Cn0KCmV4cG9ydCBmdW5jdGlvbiBjYW5kaWRhdGVzKHgsdCxsZWZ0LHJpZ2h0LGxhdykgewogIGNvbnN0IHBhcnQ9KHUseSk9PnsKICAgIGNvbnN0IHNwZWVkPSh4LXkpL3QscD1sYXcuaW52ZXJzZShzcGVlZCk7CiAgICByZXR1cm4ge3kscCxjb3N0OnQqKHNwZWVkKnAtbGF3LmZsdXgocCkpK3UqeX07CiAgfTsKICBjb25zdCBsPXBhcnQobGVmdCxNYXRoLm1pbigwLHgtdCpsYXcudmVsb2NpdHkobGVmdCkpKTsKICBjb25zdCByPXBhcnQocmlnaHQsTWF0aC5tYXgoMCx4LXQqbGF3LnZlbG9jaXR5KHJpZ2h0KSkpOwogIHJldHVybiB7bCxyLGJlc3Q6bC5jb3N0PD1yLmNvc3Q/bDpyfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHB1bHNlU2NhbGUodCxkcmlmdD0wKSB7CiAgY29uc3Qgd2lkdGg9TWF0aC5zcXJ0KDIqdCk7CiAgcmV0dXJuIHt3aWR0aCxwZWFrOndpZHRoL3QsbWFzczoxLGNlbnRlcjpkcmlmdCp0LGVkZ2U6ZHJpZnQqdCt3aWR0aH07Cn0KCmV4cG9ydCBjb25zdCBwcm9maWxlcyA9IFsKICBbWy0yLC0xLC0xXSxbMCwxLDEuNV1dLAogIFtbLTIuNzUsLS43NSwtLjVdLFstLjUsLjMsLjYyNV0sWzEsMiwxXV0sCl07CgpleHBvcnQgZnVuY3Rpb24gcHJpbWl0aXZlKGxvYmVzKSB7CiAgY29uc3QgY3V0cz1bLi4ubmV3IFNldChsb2Jlcy5mbGF0TWFwKChbbCxyXSk9PltsLHJdKSldLnNvcnQoKGEsYik9PmEtYik7CiAgbGV0IG1hc3M9MCxsb3c9MCxoaWdoPTA7CiAgY29uc3QgcGllY2VzPVt7bGVmdDotSW5maW5pdHkscmlnaHQ6Y3V0c1swXSxzbG9wZTowLG9mZnNldDowfV07CiAgY29uc3QgcG9pbnRzPVtbY3V0c1swXSwwXV07CiAgZm9yKGxldCBqPTE7ajxjdXRzLmxlbmd0aDtqKyspewogICAgY29uc3QgbGVmdD1jdXRzW2otMV0scmlnaHQ9Y3V0c1tqXSxtaWQ9KGxlZnQrcmlnaHQpLzI7CiAgICBjb25zdCBzbG9wZT1sb2Jlcy5yZWR1Y2UoKHN1bSxbYSxiLHVdKT0+c3VtKyhhPG1pZCYmbWlkPGI/dTowKSwwKTsKICAgIHBpZWNlcy5wdXNoKHtsZWZ0LHJpZ2h0LHNsb3BlLG9mZnNldDptYXNzLXNsb3BlKmxlZnR9KTsKICAgIG1hc3MrPXNsb3BlKihyaWdodC1sZWZ0KTsKICAgIGxvdz1NYXRoLm1pbihsb3csbWFzcyk7CiAgICBoaWdoPU1hdGgubWF4KGhpZ2gsbWFzcyk7CiAgICBwb2ludHMucHVzaChbcmlnaHQsbWFzc10pOwogIH0KICBwaWVjZXMucHVzaCh7bGVmdDpjdXRzLmF0KC0xKSxyaWdodDpJbmZpbml0eSxzbG9wZTowLG9mZnNldDptYXNzfSk7CiAgcmV0dXJuIHtwaWVjZXMscG9pbnRzLHA6LTIqbG93LHE6MioobWFzcy1sb3cpLG1hc3MsbG93LGhpZ2gsCiAgICBzdXBwb3J0OltjdXRzWzBdLGN1dHMuYXQoLTEpXSxhbXBsaXR1ZGU6TWF0aC5tYXgoLi4ucGllY2VzLm1hcChwPT5NYXRoLmFicyhwLnNsb3BlKSkpfTsKfQoKZXhwb3J0IGZ1bmN0aW9uIG5XYXZlKHgsdCxwLHEsZD0xKSB7CiAgY29uc3QgbD0tTWF0aC5zcXJ0KHAqZCp0KSxyPU1hdGguc3FydChxKmQqdCk7CiAgcmV0dXJuIGw8eCYmeDxyP3gvKGQqdCk6MDsKfQoKZXhwb3J0IGZ1bmN0aW9uIHByb29mQmFuZHModCxSLHAscSxkLEEpIHsKICBjb25zdCBlcHM9QS9NYXRoLnNxcnQodCksbD1NYXRoLnNxcnQocCpkKnQpLHI9TWF0aC5zcXJ0KHEqZCp0KTsKICBjb25zdCBpbnNpZGU9W1ItbCpNYXRoLnNxcnQoTWF0aC5tYXgoMCwxLWVwcykpLCAtUityKk1hdGguc3FydChNYXRoLm1heCgwLDEtZXBzKSldOwogIGNvbnN0IG91dHNpZGU9Wy1SLWwqTWF0aC5zcXJ0KDErZXBzKSxSK3IqTWF0aC5zcXJ0KDErZXBzKV07CiAgcmV0dXJuIHtlcHMsaWRlYWw6Wy1sLHJdLGluc2lkZSxvdXRzaWRlLGNlcnRpZmllZDpBPjAmJmVwczwxJiZpbnNpZGVbMF08PTAmJmluc2lkZVsxXT49MCYmaW5zaWRlWzBdPGluc2lkZVsxXSYmcD4wJiZxPjB9Owp9CgpmdW5jdGlvbiBxdWFkcmF0aWMocGllY2UseCx0KSB7CiAgY29uc3Qge2xlZnQscmlnaHQsc2xvcGUsb2Zmc2V0fT1waWVjZTsKICBjb25zdCBmcmVlPXgtdCpzbG9wZTsKICBpZihsZWZ0PD1mcmVlJiZmcmVlPD1yaWdodClyZXR1cm4gWzAsc2xvcGUsc2xvcGUqeCtvZmZzZXQtdCpzbG9wZSpzbG9wZS8yXTsKICBjb25zdCB5PWZyZWU8bGVmdD9sZWZ0OnJpZ2h0OwogIGNvbnN0IHU9KHgteSkvdDsKICByZXR1cm4gWzEvKDIqdCksdSwoeC15KSp1LzIrc2xvcGUqeStvZmZzZXRdOwp9CgpmdW5jdGlvbiByZWFsUm9vdHMoYSxiLGMpIHsKICBpZihhPT09MClyZXR1cm4gYj09PTA/W106Wy1jL2JdOwogIGNvbnN0IGRpc2M9YipiLTQqYSpjOwogIGlmKGRpc2M8MClyZXR1cm4gW107CiAgY29uc3QgcT0tKGIrKGI+PTA/MTotMSkqTWF0aC5zcXJ0KGRpc2MpKS8yOwogIHJldHVybiBxPT09MD9bMF06W3EvYSxjL3FdOwp9CgpmdW5jdGlvbiBhYnNvbHV0ZUFmZmluZShhLGIsd2lkdGgpIHsKICBpZihhKmI+PTApcmV0dXJuIHdpZHRoKihNYXRoLmFicyhhKStNYXRoLmFicyhiKSkvMjsKICByZXR1cm4gd2lkdGgqKGEqYStiKmIpLygyKihNYXRoLmFicyhhKStNYXRoLmFicyhiKSkpOwp9CgovLyBTcGxpdCBhdCBldmVyeSBjbGFtcCBjaGFuZ2UgYW5kIHBhaXJ3aXNlIHF1YWRyYXRpYyBpbnRlcnNlY3Rpb24uIE9uIGVhY2ggcmVzdWx0aW5nCi8vIGludGVydmFsIHRoZSBtaW5pbWl6aW5nIGJyYW5jaCBhbmQgaXRzIGFmZmluZSBkZXJpdmF0aXZlIGFyZSBmaXhlZC4KZXhwb3J0IGZ1bmN0aW9uIGJ1cmdlcnNFdm9sdXRpb24oZGF0YSx0KSB7CiAgY29uc3Qge3BpZWNlcyxwLHEsbG93LGhpZ2gsc3VwcG9ydH09ZGF0YTsKICBjb25zdCByZWFjaD1NYXRoLnNxcnQoMiooaGlnaC1sb3cpKnQpOwogIGNvbnN0IGVuZHM9W3N1cHBvcnRbMF0tcmVhY2gsc3VwcG9ydFsxXStyZWFjaF07CiAgY29uc3QgbkVuZHM9Wy1NYXRoLnNxcnQocCp0KSxNYXRoLnNxcnQocSp0KV07CiAgY29uc3QgYWxsPVtNYXRoLm1pbihlbmRzWzBdLG5FbmRzWzBdKSxNYXRoLm1heChlbmRzWzFdLG5FbmRzWzFdKV07CiAgY29uc3QgYnJlYWtzPVsuLi5uZXcgU2V0KFsuLi5hbGwsLi4ubkVuZHMsLi4ucGllY2VzLmZsYXRNYXAoKHtsZWZ0LHJpZ2h0LHNsb3BlfSk9PgogICAgW2xlZnQrdCpzbG9wZSxyaWdodCt0KnNsb3BlXSkuZmlsdGVyKHg9PmFsbFswXTx4JiZ4PGFsbFsxXSldKV0uc29ydCgoYSxiKT0+YS1iKTsKICBjb25zdCBpbnRlcnZhbHM9W107CiAgbGV0IGVycm9yPTAsbWFzcz0wOwogIGZvcihsZXQgaj0xO2o8YnJlYWtzLmxlbmd0aDtqKyspewogICAgY29uc3QgbD1icmVha3Nbai0xXSxyPWJyZWFrc1tqXSxtaWQ9KGwrcikvMjsKICAgIGNvbnN0IHRyaXBsZXM9cGllY2VzLm1hcChwaWVjZT0+cXVhZHJhdGljKHBpZWNlLG1pZCx0KSk7CiAgICBjb25zdCBjdXRzPVtsLW1pZCxyLW1pZF07CiAgICBmb3IobGV0IGk9MDtpPHRyaXBsZXMubGVuZ3RoO2krKylmb3IobGV0IGs9aSsxO2s8dHJpcGxlcy5sZW5ndGg7aysrKXsKICAgICAgY29uc3QgW2EsYixjXT10cmlwbGVzW2ldLCBbZCxlLGZdPXRyaXBsZXNba107CiAgICAgIGZvcihjb25zdCBzIG9mIHJlYWxSb290cyhhLWQsYi1lLGMtZikpaWYobC1taWQ8cyYmczxyLW1pZCljdXRzLnB1c2gocyk7CiAgICB9CiAgICBjdXRzLnNvcnQoKGEsYik9PmEtYik7CiAgICBmb3IobGV0IGk9MTtpPGN1dHMubGVuZ3RoO2krKyl7CiAgICAgIGNvbnN0IGxvPWN1dHNbaS0xXSxoaT1jdXRzW2ldOwogICAgICBpZihoaS1sbzw9TnVtYmVyLkVQU0lMT04qTWF0aC5tYXgoMSxNYXRoLmFicyhtaWQpKSoxNiljb250aW51ZTsKICAgICAgY29uc3QgbT0obG8raGkpLzI7CiAgICAgIGNvbnN0IGNvc3Q9KFthLGIsY10pPT4oYSptK2IpKm0rYzsKICAgICAgY29uc3QgW2EsYl09dHJpcGxlcy5yZWR1Y2UoKGJlc3QsY3VycmVudCk9PmNvc3QoY3VycmVudCk8Y29zdChiZXN0KT9jdXJyZW50OmJlc3QpOwogICAgICBjb25zdCB1TD0yKmEqbG8rYix1Uj0yKmEqaGkrYjsKICAgICAgY29uc3QgaW5OPW5FbmRzWzBdPG1pZCttJiZtaWQrbTxuRW5kc1sxXTsKICAgICAgY29uc3Qgbkw9aW5OPyhtaWQrbG8pL3Q6MCxuUj1pbk4/KG1pZCtoaSkvdDowOwogICAgICBpbnRlcnZhbHMucHVzaChbbWlkK2xvLHVMLG1pZCtoaSx1Ul0pOwogICAgICBtYXNzKz0oaGktbG8pKih1TCt1UikvMjsKICAgICAgZXJyb3IrPWFic29sdXRlQWZmaW5lKHVMLW5MLHVSLW5SLGhpLWxvKTsKICAgIH0KICB9CiAgcmV0dXJuIHtpbnRlcnZhbHMsZXJyb3IsbWFzcyxib3VuZHM6YWxsfTsKfQo=';
+
+renderDocumentMath();
+const {teal,blue,warm,gray,show,plate}=fns;
+const {chart,curve,cursor,set}=plotTools(fns);
+const {play}=wavePlots(fns,plotTools);
+const m=(k,v)=>[k+'='+texNumber(v,6)];
+const read=u=>show(u,3);
+const line=(points,color=teal)=>({points,color});
+
+{
+ const f=plate('drift',renderSegments);
+ const draw=()=>{
+  const t=2*2**f.number('k'),b=f.number('b'),frame=f.control('frame').value;
+  const {width,peak,mass,center,edge}=pulseScale(t,b),d=[-2,2],v=[b-2,b+2];
+  const origin=frame==='moving'?0:center;
+  const lo=Math.min(-2,origin-2),hi=Math.max(3,origin+width+2);
+  const uPlot=[[lo,0],[origin,0],[origin+width,peak],null,[origin+width,0],[hi,0]];
+  f.draw(chart({heading:'通量 F · 零背景的切線',domain:d,series:[curve(d,u=>u*u/2+b*u,teal),curve(d,u=>b*u,gray,true)]}),
+   chart({heading:'共軛 L · 最低成本在 σ',domain:v,series:[curve(v,x=>(x-b)**2/2,blue)],marks:[[b,0,warm]]}),
+   chart({heading:frame==='moving'?'移動座標 X = x − σt':'固定座標 x',domain:[lo,hi],
+    ylim:[0,1.1],series:[line(uPlot)],marks:[[origin+width,peak,warm,true],[origin+width,0,warm,true]],
+    decorate:p=>({behind:cursor(origin,p,gray)})}),
+   chart({heading:'尺度 · 高度下降，寬度增加',domain:[0,10],series:[
+     curve([0,10],k=>Math.log2(pulseScale(2*2**k).width),teal),
+     curve([0,10],k=>Math.log2(pulseScale(2*2**k).peak),blue)],
+     decorate:p=>({behind:cursor(f.number('k'),p,warm)})}));
+  f.values({k:read(t),b:read(b)});
+  f.math(m('t',t),' · ',m('\\sigma',b),' · ',m('\\sigma t',center),' · ',m('x_{\\rm front}',edge),
+   ' ｜ ',m('\\|u\\|_\\infty',peak),' · ',m('\\text{寬度}',width),' · ',m('\\|u\\|_1=\\int u',mass));
+ };
+ f.watch(draw);
+ const stop=play(f,set,'k',1.6);
+ f.el('origin').addEventListener('click',()=>{stop();set(f,{k:0,b:0});});
+}
+
+{
+ const f=plate('square-root',renderSegments);
+ f.watch(()=>{
+  const t=2**f.number('k'),M=f.number('m'),theta=f.number('a'),b=f.number('b');
+  const background=-b*t;
+  const radius=Math.sqrt(2*M*t/theta),v=radius/t;
+  // Use a compact triangular perturbation with its minimum at y=-1.
+  const h=y=>M-2*M*Math.max(0,1-Math.abs(y+1));
+  const cost=y=>theta*y*y/t+h(y);
+  const ends=[-2,-1,0];
+  const candidates=[...ends,Math.max(-2,Math.min(-1,M*t/theta)),
+   Math.max(-1,Math.min(0,-M*t/theta))];
+  const best=candidates.reduce((p,y)=>cost(y)<cost(p)?y:p);
+  const w=Math.max(2,radius)*1.23,d=[-w,w];
+  f.draw(chart({heading:'出發地成本與總成本',domain:d,series:[curve(d,h,gray,true),
+   curve(d,y=>theta*y*y/t,blue),curve(d,cost,teal)],marks:[[best,cost(best),warm],[0,cost(0),blue]]}),
+   chart({heading:'背景位移與最遠允許範圍',domain:d,ylim:[0,2],series:[line([[-radius,1],[radius,1]],teal)],
+    marks:[[-radius,1,warm],[radius,1,warm],[best,1,blue],[0,1,gray]]}));
+  f.values({k:read(t),m:read(M),a:read(theta),b:read(b)});
+  f.math(m('D_{\\max}',radius),' · ',m('D_{\\max}/t',v),' · ',m('|u|_{\\rm bound}',2*theta*v),
+   ' ｜ ',m('y_0',background),' · ',m('y_*',background+best),' · ',m('y_*-(x-\\sigma t)',best));
+ });
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body data-layout="preview" data-lesson="decay-sup"><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.5(a) · 定理 5 與最佳衰減率</p><h1>波越來越矮，為什麼總量沒有消失？</h1><p>把方形脈衝放到很久以後看，它的最高點幾乎貼到零線。可是把整片波的面積算起來，仍然是 1。時間同時改變了兩個尺度：高度在下降，寬度在增加。</p></header>
+<section id="pulse-decay" class="prose"><h2 id="toc-13e93f3e74">方形脈衝 · 高度與寬度把總量保留下來</h2>
+<p><a href="./shock-entropy.html#interaction">§3.4.1 例 3</a>的初值在 <span class="math-inline" data-tex="0&lt;x&lt;1">0&lt;x&lt;1</span> 為 <span class="math-inline" data-tex="1">1</span>，其餘為 <span class="math-inline" data-tex="0">0</span>。Burgers 通量下，<span class="math-inline" data-tex="t\ge2">t\ge2</span> 時 <span class="math-inline" data-tex="u=x/t">u=x/t</span> 於 <span class="math-inline" data-tex="0&lt;x&lt;\sqrt{2t}">0&lt;x&lt;\sqrt{2t}</span>，外面為零。因此
+<span class="math-inline" data-tex="\|u(\cdot,t)\|_\infty=\sqrt{2/t}">\|u(\cdot,t)\|_\infty=\sqrt{2/t}</span>、支撐寬度 <span class="math-inline" data-tex="\sqrt{2t}">\sqrt{2t}</span>，且 <span class="math-inline" data-tex="\|u(\cdot,t)\|_1=\int u=1">\|u(\cdot,t)\|_1=\int u=1</span>。
+斜邊漸矮，底邊同步變寬，三角形面積保持不變。<a href="./heat.html">熱核</a>的典型寬度也隨 <span class="math-inline" data-tex="\sqrt t">\sqrt t</span> 增加，正時間卻已遍及全空間。這個脈衝仍有兩道可追蹤的邊，寬度由特徵線和震波決定。</p>
+<p>把通量改為 <span class="math-inline" data-tex="F(u)=u^2/2+bu">F(u)=u^2/2+bu</span>，則 <span class="math-inline" data-tex="L(v)=(v-b)^2/2">L(v)=(v-b)^2/2</span>，零背景速度為 <span class="math-inline" data-tex="b">b</span>。令 <span class="math-inline" data-tex="u(x,t)=U(x-bt,t)">u(x,t)=U(x-bt,t)</span>，守恆律的 <span class="math-inline" data-tex="bU_X">bU_X</span> 與時間微分產生的 <span class="math-inline" data-tex="-bU_X">-bU_X</span> 抵消；在積分形式也可用同一變數代換。因此整個脈衝會以速度 <span class="math-inline" data-tex="b">b</span> 平移，而相對於它的背景，三角形照樣長大變矮。</p></section><figure id="drift-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>時間 t · 對數滑桿 <output data-k></output></span><input type="range" id="drift-k" min="0" max="10" step="0.05" value="2"></label><label><span>漂移速度 b <output data-b></output></span><input type="range" id="drift-b" min="-1" max="1" step="0.05" value="0.4"></label><label>座標<select id="drift-frame"><option value="moving">移動座標 X</option><option value="fixed">固定座標 x</option></select></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放長時間演化</button><button type="button" data-origin>回到 t = 2，零漂移</button></div><figcaption><span data-formula></span>最後一圖橫軸是時間滑桿的對數刻度，綠線是寬度的 log₂，藍線是振幅的 log₂。</figcaption></figure><section id="theorem5" class="prose"><h2 id="toc-d01ade57cc">定理 5 · <span class="math-inline" data-tex="L^\infty">L^\infty</span> 的大時間衰減</h2>
+<p>本節假設 <span class="math-inline" data-tex="F">F</span> 光滑、一致凸、<span class="math-inline" data-tex="F(0)=0">F(0)=0</span>，且 <span class="math-inline" data-tex="g\in L^\infty(\mathbb R)\cap L^1(\mathbb R)">g\in L^\infty(\mathbb R)\cap L^1(\mathbb R)</span>。定理 5 另外要求 <span class="math-inline" data-tex="L=F^*">L=F^*</span> 光滑且一致凸。取 Lax–Oleinik 的代表值，存在只依賴通量與資料的常數 <span class="math-inline" data-tex="C">C</span>，使所有 <span class="math-inline" data-tex="x">x</span> 及 <span class="math-inline" data-tex="t&gt;0">t&gt;0</span> 皆有</p>
+<div class="math-block" data-tex="|u(x,t)|\le C\,t^{-1/2}.\tag{57}">|u(x,t)|\le C\,t^{-1/2}.\tag{57}</div>
+<p>兩個一致凸性有不同用途。<span class="math-inline" data-tex="F''\ge\theta_F&gt;0">F''\ge\theta_F&gt;0</span> 給 <span class="math-inline" data-tex="G">G</span> 的全域 Lipschitz 界；<span class="math-inline" data-tex="L''">L''</span> 的正下界給移動成本的二次下界。由 <span class="math-inline" data-tex="L''(v)=1/F''(G(v))">L''(v)=1/F''(G(v))</span>，<span class="math-inline" data-tex="F(u)=u^2/2+u^4/4">F(u)=u^2/2+u^4/4</span> 的 <span class="math-inline" data-tex="F''=1+3u^2">F''=1+3u^2</span> 無上界，因此它適用 Riemann 問題，卻不符合定理 5 的共軛一致凸性假設。非二次的可用例子是 <span class="math-inline" data-tex="F(u)=u^2/2+\alpha(1-\cos u)+bu,\ |\alpha|&lt;1">F(u)=u^2/2+\alpha(1-\cos u)+bu,\ |\alpha|&lt;1</span>。此時 <span class="math-inline" data-tex="1-|\alpha|\le F''\le 1+|\alpha|">1-|\alpha|\le F''\le 1+|\alpha|</span>，逆函數光滑，且 <span class="math-inline" data-tex="L''\ge1/(1+|\alpha|)">L''\ge1/(1+|\alpha|)</span>。</p>
+<h3 id="background-speed">第一步 · 找到不花成本的背景速度</h3>
+<div class="math-block" data-tex="\sigma=F'(0),\tag{58}">\sigma=F'(0),\tag{58}</div>
+<div class="math-block" data-tex="G(\sigma)=0,\tag{59}">G(\sigma)=0,\tag{59}</div>
+<div class="math-block" data-tex="L(\sigma)=\sigma G(\sigma)-F(G(\sigma))=0,\qquad L'(\sigma)=G(\sigma)=0.\tag{60}">L(\sigma)=\sigma G(\sigma)-F(G(\sigma))=0,\qquad L'(\sigma)=G(\sigma)=0.\tag{60}</div>
+<p>此處的 <span class="math-inline" data-tex="\sigma=F'(0)">\sigma=F'(0)</span> 是零背景的特徵速度。上一篇的震波速度來自兩個狀態之間的割線。運動成本在 <span class="math-inline" data-tex="v=\sigma">v=\sigma</span> 為零，由嚴格凸性它是唯一零點。</p>
+<h3 id="displacement">第二步 · 偏離背景的距離只能長到平方根</h3>
+<p>把 <span class="math-inline" data-tex="L''">L''</span> 下界的一半記為 <span class="math-inline" data-tex="\theta&gt;0">\theta&gt;0</span>，保留原書 (61) 的係數慣例。由 (60)，</p>
+<div class="math-block" data-tex="tL((x-y)/t)\ge t\{L(\sigma)+L'(\sigma)((x-y)/t-\sigma)+\theta((x-y)/t-\sigma)^2\}
+=\theta\frac{|x-y-\sigma t|^2}{t}.\tag{61}">tL((x-y)/t)\ge t\{L(\sigma)+L'(\sigma)((x-y)/t-\sigma)+\theta((x-y)/t-\sigma)^2\}
+=\theta\frac{|x-y-\sigma t|^2}{t}.\tag{61}</div>
+<p>令 <span class="math-inline" data-tex="M=\|g\|_1">M=\|g\|_1</span>，因 <span class="math-inline" data-tex="h(y)=\int_0^y g">h(y)=\int_0^y g</span> 故 <span class="math-inline" data-tex="|h|\le M">|h|\le M</span>。最小化成本至少為 <span class="math-inline" data-tex="\theta|x-y(x,t)-\sigma t|^2/t-M">\theta|x-y(x,t)-\sigma t|^2/t-M</span>。而 <span class="math-inline" data-tex="y_0=x-\sigma t">y_0=x-\sigma t</span> 的成本只有 <span class="math-inline" data-tex="h(y_0)\le M">h(y_0)\le M</span>。比較得到 <span class="math-inline" data-tex="\theta|x-y(x,t)-\sigma t|^2/t\le2M">\theta|x-y(x,t)-\sigma t|^2/t\le2M</span>，從而</p>
+<div class="math-block" data-tex="\left|\frac{x-y(x,t)}{t}-\sigma\right|
+\le \sqrt{\frac{2M}{\theta}}\,t^{-1/2}.\tag{62}">\left|\frac{x-y(x,t)}{t}-\sigma\right|
+\le \sqrt{\frac{2M}{\theta}}\,t^{-1/2}.\tag{62}</div>
+<h3 id="optimal-decay">第三步 · 速度差變成狀態差</h3>
+<p>由 <span class="math-inline" data-tex="u=G((x-y(x,t))/t)">u=G((x-y(x,t))/t)</span>、<span class="math-inline" data-tex="G(\sigma)=0">G(\sigma)=0</span> 及 <span class="math-inline" data-tex="\operatorname{Lip}(G)\le1/\theta_F">\operatorname{Lip}(G)\le1/\theta_F</span>，(62) 即推出 (57)。只假設初值有界仍可有不衰減的非零常數解；可積性在這裡用來給 <span class="math-inline" data-tex="h">h</span> 一個與位置無關的界。</p>
+<p>例 3 的精確高度是 <span class="math-inline" data-tex="\sqrt2\,t^{-1/2}">\sqrt2\,t^{-1/2}</span>，故不能普遍用 <span class="math-inline" data-tex="o(t^{-1/2})">o(t^{-1/2})</span> 取代。這一結論直接來自解析公式。</p></section><figure id="square-root-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>時間 t · 對數滑桿 <output data-k></output></span><input type="range" id="square-root-k" min="0" max="9" step="0.05" value="2"></label><label><span>累積成本上界 M <output data-m></output></span><input type="range" id="square-root-m" min="0.1" max="2" step="0.05" value="1"></label><label><span>二次下界係數 θ <output data-a></output></span><input type="range" id="square-root-a" min="0.2" max="1.2" step="0.05" value="0.5"></label><label><span>背景速度 σ <output data-b></output></span><input type="range" id="square-root-b" min="-1" max="1" step="0.05" value="0.3"></label></div><figcaption><span data-formula></span>取觀察點 <span class="math-inline" data-tex="x=0">x=0</span>，用 <span class="math-inline" data-tex="y-y_0">y-y_0</span> 做橫軸，其中 <span class="math-inline" data-tex="y_0=-\sigma t">y_0=-\sigma t</span>。灰線是整體加上常數後的有界初始成本，圖中的 <span class="math-inline" data-tex="M">M</span> 是這條成本曲線的絕對值上界，藍線為 <span class="math-inline" data-tex="\theta D^2/t">\theta D^2/t</span>，綠線為總成本。圖中通量取 <span class="math-inline" data-tex="F(u)=u^2/(4\theta)+\sigma u">F(u)=u^2/(4\theta)+\sigma u</span>，故狀態界是 <span class="math-inline" data-tex="2\theta D_{\max}/t">2\theta D_{\max}/t</span>。</figcaption></figure>
+<footer class="foot prose"><p><a href="./riemann-problem.html">上一篇 · 當兩個不同的世界相遇</a></p><p><a href="./n-wave.html">下一篇 · 時間最後會留下什麼形狀？</a></p><p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 149–150，式 (57)–(62)。</p></footer></main></body></html>

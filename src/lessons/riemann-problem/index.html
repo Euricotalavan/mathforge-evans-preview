@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>當兩個不同的世界相遇｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.4 · Riemann 問題與定理 4</p><h1>當兩個不同的世界相遇</h1><p>一條道路的左半邊和右半邊原本各自平穩。把兩邊接起來，交界可能變成一道尖銳的震波，也可能展成一片平滑的過渡區域。只換左右兩個數字，就能看見兩種答案。</p></header>
+<section id="theorem4" class="prose"><h2>定理 4 · 交界只有兩種基本演化</h2>
+<p>考慮純量守恆律 \(u_t+F(u)_x=0\)，取 \(F\in C^2(\mathbb R)\) 且 \(F''\ge\theta>0\)，記 \(G=(F')^{-1}\)。<strong>Riemann 問題</strong>的初值在半軸上各為常數，\(u_l\ne u_r\)：</p>
+\[g(x)=\begin{cases}u_l&x<0,\\u_r&x>0.\end{cases}\tag{53}\]
+<p>若 \(u_l>u_r\)，唯一熵解為震波：</p>
+\[u(x,t)=\begin{cases}u_l&x/t<\sigma,\\u_r&x/t>\sigma,\end{cases}\tag{54}\]
+\[\sigma=\frac{F(u_l)-F(u_r)}{u_l-u_r}.\tag{55}\]
+<p>若 \(u_l<u_r\)，唯一熵解為稀疏波：</p>
+\[u(x,t)=\begin{cases}
+u_l&x/t<F'(u_l),\\
+G(x/t)&F'(u_l)\le x/t\le F'(u_r),\\
+u_r&x/t>F'(u_r).
+\end{cases}\tag{56}\]
+<p>兩式適用 \(x\in\mathbb R,\ t>0\)，震波線上的代表值可任取左右跡之一。等態時直接得到常數解。下面的排序判準使用凸通量。</p></section><figure id="riemann-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label>通量<select id="riemann-kind"><option value="burgers">Burgers · 二次</option><option value="quartic">含四次項</option><option value="shift">二次加漂移</option></select></label><label><span>左狀態 <output data-l></output></span><input type="range" id="riemann-l" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>右狀態 <output data-r></output></span><input type="range" id="riemann-r" min="-1.5" max="1.5" step="0.05" value="-0.6"></label><label><span>時間 <output data-t></output></span><input type="range" id="riemann-t" min="0.2" max="4" step="0.05" value="1.5"></label><label><span>二次係數 a <output data-a></output></span><input type="range" id="riemann-a" min="0.25" max="2" step="0.05" value="1"></label><label><span>線性係數 b <output data-b></output></span><input type="range" id="riemann-b" min="-1.5" max="1.5" step="0.05" value="0"></label></div><div class="nl-actions"><button type="button" data-shock>壓縮震波</button><button type="button" data-fan>展開稀疏扇</button><button type="button" data-constant>連接相同狀態</button></div><figcaption><span data-formula></span><strong data-status></strong> 滑桿 a、b 用於「二次加漂移」。空心點表示震波右跡；特徵線遇上震波即停止。</figcaption></figure><section id="shock-proof" class="prose"><h2>證明一 · 直接驗證震波</h2>
+<p>常數區域各自滿足古典方程。對在閉半平面上光滑且緊支撐的測試函數 \(\varphi\)，先在 \(t\ge\delta>0\) 分成兩域積分分部。以右跡減左跡記跳躍，兩域沿 \(x=\sigma t\) 的邊界項合為 \((\sigma[u]-[F])\varphi(\sigma t,t)\,dt\)，由 (55) 為零。</p>
+<p>底邊只剩 \(-\int u(x,\delta)\varphi(x,\delta)\,dx\)。當 \(\delta\downarrow0\)，\(u(\cdot,\delta)\) 與 \(g\) 的差只在長度 \(|\sigma|\delta\) 的區間，且幅度有界，所以在局部 \(L^1\) 收斂。時空積分也可取極限，得到 <a href="@lesson:conservation-integral@">V21 的積分解恆等式</a>：</p>
+\[
+\int_0^\infty\!\!\int_{\mathbb R}(u\varphi_t+F(u)\varphi_x)\,dx\,dt+
+\int_{\mathbb R}g(x)\varphi(x,0)\,dx=0 .
+\]
+\[
+ F'(u_r)<\frac{1}{u_l-u_r}\int_{u_r}^{u_l}F'(r)\,dr
+ =\sigma<F'(u_l).
+\]
+<p>因 \(F'\) 嚴格遞增，平均落在兩端速度之間。回到 <a href="@lesson:rankine-hugoniot@">V21 的割線實驗</a>，可看見左射線追上震波，震波又追上右射線。解對 \(x\) 單調不增，因此 V23 的全域單側熵估計可取 \(C=0\)。<a href="@lesson:entropy-duality@#theorem">§3.4.3 定理 3</a>即給幾乎處處的唯一性。</p></section><section id="fan-proof" class="prose"><h2>證明二 · 扇中的直線，剖面中的曲線</h2>
+<p>設 \(\xi=x/t,\ u=v(\xi)\)。則 \(u_t=-\xi v'(\xi)/t\)、\(u_x=v'(\xi)/t\)，所以
+\(u_t+F(u)_x=v'(\xi)[F'(v(\xi))-\xi]/t\)。
+非恆定區間取 \(F'(v)=\xi\)，即 \(v=G(\xi)\)。在 \(\xi=F'(u_l)\)、\(\xi=F'(u_r)\)，扇內極限恰為 \(u_l,u_r\)。</p>
+<p>扇內由代入得到 PDE，扇外為常數解。兩條界面上 \(u,F(u)\) 皆連續，故沿界面做分部積分時邊界通量相消。先積分到 \(t=\delta\)，再利用 \([\,\min(0,F'(u_l))\delta,\max(0,F'(u_r))\delta\,]\) 之外 \(u(\cdot,\delta)=g\)，得到初值的局部 \(L^1\) 收斂與完整測試恆等式。</p>
+<p>寫 \(u=G(\operatorname{clamp}(x/t,F'(u_l),F'(u_r)))\)。截斷映射單調且 Lipschitz 常數為 \(1\)。由 \(G'=1/(F''\circ G)\le1/\theta\)，對任意 \(z>0\)（包括跨越扇界）都有 \(u(x+z,t)-u(x,t)\le \operatorname{Lip}(G)z/t\)。因此它符合熵解定義，再由定理 3 得唯一性。扇內特徵線斜率固定為 \(F'(u)=\xi\)，而剖面是 \(G(\xi)\)，可以彎曲。</p></section><figure id="fan-shape-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label>通量<select id="fan-shape-kind"><option value="burgers">Burgers · 二次</option><option value="quartic">含四次項</option></select></label><label><span>時間 <output data-t></output></span><input type="range" id="fan-shape-t" min="0.2" max="4" step="0.05" value="1.25"></label><label><span>觀察速度 ξ <output data-xi></output></span><input type="range" id="fan-shape-xi" min="-3" max="3" step="0.05" value="0.8"></label></div><figcaption><span data-formula></span>綠線是 F′，藍線是 F。扇內由單調二分求 G，並列出反函數的殘差。</figcaption></figure><section id="two-methods" class="prose"><h2>回算 · Lax–Oleinik 如何挑到同一個解？</h2>
+<p>從 \(h(y)=u_l y\)（\(y\le0\)）或 \(u_r y\)（\(y\ge0\)）出發。半軸成本 \(tL((x-y)/t)+u_i y\) 的導數是 \(u_i-G((x-y)/t)\)，且嚴格遞增。把無限制極小點 \(x-tF'(u_i)\) 投影到半軸：</p>
+\[
+y_l=\min(0,x-tF'(u_l)),\qquad y_r=\max(0,x-tF'(u_r)),\qquad
+C_i=tL((x-y_i)/t)+u_i y_i .
+\]
+<p>設 \(a=F'(u_l), b=F'(u_r)\)。震波 \(a>b\) 時，\(b<x/t<a\) 兩支皆為無限制極小點。用 Legendre 等式得到 \(C_i=u_i x-tF(u_i)\)，故 \(C_l-C_r=(u_l-u_r)(x-\sigma t)\)。在 \(x/t\le b\)，右支被截到 \(0\)，左支因嚴格凸與非零極小點而更便宜；在 \(x/t\ge a\) 則右支更便宜。在 \(\sigma t\) 兩支等價，分別恢復左右跡。</p>
+<p>稀疏波 \(a<b\) 時，\(a\le x/t\le b\) 兩支同為 \(y=0\)，恢復 \(G(x/t)\)。左於扇界，左支為半軸的嚴格最小，右支仍是原點；右於扇界則反過來。這是原書提議的回算。定理的兩個證明已直接驗證熵解，因唯一性也必須與全域最小化吻合。</p></section><figure id="riemann-cost-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label>通量<select id="riemann-cost-kind"><option value="burgers">Burgers · 二次</option><option value="quartic">含四次項</option></select></label><label>剖面來源<select id="riemann-cost-method"><option value="direct">直接構造</option><option value="opt">比較最小成本</option></select></label><label><span>左狀態 <output data-l></output></span><input type="range" id="riemann-cost-l" min="-1.5" max="1.5" step="0.05" value="1"></label><label><span>右狀態 <output data-r></output></span><input type="range" id="riemann-cost-r" min="-1.5" max="1.5" step="0.05" value="-1"></label><label><span>觀察位置 <output data-x></output></span><input type="range" id="riemann-cost-x" min="-4" max="4" step="0.05" value="0.5"></label><label><span>時間 <output data-t></output></span><input type="range" id="riemann-cost-t" min="0.2" max="4" step="0.05" value="1"></label></div><div class="nl-actions"><button type="button" data-shock>震波等成本</button><button type="button" data-fan>原點出發</button></div><figcaption><span data-formula></span><strong data-status></strong> 標出兩個半軸的極小點。剖面切換可用來核對兩法；在震波線上以兩個跡比較。</figcaption></figure>
+<footer class="foot prose"><p><a href="@lesson:entropy-uniqueness@">上一篇 · 山可以變得更陡，總爬升量卻不變</a></p><p><a href="@lesson:decay-sup@">下一篇 · 波越來越矮，為什麼總量沒有消失？</a></p><p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 147–149，式 (53)–(56)。</p></footer></main></body></html>

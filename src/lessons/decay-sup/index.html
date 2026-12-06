@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>波越來越矮，為什麼總量沒有消失？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.5(a) · 定理 5 與最佳衰減率</p><h1>波越來越矮，為什麼總量沒有消失？</h1><p>把方形脈衝放到很久以後看，它的最高點幾乎貼到零線。可是把整片波的面積算起來，仍然是 1。時間同時改變了兩個尺度：高度在下降，寬度在增加。</p></header>
+<section id="pulse-decay" class="prose"><h2>方形脈衝 · 高度與寬度把總量保留下來</h2>
+<p><a href="@lesson:shock-entropy@#interaction">§3.4.1 例 3</a>的初值在 \(0<x<1\) 為 \(1\)，其餘為 \(0\)。Burgers 通量下，\(t\ge2\) 時 \(u=x/t\) 於 \(0<x<\sqrt{2t}\)，外面為零。因此
+\(\|u(\cdot,t)\|_\infty=\sqrt{2/t}\)、支撐寬度 \(\sqrt{2t}\)，且 \(\|u(\cdot,t)\|_1=\int u=1\)。
+斜邊漸矮，底邊同步變寬，三角形面積保持不變。<a href="@lesson:heat@">熱核</a>的典型寬度也隨 \(\sqrt t\) 增加，正時間卻已遍及全空間。這個脈衝仍有兩道可追蹤的邊，寬度由特徵線和震波決定。</p>
+<p>把通量改為 \(F(u)=u^2/2+bu\)，則 \(L(v)=(v-b)^2/2\)，零背景速度為 \(b\)。令 \(u(x,t)=U(x-bt,t)\)，守恆律的 \(bU_X\) 與時間微分產生的 \(-bU_X\) 抵消；在積分形式也可用同一變數代換。因此整個脈衝會以速度 \(b\) 平移，而相對於它的背景，三角形照樣長大變矮。</p></section><figure id="drift-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>時間 t · 對數滑桿 <output data-k></output></span><input type="range" id="drift-k" min="0" max="10" step="0.05" value="2"></label><label><span>漂移速度 b <output data-b></output></span><input type="range" id="drift-b" min="-1" max="1" step="0.05" value="0.4"></label><label>座標<select id="drift-frame"><option value="moving">移動座標 X</option><option value="fixed">固定座標 x</option></select></label></div><div class="nl-actions"><button type="button" data-play aria-pressed="false">播放長時間演化</button><button type="button" data-origin>回到 t = 2，零漂移</button></div><figcaption><span data-formula></span>最後一圖橫軸是時間滑桿的對數刻度，綠線是寬度的 log₂，藍線是振幅的 log₂。</figcaption></figure><section id="theorem5" class="prose"><h2>定理 5 · \(L^\infty\) 的大時間衰減</h2>
+<p>本節假設 \(F\) 光滑、一致凸、\(F(0)=0\)，且 \(g\in L^\infty(\mathbb R)\cap L^1(\mathbb R)\)。定理 5 另外要求 \(L=F^*\) 光滑且一致凸。取 Lax–Oleinik 的代表值，存在只依賴通量與資料的常數 \(C\)，使所有 \(x\) 及 \(t>0\) 皆有</p>
+\[|u(x,t)|\le C\,t^{-1/2}.\tag{57}\]
+<p>兩個一致凸性有不同用途。\(F''\ge\theta_F>0\) 給 \(G\) 的全域 Lipschitz 界；\(L''\) 的正下界給移動成本的二次下界。由 \(L''(v)=1/F''(G(v))\)，\(F(u)=u^2/2+u^4/4\) 的 \(F''=1+3u^2\) 無上界，因此它適用 Riemann 問題，卻不符合定理 5 的共軛一致凸性假設。非二次的可用例子是 \(F(u)=u^2/2+\alpha(1-\cos u)+bu,\ |\alpha|<1\)。此時 \(1-|\alpha|\le F''\le 1+|\alpha|\)，逆函數光滑，且 \(L''\ge1/(1+|\alpha|)\)。</p>
+<h3 id="background-speed">第一步 · 找到不花成本的背景速度</h3>
+\[\sigma=F'(0),\tag{58}\]
+\[G(\sigma)=0,\tag{59}\]
+\[L(\sigma)=\sigma G(\sigma)-F(G(\sigma))=0,\qquad L'(\sigma)=G(\sigma)=0.\tag{60}\]
+<p>此處的 \(\sigma=F'(0)\) 是零背景的特徵速度。上一篇的震波速度來自兩個狀態之間的割線。運動成本在 \(v=\sigma\) 為零，由嚴格凸性它是唯一零點。</p>
+<h3 id="displacement">第二步 · 偏離背景的距離只能長到平方根</h3>
+<p>把 \(L''\) 下界的一半記為 \(\theta>0\)，保留原書 (61) 的係數慣例。由 (60)，</p>
+\[
+tL((x-y)/t)\ge t\{L(\sigma)+L'(\sigma)((x-y)/t-\sigma)+\theta((x-y)/t-\sigma)^2\}
+=\theta\frac{|x-y-\sigma t|^2}{t}.\tag{61}
+\]
+<p>令 \(M=\|g\|_1\)，因 \(h(y)=\int_0^y g\) 故 \(|h|\le M\)。最小化成本至少為 \(\theta|x-y(x,t)-\sigma t|^2/t-M\)。而 \(y_0=x-\sigma t\) 的成本只有 \(h(y_0)\le M\)。比較得到 \(\theta|x-y(x,t)-\sigma t|^2/t\le2M\)，從而</p>
+\[\left|\frac{x-y(x,t)}{t}-\sigma\right|
+\le \sqrt{\frac{2M}{\theta}}\,t^{-1/2}.\tag{62}\]
+<h3 id="optimal-decay">第三步 · 速度差變成狀態差</h3>
+<p>由 \(u=G((x-y(x,t))/t)\)、\(G(\sigma)=0\) 及 \(\operatorname{Lip}(G)\le1/\theta_F\)，(62) 即推出 (57)。只假設初值有界仍可有不衰減的非零常數解；可積性在這裡用來給 \(h\) 一個與位置無關的界。</p>
+<p>例 3 的精確高度是 \(\sqrt2\,t^{-1/2}\)，故不能普遍用 \(o(t^{-1/2})\) 取代。這一結論直接來自解析公式。</p></section><figure id="square-root-lab" class="experiment nl-lab"><div data-drawing class="nl-pair"></div><div class="controls nl-controls"><label><span>時間 t · 對數滑桿 <output data-k></output></span><input type="range" id="square-root-k" min="0" max="9" step="0.05" value="2"></label><label><span>累積成本上界 M <output data-m></output></span><input type="range" id="square-root-m" min="0.1" max="2" step="0.05" value="1"></label><label><span>二次下界係數 θ <output data-a></output></span><input type="range" id="square-root-a" min="0.2" max="1.2" step="0.05" value="0.5"></label><label><span>背景速度 σ <output data-b></output></span><input type="range" id="square-root-b" min="-1" max="1" step="0.05" value="0.3"></label></div><figcaption><span data-formula></span>取觀察點 \(x=0\)，用 \(y-y_0\) 做橫軸，其中 \(y_0=-\sigma t\)。灰線是整體加上常數後的有界初始成本，圖中的 \(M\) 是這條成本曲線的絕對值上界，藍線為 \(\theta D^2/t\)，綠線為總成本。圖中通量取 \(F(u)=u^2/(4\theta)+\sigma u\)，故狀態界是 \(2\theta D_{\max}/t\)。</figcaption></figure>
+<footer class="foot prose"><p><a href="@lesson:riemann-problem@">上一篇 · 當兩個不同的世界相遇</a></p><p><a href="@lesson:n-wave@">下一篇 · 時間最後會留下什麼形狀？</a></p><p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 149–150，式 (57)–(62)。</p></footer></main></body></html>
