@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一條割線如何預測震波的速度？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(a) · Rankine–Hugoniot 條件與 Example 1</p><h1>一條割線如何預測震波的速度？</h1><p>把道路切成兩側，各自數車都數得對。現在把切口放在正在移動的塞車尾端。當界面掃過一小段道路，裡面增加的車輛，也要能用兩側的通量交代。這件事會把跳躍的速度鎖定在通量圖上的一條割線斜率。</p></header>
+<section class="prose" id="inside"><h2>先檢查界面兩旁，再檢查界面</h2>
+<p>設 \(u\) 是 <a href="@lesson:conservation-integral@#integral">式 (4) 的積分解</a>。在正時間的開集 \(V\) 內，一條光滑曲線 \(C\) 把 \(V\) 分成左區 \(V_l\) 與右區 \(V_r\)。假設 \(u\) 在兩側光滑，且 \(u\) 與它的一階導數在各側一致連續。從兩側逼近曲線時，可以讀出各自的極限 \(u_l,u_r\)。</p>
+<p>先取支撐緊含在 \(V_l\) 的 \(v\)。初始項消失，做分部積分時也沒有界面邊界項。下式中的積分在測試函數支撐上計算。</p>
+\[0=\int_0^\infty\!\!\int_{\mathbb R}[u v_t+F(u)v_x]\,dx\,dt
+  =-\int_0^\infty\!\!\int_{\mathbb R}[u_t+(F(u))_x]v\,dx\,dt.\tag{5}\]
+<p>若連續的 \(u_t+(F(u))_x\) 在左側某點不為零，便能在它同號的小鄰域挑非負測試函數，使右側積分不為零。右側同樣處理。</p>
+\[u_t+(F(u))_x=0\quad\text{在 }V_l.\tag{6}\]
+\[u_t+(F(u))_x=0\quad\text{在 }V_r.\tag{7}\]</section><section class="prose" id="interface"><h2>時空法向量讀出跳躍條件</h2>
+<p>現在讓 \(v\) 緊支撐於 \(V\)，並允許它在 \(C\) 上非零。初始時間仍在支撐之外。曲線本身面積為零，所以時空積分分成兩區。</p>
+\[\begin{aligned}
+0 &= \int_0^\infty\!\!\int_{\mathbb R}(uv_t+F(u)v_x)\,dx\,dt\\
+  &= \iint_{V_l}(uv_t+F(u)v_x)\,dx\,dt+\iint_{V_r}(uv_t+F(u)v_x)\,dx\,dt .
+\end{aligned}\tag{8}\]
+<p>採用 \((x,t)\) 的座標順序。把 \((F(u),u)\) 當作時空向量場；它的散度是 \((F(u))_x+u_t\)。令 \(\nu=(\nu^1,\nu^2)\) 是從 \(V_l\) 指向 \(V_r\) 的單位法向量。左區對 \(v(F(u),u)\) 用散度定理。外邊界上 \(v=0\)，內部散度中含有 PDE 的一項則因 (6) 消失：</p>
+\[\begin{aligned}
+\iint_{V_l}(uv_t+F(u)v_x)\,dx\,dt
+ &= -\iint_{V_l}[u_t+(F(u))_x]v\,dx\,dt
+     +\int_C[u_l\nu^2+F(u_l)\nu^1]v\,dl\\
+ &= \int_C[u_l\nu^2+F(u_l)\nu^1]v\,dl .
+\end{aligned}\tag{9}\]
+<p>右區的外法向量沿 \(C\) 為 \(-\nu\)，用 (7) 得 \(-\int_C[u_r\nu^2+F(u_r)\nu^1]v\,dl\)。代回 (8)，兩項相加的界面積分為零。若括號裡的係數非零，連續性讓它在一小段曲線上維持同號，可取在該段為正、只支撐在附近的測試函數，得到矛盾。故</p>
+\[(F(u_l)-F(u_r))\nu^1+(u_l-u_r)\nu^2=0\quad\text{沿 }C.\tag{10}\]
+<p>若 \(C\) 由 \(x=s(t)\) 給出，切向量可取 \((s'(t),1)\)。函數 \(x-s(t)\) 從左區負值變為右區正值，它的梯度正好給指向右區的法向量 \((1,-s'(t))/\sqrt{1+s'(t)^2}\)。代入得</p>
+\[F(u_l)-F(u_r)=s'(t)(u_l-u_r).\tag{11}\]
+<p>Evans 的跳躍慣例為 \(\llbracket u\rrbracket=u_l-u_r\)、\(\llbracket F(u)\rrbracket=F(u_l)-F(u_r)\)，設 \(\sigma=s'(t)\)，即 Rankine–Hugoniot 條件：</p>
+\[\llbracket F(u)\rrbracket=\sigma\llbracket u\rrbracket.\tag{12}\]
+<p>若確有跳躍，\(\sigma=[F(u_l)-F(u_r)]/(u_l-u_r)\)，也就是通量圖的割線斜率。兩側相同時，(12) 是 \(0=0\)。若跡值沿曲線改變，速度可以跟著變；守恆要求的是每個時刻的通量跳躍與速度乘狀態跳躍恰好平衡。</p>
+<p>同一個分部積分也給出驗證方法。兩側 PDE 成立且各界面通量條件成立時，所有內部項相消。對下文的有界分段解，可先在 \(t\ge\epsilon>0\) 計算。分段的橫向時間界面會因兩側 \(u\) 具有相同的局部 \(L^1\) 跡而抵消；單一角點可挖去小圓，因 \(u,F(u),v\) 有界，圓周通量隨半徑趨零。當 \(u(\cdot,\epsilon)\to g\) 於 \(L^1_{\mathrm{loc}}\) 時，令 \(\epsilon\downarrow0\)，上下界的時間項給 (4)。</p></section><figure class="experiment nl-lab" id="secant-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左狀態 uₗ <output data-left></output></span><input id="secant-left" type="range" min="-1" max="1.5" step="0.05" value="1"></label><label><span>右狀態 uᵣ <output data-right></output></span><input id="secant-right" type="range" min="-1" max="1.5" step="0.05" value="0"></label><label>通量<select id="secant-flux"><option value="burgers">Burgers · 凸通量</option><option value="traffic">交通流 · 凹通量</option></select></label></div>
+<div class="nl-actions"><button type="button" data-equal>讓兩側狀態相同</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。</figcaption></figure><section class="prose" id="secant-math"><h2>Burgers 與交通流的速度比較</h2>
+<p>Burgers 的通量 \(F(u)=u^2/2\) 給 \(\sigma=(u_l+u_r)/2\)。凹通量 \(F(u)=u(1-u)\) 給 \(\sigma=1-u_l-u_r\)。把兩側調成相同，割線斜率趨近 \(F'(u)\)，此時整段只剩同一常數狀態。切換通量後也看一遍特徵箭頭，下一篇會解釋為什麼它們的方向決定界面是否可接受。</p></section><section class="prose" id="formation"><h2>原書例 1 · 斜坡壓到一點時會發生什麼？</h2>
+<p>Evans 回到 Burgers 初值問題：</p>
+\[\begin{cases}u_t+(u^2/2)_x=0 & \text{在 }\mathbb R\times(0,\infty),\\u=g & \text{在 }\mathbb R\times\{0\}.\end{cases}\tag{13}\]
+\[g(x)=\begin{cases}1&x\le0,\\1-x&0\le x\le1,\\0&x\ge1.\end{cases}\tag{14}\]
+<p>從 \(x^0\) 出發的投影特徵為 \((g(x^0)s+x^0,s)\)，\(s\ge0\)，沿線的值為 \(g(x^0)\)。在 \(0\le t\lt1\)，三段初始資料分別給 \(x=x^0+t\)、\(x=t+(1-t)x^0\)、\(x=x^0\)。中段可反解 \(x^0=(x-t)/(1-t)\)，得到</p>
+\[u(x,t)=\begin{cases}1&x\le t,\\(1-x)/(1-t)&t\le x\le1,\\0&x\ge1\end{cases}\qquad (0\le t\lt1).\]
+<p>在中段 \(u_t=(1-x)/(1-t)^2\)、\(u_x=-1/(1-t)\)，因此 \(u_t+uu_x=0\)。在 \(x=t\) 及 \(x=1\)，兩側狀態與通量連續，(12) 自動成立。整條斜坡在 \(t=1\) 壓到 \((1,1)\)，所以公式中含 \(1/(1-t)\) 的分支只用到 \(t\lt1\)。繼續形式延長原特徵線會重疊，在同一點可能給不同的值。</p>
+<p>從 \((1,1)\) 接上一條界面，左 \(1\)、右 \(0\)。依 (12)，\(\sigma(1-0)=1/2-0\)，所以 \(\sigma=1/2\)，\(s(1)=1\) 給出</p>
+\[s(t)=\frac{1+t}{2},\qquad u(x,t)=\begin{cases}1&x\lt s(t),\\0&x>s(t)\end{cases}\qquad(t\ge1).\]
+<p>在 \(t\uparrow1\) 時，斜坡只佔 \(t\le x\le1\) 這段長 \(1-t\) 的區域，故 \(L^1_{\mathrm{loc}}\) 跡恰為 \(x=1\) 的階梯。震波前後因而可接合成一個積分解，初值也從第一段公式恢復。圖中跳躍兩側各畫一個空心點；界面本身取右側值來顯示。改動單一曲線上的值不改變 (4) 的時空積分。</p></section><figure class="experiment nl-lab" id="formation-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="formation-t" type="range" min="0" max="2.8" step="0.01" value="0.68"></label><label>資料<select id="formation-kind"><option value="evans">Evans 例 1 · 截斷斜坡</option><option value="smooth">延伸 · 光滑正弦資料</option></select></label></div>
+<div class="nl-actions"><button type="button" data-play aria-pressed="false">播放演化</button><button type="button" data-focus>前往首次退化</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 虛線畫初始剖面或形式特徵。原書模式在 t = 1 前保留斜坡，之後沿守恆界面中止相撞的特徵線。</figcaption></figure><section class="prose" id="smooth"><h2>補充 · 即使把初始斜坡換成光滑函數</h2>
+<p>取 \(g(y)=0.5-0.45\sin y\)，形式特徵 \(X(y,t)=y+tg(y)\) 的導數為 \(1-0.45t\cos y\)。空間梯度由 \(u_x=g'(y)/X_y\) 給出，先在 \(y=0\) 等點變得無界，首個時間是 \(1/0.45\)。再往前 \(X_y\) 在某些區域變負，圖上的剖面會折回。原書例 1 則用可完整手算的分段資料，讓我們能一路核對到震波形成後。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#inside">兩側的古典方程</a><a href="#interface">穿過界面</a><a href="#secant">割線實驗</a><a href="#formation">原書例 1</a></nav>
+<p><a href="@lesson:conservation-integral@">上一篇 · 為什麼塞車會向後移動？</a></p>
+<p><a href="@lesson:shock-entropy@">下一篇 · 方程式沒有錯，錯的是我們對解的定義</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 131–134，式 (5)–(14) 與 Example 1。</p></footer>
+</main></body></html>

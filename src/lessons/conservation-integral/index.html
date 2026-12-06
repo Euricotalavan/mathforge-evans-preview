@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼塞車會向後移動？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4 與 §3.4.1(a) · 守恆形式、測試函數、積分解</p><h1>為什麼塞車會向後移動？</h1><p>想像你正在高速公路上開車。前方突然塞車。每部車都還朝前移動，塞車的尾端卻可能朝你逼近。向後傳的是車流密度的變化。如果每部車的運動都很平順，整段道路的密度又為什麼會突然跳一下？</p></header>
+<section class="prose" id="traffic"><h2>每部車都向右，塞車尾端卻向左</h2>
+<p>先看一個交通流的教學模型。密度 \(\rho\in[0,1]\)，車速 \(V(\rho)=1-\rho\)。車子的通量是 \(F(\rho)=\rho V(\rho)=\rho(1-\rho)\)：每單位長度的車輛數乘上車速，給出每單位時間通過觀測站的車輛數。</p>
+<p>把左側設為 \(0.2\)，右側設為 \(0.9\)。兩邊的車速分別是 \(0.8\) 和 \(0.1\)，都朝右。密度界面的速度卻是 \((0.16-0.09)/(0.2-0.9)=-0.1\)。右側每單位時間能通過較少的車輛，原先較空的道路會有更多路段變擁擠。在平滑密度區，追蹤密度的是第三種速度 \(F'(\rho)=1-2\rho\)。</p></section><figure class="experiment nl-lab" id="traffic-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左密度 ρₗ <output data-left></output></span><input id="traffic-left" type="range" min="0" max="1" step="0.01" value="0.2"></label><label><span>右密度 ρᵣ <output data-right></output></span><input id="traffic-right" type="range" min="0" max="1" step="0.01" value="0.9"></label><label><span>時間 t <output data-t></output></span><input id="traffic-t" type="range" min="0" max="1.5" step="0.01" value="0.7"></label><label><span>觀測站 x <output data-x></output></span><input id="traffic-x" type="range" min="-1.55" max="1.55" step="0.05" value="0"></label></div>
+<div class="nl-actions"><button type="button" data-preset>重現向後塞車</button><button type="button" data-play aria-pressed="false">播放車流</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 曲線與數值使用正規化單位。車輛動畫用兩段均勻的局部道路表示密度與方向。這個簡化模型用來觀察車流現象。深色點標示觀測站，藍色虛線標示稀疏扇邊界。</figcaption></figure><section class="prose" id="balance"><h2>一段路裡的車，從哪裡進來、從哪裡出去？</h2>
+<p>固定道路的一段 \([a,b]\)。裡面沒有車輛生成或消失時，車數每單位時間增加多少，只要在兩個路口計數就能知道。</p>
+\[\frac{d}{dt}\int_a^b\rho(x,t)\,dx=F(\rho(a,t))-F(\rho(b,t)).\]
+<p>若 \(\rho\) 與 \(F\) 夠光滑，把時間微分移入積分，再用微積分基本定理寫右邊，就得到 \(\int_a^b[\rho_t+(F(\rho))_x]\,dx=0\)。這對每個區間都成立，且被積函數連續，因此 \(\rho_t+(F(\rho))_x=0\) 逐點成立。</p>
+<p>Evans 在 §3.4 研究一維純量守恆律的初值問題。\(F:\mathbb R\to\mathbb R\) 是給定的通量，\(g:\mathbb R\to\mathbb R\) 是初始資料，要求 \(u:\mathbb R\times[0,\infty)\to\mathbb R\)。</p>
+\[\begin{cases}u_t+(F(u))_x=0 & \text{在 }\mathbb R\times(0,\infty),\\u=g & \text{在 }\mathbb R\times\{0\}.\end{cases}\tag{1}\]
+<p>對光滑解，鏈鎖律把它寫成 \(u_t+F'(u)u_x=0\)。沿著速度為 \(F'(u)\) 的特徵線，\(u\) 保持原值。回想 <a href="@lesson:characteristic-collision@">V16 的 Burgers 特徵線</a>，同一個時空點可能收到兩條帶著不同值的特徵線，故一般無法期待全時間的古典解。遇到跳躍時，普通鏈鎖律就不能進行這個改寫；守恆形式仍可透過下面的積分式保留原義。</p></section><section class="prose" id="integral"><h2>把微分搬到測試函數上</h2>
+<p>先假設 \(u\) 光滑。Evans 用 \(v\) 表示測試函數。它在整個閉半平面光滑，具有緊支撐，可以碰到初始時間，且可在 \(t=0\) 光滑延拓。</p>
+\[v:\mathbb R\times[0,\infty)\to\mathbb R,\qquad v\text{ 光滑且具有緊支撐}.\tag{2}\]
+<p>將 (1) 的 PDE 乘上 \(v\)，對時空積分。挑足夠大的 \([-A,A]\) 和 \(T\) 包住支撐，並讓 \(v\) 在 \(x=\pm A\) 和 \(t=T\) 的鄰域都等於零。先對時間、再對空間分部積分。</p>
+\[\begin{aligned}
+0&=\int_0^\infty\!\!\int_{\mathbb R}(u_t+(F(u))_x)v\,dx\,dt\\
+ &=-\int_0^\infty\!\!\int_{\mathbb R}u v_t\,dx\,dt
+   -\int_{\mathbb R}u(x,0)v(x,0)\,dx\\
+ &\quad-\int_0^\infty\!\!\int_{\mathbb R}F(u)v_x\,dx\,dt.
+\end{aligned}\tag{3}\]
+<p>空間兩端和最後時刻的邊界項因 \(v=0\) 消失。初始時刻是時間區間的下端，留下負號乘上 \(u(x,0)v(x,0)\)。代 \(u(x,0)=g(x)\) 並移項。</p>
+\[\int_0^\infty\!\!\int_{\mathbb R}\big[u v_t+F(u)v_x\big]\,dx\,dt
+ +\int_{\mathbb R}g(x)v(x,0)\,dx=0.\tag{4}\]
+<p><strong>積分解（integral solution）</strong>是 \(u\in L^\infty(\mathbb R\times(0,\infty))\)，且對每個符合 (2) 的 \(v\) 滿足 (4)。初值出現在最後一項；這個定義無須預先指定每個 \(u(x,0)\) 的點值。對此處的光滑通量，\(u\) 有界就使 \(F(u)\) 有界，導數全部落在光滑且具緊支撐的 \(v\) 上。初值項在例如 \(g\) 局部可積時有意義，本輪例子的 \(g\) 皆有界。</p>
+<p>這裡允許 \(u\) 跳躍，判準是對所有 \(v\) 的積分等式。<a href="@lesson:hj-weak-solutions@#weak">V20 的 Hamilton–Jacobi 弱解</a>則要求 Lipschitz、PDE 幾乎處處成立及半凹界。稍後會看到，在這裡也需要一道額外條件來選解。</p></section><section class="prose" id="probe"><h2>把測試函數移過界面</h2>
+<p>令 \(F(u)=u^2/2\)。候選解在 \(x=\sigma t\) 左側取 \(1\)，右側取 \(0\)，初始界面在 \(0\)。每一側都是常數，分開看時古典 PDE 自動成立。把測試函數移到兩側交界，看看整個時空是否守恆。</p></section><figure class="experiment nl-lab" id="weak-probe-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>相對界面的橫向位移 <output data-x></output></span><input id="weak-probe-x" type="range" min="-1.15" max="1.15" step="0.05" value="0"></label><label><span>測試函數時間中心 <output data-t></output></span><input id="weak-probe-t" type="range" min="0" max="1.55" step="0.01" value="0.9"></label><label>候選界面速度<select id="weak-probe-speed"><option value="0.5">守恆 · σ = 0.5</option><option value="0.27">速度有誤 · σ = 0.27</option></select></label></div>
+<div class="nl-actions"><button type="button" data-left>移到左側</button><button type="button" data-right>移到右側</button><button type="button" data-cross>跨越界面</button><button type="button" data-initial>接觸初始時間</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 時空圖的淡色帶是測試函數的支撐區。切片中實線是 u 和 φ，暖色畫通量與空間導數，藍色虛線畫時間導數。把時間中心移近零，初始項就會出現。</figcaption></figure><section class="prose" id="check"><h2>畫面上的三項如何算出來？</h2>
+<p>令 \(B(z)=e^{-1/(1-z^2)}\) 於 \(|z|\lt1\)，其餘為 \(0\)；零延拓後在邊界的每階導數都為零。取 \(\beta(z)=B((z-X_0)/a)\)、\(\alpha(t)=B((t-T_0)/b)\)，令 \(v(x,t)=\beta(x-\sigma t)\alpha(t)\)。控制項 \(X_0,T_0\) 決定位置，半寬 \(a=0.65,\ b=0.45\)。</p>
+<p>記 \(A=\int_{-\infty}^0\beta(z)\,dz\)、\(J=\int_0^\infty\alpha(t)\,dt\)、\(M=\beta(0)J\)。在左側以 \(z=x-\sigma t\) 積分，\(\int_{-\infty}^0\beta'(z)\,dz=\beta(0)\)，而 \(\int_0^\infty\alpha'(t)\,dt=-\alpha(0)\)。代入三項可得：</p>
+\[I_t=-A\alpha(0)-\sigma M,\qquad
+ I_x=\tfrac12 M,\qquad I_0=A\alpha(0),\qquad
+ I_t+I_x+I_0=(\tfrac12-\sigma)M.\]
+<p>若支撐避開界面，\(M=0\)，兩種速度都可能通過這次檢查。跨越界面時 \(M>0\)，只有 \(\sigma=1/2\) 能讓三項相消。畫面在換元後的有界區間用複合中點公式算 \(A,J\)；因 \(|B'|\le8/e^2\)，長度 \(d\) 的區間分成 \(N\) 均格後，積分誤差至多 \((8/e^2)d^2/(4N)\)。畫面報出殘差的積分離散誤差上界，數值另經四捨五入。對所有測試函數的證明會在下一篇完成。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#traffic">三種速度</a><a href="#balance">局部守恆</a><a href="#integral">積分解</a><a href="#probe">測試函數實驗</a></nav>
+<p><a href="@lesson:hj-uniqueness@">上一篇 · 如何證明世界只剩下一個答案？</a></p>
+<p><a href="@lesson:rankine-hugoniot@">下一篇 · 一條割線如何預測震波的速度？</a></p>
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 130–131，式 (1)–(4) 與積分解定義。</p></footer>
+</main></body></html>

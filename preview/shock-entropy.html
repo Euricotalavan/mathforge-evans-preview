@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方程式沒有錯，錯的是我們對解的定義｜MathForge Evans</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1cHU0wrS6u6vBb8kNHy+0dtOXR2weqSZ8+qi+EmHJWo=' 'sha256-33agbsBe1xAhQok6JzTcd/TTltu6q50kWy9TiBRBSAs=' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+<script>(() => {
+  const key = 'mathforge-reading-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const choices = {system: '跟隨系統', light: '淺色模式', dark: '深色模式'};
+  const valid = value => Object.hasOwn(choices, value) ? value : 'system';
+  let preference = 'system';
+  try { preference = valid(localStorage.getItem(key)); } catch {}
+  let select;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference === 'system' && system.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (select) {
+      select.value = preference;
+      select.title = '閱讀主題 · ' + choices[preference];
+    }
+  }
+
+  // This classic script runs in the head before the styles or lesson body load.
+  apply();
+  system.addEventListener('change', apply);
+  addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    preference = valid(event.newValue);
+    apply();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const target = document.querySelector('.masthead, [data-theme-slot]');
+    if (!target) return;
+    const control = document.createElement('label');
+    control.className = 'theme-control';
+    control.innerHTML =
+      '<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>' +
+      '<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>' +
+      '<select aria-label="閱讀主題"></select>';
+    select = control.querySelector('select');
+    for (const [value, label] of Object.entries(choices)) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    }
+    select.addEventListener('change', () => {
+      preference = valid(select.value);
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    target.append(control);
+    apply();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./katex.min.css">
+<style>:root {
+  color-scheme: light;
+  --paper: #faf9f3;
+  --ink: #172b28;
+  --muted: #4d5f59;
+  --line: #cfd9cf;
+  --chart: #f0f5ed;
+  --water: #d6e9df;
+  --boat: #006958;
+  --shore: #a24c19;
+  --grid: #c4d3c7;
+  --track: #809d8d;
+  --action-ink: #fff;
+  --action-hover: #005143;
+  --figure-blue: #285f9b;
+  --figure-gray: #7e9689;
+  --fill-green: #e2eee5;
+  --fill-green-deep: #b6d7c2;
+  --fill-blue: #dce7f3;
+  --fill-warm: #f2d8bc;
+  --fill-open: #f8faf1;
+  --dye: #007864;
+  --wave: #fbfcf6;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101214;
+  --ink: #e4e7eb;
+  --muted: #a5adb7;
+  --line: #30363d;
+  --chart: #181b1f;
+  --water: #263b3b;
+  --boat: #7dd6bc;
+  --shore: #f2a974;
+  --grid: #343e46;
+  --track: #7e939e;
+  --action-ink: #101b18;
+  --action-hover: #9ae3ce;
+  --figure-blue: #8ebff7;
+  --figure-gray: #9caeb6;
+  --fill-green: #263b35;
+  --fill-green-deep: #345b4c;
+  --fill-blue: #253950;
+  --fill-warm: #49362b;
+  --fill-open: #20272b;
+  --dye: #60c3a8;
+  --wave: #526864;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
+a { color: var(--boat); text-underline-offset: .23em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--boat); outline-offset: 4px; }
+.skip { position: fixed; z-index: 2; padding: .25rem .75rem; background: var(--paper); left: 1rem; top: -4rem; }
+.skip:focus { top: .5rem; }
+.masthead {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  display: flex; align-items: baseline; gap: clamp(.6rem, 2vw, 1.4rem);
+  padding: .85rem max(1rem, calc((100% - 67rem) / 2));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .875rem; white-space: nowrap;
+}
+.masthead a { text-decoration: none; }
+.masthead a:hover { text-decoration: underline; }
+.brand { color: var(--ink); font: 700 1.2rem/1.1 Georgia, serif; letter-spacing: -.04em; }
+.contents-link { margin-inline-start: auto; }
+main { width: min(100% - 2rem, 55rem); margin-inline: auto; }
+.prose { max-width: 39rem; margin-inline: auto; }
+.opening { padding-block: clamp(1.7rem, 4vw, 3.35rem) .2rem; }
+.reference { margin: 0 0 .55rem; color: var(--boat); font: 500 .83rem/1.4 var(--sans); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6.1vw, 4.05rem); line-height: 1.17; letter-spacing: -.065em; margin-block: 0 .8rem; }
+h2 { font-size: clamp(1.54rem, 3vw, 2.12rem); line-height: 1.3; letter-spacing: -.045em; }
+h3 { font-size: 1.22rem; margin-block: 1.65rem .45rem; }
+.prose p { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.88; margin: .6em 0 .9em; }
+.prose .reference { font-size: .85rem; margin: 0 0 .65rem; }
+.math-inline { display: inline-block; max-width: 100%; vertical-align: baseline; }
+.math-inline .katex { font-size: 1.06em; }
+.math-block { max-width: 100%; overflow-x: auto; padding: .15rem .2rem; margin: .75rem 0; }
+.math-block .katex-display { margin: .55em 0; }
+.math-block .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math-block .katex { font-size: clamp(.94rem, 2.3vw, 1.16rem); }
+.prose sup, .prose sub { line-height: 0; }
+main section { margin-block-start: clamp(2rem, 6.8vw, 5.1rem); }
+main[id], article[id], main section[id], main footer[id] { scroll-margin-top: 4.3rem; }
+main #observers { margin-block-start: 1.15rem; }
+.experiment { margin: .9rem 0 1.6rem; background: var(--chart); border-block: 1px solid var(--line); padding: clamp(.68rem, 2vw, 1.25rem); }
+.experiment svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.experiment .river-visual svg { max-height: 27rem; }
+.experiment figcaption { color: var(--muted); margin-top: .55rem; font-size: .92rem; }
+.experiment figcaption .math-block { margin: .2rem 0; }
+.experiment figcaption .katex-display, .experiment figcaption .katex-display > .katex { text-align: left; }
+.trace-plot { touch-action: pan-y; cursor: crosshair; }
+.axis { stroke: var(--track); stroke-width: 1; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.label { fill: var(--muted); font: 17px var(--sans); }
+.tick { fill: var(--muted); font: 16px var(--sans); }
+.label-accent { font-weight: 650; }
+.shore-ink { fill: var(--shore); }
+.boat-ink { fill: var(--boat); }
+.plot-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.controls { display: flex; gap: .45rem 1.25rem; flex-wrap: wrap; align-items: end; margin-block: .15rem; }
+.controls label { flex: 1 1 12rem; min-width: 0; }
+.controls label > span { display: flex; gap: .3em; align-items: baseline; color: var(--ink); font-size: .92rem; }
+.controls label output { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--boat); font-weight: 650; }
+.controls input { display: block; width: 100%; height: 2rem; margin: 0; cursor: pointer; accent-color: var(--boat); }
+.controls button {
+  background: var(--boat); color: var(--action-ink); border: 1px solid transparent; border-radius: .2rem;
+  min-height: 2.75rem; min-width: 5.4rem; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { background: var(--action-hover); }
+.readouts { margin: .25rem 0 .5rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.readouts.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.readouts > div { border-top: 1px solid var(--line); padding: .35rem .55rem .15rem; }
+.readouts > div + div { border-inline-start: 1px solid var(--line); }
+.readouts dt { font-size: .91rem; color: var(--muted); }
+.readouts dd { margin: 0; font: 650 clamp(1.28rem, 3vw, 1.78rem)/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.readouts dd.coordinate { font: .85rem/1.55 var(--sans); color: var(--muted); }
+.readouts .shore dd:first-of-type { color: var(--shore); }
+.readouts .boat dd:first-of-type { color: var(--boat); }
+.symbol { display: inline-block; width: .58em; height: .58em; margin-inline-end: .42em; background: var(--shore); }
+.symbol.circle { background: var(--boat); border-radius: 100%; }
+.closing { color: var(--boat); font-family: var(--serif); font-weight: 650; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.1rem 2rem; margin-block-start: 2.7rem; color: var(--muted); }
+.foot h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+.foot a { display: inline-block; margin-inline-end: .85rem; margin-block-end: .3rem; }
+.foot p { font-size: .9rem; }
+.next-lesson { display: block; margin: 1.1rem 0; }
+
+@media (max-width: 530px) {
+  .masthead { padding-inline: .7rem; gap: .5rem; font-size: .78rem; }
+  .masthead span { min-width: 0; white-space: normal; line-height: 1.3; }
+  .brand { font-size: 1.1rem; }
+  main { width: calc(100% - 1.7rem); }
+  .experiment { margin-inline: -.2rem; }
+  .experiment svg .label, .experiment svg .tick { font-size: 21px; }
+  .controls { column-gap: .8rem; }
+  .controls label { flex-basis: 7rem; }
+  .controls button { min-width: 4.1rem; }
+  .readouts dt { font-size: .82rem; }
+  .readouts dd.coordinate { font-size: .79rem; }
+  .math-inline .katex { font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.theme-control {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 2.4rem;
+  vertical-align: middle;
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme-control:hover { border-color: currentColor; }
+.theme-control:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-control svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.theme-moon, [data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-control .theme-moon { display: block; }
+[data-theme-slot] { position: absolute; top: 1rem; right: max(1rem, calc((100% - 57rem) / 2)); }
+[data-theme-slot] + #app header { padding-inline-end: 2.7rem; }
+@media (max-width: 530px) {
+  .theme-control { width: 2.2rem; height: 2.2rem; flex-basis: 2.2rem; }
+}
+
+
+.nl-opening { margin-block-start: 1.5rem; }
+.nl-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+.nl-controls label { flex-basis: 10rem; }
+.nl-controls select { display: block; width: 100%; min-height: 2.4rem; padding: .2rem .35rem; color: var(--ink); background: var(--paper); border: 1px solid var(--track); border-radius: .25rem; font: inherit; }
+.nl-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.nl-actions button { min-height: 2.5rem; padding: .25rem .7rem; border: 1px solid var(--track); border-radius: .25rem; color: var(--boat); background: var(--paper); cursor: pointer; }
+.nl-lab [data-formula] { display: block; margin-bottom: .45rem; color: var(--ink); }
+.mv-label { fill: var(--muted); font: 14px var(--sans); }
+.mv-key { fill: var(--ink); font: 600 16px var(--sans); }
+.hj-handle { touch-action: none; cursor: grab; }
+.hj-handle:active { cursor: grabbing; }
+.hj-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1rem; }
+.hj-compare > div, .hj-dependency { border: 1px solid var(--line); padding: .75rem; background: var(--chart); }
+.hj-number-line { height: 1.5rem; position: relative; margin-block: .35rem; }
+.hj-number-line::before { position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--track); content: ""; }
+.hj-number-line span { position: absolute; inset: calc(50% - .25rem) auto auto 57%; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--shore); }
+.hj-route-sample { display: flex; justify-content: space-between; color: var(--boat); margin-block: .35rem; }
+.hj-dependency a { display: inline; }
+#next { scroll-margin-top: 4.3rem; }
+@media (max-width: 640px) {
+  .nl-pair, .hj-compare { grid-template-columns: 1fr; }
+  .nl-pair svg { max-width: 27rem; margin-inline: auto; }
+  .nl-controls label { flex-basis: 8rem; }
+}
+</style>
+<script src="../vendor/katex/katex.min.js" integrity="sha256-MMn3wHv1TTQf/Y8W3GYydm8SsW0KBk4qCPLWsXRDlqY="></script>
+<script type="module">
+import {renderDocumentMath,renderSegments,texNumber} from 'data:text/javascript;base64,Y29uc3QgcHJldmlvdXMgPSBuZXcgV2Vha01hcCgpOwpjb25zdCBzZWdtZW50Q2FjaGUgPSBuZXcgV2Vha01hcCgpOwoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlck1hdGgodGFyZ2V0LCB0ZXgsIGRpc3BsYXlNb2RlID0gZmFsc2UpIHsKICBpZiAocHJldmlvdXMuZ2V0KHRhcmdldCkgPT09IHRleCkgcmV0dXJuOwogIGdsb2JhbFRoaXMua2F0ZXgucmVuZGVyKHRleCwgdGFyZ2V0LCB7ZGlzcGxheU1vZGUsIHRocm93T25FcnJvcjogdHJ1ZSwgdHJ1c3Q6IGZhbHNlfSk7CiAgcHJldmlvdXMuc2V0KHRhcmdldCwgdGV4KTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHJlbmRlckRvY3VtZW50TWF0aChyb290ID0gZG9jdW1lbnQpIHsKICBmb3IgKGNvbnN0IHRhcmdldCBvZiByb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXRleF0nKSkgewogICAgcmVuZGVyTWF0aCh0YXJnZXQsIHRhcmdldC5kYXRhc2V0LnRleCwgdGFyZ2V0LmNsYXNzTGlzdC5jb250YWlucygnbWF0aC1ibG9jaycpKTsKICB9Cn0KCi8qKiBTdHJpbmdzIGFyZSBwcm9zZS4gU2luZ2xlLWVsZW1lbnQgYXJyYXlzIGNvbnRhaW4gVGVYLiAqLwpleHBvcnQgZnVuY3Rpb24gcmVuZGVyU2VnbWVudHModGFyZ2V0LCAuLi5zZWdtZW50cykgewogIGNvbnN0IHNpZ25hdHVyZSA9IEpTT04uc3RyaW5naWZ5KHNlZ21lbnRzKTsKICBpZiAoc2VnbWVudENhY2hlLmdldCh0YXJnZXQpID09PSBzaWduYXR1cmUpIHJldHVybjsKICBjb25zdCBjaGlsZHJlbiA9IHNlZ21lbnRzLm1hcChzZWdtZW50ID0+IHsKICAgIGlmICh0eXBlb2Ygc2VnbWVudCA9PT0gJ3N0cmluZycpIHJldHVybiBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShzZWdtZW50KTsKICAgIGNvbnN0IG1hdGggPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICBtYXRoLmNsYXNzTmFtZSA9ICdtYXRoLWlubGluZSc7CiAgICByZW5kZXJNYXRoKG1hdGgsIHNlZ21lbnRbMF0pOwogICAgcmV0dXJuIG1hdGg7CiAgfSk7CiAgdGFyZ2V0LnJlcGxhY2VDaGlsZHJlbiguLi5jaGlsZHJlbik7CiAgc2VnbWVudENhY2hlLnNldCh0YXJnZXQsIHNpZ25hdHVyZSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0ZXhOdW1iZXIodmFsdWUsIGRlY2ltYWxzID0gMykgewogIGNvbnN0IHJvdW5kZWQgPSBOdW1iZXIodmFsdWUudG9GaXhlZChkZWNpbWFscykpOwogIHJldHVybiByb3VuZGVkID09PSAwICYmIHZhbHVlICE9PSAwCiAgICA/IHZhbHVlLnRvRXhwb25lbnRpYWwoMikucmVwbGFjZSgvZShbKy1dP1xkKykkLywgKF8sIGV4cG9uZW50KSA9PiBgXFx0aW1lcyAxMF57JHtOdW1iZXIoZXhwb25lbnQpfX1gKQogICAgOiBTdHJpbmcocm91bmRlZCk7Cn0K';
+import * as figures from 'data:text/javascript;base64,Y29uc3QgdGVhbCA9ICd2YXIoLS1ib2F0KScsIHdhcm0gPSAndmFyKC0tc2hvcmUpJywgYmx1ZSA9ICd2YXIoLS1maWd1cmUtYmx1ZSknLCBncmF5ID0gJ3ZhcigtLWZpZ3VyZS1ncmF5KScsIGluayA9ICd2YXIoLS1pbmspJzsKY29uc3QgdGF1ID0gMiAqIE1hdGguUEk7CmNvbnN0IGxpbiA9IChsbywgaGksIGEsIGIpID0+IHggPT4gYSArIChiIC0gYSkgKiAoeCAtIGxvKSAvIChoaSAtIGxvKTsKY29uc3Qgc2VxID0gKGxvLCBoaSwgbikgPT4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBuICsgMX0sIChfLCBpKSA9PiBsbyArIChoaSAtIGxvKSAqIGkgLyBuKTsKY29uc3Qgc2hvdyA9ICh2YWx1ZSwgZGlnaXRzID0gMikgPT4gU3RyaW5nKE51bWJlcih2YWx1ZS50b0ZpeGVkKGRpZ2l0cykpKS5yZXBsYWNlKCctJywgJ+KIkicpOwpjb25zdCBzdHJva2UgPSAoY29sb3IsIHdpZHRoID0gMSkgPT4gYHN0cm9rZT0iJHtjb2xvcn0iIHN0cm9rZS13aWR0aD0iJHt3aWR0aH0iYDsKY29uc3QgbGluZSA9ICh4LCB5LCBhLCBiLCBhdHRycyA9ICcnKSA9PiBgPGxpbmUgeDE9IiR7eH0iIHkxPSIke3l9IiB4Mj0iJHthfSIgeTI9IiR7Yn0iICR7YXR0cnN9Lz5gOwpjb25zdCBkb3QgPSAoeCwgeSwgciwgYXR0cnMgPSAnJykgPT4gYDxjaXJjbGUgY3g9IiR7eH0iIGN5PSIke3l9IiByPSIke3J9IiAke2F0dHJzfS8+YDsKY29uc3QgdGV4dCA9ICh4LCB5LCBzdHIsIGF0dHJzID0gJycpID0+IGA8dGV4dCBjbGFzcz0ibXYtbGFiZWwiIHg9IiR7eH0iIHk9IiR7eX0iICR7YXR0cnN9PiR7c3RyfTwvdGV4dD5gOwpjb25zdCB0aXRsZSA9ICh4LCBzdHIpID0+IGA8dGV4dCBjbGFzcz0ibXYta2V5IiB4PSIke3h9IiB5PSIyNCI+JHtzdHJ9PC90ZXh0PmA7CmNvbnN0IHBhdGggPSAocG9pbnRzLCBhdHRycyA9ICcnKSA9PiBgPHBhdGggY2xhc3M9InBsb3QtbGluZSIgZD0iJHtwb2ludHMubWFwKChbeCx5XSwgaSkgPT4gKGkgPyAnTCcgOiAnTScpICsgeC50b0ZpeGVkKDIpICsgJywnICsgeS50b0ZpeGVkKDIpKS5qb2luKCcgJyl9IiAke2F0dHJzfS8+YDsKY29uc3Qgc3ZnID0gKHcsIGgsIG5hbWUsIGFydCkgPT4gYDxzdmcgY2xhc3M9IiR7dyA+IDQwMCA/ICdtdi1zaW5nbGUnIDogJyd9IiB2aWV3Qm94PSIwIDAgJHt3fSAke2h9IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IiR7bmFtZX0iPiR7YXJ0fTwvc3ZnPmA7CmNvbnN0IHBvbGFyID0gKGN4LCBjeSwgciwgYSkgPT4gW2N4ICsgciAqIE1hdGguY29zKGEpLCBjeSAtIHIgKiBNYXRoLnNpbihhKV07CmNvbnN0IGRhc2hlZCA9IChjb2xvciA9IGdyYXkpID0+IHN0cm9rZShjb2xvciwgMS40KSArICcgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Iic7CgpmdW5jdGlvbiBhcnJvdyhzdGFydCwgZW5kLCBjb2xvcikgewogIGNvbnN0IFt4LCB5XSA9IGVuZDsKICBjb25zdCBhID0gTWF0aC5hdGFuMih5IC0gc3RhcnRbMV0sIHggLSBzdGFydFswXSk7CiAgY29uc3QgYmFjayA9IFstLjUsIC41XS5tYXAoZCA9PiBbeCAtIDYgKiBNYXRoLmNvcyhhICsgZCksIHkgLSA2ICogTWF0aC5zaW4oYSArIGQpXSk7CiAgcmV0dXJuIGxpbmUoLi4uc3RhcnQsIC4uLmVuZCwgc3Ryb2tlKGNvbG9yLCAxLjgpKSArIHBhdGgoW2JhY2tbMF0sIGVuZCwgYmFja1sxXV0sIHN0cm9rZShjb2xvciwgMS44KSk7Cn0KCmZ1bmN0aW9uIHBsYXRlKGlkLCByZW5kZXJTZWdtZW50cykgewogIGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCArICctbGFiJyk7CiAgY29uc3QgZWwgPSBrZXkgPT4gcm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS0nICsga2V5ICsgJ10nKTsKICBjb25zdCBjb250cm9sID0ga2V5ID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkICsgJy0nICsga2V5KTsKICByZXR1cm4gewogICAgZWwsIGNvbnRyb2wsIG51bWJlcjoga2V5ID0+IGNvbnRyb2woa2V5KS52YWx1ZUFzTnVtYmVyLAogICAgZHJhdyguLi5kaWFncmFtcykgeyBlbCgnZHJhd2luZycpLmlubmVySFRNTCA9IGRpYWdyYW1zLmpvaW4oJycpOyB9LAogICAgdmFsdWVzKHZhbHVlcykgewogICAgICBmb3IgKGNvbnN0IFtrZXksIHZhbHVlXSBvZiBPYmplY3QuZW50cmllcyh2YWx1ZXMpKSBlbChrZXkpLnRleHRDb250ZW50ID0gdmFsdWU7CiAgICB9LAogICAgbWF0aCguLi5zZWdtZW50cykgeyByZW5kZXJTZWdtZW50cyhlbCgnZm9ybXVsYScpLCAuLi5zZWdtZW50cyk7IH0sCiAgICB3YXRjaChkcmF3KSB7CiAgICAgIGZvciAoY29uc3QgaW5wdXQgb2Ygcm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCwgc2VsZWN0JykpIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgZHJhdyk7CiAgICAgIGRyYXcoKTsKICAgIH0sCiAgfTsKfQoKLy8gVGhlIGdyYXBocyBpbiBwYWlyZWQgcGxhdGVzIHNoYXJlIGEgY29tcGFjdCBnZW9tZXRyeSBhbmQgc3RhY2sgb24gYSBwaG9uZS4KZnVuY3Rpb24gZ3JhcGgoe3hEb21haW4sIHlEb21haW4sIHh0aWNrcywgeXRpY2tzLCB3aWR0aCA9IDM2MCwgaGVpZ2h0ID0gMjM1LCBoZWFkaW5nLCBjdXJ2ZXMsIG1hcmtzID0gW10sIGV4dHJhcywKICBmb3JtYXRZID0gc2hvdywgc2FtcGxlcyA9IHNlcSguLi54RG9tYWluLCAxNTApLCBsZWZ0ID0gNDgsIHJpZ2h0SW5zZXQgPSAyMX0pIHsKICBjb25zdCByaWdodCA9IHdpZHRoIC0gcmlnaHRJbnNldCwgdG9wID0gNDUsIGJvdHRvbSA9IGhlaWdodCAtIDMwOwogIGNvbnN0IHggPSBsaW4oLi4ueERvbWFpbiwgbGVmdCwgcmlnaHQpLCB5ID0gbGluKC4uLnlEb21haW4sIGJvdHRvbSwgdG9wKTsKICBsZXQgYXJ0ID0gdGl0bGUobGVmdCwgaGVhZGluZykgKyBsaW5lKGxlZnQsIHRvcCwgbGVmdCwgYm90dG9tLCAnY2xhc3M9ImF4aXMiJykgKwogICAgbGluZShsZWZ0LCBib3R0b20sIHJpZ2h0LCBib3R0b20sICdjbGFzcz0iYXhpcyInKTsKICBmb3IgKGNvbnN0IHYgb2YgeXRpY2tzKSBhcnQgKz0gbGluZShsZWZ0LCB5KHYpLCByaWdodCwgeSh2KSwgJ2NsYXNzPSJncmlkIicpICsgdGV4dChsZWZ0IC0gNiwgeSh2KSArIDQsIGZvcm1hdFkodiksICd0ZXh0LWFuY2hvcj0iZW5kIicpOwogIGZvciAoY29uc3QgW3YsIGxhYmVsXSBvZiB4dGlja3MpIGFydCArPSBsaW5lKHgodiksIGJvdHRvbSwgeCh2KSwgYm90dG9tICsgNSwgJ2NsYXNzPSJheGlzIicpICsKICAgIHRleHQoeCh2KSwgYm90dG9tICsgMjEsIGxhYmVsLCAndGV4dC1hbmNob3I9Im1pZGRsZSInKTsKICBpZiAoZXh0cmFzKSBhcnQgKz0gZXh0cmFzKHgsIHksIHRvcCwgYm90dG9tKTsKICBmb3IgKGNvbnN0IFtmbiwgY29sb3IsIGdob3N0XSBvZiBjdXJ2ZXMpIHsKICAgIGFydCArPSBwYXRoKHNhbXBsZXMubWFwKHQgPT4gW3godCksIHkoZm4odCkpXSksIGdob3N0ID8gZGFzaGVkKGNvbG9yKSA6IHN0cm9rZShjb2xvciwgMi42KSk7CiAgfQogIGZvciAoY29uc3QgW2EsIGIsIGNvbG9yXSBvZiBtYXJrcykgYXJ0ICs9IGRvdCh4KGEpLCB5KGIpLCA0LjQsIGBmaWxsPSIke2NvbG9yfSIgc3Ryb2tlPSJ2YXIoLS1jaGFydCkiIHN0cm9rZS13aWR0aD0iMS40ImApOwogIHJldHVybiBzdmcod2lkdGgsIGhlaWdodCwgaGVhZGluZywgYXJ0KTsKfQoKZXhwb3J0IHsgdGVhbCwgd2FybSwgYmx1ZSwgZ3JheSwgaW5rLCB0YXUsIGxpbiwgc2VxLCBzaG93LCBzdHJva2UsIGxpbmUsIGRvdCwgdGV4dCwgdGl0bGUsIHBhdGgsIHN2ZywgcG9sYXIsIGRhc2hlZCwgYXJyb3csIHBsYXRlLCBncmFwaCB9Owo=';
+import {plotTools} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiBwbG90VG9vbHMoe2dyYXBoLHNlcSxzaG93LHN0cm9rZSxwYXRoLGRhc2hlZCxsaW5lLGRvdCxhcnJvd30pIHsKICBmdW5jdGlvbiBjaGFydCh7aGVhZGluZyxkb21haW4sc2VyaWVzPVtdLG1hcmtzPVtdLGluY2x1ZGU9W10seWxpbSx4dGlja3MseXRpY2tzLGRlY29yYXRlfSkgewogICAgY29uc3QgdmFsdWVzID0gWy4uLnNlcmllcy5mbGF0TWFwKCh7cG9pbnRzfSk9PnBvaW50cy5tYXAocG9pbnQ9PnBvaW50Py5bMV0pLmZpbHRlcihOdW1iZXIuaXNGaW5pdGUpKSwKICAgICAgLi4ubWFya3MubWFwKG1hcms9Pm1hcmtbMV0pLCAuLi5pbmNsdWRlXTsKICAgIGxldCBib3R0b20gPSBNYXRoLm1pbigwLC4uLnZhbHVlcyksIHRvcCA9IE1hdGgubWF4KDAsLi4udmFsdWVzKTsKICAgIGlmICh5bGltKSBbYm90dG9tLHRvcF0gPSB5bGltOwogICAgY29uc3Qgc3BhbiA9IE1hdGgubWF4KC4wMSwgdG9wLWJvdHRvbSk7CiAgICBjb25zdCBsb3cgPSBib3R0b20tLjEqc3BhbiwgaGlnaCA9IHRvcCsuMSpzcGFuOwogICAgY29uc3QgZHggPSBkb21haW5bMV0tZG9tYWluWzBdOwogICAgY29uc3Qgc3RlcCA9IG5pY2VTdGVwKHNwYW4vMyk7CiAgICBjb25zdCB0aWNrcyA9IFtdOwogICAgZm9yKGxldCBqPU1hdGguY2VpbChib3R0b20vc3RlcCk7IGo8PU1hdGguZmxvb3IodG9wL3N0ZXApO2orKykgdGlja3MucHVzaChqKnN0ZXApOwogICAgcmV0dXJuIGdyYXBoKHtoZWFkaW5nLHhEb21haW46ZG9tYWluLHlEb21haW46W2xvdyxoaWdoXSwKICAgICAgeHRpY2tzOih4dGlja3MgPz8gW2RvbWFpblswXSxkb21haW5bMF0rZHgvMixkb21haW5bMV1dKS5tYXAoeD0+W3gsbnVtYmVyKHgpXSksCiAgICAgIHl0aWNrczp5dGlja3M/P3RpY2tzLGZvcm1hdFk6bnVtYmVyLGN1cnZlczpbXSwKICAgICAgZXh0cmFzOihYLFksdG9wUGl4ZWwsYm90dG9tUGl4ZWwpPT57CiAgICAgICAgY29uc3Qgdmlld3BvcnQgPSB7WCxZLHRvcFBpeGVsLGJvdHRvbVBpeGVsLGxvdyxoaWdofTsKICAgICAgICBjb25zdCBkZWNvcmF0aW9uID0gZGVjb3JhdGU/Lih2aWV3cG9ydCk/P3t9OwogICAgICAgIHJldHVybiAoZGVjb3JhdGlvbi5iZWhpbmQ/PycnKSArCiAgICAgICAgICBzZXJpZXMubWFwKCh7cG9pbnRzLGNvbG9yLGdob3N0fSk9PmRyYXdTZXJpZXMocG9pbnRzLFgsWSxnaG9zdD9kYXNoZWQoY29sb3IpOnN0cm9rZShjb2xvciwyLjUpKSkuam9pbignJykgKwogICAgICAgICAgbWFya3MuZmlsdGVyKChbeF0pPT54Pj1kb21haW5bMF0mJng8PWRvbWFpblsxXSkubWFwKChbeCx5LGNvbG9yLGhvbGxvd10pPT5kb3QoWCh4KSxZKHkpLDQuNiwKICAgICAgICAgICAgaG9sbG93PydmaWxsPSJ2YXIoLS1jaGFydCkiICcrc3Ryb2tlKGNvbG9yLDIpOidmaWxsPSInK2NvbG9yKyciIHN0cm9rZT0idmFyKC0tY2hhcnQpIiBzdHJva2Utd2lkdGg9IjEuMyInKSkuam9pbignJykgKwogICAgICAgICAgKGRlY29yYXRpb24uZnJvbnQ/PycnKTsKICAgICAgfX0pOwogIH0KCiAgZnVuY3Rpb24gZHJhd1Nlcmllcyhwb2ludHMsWCxZLGF0dHJzKSB7CiAgICBjb25zdCBzZWdtZW50cz1bW11dOwogICAgZm9yKGNvbnN0IHBvaW50IG9mIHBvaW50cykgewogICAgICBpZiAocG9pbnQgPT09IG51bGwpIHNlZ21lbnRzLnB1c2goW10pOwogICAgICBlbHNlIHNlZ21lbnRzLmF0KC0xKS5wdXNoKFtYKHBvaW50WzBdKSxZKHBvaW50WzFdKV0pOwogICAgfQogICAgcmV0dXJuIHNlZ21lbnRzLmZpbHRlcihwb2ludHM9PnBvaW50cy5sZW5ndGg+MSkubWFwKHBvaW50cz0+cGF0aChwb2ludHMsYXR0cnMpKS5qb2luKCcnKTsKICB9CgogIGZ1bmN0aW9uIG51bWJlcih4KSB7CiAgICByZXR1cm4gTWF0aC5hYnMoeCk+PTEwMCA/IHNob3coeCwwKSA6IE1hdGguYWJzKHgpPj0xMCA/IHNob3coeCwxKSA6IHNob3coeCwyKTsKICB9CgogIGZ1bmN0aW9uIG5pY2VTdGVwKHgpIHsKICAgIGNvbnN0IHBsYWNlPTEwKipNYXRoLmZsb29yKE1hdGgubG9nMTAoeCkpOwogICAgcmV0dXJuIChbMSwyLDUsMTBdLmZpbmQobj0+bipwbGFjZT49eCk/PzEwKSpwbGFjZTsKICB9CgogIGNvbnN0IGN1cnZlID0gKGRvbWFpbixmbixjb2xvcixnaG9zdD1mYWxzZSxuPTEwMCkgPT4gKHtjb2xvcixnaG9zdCxwb2ludHM6c2VxKC4uLmRvbWFpbixuKS5tYXAoeD0+W3gsZm4oeCldKX0pOwogIGNvbnN0IGN1cnNvciA9ICh4LHtYLHRvcFBpeGVsLGJvdHRvbVBpeGVsfSxjb2xvcikgPT4gbGluZShYKHgpLHRvcFBpeGVsLFgoeCksYm90dG9tUGl4ZWwsZGFzaGVkKGNvbG9yKSk7CiAgY29uc3QgaGFuZGxlID0gKGF0LGtleSxjb2xvcikgPT4gZG90KC4uLmF0LDE0LCdkYXRhLWhhbmRsZT0iJytrZXkrJyIgY2xhc3M9ImhqLWhhbmRsZSIgZmlsbD0idHJhbnNwYXJlbnQiJykgKwogICAgZG90KC4uLmF0LDYuNSwnZmlsbD0iJytjb2xvcisnIiBwb2ludGVyLWV2ZW50cz0ibm9uZSInKTsKCiAgZnVuY3Rpb24gc2V0KHBsYXRlLHZhbHVlcykgewogICAgZm9yKGNvbnN0IFtrZXksdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHZhbHVlcykpIHBsYXRlLmNvbnRyb2woa2V5KS52YWx1ZT1TdHJpbmcodmFsdWUpOwogICAgcGxhdGUuY29udHJvbChPYmplY3Qua2V5cyh2YWx1ZXMpLmF0KC0xKSkuZGlzcGF0Y2hFdmVudChuZXcgRXZlbnQoJ2lucHV0JykpOwogIH0KCiAgZnVuY3Rpb24gZHJhZ1Bvc2l0aW9uKHBsYXRlLCBwb3NpdGlvbkZyb21GcmFjdGlvbikgewogICAgY29uc3QgZHJhd2luZz1wbGF0ZS5lbCgnZHJhd2luZycpOwogICAgbGV0IGFjdGl2ZT1udWxsOwogICAgZHJhd2luZy5hZGRFdmVudExpc3RlbmVyKCdwb2ludGVyZG93bicsZXZlbnQ9PnsKICAgICAgY29uc3QgZ3JpcD1ldmVudC50YXJnZXQuY2xvc2VzdCgnW2RhdGEtaGFuZGxlXScpOwogICAgICBpZighZ3JpcHx8YWN0aXZlfHxldmVudC5idXR0b24hPT0wKSByZXR1cm47CiAgICAgIGFjdGl2ZT17a2V5OmdyaXAuZGF0YXNldC5oYW5kbGUscG9pbnRlcjpldmVudC5wb2ludGVySWR9OwogICAgICBkcmF3aW5nLnNldFBvaW50ZXJDYXB0dXJlKGV2ZW50LnBvaW50ZXJJZCk7CiAgICB9KTsKICAgIGRyYXdpbmcuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcm1vdmUnLGV2ZW50PT57CiAgICAgIGlmKGFjdGl2ZT8ucG9pbnRlciE9PWV2ZW50LnBvaW50ZXJJZCkgcmV0dXJuOwogICAgICBjb25zdCBzdmc9ZHJhd2luZy5xdWVyeVNlbGVjdG9yKCdzdmcnKTsKICAgICAgY29uc3QgcG9pbnQ9bmV3IERPTVBvaW50KGV2ZW50LmNsaWVudFgsZXZlbnQuY2xpZW50WSkubWF0cml4VHJhbnNmb3JtKHN2Zy5nZXRTY3JlZW5DVE0oKS5pbnZlcnNlKCkpOwogICAgICBjb25zdCBpbnB1dD1wbGF0ZS5jb250cm9sKGFjdGl2ZS5rZXkpOwogICAgICBjb25zdCB5PU1hdGgubWF4KE51bWJlcihpbnB1dC5taW4pLE1hdGgubWluKE51bWJlcihpbnB1dC5tYXgpLHBvc2l0aW9uRnJvbUZyYWN0aW9uKCgyMDUtcG9pbnQueSkvMTYwKSkpOwogICAgICBzZXQocGxhdGUse1thY3RpdmUua2V5XTpNYXRoLnJvdW5kKHkqMTAwMCkvMTAwMH0pOwogICAgfSk7CiAgICBkcmF3aW5nLmFkZEV2ZW50TGlzdGVuZXIoJ2xvc3Rwb2ludGVyY2FwdHVyZScsZXZlbnQ9PnsKICAgICAgaWYoYWN0aXZlPy5wb2ludGVyPT09ZXZlbnQucG9pbnRlcklkKSBhY3RpdmU9bnVsbDsKICAgIH0pOwogIH0KCiAgcmV0dXJuIHtjaGFydCxjdXJ2ZSxjdXJzb3IsaGFuZGxlLGFycm93LHNldCxkcmFnUG9zaXRpb259Owp9Cg==';
+import {wavePlots} from 'data:text/javascript;base64,CmV4cG9ydCBmdW5jdGlvbiB3YXZlUGxvdHMoZmlndXJlcywgcGxvdFRvb2xzKSB7CiAgY29uc3Qge2dyYXBoLCBzZXEsIHNob3csIHN0cm9rZSwgcGF0aCwgZGFzaGVkLCBsaW5lLCBkb3QsIGFycm93LCB0ZXh0LCB0ZWFsLCBibHVlLCB3YXJtLCBncmF5fSA9IGZpZ3VyZXM7CiAgY29uc3Qge2NoYXJ0LCBjdXJzb3J9ID0gcGxvdFRvb2xzKGZpZ3VyZXMpOwogIGNvbnN0IHNlcmllcyA9IChwb2ludHMsIGNvbG9yLCBnaG9zdCA9IGZhbHNlKSA9PiAoe3BvaW50cywgY29sb3IsIGdob3N0fSk7CiAgY29uc3Qgc2VnbWVudCA9IChzdGFydCwgZW5kLCB2YWx1ZSkgPT4gW1tzdGFydCwgdmFsdWVdLCBbZW5kLCB2YWx1ZV1dOwogIGNvbnN0IHN0ZXAgPSAoZG9tYWluLCBhdCwgbGVmdCwgcmlnaHQpID0+IFsKICAgIC4uLnNlZ21lbnQoZG9tYWluWzBdLCBhdCwgbGVmdCksIG51bGwsIC4uLnNlZ21lbnQoYXQsIGRvbWFpblsxXSwgcmlnaHQpLAogIF07CiAgY29uc3QganVtcE1hcmtzID0gKGF0LCBsZWZ0LCByaWdodCkgPT4gW1thdCwgbGVmdCwgd2FybSwgdHJ1ZV0sIFthdCwgcmlnaHQsIHdhcm0sIHRydWVdXTsKICBjb25zdCBwcm9maWxlID0gKHtoZWFkaW5nLCBkb21haW4sIHBvaW50cywgYXQsIGp1bXBzID0gW10sIG1hcmtzID0gW10sIGV4dHJhID0gW119KSA9PgogICAgY2hhcnQoe2hlYWRpbmcsIGRvbWFpbiwgeWxpbTogWy0uMDUsIDEuMV0sIHl0aWNrczogWzAsIC41LCAxXSwKICAgICAgc2VyaWVzOiBbLi4uZXh0cmEsIHNlcmllcyhwb2ludHMsIHRlYWwpXSwgbWFya3M6IFsuLi5qdW1wcywgLi4ubWFya3NdLAogICAgICBkZWNvcmF0ZTogdmlld3BvcnQgPT4gKHtiZWhpbmQ6IE51bWJlci5pc0Zpbml0ZShhdCkgPyBjdXJzb3IoYXQsIHZpZXdwb3J0LCBncmF5KSA6ICcnfSl9KTsKCiAgZnVuY3Rpb24gdGltZWxpbmUoe2lkLCBoZWFkaW5nLCBkb21haW4sIGhlaWdodCwgdGltZSwgcmF5cywgZWRnZXMgPSBbXSwgc2hvY2ssIHJlZ2lvbiwgbWFya2VyLCBub3RlfSkgewogICAgcmV0dXJuIGdyYXBoKHt4RG9tYWluOiBkb21haW4sIHlEb21haW46IFswLCBoZWlnaHRdLCBoZWFkaW5nLCBjdXJ2ZXM6IFtdLAogICAgICB4dGlja3M6IFtkb21haW5bMF0sIDAsIGRvbWFpblsxXV0ubWFwKHggPT4gW3gsIHNob3coeCldKSwgeXRpY2tzOiBbMCwgaGVpZ2h0IC8gMiwgaGVpZ2h0XSwKICAgICAgZXh0cmFzOiAoWCwgWSwgdG9wLCBib3R0b20pID0+IHsKICAgICAgICBjb25zdCBjbGlwSWQgPSAnY2wtJyArIGlkOwogICAgICAgIGNvbnN0IHh5ID0gKFt4LCB0XSkgPT4gW1goeCksIFkodCldOwogICAgICAgIGNvbnN0IGNoYXJ0QXJlYSA9ICc8ZGVmcz48Y2xpcFBhdGggaWQ9IicgKyBjbGlwSWQgKyAnIj48cmVjdCB4PSInICsgWChkb21haW5bMF0pICsKICAgICAgICAgICciIHk9IicgKyB0b3AgKyAnIiB3aWR0aD0iJyArIChYKGRvbWFpblsxXSkgLSBYKGRvbWFpblswXSkpICsKICAgICAgICAgICciIGhlaWdodD0iJyArIChib3R0b20gLSB0b3ApICsgJyIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCMnICsgY2xpcElkICsgJykiPic7CiAgICAgICAgbGV0IGFydCA9IHJlZ2lvbiA/IHBhdGgocmVnaW9uLm1hcCh4eSksICdmaWxsPSInK2JsdWUrJyIgZmlsbC1vcGFjaXR5PSIuMTYiJykgOiAnJzsKICAgICAgICBmb3IgKGNvbnN0IHtzdGFydCwgZW5kLCBjb2xvciwgZ2hvc3QsIGRpcmVjdGVkfSBvZiByYXlzKSB7CiAgICAgICAgICBjb25zdCBmcm9tID0geHkoc3RhcnQpLCB0byA9IHh5KGVuZCk7CiAgICAgICAgICBhcnQgKz0gZGlyZWN0ZWQgPyBhcnJvdyhmcm9tLCB0bywgY29sb3IpIDoKICAgICAgICAgICAgbGluZSguLi5mcm9tLCAuLi50bywgZ2hvc3QgPyBkYXNoZWQoY29sb3IpIDogc3Ryb2tlKGNvbG9yLCAxLjQpKTsKICAgICAgICB9CiAgICAgICAgZm9yIChjb25zdCBwb2ludHMgb2YgZWRnZXMpIGFydCArPSBwYXRoKHBvaW50cy5tYXAoeHkpLCBkYXNoZWQoYmx1ZSkpOwogICAgICAgIGlmIChzaG9jaykgYXJ0ICs9IHBhdGgoc2hvY2subWFwKHh5KSwgc3Ryb2tlKHdhcm0sIDMuMikpOwogICAgICAgIGlmIChOdW1iZXIuaXNGaW5pdGUodGltZSkpIGFydCArPSBsaW5lKFgoZG9tYWluWzBdKSwgWSh0aW1lKSwgWChkb21haW5bMV0pLCBZKHRpbWUpLCBkYXNoZWQoZ3JheSkpOwogICAgICAgIGlmIChtYXJrZXIpIGFydCArPSBkb3QoLi4ueHkobWFya2VyKSwgNCwgJ2ZpbGw9Iicrd2FybSsnIiBzdHJva2U9InZhcigtLWNoYXJ0KSInKTsKICAgICAgICBpZiAobm90ZSkgYXJ0ICs9IHRleHQoWChub3RlWzBdKSs3LCBZKG5vdGVbMV0pLTUsIG5vdGVbMl0pOwogICAgICAgIHJldHVybiBjaGFydEFyZWEgKyBhcnQgKyAnPC9nPic7CiAgICAgIH0sCiAgICB9KTsKICB9CgogIGZ1bmN0aW9uIGp1bXBSYXlzKGRvbWFpbiwgaGVpZ2h0LCBqdW1wKSB7CiAgICBjb25zdCB7YSwgYiwgc3BlZWR9ID0ganVtcDsKICAgIGNvbnN0IG1ha2UgPSAodiwgc2lkZSwgY29sb3IpID0+IHsKICAgICAgY29uc3QgaW5pdGlhbCA9IHNlcShzaWRlIDwgMCA/IGRvbWFpblswXSA6IC4yMiwgc2lkZSA8IDAgPyAtLjIyIDogZG9tYWluWzFdLCA5KTsKICAgICAgY29uc3QgcmF5cyA9IGluaXRpYWwubWFwKHkgPT4gewogICAgICAgIGNvbnN0IGhpdCA9IC15IC8gKHYgLSBzcGVlZCk7CiAgICAgICAgY29uc3QgZW5kID0gaGl0ID4gMCA/IE1hdGgubWluKGhpdCwgaGVpZ2h0KSA6IGhlaWdodDsKICAgICAgICByZXR1cm4ge3N0YXJ0Olt5LCAwXSwgZW5kOlt5ICsgdiAqIGVuZCwgZW5kXSwgY29sb3IsIGRpcmVjdGVkOnRydWV9OwogICAgICB9KTsKICAgICAgaWYgKHNpZGUgKiAodiAtIHNwZWVkKSA+IDApIHsKICAgICAgICBmb3IgKGNvbnN0IHQgb2Ygc2VxKGhlaWdodCAvIDcsIGhlaWdodCAqIDUgLyA3LCA0KSkgewogICAgICAgICAgcmF5cy5wdXNoKHtzdGFydDpbc3BlZWQgKiB0LCB0XSwgZW5kOltzcGVlZCAqIHQgKyB2ICogKGhlaWdodC10KSwgaGVpZ2h0XSwKICAgICAgICAgICAgY29sb3IsIGRpcmVjdGVkOnRydWV9KTsKICAgICAgICB9CiAgICAgIH0KICAgICAgcmV0dXJuIHJheXM7CiAgICB9OwogICAgcmV0dXJuIFsuLi5tYWtlKGEsIC0xLCB0ZWFsKSwgLi4ubWFrZShiLCAxLCBibHVlKV07CiAgfQoKICBmdW5jdGlvbiBwbGF5KGYsIHNldCwga2V5LCByYXRlKSB7CiAgICBjb25zdCBidXR0b24gPSBmLmVsKCdwbGF5Jyk7CiAgICBsZXQgZnJhbWUgPSAwLCBzdGFydGVkOwogICAgY29uc3QgaW5wdXQgPSBmLmNvbnRyb2woa2V5KTsKICAgIGNvbnN0IGxhYmVsID0gYnV0dG9uLnRleHRDb250ZW50OwogICAgY29uc3Qgc3RvcCA9ICgpID0+IHsKICAgICAgY2FuY2VsQW5pbWF0aW9uRnJhbWUoZnJhbWUpOwogICAgICBmcmFtZSA9IDA7CiAgICAgIGJ1dHRvbi50ZXh0Q29udGVudCA9IGxhYmVsOwogICAgICBidXR0b24uc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLCdmYWxzZScpOwogICAgfTsKICAgIGJ1dHRvbi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsICgpID0+IHsKICAgICAgaWYgKGZyYW1lKSByZXR1cm4gc3RvcCgpOwogICAgICBsZXQgc3RhcnRWYWx1ZSA9IGYubnVtYmVyKGtleSk7CiAgICAgIGlmIChzdGFydFZhbHVlID49IE51bWJlcihpbnB1dC5tYXgpKSBzdGFydFZhbHVlID0gTnVtYmVyKGlucHV0Lm1pbik7CiAgICAgIHN0YXJ0ZWQgPSB1bmRlZmluZWQ7CiAgICAgIGJ1dHRvbi50ZXh0Q29udGVudCA9ICfmmqvlgZwnOwogICAgICBidXR0b24uc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLCd0cnVlJyk7CiAgICAgIGZ1bmN0aW9uIHRpY2sobm93KSB7CiAgICAgICAgc3RhcnRlZCA/Pz0gbm93OwogICAgICAgIGNvbnN0IHQgPSBNYXRoLm1pbihOdW1iZXIoaW5wdXQubWF4KSwgc3RhcnRWYWx1ZSArIHJhdGUqKG5vdy1zdGFydGVkKS8xMDAwKTsKICAgICAgICBzZXQoZiwge1trZXldOiB0fSk7CiAgICAgICAgaWYgKHQgPT09IE51bWJlcihpbnB1dC5tYXgpKSBzdG9wKCk7CiAgICAgICAgZWxzZSBmcmFtZSA9IHJlcXVlc3RBbmltYXRpb25GcmFtZSh0aWNrKTsKICAgICAgfQogICAgICBmcmFtZSA9IHJlcXVlc3RBbmltYXRpb25GcmFtZSh0aWNrKTsKICAgIH0pOwogICAgaW5wdXQuYWRkRXZlbnRMaXN0ZW5lcigncG9pbnRlcmRvd24nLCBzdG9wKTsKICAgIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLCBzdG9wKTsKICAgIHJldHVybiBzdG9wOwogIH0KCiAgcmV0dXJuIHtzZXJpZXMsIHNlZ21lbnQsIHN0ZXAsIGp1bXBNYXJrcywgcHJvZmlsZSwgdGltZWxpbmUsIGp1bXBSYXlzLCBwbGF5fTsKfQo=';
+import {burgers,jump,fanProbe,pulseShock,pulse} from 'data:text/javascript;base64,CmV4cG9ydCBjb25zdCBidXJnZXJzID0gewogIGZsdXg6IHUgPT4gdSAqIHUgLyAyLAogIGNoYXJhY3RlcmlzdGljOiB1ID0+IHUsCiAgc2VjYW50OiAobGVmdCwgcmlnaHQpID0+IChsZWZ0ICsgcmlnaHQpIC8gMiwKfTsKZXhwb3J0IGNvbnN0IHRyYWZmaWMgPSB7CiAgZmx1eDogdSA9PiB1ICogKDEgLSB1KSwKICBjaGFyYWN0ZXJpc3RpYzogdSA9PiAxIC0gMiAqIHUsCiAgc2VjYW50OiAobGVmdCwgcmlnaHQpID0+IDEgLSBsZWZ0IC0gcmlnaHQsCiAgdmVoaWNsZTogdSA9PiAxIC0gdSwKfTsKCmV4cG9ydCBmdW5jdGlvbiBqdW1wKG1vZGVsLCBsZWZ0LCByaWdodCwgc3BlZWQgPSBtb2RlbC5zZWNhbnQobGVmdCwgcmlnaHQpKSB7CiAgY29uc3QgYSA9IG1vZGVsLmNoYXJhY3RlcmlzdGljKGxlZnQpOwogIGNvbnN0IGIgPSBtb2RlbC5jaGFyYWN0ZXJpc3RpYyhyaWdodCk7CiAgY29uc3Qgc3RhdGVKdW1wID0gbGVmdCAtIHJpZ2h0OwogIGNvbnN0IGZsdXhKdW1wID0gbW9kZWwuZmx1eChsZWZ0KSAtIG1vZGVsLmZsdXgocmlnaHQpOwogIHJldHVybiB7bGVmdCwgcmlnaHQsIHNwZWVkLCBhLCBiLCBzdGF0ZUp1bXAsIGZsdXhKdW1wLAogICAgcmVzaWR1YWw6IGZsdXhKdW1wIC0gc3BlZWQgKiBzdGF0ZUp1bXAsCiAgICBoYXNKdW1wOiBsZWZ0ICE9PSByaWdodCwKICAgIGNvbXByZXNzaXZlOiBhID4gc3BlZWQgJiYgc3BlZWQgPiBifTsKfQoKZXhwb3J0IGNvbnN0IGNsaXAgPSAoeCwgbG8sIGhpKSA9PiBNYXRoLm1heChsbywgTWF0aC5taW4oaGksIHgpKTsKZXhwb3J0IGNvbnN0IGNvbXByZXNzaW9uSW5pdGlhbCA9IHggPT4gY2xpcCgxIC0geCwgMCwgMSk7CmV4cG9ydCBjb25zdCBjb21wcmVzc2lvblNob2NrID0gdCA9PiAoMSArIHQpIC8gMjsKZXhwb3J0IGZ1bmN0aW9uIGNvbXByZXNzaW9uKHgsIHQpIHsKICBpZiAodCA+PSAxKSByZXR1cm4geCA8IGNvbXByZXNzaW9uU2hvY2sodCkgPyAxIDogMDsKICByZXR1cm4gY2xpcCgoMSAtIHgpIC8gKDEgLSB0KSwgMCwgMSk7Cn0KCmV4cG9ydCBjb25zdCBzbW9vdGhJbml0aWFsID0geCA9PiAuNSAtIC40NSAqIE1hdGguc2luKHgpOwpleHBvcnQgY29uc3Qgc21vb3RoQnJlYWsgPSAxIC8gLjQ1OwpleHBvcnQgY29uc3Qgc21vb3RoTWFwID0gKHksIHQpID0+IHkgKyB0ICogc21vb3RoSW5pdGlhbCh5KTsKCmV4cG9ydCBmdW5jdGlvbiBmYW4oeCwgdCkgewogIGlmICh0ID09PSAwKSByZXR1cm4geCA8IDAgPyAwIDogMTsKICByZXR1cm4gY2xpcCh4IC8gdCwgMCwgMSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBmYW5Qcm9iZSh4LCB0KSB7CiAgY29uc3QgdmFsdWUgPSBmYW4oeCwgdCk7CiAgaWYgKHQgPT09IDAgfHwgeCA9PT0gMCB8fCB4ID09PSB0KSByZXR1cm4ge3ZhbHVlLCBkZXJpdmF0aXZlczogbnVsbH07CiAgY29uc3QgaW5zaWRlID0geCA+IDAgJiYgeCA8IHQ7CiAgcmV0dXJuIHt2YWx1ZSwgZGVyaXZhdGl2ZXM6IGluc2lkZSA/IHt4OiAxIC8gdCwgdDogLXZhbHVlIC8gdH0gOiB7eDogMCwgdDogMH19Owp9CgpleHBvcnQgY29uc3QgcHVsc2VTaG9jayA9IHQgPT4gdCA8PSAyID8gMSArIHQgLyAyIDogTWF0aC5zcXJ0KDIgKiB0KTsKZXhwb3J0IGZ1bmN0aW9uIHB1bHNlKHQpIHsKICBjb25zdCBwb3NpdGlvbiA9IHB1bHNlU2hvY2sodCk7CiAgY29uc3QgbGVmdCA9IHQgPD0gMiA/IDEgOiBwb3NpdGlvbiAvIHQ7CiAgY29uc3Qgc3BlZWQgPSBsZWZ0IC8gMjsKICBjb25zdCBmYW5FbmQgPSBNYXRoLm1pbih0LCBwb3NpdGlvbik7CiAgcmV0dXJuIHtwb3NpdGlvbiwgbGVmdCwgcmlnaHQ6IDAsIHNwZWVkLCBmYW5FbmQsCiAgICBtYXNzOiAodCA9PT0gMCA/IDAgOiBmYW5FbmQgKiogMiAvICgyICogdCkpICsgcG9zaXRpb24gLSBmYW5FbmR9Owp9CmV4cG9ydCBmdW5jdGlvbiBwdWxzZVZhbHVlKHgsIHQpIHsKICBpZiAoeCA8IDAgfHwgeCA+PSBwdWxzZVNob2NrKHQpKSByZXR1cm4gMDsKICByZXR1cm4gdCA9PT0gMCA/IDEgOiBNYXRoLm1pbih4IC8gdCwgMSk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBidW1wKHopIHsKICByZXR1cm4gTWF0aC5hYnMoeikgPCAxID8gTWF0aC5leHAoLTEgLyAoMSAtIHogKiB6KSkgOiAwOwp9CmV4cG9ydCBmdW5jdGlvbiBidW1wRGVyaXZhdGl2ZSh6KSB7CiAgaWYgKE1hdGguYWJzKHopID49IDEpIHJldHVybiAwOwogIGNvbnN0IHcgPSAxIC8gKDEgLSB6ICogeik7CiAgcmV0dXJuIC0yICogeiAqIHcgKiB3ICogTWF0aC5leHAoLXcpOwp9Cgpjb25zdCBidW1wTGlwc2NoaXR6ID0gOCAvIE1hdGguZXhwKDIpOwovLyBUaGUgY29tcG9zaXRlIG1pZHBvaW50IGVycm9yIGZvciBhIExpcHNjaGl0eiBpbnRlZ3JhbmQgaXMgYXQgbW9zdCBLIGTCsi8oNE4pLgpleHBvcnQgZnVuY3Rpb24gYnVtcEludGVncmFsKGxvd2VyLCB1cHBlciwgcGFuZWxzID0gMTAyNCkgewogIGNvbnN0IGxvID0gY2xpcChsb3dlciwgLTEsIDEpOwogIGNvbnN0IGhpID0gY2xpcCh1cHBlciwgLTEsIDEpOwogIGNvbnN0IHN0ZXAgPSAoaGkgLSBsbykgLyBwYW5lbHM7CiAgbGV0IHRvdGFsID0gMDsKICBmb3IgKGxldCBqID0gMDsgaiA8IHBhbmVsczsgaisrKSB0b3RhbCArPSBidW1wKGxvICsgKGogKyAuNSkgKiBzdGVwKTsKICByZXR1cm4ge3ZhbHVlOiBzdGVwICogdG90YWwsIGVycm9yOiBidW1wTGlwc2NoaXR6ICogKGhpIC0gbG8pICoqIDIgLyAoNCAqIHBhbmVscyl9Owp9CgpleHBvcnQgZnVuY3Rpb24gd2Vha1Byb2JlKHtvZmZzZXQsIGNlbnRlciwgc3BlZWQsIHNwYWNlUmFkaXVzID0gLjY1LCB0aW1lUmFkaXVzID0gLjQ1fSkgewogIGNvbnN0IGEgPSBidW1wSW50ZWdyYWwoLUluZmluaXR5LCAtb2Zmc2V0IC8gc3BhY2VSYWRpdXMpOwogIGNvbnN0IGogPSBidW1wSW50ZWdyYWwoLWNlbnRlciAvIHRpbWVSYWRpdXMsIEluZmluaXR5KTsKICBjb25zdCBpbml0aWFsRmFjdG9yID0gYnVtcCgtY2VudGVyIC8gdGltZVJhZGl1cykgKiBzcGFjZVJhZGl1czsKICBjb25zdCBjcm9zc2luZ0ZhY3RvciA9IGJ1bXAoLW9mZnNldCAvIHNwYWNlUmFkaXVzKSAqIHRpbWVSYWRpdXM7CiAgY29uc3QgaW5pdGlhbCA9IGluaXRpYWxGYWN0b3IgKiBhLnZhbHVlOwogIGNvbnN0IGludGVyZmFjZVdlaWdodCA9IGNyb3NzaW5nRmFjdG9yICogai52YWx1ZTsKICBjb25zdCB0aW1lID0gLWluaXRpYWwgLSBzcGVlZCAqIGludGVyZmFjZVdlaWdodDsKICBjb25zdCBmbHV4ID0gaW50ZXJmYWNlV2VpZ2h0IC8gMjsKICByZXR1cm4ge3RpbWUsIGZsdXgsIGluaXRpYWwsIGludGVyZmFjZVdlaWdodCwgcmVzaWR1YWw6ICguNSAtIHNwZWVkKSAqIGludGVyZmFjZVdlaWdodCwKICAgIGVycm9yOiBNYXRoLmFicyguNSAtIHNwZWVkKSAqIGNyb3NzaW5nRmFjdG9yICogai5lcnJvciwKICAgIHRlcm1zRXJyb3I6IGluaXRpYWxGYWN0b3IgKiBhLmVycm9yICsgKE1hdGguYWJzKHNwZWVkKSArIC41KSAqIGNyb3NzaW5nRmFjdG9yICogai5lcnJvcn07Cn0K';
+
+renderDocumentMath();
+const {teal,blue,gray,seq,show,plate}=figures;
+const {set}=plotTools(figures);
+const {series,step,jumpMarks,profile,timeline,jumpRays,play}=wavePlots(figures,plotTools);
+const m=(key,n)=>[key+'='+texNumber(n,6)];
+const domain=[-1.2,3.4],height=2.2;
+const fanEdges = [[[0,0],[0,height]],[[0,0],[height,height]]];
+const fanRegion=[[0,0],[0,height],[height,height],[0,0]];
+const fanRays = [
+  ...seq(domain[0],-.1,7).map(y=>({start:[y,0],end:[y,height],color:blue})),
+  ...seq(.15,domain[1],7).map(y=>({start:[y,0],end:[y+height,height],color:blue})),
+  ...seq(.1,.9,8).map(v=>({start:[0,0],end:[v*height,height],color:teal,directed:true})),
+];
+const fanProfile=t=>[[domain[0],0],[0,0],[t,1],[domain[1],1]];
+
+{
+  const f=plate('alternatives',renderSegments);
+  f.watch(()=>{
+    const t=f.number('t'),mode=f.control('view').value;
+    const at=t/2,expansion=jump(burgers,0,1);
+    const graphs=[];
+    if(mode!=='fan'){
+      graphs.push(profile({heading:'空間 x · 膨脹跳躍',domain,points:step(domain,at,0,1),
+        jumps:jumpMarks(at,0,1),extra:[series(step(domain,0,0,1),gray,true)]}));
+      graphs.push(timeline({id:'expansion',heading:'時空 · 特徵線離開跳躍',domain,height,time:t,
+        rays:jumpRays(domain,height,expansion),shock:[[0,0],[height/2,height]]}));
+    }
+    if(mode!=='jump'){
+      graphs.push(profile({heading:'空間 x · 稀疏波',domain,points:fanProfile(t),
+        extra:[series(step(domain,0,0,1),gray,true)]}));
+      graphs.push(timeline({id:'alternatives',heading:'時空 · 扇形補滿空隙',domain,height,time:t,
+        rays:fanRays,edges:fanEdges,region:fanRegion}));
+    }
+    f.draw(...graphs);
+    f.values({t:show(t)});
+    f.math(m('t',t),' ｜ ',['\\llbracket F\\rrbracket-\\tfrac12\\llbracket u\\rrbracket=0'],
+      '（膨脹跳躍）｜ ',['\\llbracket u\\rrbracket=\\llbracket F\\rrbracket=0'],'（稀疏扇邊緣）');
+  });
+}
+
+{
+  const f=plate('entropy',renderSegments);
+  f.watch(()=>{
+    const l=f.number('left'),r=f.number('right');
+    const j=jump(burgers,l,r);
+    f.draw(timeline({id:'entropy',heading:'時空 · 箭頭朝向未來',domain:[-2.5,2.5],height,time:1,
+      rays:jumpRays([-2.5,2.5],height,j),shock:j.hasJump?[[0,0],[height*j.speed,height]]:undefined}));
+    f.values({left:show(l),right:show(r)});
+    f.el('status').textContent=!j.hasJump?'沒有跳躍。':j.compressive?
+      '左右兩側的箭頭都朝向界面，通過熵條件。':'兩側的箭頭都離開界面，膨脹跳躍不通過熵條件。';
+    f.math(m("F'(u_l)",j.a),' · ',m("F'(u_r)",j.b),...(j.hasJump?[' ｜ ',m('\\sigma',j.speed)]:[]));
+  });
+  f.el('swap').addEventListener('click',()=>set(f,{left:f.number('right'),right:f.number('left')}));
+}
+
+{
+  const f=plate('fan',renderSegments);
+  f.watch(()=>{
+    const t=f.number('t'),x=f.number('x');
+    const {value,derivatives}=fanProbe(x,t);
+    f.draw(profile({heading:'空間 x · 探針讀到的狀態',domain,points:fanProfile(t),
+      marks:[[x,value,blue]],at:x}),
+    timeline({id:'fan',heading:'時空 · 稀疏扇內的速度',domain,height,time:t,rays:fanRays,
+      edges:fanEdges,region:fanRegion,marker:[x,t]}));
+    f.values({t:show(t),x:show(x)});
+    f.el('status').textContent=!derivatives?'探針在扇形邊緣。u 連續，古典導數在這裡沒有定義。':
+      x>0&&x<t?'探針在扇形裡，特徵速度等於 x/t。':'探針在常數區。';
+    f.math(m('u',value),' ｜ ', ...(derivatives?
+      [m('u_t',derivatives.t),' · ',m('u_x',derivatives.x),' · ',['u_t+u u_x=0']]:
+      [['u_t+u u_x\\ \\text{未定義}']]));
+  });
+  f.el('edge').addEventListener('click',()=>set(f,{x:f.number('t')}));
+}
+
+{
+  const f=plate('interaction',renderSegments);
+  const domain=[-.8,4.5],height=7;
+  const shock=seq(0,height,112).map(t=>[pulseShock(t),t]);
+  const rays=[
+    ...seq(-.8,-.1,5).map(y=>({start:[y,0],end:[y,height],color:blue})),
+    ...seq(.08,.98,9).map(y=>{
+      const hit=2*(1-y);
+      return {start:[y,0],end:[y+hit,hit],color:teal};
+    }),
+    ...seq(.09,1,11).map(v=>{
+      const end=Math.min(height,2/(v*v));
+      return {start:[0,0],end:[v*end,end],color:teal};
+    }),
+    ...seq(1.14,4.45,12).map(y=>{
+      const hit=y<=2?2*(y-1):y*y/2;
+      return {start:[y,0],end:[y,Math.min(hit,height)],color:blue};
+    }),
+  ];
+  f.watch(()=>{
+    const t=f.number('t'), p=pulse(t);
+    const profilePoints=t===0?[[domain[0],0],[0,0],null,[0,1],[1,1],null,[1,0],[domain[1],0]]:
+      [[domain[0],0],[0,0],[p.fanEnd,p.left],[p.position,p.left],null,[p.position,0],[domain[1],0]];
+    f.draw(profile({heading:'空間 x · 守恆律的解析剖面',domain,points:profilePoints,
+      jumps:jumpMarks(p.position,p.left,0),
+      extra:[series([[domain[0],0],[0,0],null,[0,1],[1,1],null,[1,0],[domain[1],0]],gray,true)]}),
+    timeline({id:'interaction',heading:'時空 · 稀疏扇追上震波',domain,height,rays,time:t,shock,
+      region:[[0,0],...seq(0,height,112).map(s=>[Math.min(s,pulseShock(s)),s]),[0,height],[0,0]],
+      marker:[p.position,t]}));
+    f.values({t:show(t)});
+    f.el('status').textContent=t<2?'稀疏扇與震波之間還有高度為 1 的平臺。':
+      t===2?'扇形右緣在 (2,2) 接觸震波。': '平臺消失，震波左側的高度與震波速度一起下降。';
+    f.math(m('s(t)',p.position),' · ',m('\\sigma',p.speed),' ｜ ',m('u_l',p.left),' · ',m('u_r',0),
+      ' ｜ ',m('\\int_{\\mathbb R}u\\,dx',p.mass));
+  });
+  const stop=play(f,set,'t',1.05);
+  f.el('meeting').addEventListener('click',()=>{stop();set(f,{t:2});});
+}
+</script>
+<!-- The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ --></head>
+<body><a class="skip" href="#lesson">跳到正文</a><header class="masthead"><a class="brand" href="./river.html">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §3.4.1(b) · 原書例 2–3、熵條件與波的交互作用</p><h1>方程式沒有錯，錯的是我們對解的定義</h1><p>剛才我們用守恆算出了界面的速度。現在把 Burgers 跳躍的左右狀態交換。算出來仍是同一個速度，而且兩邊都能通過積分檢查。可是從時空圖上看，一種有特徵線從兩側進來，另一種卻把特徵線往外送。它們都該被接受嗎？</p></header>
+<section class="prose" id="alternatives"><h2>原書例 2 · 兩個答案又同時通過檢查</h2>
+<p>沿用 Burgers 問題 (13)，把初始資料改成向上跳躍：</p>
+<div class="math-block" data-tex="g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}">g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;x&gt;0.\end{cases}\tag{15}</div>
+<p>左側特徵線保持 <span class="math-inline" data-tex="x=x^0\lt0">x=x^0\lt0</span>，右側走 <span class="math-inline" data-tex="x=x^0+t&gt;t">x=x^0+t&gt;t</span>。原先從這兩側出發的特徵線，沒有填滿 <span class="math-inline" data-tex="0\lt x\lt t">0\lt x\lt t</span>。Evans 比較兩個延續方式：</p>
+<div class="math-block" data-tex="u_1(x,t)=\begin{cases}0&amp;x\lt t/2,\\1&amp;x&gt;t/2,\end{cases}
+\qquad
+u_2(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;x&gt;t.\end{cases}">u_1(x,t)=\begin{cases}0&amp;x\lt t/2,\\1&amp;x&gt;t/2,\end{cases}
+\qquad
+u_2(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;x&gt;t.\end{cases}</div>
+<p><span class="math-inline" data-tex="u_1">u_1</span> 左右皆為常數。由 <span class="math-inline" data-tex="\llbracket u\rrbracket=-1,\ \llbracket F\rrbracket=-1/2">\llbracket u\rrbracket=-1,\ \llbracket F\rrbracket=-1/2</span>，界面 <span class="math-inline" data-tex="x=t/2">x=t/2</span> 的速度 <span class="math-inline" data-tex="1/2">1/2</span> 滿足 (12)。對 <span class="math-inline" data-tex="u_2">u_2</span>，扇形內 <span class="math-inline" data-tex="u_t=-x/t^2">u_t=-x/t^2</span>、<span class="math-inline" data-tex="u_x=1/t">u_x=1/t</span>，相加 <span class="math-inline" data-tex="u_t+u u_x=0">u_t+u u_x=0</span>；扇形外是常數。兩條扇形邊界上狀態與通量都連續，跨界面時空通量相消。</p>
+<p>兩個函數都由 <span class="math-inline" data-tex="0">0</span> 與 <span class="math-inline" data-tex="1">1</span> 夾住，和 <span class="math-inline" data-tex="g">g</span> 的差只可能出現在長度至多 <span class="math-inline" data-tex="t">t</span> 的區間。故 <span class="math-inline" data-tex="u_i(\cdot,\epsilon)\to g">u_i(\cdot,\epsilon)\to g</span> 於 <span class="math-inline" data-tex="L^1_{\mathrm{loc}}">L^1_{\mathrm{loc}}</span>。依<a href="./rankine-hugoniot.html#interface">上一節的分部積分</a>，在 <span class="math-inline" data-tex="t\ge\epsilon">t\ge\epsilon</span> 做完分區積分再令 <span class="math-inline" data-tex="\epsilon\downarrow0">\epsilon\downarrow0</span>，兩者都滿足 (4)。所以積分解一般不唯一。<span class="math-inline" data-tex="u_1">u_1</span> 是膨脹跳躍，原書稱為非物理震波；<span class="math-inline" data-tex="u_2">u_2</span> 是正時間連續的稀疏波。</p></section><figure class="experiment nl-lab" id="alternatives-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="alternatives-t" type="range" min="0.05" max="2.2" step="0.01" value="1"></label><label>比較<select id="alternatives-view"><option value="both">並排比較</option><option value="jump">膨脹跳躍</option><option value="fan">稀疏波</option></select></label></div>
+
+<figcaption><span data-formula></span>虛線是初值。膨脹跳躍通過 Rankine–Hugoniot 條件，稀疏扇的兩條邊則靠連續跡接合。</figcaption></figure><section class="prose" id="entropy"><h2>哪一種界面可以接受？</h2>
+<p>回到一般標量守恆律。光滑處的特徵方程給 <span class="math-inline" data-tex="\frac{d}{ds}u(x(s),s)=0">\frac{d}{ds}u(x(s),s)=0</span>，所以值固定為 <span class="math-inline" data-tex="z^0=g(x^0)">z^0=g(x^0)</span>，投影特徵為</p>
+<div class="math-block" data-tex="\mathbf y(s)=\big(F'(g(x^0))\,s+x^0,\ s\big),\qquad s\ge0.\tag{16}">\mathbf y(s)=\big(F'(g(x^0))\,s+x^0,\ s\big),\qquad s\ge0.\tag{16}</div>
+<p>沿特徵朝未來走，可能遇到跳躍。Evans 因此考慮逆時間回溯：在分段光滑的積分解裡，希望從光滑區沿特徵往過去走時不會撞上跳躍線。若左特徵從左側進入界面，它向右追趕的速度須超過界面；右側進入時，界面須能追上右特徵。原書採用兩側都嚴格進入的條件：</p>
+<div class="math-block" data-tex="F'(u_l)&gt;\sigma&gt;F'(u_r).\tag{17}">F'(u_l)&gt;\sigma&gt;F'(u_r).\tag{17}</div>
+<p>這是 <strong>entropy condition（熵條件）</strong>。名稱來自熱力學熵隨時間不減的歷史類比，此處使用的是兩側特徵速度。Evans 把同時滿足 Rankine–Hugoniot 恆等式 (12) 與 (17) 的不連續曲線稱作 <strong>shock（震波）</strong>。</p>
+<div class="math-block" data-tex="F\text{ 一致凸，即存在 }\theta&gt;0\text{ 使 }F''(u)\ge\theta\text{ 對所有 }u.\tag{18}">F\text{ 一致凸，即存在 }\theta&gt;0\text{ 使 }F''(u)\ge\theta\text{ 對所有 }u.\tag{18}</div>
+<p>在 (18) 下，<span class="math-inline" data-tex="F'">F'</span> 嚴格遞增。有跳躍且滿足 (12) 時，割線斜率是兩狀態間 <span class="math-inline" data-tex="F'">F'</span> 的平均。若 <span class="math-inline" data-tex="u_l&gt;u_r">u_l&gt;u_r</span>，則</p>
+<div class="math-block" data-tex="F'(u_r)\lt \frac{1}{u_l-u_r}\int_{u_r}^{u_l}F'(z)\,dz=\sigma\lt F'(u_l).">F'(u_r)\lt \frac{1}{u_l-u_r}\int_{u_r}^{u_l}F'(z)\,dz=\sigma\lt F'(u_l).</div>
+<p>反過來，(17) 給 <span class="math-inline" data-tex="F'(u_l)&gt;F'(u_r)">F'(u_l)&gt;F'(u_r)</span>，由單調性得 <span class="math-inline" data-tex="u_l&gt;u_r">u_l&gt;u_r</span>。因此在原書的假設下，震波沿線等價地要求</p>
+<div class="math-block" data-tex="u_l&gt;u_r.\tag{19}">u_l&gt;u_r.\tag{19}</div>
+<p>更一般地，可微且嚴格凸已足以讓割線嚴格介於兩端切線：導數單調，若割線斜率等於端點導數，就迫使導數在整個區間為常數，與嚴格凸矛盾。一致凸還要曲率有固定的正下界。單純凸允許仿射區間，在該區間兩個不等式都可能是等號。對交通的嚴格凹通量，導數遞減，要讓 (17) 成立得選 <span class="math-inline" data-tex="u_l\lt u_r">u_l\lt u_r</span>；這正是前一篇塞車尾端的排序。</p></section><figure class="experiment nl-lab" id="entropy-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>左狀態 uₗ <output data-left></output></span><input id="entropy-left" type="range" min="-1" max="1" step="0.05" value="1"></label><label><span>右狀態 uᵣ <output data-right></output></span><input id="entropy-right" type="range" min="-1" max="1" step="0.05" value="0"></label></div>
+<div class="nl-actions"><button type="button" data-swap>交換左右狀態</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 先交換 1 和 0。割線速度兩次都等於 1/2，箭頭相對於界面的方向卻反了。</figcaption></figure><section class="prose" id="fan"><h2>扇形裡的值從哪裡來？</h2>
+<p>例 2 的空隙由原點向外張開。試著沿 <span class="math-inline" data-tex="x/t=\xi">x/t=\xi</span> 的射線給同一個值 <span class="math-inline" data-tex="u(x,t)=v(\xi)">u(x,t)=v(\xi)</span>。對正時間求導得 <span class="math-inline" data-tex="u_t=-\xi v'(\xi)/t">u_t=-\xi v'(\xi)/t</span>、<span class="math-inline" data-tex="u_x=v'(\xi)/t">u_x=v'(\xi)/t</span>，代入 Burgers 得 <span class="math-inline" data-tex="(v(\xi)-\xi)v'(\xi)=0">(v(\xi)-\xi)v'(\xi)=0</span>。在連續變化的扇形裡取 <span class="math-inline" data-tex="v(\xi)=\xi">v(\xi)=\xi</span>，正好在 <span class="math-inline" data-tex="\xi=0,1">\xi=0,1</span> 接上左右常數。扇形內每點的特徵速度就是它所在的射線斜率。</p></section><figure class="experiment nl-lab" id="fan-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="fan-t" type="range" min="0.1" max="2.2" step="0.05" value="0.8"></label><label><span>探針位置 x <output data-x></output></span><input id="fan-x" type="range" min="-1" max="2.6" step="0.05" value="0.4"></label></div>
+<div class="nl-actions"><button type="button" data-edge>移到右扇邊</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 把探針移到右扇邊。函數值連續，但端點兩側的空間斜率不同。</figcaption></figure><section class="prose" id="interaction"><h2>原書例 3 · 稀疏波追上震波</h2>
+<p>現在放一段長度為 <span class="math-inline" data-tex="1">1</span> 的方波，在兩端都讓它自由演化：</p>
+<div class="math-block" data-tex="g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;0\le x\le1,\\0&amp;x&gt;1.\end{cases}\tag{20}">g(x)=\begin{cases}0&amp;x\lt0,\\1&amp;0\le x\le1,\\0&amp;x&gt;1.\end{cases}\tag{20}</div>
+<p>左端 <span class="math-inline" data-tex="0\to1">0\to1</span> 向外張開成例 2 的稀疏扇。右端 <span class="math-inline" data-tex="1\to0">1\to0</span> 滿足熵條件，依 (12) 以速度 <span class="math-inline" data-tex="1/2">1/2</span> 前進。因此出發時右扇邊是 <span class="math-inline" data-tex="x=t">x=t</span>，震波是 <span class="math-inline" data-tex="x=1+t/2">x=1+t/2</span>。它們首次相遇於 <span class="math-inline" data-tex="t=2,\ x=2">t=2,\ x=2</span>。相遇前把兩個解拼接起來：</p>
+<div class="math-block" data-tex="u(x,t)=\begin{cases}
+0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;t\lt x\lt 1+t/2,\\0&amp;x&gt;1+t/2
+\end{cases}\qquad(0\lt t\le2).\tag{21}">u(x,t)=\begin{cases}
+0&amp;x\lt0,\\x/t&amp;0\lt x\lt t,\\1&amp;t\lt x\lt 1+t/2,\\0&amp;x&gt;1+t/2
+\end{cases}\qquad(0\lt t\le2).\tag{21}</div>
+<p><span class="math-inline" data-tex="t=0">t=0</span> 由 (20) 取初值。當 <span class="math-inline" data-tex="t=2">t=2</span>，高度 <span class="math-inline" data-tex="1">1</span> 的平臺長度為零。此後震波左側直接接在稀疏扇上，左右跡為 <span class="math-inline" data-tex="u_l=s(t)/t&gt;0">u_l=s(t)/t&gt;0</span>、<span class="math-inline" data-tex="u_r=0">u_r=0</span>，仍符合 (19)。所以</p>
+<div class="math-block" data-tex="\llbracket u\rrbracket=\frac{s(t)}t,\qquad
+\llbracket F(u)\rrbracket=\tfrac12\left(\frac{s(t)}t\right)^2,\qquad
+\sigma=s'(t).">\llbracket u\rrbracket=\frac{s(t)}t,\qquad
+\llbracket F(u)\rrbracket=\tfrac12\left(\frac{s(t)}t\right)^2,\qquad
+\sigma=s'(t).</div>
+<p>代入 (12) 可除以正值 <span class="math-inline" data-tex="s(t)/t">s(t)/t</span>，得到 <span class="math-inline" data-tex="s'=s/(2t)">s'=s/(2t)</span>。因此 <span class="math-inline" data-tex="(s/\sqrt t)'=0">(s/\sqrt t)'=0</span>，由 <span class="math-inline" data-tex="s(2)=2">s(2)=2</span> 得 <span class="math-inline" data-tex="s(t)=\sqrt{2t}">s(t)=\sqrt{2t}</span>。此時 <span class="math-inline" data-tex="s(t)\le t">s(t)\le t</span>，證實震波確實在扇形裡。補全 (21) 為</p>
+<div class="math-block" data-tex="u(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt\sqrt{2t},\\0&amp;x&gt;\sqrt{2t}\end{cases}
+\qquad(t\ge2).">u(x,t)=\begin{cases}0&amp;x\lt0,\\x/t&amp;0\lt x\lt\sqrt{2t},\\0&amp;x&gt;\sqrt{2t}\end{cases}
+\qquad(t\ge2).</div>
+<p>相遇前後 <span class="math-inline" data-tex="s">s</span> 都接到 <span class="math-inline" data-tex="2">2</span>，速度左極限 <span class="math-inline" data-tex="1/2">1/2</span> 與右極限 <span class="math-inline" data-tex="s(2)/(2\cdot2)=1/2">s(2)/(2\cdot2)=1/2</span> 也吻合。相遇後震波左跡 <span class="math-inline" data-tex="s/t=\sqrt{2/t}">s/t=\sqrt{2/t}</span> 持續變小，割線斜率跟著變小。扇內的古典 PDE 與例 2 相同，扇邊的連續跡、兩段震波的 (12)、<span class="math-inline" data-tex="t=2">t=2</span> 的相同 <span class="math-inline" data-tex="L^1_{\mathrm{loc}}">L^1_{\mathrm{loc}}</span> 跡共同給出積分恆等式。<span class="math-inline" data-tex="t\downarrow0">t\downarrow0</span> 時，扇形寬度和震波位移都趨零，也恢復初始資料。</p>
+<p>這個例子的總量有限。相遇前，扇形面積為 <span class="math-inline" data-tex="t/2">t/2</span>，加上寬 <span class="math-inline" data-tex="1-t/2">1-t/2</span> 的平臺恰等於 <span class="math-inline" data-tex="1">1</span>。相遇後只剩三角形，面積為 <span class="math-inline" data-tex="s(t)^2/(2t)=1">s(t)^2/(2t)=1</span>。界面處的單點值不影響總量。</p></section><figure class="experiment nl-lab" id="interaction-lab">
+<div class="nl-pair" data-drawing></div><div class="controls nl-controls"><label><span>時間 t <output data-t></output></span><input id="interaction-t" type="range" min="0" max="7" step="0.01" value="1"></label></div>
+<div class="nl-actions"><button type="button" data-play aria-pressed="false">播放整段演化</button><button type="button" data-meeting>前往相遇時刻</button></div>
+<figcaption><span data-formula></span><strong data-status></strong> 暖色曲線是震波，淡色區是稀疏扇，空心點讀出震波的兩側跡值。灰色虛線是 t = 0 的初始剖面。</figcaption></figure><section class="prose" id="review"><h2>從特徵線到熵條件</h2>
+<nav class="hj-dependency" aria-label="守恆律數學依賴圖">
+<p><a href="./river.html">Transport Equation</a> → <a href="#entropy">特徵線</a> → <a href="./characteristic-collision.html">Burgers 特徵線相撞</a> → <a href="./rankine-hugoniot.html#formation">古典解失效</a>。</p>
+<p><a href="./conservation-integral.html#balance">守恆形式</a> → <a href="./conservation-integral.html#integral">測試函數、分部積分與積分解</a> → <a href="./rankine-hugoniot.html#interface">Rankine–Hugoniot 條件</a>。</p>
+<p><a href="#alternatives">積分解非唯一</a> → <a href="#entropy">熵條件</a> → <a href="#interaction">追蹤相遇後的震波</a>。</p></nav>
+<p><a href="./hj-weak-solutions.html#weak">V20 的半凹性</a>限制 Hamilton–Jacobi 解往上彎的程度。這裡的凸通量熵條件只允許往下的跳躍。把函數想成一條曲線，向下的尖角恰好有向下跳的斜率，這提供了連結兩種條件的直覺。一般弱解需要另外建立適用假設與證明。</p>
+<h3 id="next">V22 · 如何預測震波的未來？</h3>
+<p>如果初始資料的形狀很複雜，可以少追蹤一些特徵線和碰撞嗎？回想 <a href="./hopf-lax.html#theorem">V19 的 Hopf–Lax 公式</a>。先把初始資料積分，使用 Hamilton–Jacobi 的方法，再對所得函數取空間導數，能否自動選出守恆律的答案？下一篇從 Evans 第 138 頁 §3.4.2〈Lax–Oleinik formula〉開頭開始，第一個編號公式為 (22)。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#alternatives">兩個積分解</a><a href="#entropy">熱力學類比與熵條件</a><a href="#fan">稀疏扇探針</a><a href="#interaction">震波遇上稀疏波</a><a href="#review">依賴圖與下一篇</a></nav>
+<p><a href="./rankine-hugoniot.html">上一篇 · 一條割線如何預測震波的速度？</a></p>
+
+<p>依 Lawrence C. Evans, <cite>Partial Differential Equations</cite>, 2nd ed., pp. 134–138，式 (15)–(21) 與 Examples 2–3。</p></footer>
+</main></body></html>

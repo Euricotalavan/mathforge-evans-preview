@@ -71,6 +71,9 @@ function River() {
     <p><a href="./semiconcavity/index.html">閱讀〈兩個答案都正確，為什麼還要選？〉</a></p>
     <p><a href="./hj-weak-solutions/index.html">閱讀〈為什麼某些尖角可以存在？〉</a></p>
     <p><a href="./hj-uniqueness/index.html">閱讀〈如何證明世界只剩下一個答案？〉</a></p>
+    <p><a href="./conservation-integral/index.html">閱讀〈為什麼塞車會向後移動？〉</a></p>
+    <p><a href="./rankine-hugoniot/index.html">閱讀〈一條割線如何預測震波的速度？〉</a></p>
+    <p><a href="./shock-entropy/index.html">閱讀〈方程式沒有錯，錯的是我們對解的定義〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

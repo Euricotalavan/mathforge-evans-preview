@@ -29,7 +29,15 @@ const hopfStyles = [hamiltonStyles, 'src/lessons/hopf-lax/shared.css'];
 const hopfOther = {'../hopf-lax/model.js': hopfModel, '../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'};
 const semiModel = 'src/lessons/semiconcavity/model.js';
 const semiUI = {...hopfOther, '../semiconcavity/model.js': semiModel};
+const conservationModel = 'src/lessons/conservation-integral/model.js';
+const conservationUI = 'src/lessons/conservation-integral/ui.js';
+const conservationCommon = {'../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'};
+const conservationOther = {...conservationCommon,
+  '../conservation-integral/model.js': conservationModel, '../conservation-integral/ui.js': conservationUI};
 const chapters = {
+  'conservation-integral': {...conservationCommon, './model.js': conservationModel, './ui.js': conservationUI},
+  'rankine-hugoniot': conservationOther,
+  'shock-entropy': conservationOther,
   'semiconcavity': {'./model.js': semiModel, '../hopf-lax/ui.js': hopfUI, '../figures.js': 'src/lessons/figures.js'},
   'hj-weak-solutions': semiUI,
   'hj-uniqueness': semiUI,
@@ -67,6 +75,9 @@ const chapters = {
   'characteristic-local': {'../characteristic-boundary/model.js': 'src/lessons/characteristic-boundary/model.js', '../characteristic-collision/model.js': characteristicsModel, '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
+  'conservation-integral': hamiltonStyles,
+  'rankine-hugoniot': hamiltonStyles,
+  'shock-entropy': hamiltonStyles,
   'semiconcavity': hamiltonStyles,
   'hj-weak-solutions': hamiltonStyles,
   'hj-uniqueness': hamiltonStyles,
