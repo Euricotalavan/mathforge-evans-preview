@@ -23,7 +23,11 @@ npm run build
 
 熱方程教材位於 `dist/heat/index.html`、`dist/heat-ball/index.html`、`dist/heat-maximum/index.html`、`dist/heat-cauchy/index.html`、`dist/heat-regularity/index.html` 與 `dist/heat-energy/index.html`。所有教材的右上角可選淺色、深色或跟隨系統；同源網站內以 localStorage 保留偏好。
 
-Evans §2.1、§2.2 與 §2.3 正文已完成。第 13 篇〈為什麼聲音需要時間才能抵達？〉位於 `dist/wave/index.html`，涵蓋波動方程導入與 §2.4.1(a)（第 63–67 頁）。第 14–16 篇分別位於 `dist/wave-spheres/index.html`、`dist/wave-descent/index.html`、`dist/wave-dimensions/index.html`，完成 §2.4.1(b)–(e)（第 67–77 頁）。下篇從第 77 頁 §2.4.2 Nonhomogeneous Problem 開始。章末習題另計。
+Evans 第二版 Chapter 2 正文 §2.1–§2.4 已逐節對照原書（第 17–81 頁）。V13 的第 17–18 篇在 dist 對應 wave-duhamel 與 wave-energy，涵蓋 §2.4.2–§2.4.3 的式 (39)–(47)、定理 4–6 及一維時空積分與三維延遲位勢。回顧頁 chapter-two 有篇章對照表與可點擊的數學依賴圖。
+
+本輪核對 §2.1 的特徵線與源項、§2.2 的定理 1–17、§2.3 的定理 1–11 及熱核引理，以及 §2.4 的定理 1–6 與球面平均引理 1–3。另補 §2.2 的橢圓算子符號、調和函數的跨領域連結，及解析性證明後的 §4.6.2 旁註。
+
+V14 從第 81 頁 §2.5 Problems 開始。章末習題單獨處理。
 
 ## 從哪裡開始讀程式
 

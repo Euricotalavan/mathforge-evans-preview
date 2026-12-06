@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同一個擾動，四種命運｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans Chapter 2 · 正文回顧</p><h1>同一個擾動，四種命運</h1><p>給一小塊局部擾動，遠一點的地方會知道嗎？可能一整塊被搬過去，可能兩個方向各收到一半，也可能到處都留下極小的變化。若問的是穩定狀態，則要換一個問題：邊界給了什麼資料？</p></header>
+<section id="compare" class="we-first">
+<div class="prose"><h2>換一條方程，看同一座小丘怎麼改變</h2><p>用同一個緊支撐的剖面，切換四種方程。三條演化曲線共用時間。切到 Laplace 方程，原先的初值變成牆上的邊界資料，讀的是離牆不同高度的平衡切片。</p></div>
+<figure class="experiment we-plate" id="compare-lab">
+<div class="we-wide" data-drawing></div>
+<div class="controls we-controls"><label>選方程<select id="compare-kind"><option value="transport">Transport · 搬運</option><option value="laplace">Laplace · 邊界決定平衡</option><option value="heat">Heat · 擴散</option><option value="wave">Wave · 有限速度</option></select></label>
+<label><span>演化時間 <output data-t></output></span><input id="compare-t" type="range" min="0" max="3" step="0.025" value="1.35"></label>
+<label><span>離牆高度 <output data-h></output></span><input id="compare-h" type="range" min="0.3" max="2.1" step="0.025" value="0.75"></label>
+<label><span>移動讀值位置 <output data-x></output></span><input id="compare-x" type="range" min="-4.5" max="4.5" step="0.05" value="2.45"></label></div>
+<figcaption><span data-formula></span> 灰虛線是共用剖面，綠線是目前切片。Transport、Wave 採解析解。Heat 及 Laplace 的曲線由各自的核積分數值取樣。圖上同樣貼近零的讀數，可能具有不同的數學意義。</figcaption></figure>
+<div class="prose">
+<p>設 \(F(x)=(1-x^2)_+^3\)，速度 1。Transport 的 \(F(x-t)\) 把整個形狀沿一條家族的特徵線搬走。Wave 以零初速出發，得到 \([F(x-t)+F(x+t)]/2\)；兩塊初位移各走一個方向。它的有限傳播是一般結果，但兩塊波包的中間空檔是這個初速為零的特例。</p>
+<p>Heat 用熱核卷積 \(F\)。正時間時熱核到處為正，故這個非負、非零初值的解在每個有限位置都為正。窄而尖的高頻變化會先鬆開。Laplace 的例子則將 \(F\) 當上半平面的邊界值，用 Poisson 核 \(\eta/[\pi((x-y)^2+\eta^2)]\) 算高度 \(\eta>0\) 的平衡切片。改高度是在改讀哪一層資料，平衡場本身沒有一個時間動畫。</p>
+</div></section>
+<section id="map" class="prose">
+<h2>這些工具，是怎麼從一條方程走到另一條？</h2>
+<p>沿著箭頭點回推導。箭頭標出會在下一步用到的數學關係，例如先找到熱核，才有加權卷積能演化任意初值。</p>
+<nav class="we-map" aria-label="第二章的數學依賴圖">
+<ol>
+<li><a href="@lesson:river@#trace">特徵線</a><span>沿線解初值與源項</span>→ <a href="@lesson:wave@#characteristics">波動的因式分解</a> → <a href="@lesson:wave@#proof">d’Alembert</a></li>
+<li><a href="@lesson:laplace@#flux">Laplace 基本解</a> → <a href="@lesson:laplace@#superposition">卷積組合點源</a> → <a href="@lesson:green-function@#representation">Green 函數再引入邊界</a></li>
+<li><a href="@lesson:mean-value@#why">球面、球內平均</a> → <a href="@lesson:mean-value@#maximum">最大值原理</a> → <a href="@lesson:mean-value@#unique">Dirichlet 唯一性</a>。同一平均性質還給<a href="@lesson:mean-value@#smooth">正則性</a>與<a href="@lesson:rigidity@#derivatives">導數估計</a>。</li>
+<li><a href="@lesson:heat@#scaling">拋物尺度</a> → <a href="@lesson:heat@#kernel">熱核</a> → <a href="@lesson:heat@#initial">卷積與初值恢復</a>。熱核的等值幾何又給<a href="@lesson:heat-ball@#proof">熱球平均公式</a>。</li>
+<li><a href="@lesson:heat-ball@#weights">熱球加權平均</a> → <a href="@lesson:heat-maximum@#maximum">強最大值原理</a>。加上<a href="@lesson:heat-cauchy@#barrier">無界域比較屏障</a>可證全空間唯一性，另用局部化與熱核可證<a href="@lesson:heat-regularity@#separation">內部光滑性</a>。</li>
+<li><a href="@lesson:wave-spheres@#epd">球面平均的徑向方程</a> → <a href="@lesson:wave-descent@#transform">三維降到一維</a> → <a href="@lesson:wave-descent@#projection">投影得二維</a>。高維重複這兩個想法，得到<a href="@lesson:wave-dimensions@#huygens">奇偶維的 Huygens 差異</a>。</li>
+<li><a href="@lesson:heat@#duhamel">Duhamel 原理</a><span>將各時刻的齊次響應合成</span>→ <a href="@lesson:wave-duhamel@#theorem4">非齊次波動方程</a>。</li>
+<li><a href="@lesson:energy-methods@#uniqueness">梯度平方與分部積分</a> → <a href="@lesson:heat-energy@#energy">熱方程的 \(L^2\) 耗散</a>、<a href="@lesson:wave-energy@#unique">波動方程的能量守恆</a>。波的局部通量再加移動邊界，導出<a href="@lesson:wave-energy@#finite">有限傳播速度</a>。</li>
+</ol></nav>
+</section>
+<section id="audit" class="prose">
+<h2>第二章的正文收在這裡</h2>
+<p>依第二版第 17–81 頁的節次、定理、引理、例子及附註對照。習題自第 81 頁 §2.5 另計。</p>
+<div class="we-table"><table aria-label="第二章正文涵蓋核對">
+<thead><tr><th>原書節次</th><th>已覆蓋的正文</th></tr></thead>
+<tbody>
+<tr><th scope="row">§2.1</th><td><a href="@lesson:river@">常係數傳輸</a>、初值與非齊次特徵線公式、跳躍與弱解觀點。</td></tr>
+<tr><th scope="row">§2.2.1–2.2.3</th><td><a href="@lesson:laplace@">基本解與 Poisson 特解</a>、<a href="@lesson:mean-value@">平均值及局部性質</a>、<a href="@lesson:rigidity@">導數估計、Liouville、解析性、Harnack</a>。Theorem 1–11。</td></tr>
+<tr><th scope="row">§2.2.4–2.2.5</th><td><a href="@lesson:green-function@">Green 函數、半空間與球</a>、<a href="@lesson:energy-methods@">唯一性與 Dirichlet 原理</a>。Theorem 12–17。</td></tr>
+<tr><th scope="row">§2.3.1–2.3.2</th><td><a href="@lesson:heat@">熱核及其引理、初值與非齊次問題</a>、<a href="@lesson:heat-ball@">熱球平均公式</a>。Theorem 1–3。</td></tr>
+<tr><th scope="row">§2.3.3–2.3.4</th><td><a href="@lesson:heat-maximum@">有界域最大值</a>、<a href="@lesson:heat-cauchy@">全空間最值與唯一性</a>、<a href="@lesson:heat-regularity@">內部正則性與導數估計</a>、<a href="@lesson:heat-energy@">能量與反向唯一性</a>。Theorem 4–11。</td></tr>
+<tr><th scope="row">§2.4.1</th><td><a href="@lesson:wave@">一維解與反射</a>、<a href="@lesson:wave-spheres@">球面平均</a>、<a href="@lesson:wave-descent@">Kirchhoff、Poisson 與降維</a>、<a href="@lesson:wave-dimensions@">一般奇偶維與 Huygens</a>。Lemma 1–3、Theorem 1–3。</td></tr>
+<tr><th scope="row">§2.4.2–2.4.3</th><td><a href="@lesson:wave-duhamel@">Duhamel、一維例及三維延遲位勢</a>、<a href="@lesson:wave-energy@">總能量與局部能量</a>。Theorem 4–6。</td></tr>
+</tbody></table></div>
+</section>
+<section id="next" class="prose">
+<h2>如果特徵線給出互相矛盾的答案？</h2>
+<p>線性讓我們相加、做卷積、把一段外力拆成許多較簡單的波。回想 <a href="@lesson:river@#collision">Burgers 方程中相撞的特徵線</a>。速度由解自己的值決定，不同線可能在同一點要求兩個值。此時光滑解可能失效，得回頭問：什麼才叫做解，我們怎麼從允許跳躍的候選解中挑出合理的一個？</p>
+<p>下一輪 V14 從第 81 頁 <strong>§2.5 Problems</strong> 開始。完成第二章習題後，再進入第三章。</p></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#compare">四種方程</a><a href="#map">知識圖</a><a href="#audit">正文覆蓋</a><a href="#next">下一步</a></nav>
+<p><a href="@lesson:wave-energy@">上一篇 · 聲音的能量究竟去了哪裡？</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., Chapter 2，pp. 17–81。比較實驗是教學補充。</p></footer>
+</main></body></html>

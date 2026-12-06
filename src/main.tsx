@@ -52,6 +52,9 @@ function River() {
     <p><a href="./wave-spheres/index.html">閱讀球面平均〈如何把無限多個方向壓縮成一條線？〉</a></p>
     <p><a href="./wave-descent/index.html">閱讀降維法〈如果宇宙是二維的，聲音會有什麼不同？〉</a></p>
     <p><a href="./wave-dimensions/index.html">閱讀高維波動方程〈為什麼奇數與偶數維度的宇宙如此不同？〉</a></p>
+    <p><a href="./wave-duhamel/index.html">閱讀非齊次波動方程〈如果宇宙中不斷有人拍手？〉</a></p>
+    <p><a href="./wave-energy/index.html">閱讀波動能量法〈聲音的能量究竟去了哪裡？〉</a></p>
+    <p><a href="./chapter-two/index.html">閱讀第二章回顧〈四個方程，四種傳遞資訊的方式〉</a></p>
     <p>拖動時間，看看岸上的人和順流而下的人，誰一直看到同樣濃的染料。</p>
     <div className="dials">
       <label>流速 b：{b}<input id="river-speed" type="range" min="-2" max="2" step=".1" value={b} onChange={e=>setB(Number(e.target.value))}/></label>

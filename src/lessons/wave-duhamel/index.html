@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>如果宇宙中不斷有人拍手？｜MathForge Evans</title><!-- lesson assets --></head>
+<body><a class="skip" href="#lesson">跳到正文</a>
+<header class="masthead"><a class="brand" href="@lesson:river@">MathForge</a><span>Evans 讀本</span><a class="contents-link" href="#contents">本篇路線</a></header>
+<main id="lesson"><header class="prose opening"><p class="reference">Evans §2.4.2 · 非齊次波動方程</p><h1>如果宇宙中不斷有人拍手？</h1><p>撥動一條無限長的繩子後，手邊漸漸恢復平靜。移到遠處，卻可能看到波才剛到。現在試著在不同位置、不同時間各推一下。第一個波還在路上時，第二個波已經出發，第三個可能還沒出生。</p><p>只要能算出每次推動後的波，就能把它們組裝起來。外力若一直作用，這個加法還能不能用？</p></header>
+<section id="pulses" class="we-first">
+<div class="prose"><h2>每一下都有自己的出發時刻</h2><p>先只放第一次推動，再加到三次。選一個事件，調整它的時間、位置或力道，觀察哪些波形有變。曲線都用同一個觀察時間，各自的年齡卻不同。</p></div>
+<figure class="experiment we-plate" id="pulses-lab">
+<div class="we-pair" data-drawing></div>
+<div class="controls we-controls"><label>推動次數<select id="pulses-count"><option value="1">一次</option><option value="2">兩次</option><option value="3" selected>三次</option></select></label>
+<label>調整哪一次<select id="pulses-edit"><option value="0">第一次</option><option value="1">第二次</option><option value="2">第三次</option></select></label>
+<label><span>選定事件時間 <output data-s></output></span><input id="pulses-s" type="range" min="0" max="4" step="0.025" value="0.45"></label>
+<label><span>選定事件位置 <output data-y></output></span><input id="pulses-y" type="range" min="-2.1" max="2.1" step="0.05" value="-1.5"></label>
+<label><span>選定事件力道 <output data-a></output></span><input id="pulses-a" type="range" min="-1.6" max="1.6" step="0.05" value="1"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="pulses-t" type="range" min="0" max="5" step="0.025" value="2.2"></label>
+<label><span>波速 <output data-c></output></span><input id="pulses-c" type="range" min="0.5" max="1.65" step="0.05" value="1"></label></div><div class="we-buttons"><button type="button" data-play>播放</button><button type="button" data-pause>暫停</button><button type="button" data-reset>從頭重播</button></div>
+<figcaption><span data-formula></span> 色帶右端是觀察時刻。橘虛線、藍點線、紫色長虛線對應三次推動，綠線是總位移。圖中時間瞬間脈衝是分布模型，空間剖面是 \(F(z)=(1-z^2)_+^3\)，響應由 d’Alembert 公式精確求出。</figcaption></figure>
+<div class="prose">
+<p>若第 \(j\) 次在時間 \(s_j\) 施加空間衝量 \(h_j(y)\)，分布意義的外力是 \(h_j(y)\delta_{s_j}(t)\)。位移連續，速度在 \(s_j\) 跳 \(h_j\)。它到時間 \(t>s_j\) 的貢獻是</p>
+\[\frac1{2c}\int_{x-c(t-s_j)}^{x+c(t-s_j)}h_j(y)\,dy.\]
+<p>若 \(t\le s_j\)，貢獻為零。原理和<a href="@lesson:heat@#duhamel">熱方程把每一刻投入的熱量演化後加總</a>很像，但波動方程的外力直接給加速度。跨過短促撞擊時，積累加速度會改變速度，位移則沒有瞬間跳躍。把時間切成寬 \(\Delta s\) 的小段，每一段像是給了一次初速 \(f(\cdot,s)\Delta s\)，加總取極限就得到下面的時間積分。</p>
+</div></section>
+<section id="theorem4" class="prose">
+<h2>把過去每一刻的波演化到現在</h2>
+<p>依 Evans，先取單位速度、全空間、零初始資料：</p>
+\[\begin{cases}
+u_{tt}-\Delta u=f & \mathbb R^n,\ t>0,\\
+u=u_t=0 & t=0 .
+\end{cases}\tag{39}\]
+<p>對每個 \(s\ge0\)，定義輔助齊次解 \(u(x,t;s)\)，在 \(t=s\) 發出這一份波：</p>
+\[\begin{cases}
+u_{tt}(\cdot;s)-\Delta u(\cdot;s)=0 & t>s,\\
+u(\cdot;s)=0,\quad u_t(\cdot;s)=f(\cdot,s)& t=s .
+\end{cases}\tag{$40_s$}\]
+<p>在前面各維度解公式中用年齡 \(t-s\) 代替 \(t\)，就得到它。Duhamel 表示把所有已發生的貢獻加起來：</p>
+\[u(x,t)=\int_0^t u(x,t;s)\,ds.\tag{41}\]
+<h3>Theorem 4 · 非齊次波動方程的解</h3>
+<p>設 \(n\ge2\) 且 \(f\in C^{\lfloor n/2\rfloor+1}(\mathbb R^n\times[0,\infty))\)。由 (41) 定義的 \(u\) 屬於 \(C^2(\mathbb R^n\times[0,\infty))\)，解以下初值問題：</p>
+\[\begin{cases}
+u_{tt}-\Delta u=f & \mathbb R^n,\ t>0,\\
+u=u_t=0 & t=0 .
+\end{cases}\tag{42}\]
+<p>對每個 \(x_0\)，由 \(t>0\) 令 \((x,t)\to(x_0,0)\)，則 \(u(x,t)\to0\)、\(u_t(x,t)\to0\)。</p>
+<p>證明先處理微分是否合法。若 \(n\) 為奇數，\(\lfloor n/2\rfloor+1=(n+1)/2\)，是 <a href="@lesson:wave-dimensions@#odd">Theorem 2</a> 對初速的要求。若 \(n\) 為偶數，該階數為 \((n+2)/2\)，符合 <a href="@lesson:wave-dimensions@#even">Theorem 3</a>。理由還包括對源時間的聯合連續性。令 \(k=\lfloor n/2\rfloor\)，在奇數維 \(n=2k+1\) 用固定單位球面，在偶數維則先延拓至 \(2k+1\) 維再用同樣的球面。依 Lemma 2(ii)，零初位移的輔助解是有限和，每項為年齡 \(\tau=t-s\) 的冪乘上球面平均的至多 \(k-1\) 階徑向導數。平均中的資料是 \(f(x+\tau\omega,s)\)，偶數維只保留前 \(n\) 個空間座標。\(f\) 的 \(k+1\) 階連續導數讓所需的兩階 \(x,t\) 導數在閉三角形 \(0\le s\le t\) 上局部一致連續有界，連 \(\tau=0\) 都成立。這使變上限的 Leibniz 法則及積分下微分可用。</p>
+<p>對 (41) 微分一次，上端點是今天剛發出的波，初位移是零：</p>
+\[\begin{aligned}
+u_t(x,t)&=u(x,t;t)+\int_0^t u_t(x,t;s)\,ds\\
+        &=\int_0^t u_t(x,t;s)\,ds .
+\end{aligned}\]
+<p>再微分一次。現在上端點是同一份波的初速度，依 (40) 正是外力：</p>
+\[\begin{aligned}
+u_{tt}(x,t)&=u_t(x,t;t)+\int_0^t u_{tt}(x,t;s)\,ds\\
+           &=f(x,t)+\int_0^t u_{tt}(x,t;s)\,ds .
+\end{aligned}\]
+<p>空間微分沒有移動 \(s\) 的積分區間，所以 \(\Delta u=\int_0^t\Delta u(x,t;s)\,ds=\int_0^t u_{tt}(x,t;s)\,ds\)，最後一步用輔助方程。兩式相減只留 \(f\)。前兩個表達式的積分在 \(t=0\) 都縮成空區間，得 \(u=u_t=0\)，聯合極限由局部有界性得到。其他二階導數也由同一方法連續延伸到初始面，包括 \(u_{tt}(x,0)=f(x,0)\)。</p>
+<p>若初位移及初速度分別是 \(g,h\)，再加上齊次解 (8)、(31) 或 (38)，依各自維度及正則性條件使用。這一步構造了解。下一篇用能量檢查唯一性，在全空間則利用反向錐逐點給出同初資料的唯一性。</p>
+</section>
+<section id="source-cone">
+<div class="prose"><h2>把一小團外力搬進觀察點的過去</h2><p>拖時空圖上的觀察點，或把橘色源移向錐內。整團外力在錐外時，每個時刻的空間積分都是零。進入後，可以再移動水平取樣線，查看那個時刻實際算進去的部分。</p></div>
+<figure class="experiment we-plate" id="source-lab">
+<div class="we-pair" data-drawing></div>
+<div class="controls we-controls"><label><span>觀察位置 <output data-x></output></span><input id="source-x" type="range" min="-2.2" max="2.2" step="0.05" value="0.8"></label>
+<label><span>觀察時間 <output data-t></output></span><input id="source-t" type="range" min="0.2" max="4.8" step="0.025" value="2.8"></label>
+<label><span>源中心位置 <output data-y></output></span><input id="source-y" type="range" min="-3" max="3" step="0.05" value="-1.5"></label>
+<label><span>源中心時刻 <output data-s></output></span><input id="source-s" type="range" min="0.45" max="3.75" step="0.025" value="1.05"></label>
+<label><span>外力強度 <output data-q></output></span><input id="source-q" type="range" min="0" max="2" step="0.05" value="1"></label>
+<label><span>取樣時刻 <output data-slice></output></span><input id="source-slice" type="range" min="0" max="1" step="0.02" value="0.5"></label></div>
+<figcaption><span data-formula></span> 橘色是源項的支撐盒，綠色是錐內實際參與的部分。源是 \(C^\infty\) 的空間與時間 bump 乘積。右圖是每個時刻的積分貢獻，讀數以數值上下界估計。</figcaption></figure>
+<div class="prose">
+<p>在一維，令 \(a=x-(t-s)\)、\(b=x+(t-s)\)，d’Alembert 公式給 \(u(x,t;s)=\tfrac12\int_a^b f(y,s)\,dy\)。因此</p>
+\[u(x,t)=\tfrac12\int_0^t\int_{x-(t-s)}^{x+(t-s)} f(y,s)\,dy\,ds .\]
+<p>將源時間改寫為年齡，便是 Evans 的等價寫法：</p>
+\[u(x,t)=\tfrac12\int_0^t\int_{x-r}^{x+r} f(y,t-r)\,dy\,dr .\tag{43}\]
+<p>圖中只畫一維波速 1 的這個模型，每一條水平切片讀一段空間。初始資料的依賴範圍是 \(s=0\) 的切片，外力則可以在不同時間供給資訊。<a href="@lesson:wave-dimensions@#huygens">Huygens 原理</a>還要求看各維的齊次響應是讀球面還是球內，不能只根據錐的形狀把 (43) 搬到高維。</p>
+<details><summary>圖中的誤差怎麼算？</summary>
+<p>用 \(B(z)=e^{-z^2/(1-z^2)}\)（\(|z|<1\)，外部為 0），取 \(f(y,s)=qB((y-y_c)/0.7)B((s-s_c)/0.42)\)。空間積分依中心切成遞增與遞減兩半，以左右矩形夾住。錐的截面隨 \(s\) 增加而內縮，空間非負積分亦不增。在每個時間小區間，用右端空間積分乘時間 bump 的最小值作下界，左端積分乘時間 bump 的最大值作上界。加總給出兩界，顯示中點及半差上界，不含浮點捨入誤差。錐內沒有源時由支撐直接判定精確零。</p>
+</details>
+</div></section>
+<section id="retarded" class="prose">
+<h2>三維的觀察點，會向不同位置問不同的時間</h2>
+<p>在三維，以 Kirchhoff 公式求出每份零初位移的響應。令 \(r=t-s\)，有 \(u(x,t;s)=r M_{\partial B(x,r)}f(\cdot,s)\)，這裡 \(M_{\partial B}\) 是球面平均。由球面面積 \(4\pi r^2\)，</p>
+\[\begin{aligned}
+u(x,t)&=\int_0^t (t-s) M_{\partial B(x,t-s)}f(\cdot,s)\,ds\\
+      &=\frac1{4\pi}\int_0^t\int_{\partial B(x,r)}
+                \frac{f(y,t-r)}{r}\,dS(y)\,dr.
+\end{aligned}\]
+<p>最後把半徑 \(0\) 到 \(t\) 的球面積分合成球內積分：</p>
+\[u(x,t)=\frac1{4\pi}\int_{B(x,t)}
+           \frac{f(y,t-|y-x|)}{|y-x|}\,dy .\tag{44}\]
+<p>這是延遲位勢（retarded potential）。距離 \(r\) 決定要讀的源時間 \(t-r\)，也就是反向錐面。當 \(y\to x\) 時分母雖小，三維體積帶來 \(r^2\,dr\)，因此對局部有界的源項仍可積。即使單次擾動已遠去，持續的外力還是可以一份接一份送來新的波。</p>
+<p>外力停止後，眼前的繩子可能慢慢平靜。想知道能量去哪裡，只看位移夠不夠？</p>
+<a class="next-lesson" href="@lesson:wave-energy@">接著讀 · 聲音的能量究竟去了哪裡？</a></section>
+<footer class="foot prose" id="contents"><h2>本篇路線</h2><nav aria-label="本篇路線"><a href="#pulses">多次外力</a><a href="#theorem4">Duhamel 與定理 4</a><a href="#source-cone">外力的依賴錐</a><a href="#retarded">延遲位勢</a></nav>
+<p><a href="@lesson:wave-dimensions@">上一篇 · 為什麼奇數與偶數維度的宇宙如此不同？</a></p><p>依 Evans, <cite>Partial Differential Equations</cite>, 2nd ed., §2.4.2，pp. 77–79，(39)–(44) 及兩個例子。</p></footer>
+</main></body></html>

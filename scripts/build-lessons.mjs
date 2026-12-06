@@ -9,6 +9,9 @@ const read = path => readFile(new URL(path, root), 'utf8');
 const vendor = 'vendor/katex/';
 const sphericalStyles = 'src/lessons/wave-spheres/shared.css';
 const sphericalModels = 'src/lessons/wave-spheres/model.js';
+const waveEnergyStyles = 'src/lessons/wave-energy/shared.css';
+const waveEnergyModel = 'src/lessons/wave-energy/model.js';
+const waveEnergyUI = 'src/lessons/wave-energy/ui.js';
 const chapters = {
   river: {'./transport.js': 'src/demos/transport/model.ts', './source.js': 'src/demos/transport/source.ts'},
   laplace: {'./equilibrium.js': 'src/demos/equilibrium/model.ts', './model.js': 'src/lessons/laplace/model.js'},
@@ -26,11 +29,17 @@ const chapters = {
   'wave-spheres': {'./model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
   'wave-descent': {'../wave-spheres/model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
   'wave-dimensions': {'../wave-spheres/model.js': sphericalModels, '../figures.js': 'src/lessons/figures.js'},
+  'wave-duhamel': {'../wave-energy/model.js': waveEnergyModel, '../wave-energy/ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
+  'wave-energy': {'./model.js': waveEnergyModel, './ui.js': waveEnergyUI, '../figures.js': 'src/lessons/figures.js'},
+  'chapter-two': {'../wave-energy/model.js': waveEnergyModel, '../wave/model.js': 'src/lessons/wave/model.js', '../figures.js': 'src/lessons/figures.js'},
 };
 const sharedStyles = {
   'wave-spheres': sphericalStyles,
   'wave-descent': sphericalStyles,
   'wave-dimensions': sphericalStyles,
+  'wave-duhamel': waveEnergyStyles,
+  'wave-energy': waveEnergyStyles,
+  'chapter-two': waveEnergyStyles,
 };
 const stripTypes = nodeModule.stripTypeScriptTypes ?? (async code => {
   const {transform} = await import('esbuild');
