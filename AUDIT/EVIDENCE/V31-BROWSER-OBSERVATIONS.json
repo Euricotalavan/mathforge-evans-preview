@@ -1,0 +1,1671 @@
+{
+  "widths": [
+    320,
+    390,
+    1280
+  ],
+  "themes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "matrix": [
+    {
+      "layout": "preview",
+      "width": 320,
+      "theme": "light",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 320,
+      "theme": "dark",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 320,
+      "theme": "system",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 390,
+      "theme": "light",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 390,
+      "theme": "dark",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 390,
+      "theme": "system",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 1280,
+      "theme": "light",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 1280,
+      "theme": "dark",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "preview",
+      "width": 1280,
+      "theme": "system",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 320,
+      "theme": "light",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 320,
+      "theme": "dark",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 320,
+      "theme": "system",
+      "q20": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 320,
+        "scroll": 320,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 390,
+      "theme": "light",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 390,
+      "theme": "dark",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 390,
+      "theme": "system",
+      "q20": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 390,
+        "scroll": 390,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 1280,
+      "theme": "light",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "light",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "light",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 1280,
+      "theme": "dark",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    },
+    {
+      "layout": "dist",
+      "width": 1280,
+      "theme": "system",
+      "q20": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 261,
+        "errors": 0
+      },
+      "movingPage": {
+        "window": 1280,
+        "scroll": 1280,
+        "theme": "dark",
+        "math": 184,
+        "errors": 0
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true
+      }
+    }
+  ],
+  "journeys": {
+    "preview": {
+      "q20": {
+        "outcomes": [
+          {
+            "t": 0.9999999,
+            "id": "right",
+            "source": "typed",
+            "prose": "震波尚未入扇 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=0.9999999",
+              "A=-1+t/2,\\quad B=1+t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "1e-7,\\;1.9999999",
+              "0"
+            ],
+            "exact": "1e-7,\\;1.9999999",
+            "near": "0",
+            "inputs": {
+              "time": "0.9999999",
+              "lock": "right"
+            },
+            "analytic": [
+              1e-7,
+              1.9999999
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "t": 1,
+            "id": "right",
+            "source": "event-button",
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 1.0000001,
+            "id": "right",
+            "source": "typed",
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1.0000001",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1.9999999",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2.0000001"
+            ],
+            "exact": "0,\\;2.0000001",
+            "inputs": {
+              "time": "1.0000001",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2.0000001
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 1.9999999,
+            "id": "left",
+            "source": "typed",
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=1.9999999",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-1.99999995,\\;-5e-8",
+              "0"
+            ],
+            "exact": "-1.99999995,\\;-5e-8",
+            "near": "0",
+            "inputs": {
+              "time": "1.9999999",
+              "lock": "left"
+            },
+            "analytic": [
+              -1.99999995,
+              -5e-8
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "t": 2,
+            "id": "left",
+            "source": "event-button",
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 2.0000001,
+            "id": "left",
+            "source": "typed",
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2.0000001",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=2.50\\times 10^{-8}",
+              "\\dot s=0.5",
+              "-2.00000005,\\;0"
+            ],
+            "exact": "-2.00000005,\\;0",
+            "inputs": {
+              "time": "2.0000001",
+              "lock": "left"
+            },
+            "analytic": [
+              -2.00000005,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.65685414949238,
+            "id": "right",
+            "source": "typed",
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=11.6568541",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=0.5857864",
+              "u_+=0",
+              "\\dot s=0.2928932",
+              "0,\\;6.828427095457"
+            ],
+            "exact": "0,\\;6.828427095457",
+            "inputs": {
+              "time": "11.65685414949238",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              6.828427095457
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.65685424949238,
+            "id": "joined",
+            "source": "event-button",
+            "prose": "事件當刻 · 兩道震波合併 ·  ｜  ｜  ·  ·  ｜ 解析：三個同價出發點 ",
+            "tex": [
+              "t=11.6568542",
+              "S=1+t/2",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-4.8284271,\\;0,\\;6.8284271"
+            ],
+            "exact": "-4.8284271,\\;0,\\;6.8284271",
+            "inputs": {
+              "time": "11.65685424949238",
+              "lock": "joined"
+            },
+            "analytic": [
+              -4.8284271,
+              0,
+              6.8284271
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.656854349492379,
+            "id": "joined",
+            "source": "typed",
+            "prose": "合併後只剩一道震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=11.6568543",
+              "S=1+t/2",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-4.828427174746,\\;6.828427174746"
+            ],
+            "exact": "-4.828427174746,\\;6.828427174746",
+            "inputs": {
+              "time": "11.656854349492379",
+              "lock": "joined"
+            },
+            "analytic": [
+              -4.828427174746,
+              6.828427174746
+            ],
+            "nearOnly": []
+          }
+        ],
+        "typed": {
+          "prose": "合併時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「兩道震波合併」核對精確事件。",
+          "tex": [
+            "t\\approx 11.656854249492",
+            "S=1+t/2",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-4.828427124746,\\;0,\\;6.828427124746"
+          ],
+          "near": "-4.828427124746,\\;0,\\;6.828427124746",
+          "inputs": {
+            "time": "11.65685424949238",
+            "lock": "joined"
+          },
+          "analytic": [],
+          "nearOnly": [
+            -4.828427124746,
+            0,
+            6.828427124746
+          ]
+        },
+        "postMerger40": 2,
+        "absentLock": true,
+        "invalidTimeRejected": true
+      },
+      "precision": {
+        "rounded": [
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「右波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "near": "0,\\;2",
+            "inputs": {
+              "time": "0.99999999999999999",
+              "lock": "right"
+            },
+            "analytic": [],
+            "nearOnly": [
+              0,
+              2
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「右波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "near": "0,\\;2",
+            "inputs": {
+              "time": "1.00000000000000001",
+              "lock": "right"
+            },
+            "analytic": [],
+            "nearOnly": [
+              0,
+              2
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「左波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "near": "-2,\\;0",
+            "inputs": {
+              "time": "1.99999999999999999",
+              "lock": "left"
+            },
+            "analytic": [],
+            "nearOnly": [
+              -2,
+              0
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「左波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "near": "-2,\\;0",
+            "inputs": {
+              "time": "2.00000000000000001",
+              "lock": "left"
+            },
+            "analytic": [],
+            "nearOnly": [
+              -2,
+              0
+            ]
+          }
+        ],
+        "exact": [
+          {
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1.0",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2e0",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          }
+        ],
+        "distinct": [
+          {
+            "prose": "震波尚未入扇 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=1+t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "2.22\\times 10^{-16},\\;2",
+              "0"
+            ],
+            "exact": "2.22\\times 10^{-16},\\;2",
+            "near": "0",
+            "inputs": {
+              "time": "0.9999999999999999",
+              "lock": "right"
+            },
+            "analytic": [
+              2.22e-16,
+              2
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1.0000000000000002",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=2",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;-1.11\\times 10^{-16}",
+              "0"
+            ],
+            "exact": "-2,\\;-1.11\\times 10^{-16}",
+            "near": "0",
+            "inputs": {
+              "time": "1.9999999999999998",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              -1.11e-16
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=2.22\\times 10^{-16}",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2.0000000000000004",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          }
+        ],
+        "presetsRestoreExact": true,
+        "sliderClearsTypedProvenance": true
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true,
+        "stationaryInitial": [
+          "\\iint u\\varphi_t=-0.068492",
+          "\\int g\\varphi(\\cdot,0)=0.068492",
+          "E_{\\rm quad}=0.000143"
+        ],
+        "stationaryInterior": [
+          "\\iint w_t\\varphi_x=0",
+          "\\iint F(u)\\varphi_x=0"
+        ]
+      },
+      "navigation": {
+        "chapterThree": "thinking",
+        "chapterTwo": "review",
+        "hintPreserved": true,
+        "chapterIsolation": true,
+        "history": true,
+        "resume": true
+      }
+    },
+    "dist": {
+      "q20": {
+        "outcomes": [
+          {
+            "t": 0.9999999,
+            "id": "right",
+            "source": "typed",
+            "prose": "震波尚未入扇 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=0.9999999",
+              "A=-1+t/2,\\quad B=1+t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "1e-7,\\;1.9999999",
+              "0"
+            ],
+            "exact": "1e-7,\\;1.9999999",
+            "near": "0",
+            "inputs": {
+              "time": "0.9999999",
+              "lock": "right"
+            },
+            "analytic": [
+              1e-7,
+              1.9999999
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "t": 1,
+            "id": "right",
+            "source": "event-button",
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 1.0000001,
+            "id": "right",
+            "source": "typed",
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1.0000001",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1.9999999",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2.0000001"
+            ],
+            "exact": "0,\\;2.0000001",
+            "inputs": {
+              "time": "1.0000001",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2.0000001
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 1.9999999,
+            "id": "left",
+            "source": "typed",
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=1.9999999",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-1.99999995,\\;-5e-8",
+              "0"
+            ],
+            "exact": "-1.99999995,\\;-5e-8",
+            "near": "0",
+            "inputs": {
+              "time": "1.9999999",
+              "lock": "left"
+            },
+            "analytic": [
+              -1.99999995,
+              -5e-8
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "t": 2,
+            "id": "left",
+            "source": "event-button",
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 2.0000001,
+            "id": "left",
+            "source": "typed",
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2.0000001",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=2.50\\times 10^{-8}",
+              "\\dot s=0.5",
+              "-2.00000005,\\;0"
+            ],
+            "exact": "-2.00000005,\\;0",
+            "inputs": {
+              "time": "2.0000001",
+              "lock": "left"
+            },
+            "analytic": [
+              -2.00000005,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.65685414949238,
+            "id": "right",
+            "source": "typed",
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=11.6568541",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=0.5857864",
+              "u_+=0",
+              "\\dot s=0.2928932",
+              "0,\\;6.828427095457"
+            ],
+            "exact": "0,\\;6.828427095457",
+            "inputs": {
+              "time": "11.65685414949238",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              6.828427095457
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.65685424949238,
+            "id": "joined",
+            "source": "event-button",
+            "prose": "事件當刻 · 兩道震波合併 ·  ｜  ｜  ·  ·  ｜ 解析：三個同價出發點 ",
+            "tex": [
+              "t=11.6568542",
+              "S=1+t/2",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-4.8284271,\\;0,\\;6.8284271"
+            ],
+            "exact": "-4.8284271,\\;0,\\;6.8284271",
+            "inputs": {
+              "time": "11.65685424949238",
+              "lock": "joined"
+            },
+            "analytic": [
+              -4.8284271,
+              0,
+              6.8284271
+            ],
+            "nearOnly": []
+          },
+          {
+            "t": 11.656854349492379,
+            "id": "joined",
+            "source": "typed",
+            "prose": "合併後只剩一道震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=11.6568543",
+              "S=1+t/2",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-4.828427174746,\\;6.828427174746"
+            ],
+            "exact": "-4.828427174746,\\;6.828427174746",
+            "inputs": {
+              "time": "11.656854349492379",
+              "lock": "joined"
+            },
+            "analytic": [
+              -4.828427174746,
+              6.828427174746
+            ],
+            "nearOnly": []
+          }
+        ],
+        "typed": {
+          "prose": "合併時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「兩道震波合併」核對精確事件。",
+          "tex": [
+            "t\\approx 11.656854249492",
+            "S=1+t/2",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-4.828427124746,\\;0,\\;6.828427124746"
+          ],
+          "near": "-4.828427124746,\\;0,\\;6.828427124746",
+          "inputs": {
+            "time": "11.65685424949238",
+            "lock": "joined"
+          },
+          "analytic": [],
+          "nearOnly": [
+            -4.828427124746,
+            0,
+            6.828427124746
+          ]
+        },
+        "postMerger40": 2,
+        "absentLock": true,
+        "invalidTimeRejected": true
+      },
+      "precision": {
+        "rounded": [
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「右波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "near": "0,\\;2",
+            "inputs": {
+              "time": "0.99999999999999999",
+              "lock": "right"
+            },
+            "analytic": [],
+            "nearOnly": [
+              0,
+              2
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「右波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "near": "0,\\;2",
+            "inputs": {
+              "time": "1.00000000000000001",
+              "lock": "right"
+            },
+            "analytic": [],
+            "nearOnly": [
+              0,
+              2
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「左波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "near": "-2,\\;0",
+            "inputs": {
+              "time": "1.99999999999999999",
+              "lock": "left"
+            },
+            "analytic": [],
+            "nearOnly": [
+              -2,
+              0
+            ]
+          },
+          {
+            "prose": "入扇時刻的浮點近似 ·  ｜  ｜  ·  ·  ｜ 浮點容差內的候選（不判定同價） 。輸入與事件落在同一浮點刻度，請按「左波入扇」核對精確事件。",
+            "tex": [
+              "t\\approx 2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "near": "-2,\\;0",
+            "inputs": {
+              "time": "2.00000000000000001",
+              "lock": "left"
+            },
+            "analytic": [],
+            "nearOnly": [
+              -2,
+              0
+            ]
+          }
+        ],
+        "exact": [
+          {
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1.0",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2e0",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          }
+        ],
+        "distinct": [
+          {
+            "prose": "震波尚未入扇 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=1+t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "2.22\\times 10^{-16},\\;2",
+              "0"
+            ],
+            "exact": "2.22\\times 10^{-16},\\;2",
+            "near": "0",
+            "inputs": {
+              "time": "0.9999999999999999",
+              "lock": "right"
+            },
+            "analytic": [
+              2.22e-16,
+              2
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=1",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=2",
+              "u_+=0",
+              "\\dot s=1",
+              "0,\\;2"
+            ],
+            "exact": "0,\\;2",
+            "inputs": {
+              "time": "1.0000000000000002",
+              "lock": "right"
+            },
+            "analytic": [
+              0,
+              2
+            ],
+            "nearOnly": []
+          },
+          {
+            "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個）  ｜ 另有近同價候選（浮點容差內，不是最小點） ",
+            "tex": [
+              "t=2",
+              "A=-1+t/2,\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=0",
+              "\\dot s=0.5",
+              "-2,\\;-1.11\\times 10^{-16}",
+              "0"
+            ],
+            "exact": "-2,\\;-1.11\\times 10^{-16}",
+            "near": "0",
+            "inputs": {
+              "time": "1.9999999999999998",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              -1.11e-16
+            ],
+            "nearOnly": [
+              0
+            ]
+          },
+          {
+            "prose": "兩道震波都在扇內 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+            "tex": [
+              "t=2",
+              "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+              "u_-=1",
+              "u_+=2.22\\times 10^{-16}",
+              "\\dot s=0.5",
+              "-2,\\;0"
+            ],
+            "exact": "-2,\\;0",
+            "inputs": {
+              "time": "2.0000000000000004",
+              "lock": "left"
+            },
+            "analytic": [
+              -2,
+              0
+            ],
+            "nearOnly": []
+          }
+        ],
+        "presetsRestoreExact": true,
+        "sliderClearsTypedProvenance": true
+      },
+      "moving": {
+        "opens": true,
+        "exactSigns": true,
+        "oppositeBumps": true,
+        "stationaryInitial": [
+          "\\iint u\\varphi_t=-0.068492",
+          "\\int g\\varphi(\\cdot,0)=0.068492",
+          "E_{\\rm quad}=0.000143"
+        ],
+        "stationaryInterior": [
+          "\\iint w_t\\varphi_x=0",
+          "\\iint F(u)\\varphi_x=0"
+        ]
+      },
+      "navigation": {
+        "chapterThree": "thinking",
+        "chapterTwo": "review",
+        "hintPreserved": true,
+        "chapterIsolation": true,
+        "history": true,
+        "resume": true
+      }
+    }
+  },
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "rejectedCandidateRoundedDecimals": [
+    {
+      "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+      "tex": [
+        "t=1",
+        "A=-1+t/2,\\quad B=2\\sqrt t",
+        "u_-=2",
+        "u_+=0",
+        "\\dot s=1",
+        "0,\\;2"
+      ],
+      "exact": "0,\\;2",
+      "inputs": {
+        "time": "0.99999999999999999",
+        "lock": "right"
+      },
+      "analytic": [
+        0,
+        2
+      ],
+      "nearOnly": []
+    },
+    {
+      "prose": "事件當刻 · 扇頂碰到右震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+      "tex": [
+        "t=1",
+        "A=-1+t/2,\\quad B=2\\sqrt t",
+        "u_-=2",
+        "u_+=0",
+        "\\dot s=1",
+        "0,\\;2"
+      ],
+      "exact": "0,\\;2",
+      "inputs": {
+        "time": "1.00000000000000001",
+        "lock": "right"
+      },
+      "analytic": [
+        0,
+        2
+      ],
+      "nearOnly": []
+    },
+    {
+      "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+      "tex": [
+        "t=2",
+        "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+        "u_-=1",
+        "u_+=0",
+        "\\dot s=0.5",
+        "-2,\\;0"
+      ],
+      "exact": "-2,\\;0",
+      "inputs": {
+        "time": "1.99999999999999999",
+        "lock": "left"
+      },
+      "analytic": [
+        -2,
+        0
+      ],
+      "nearOnly": []
+    },
+    {
+      "prose": "事件當刻 · 扇底碰到左震波 ·  ｜  ｜  ·  ·  ｜ 解析同價出發點（2 個） ",
+      "tex": [
+        "t=2",
+        "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+        "u_-=1",
+        "u_+=0",
+        "\\dot s=0.5",
+        "-2,\\;0"
+      ],
+      "exact": "-2,\\;0",
+      "inputs": {
+        "time": "2.00000000000000001",
+        "lock": "left"
+      },
+      "analytic": [
+        -2,
+        0
+      ],
+      "nearOnly": []
+    }
+  ],
+  "baseline": {
+    "q20": [
+      {
+        "prose": "震波尚未入扇 ·  ｜  ｜  ·  ·  ｜ 同價出發點 ",
+        "tex": [
+          "t=0.9999999",
+          "A=-1+t/2,\\quad B=1+t",
+          "u_-=2",
+          "u_+=0",
+          "\\dot s=1",
+          "0,\\;1e-7,\\;1.9999999"
+        ],
+        "inputs": {
+          "time": "0.9999999",
+          "lock": "right"
+        },
+        "analytic": [],
+        "nearOnly": []
+      },
+      {
+        "prose": "右震波在扇內 ·  ｜  ｜  ·  ·  ｜ 同價出發點 ",
+        "tex": [
+          "t=1.9999999",
+          "A=-1+t/2,\\quad B=2\\sqrt t",
+          "u_-=1",
+          "u_+=0",
+          "\\dot s=0.5",
+          "-1.9999999,\\;-1e-7,\\;0"
+        ],
+        "inputs": {
+          "time": "1.9999999",
+          "lock": "left"
+        },
+        "analytic": [],
+        "nearOnly": []
+      }
+    ],
+    "moving": "positive on one interval was presented as sufficient"
+  }
+}

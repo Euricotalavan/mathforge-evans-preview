@@ -1,0 +1,22 @@
+{
+  "v29": "78e1b47b766ff0cfba4fded54cdcc919fe29a2c8",
+  "totals": {
+    "lessons": 53,
+    "problems": 44,
+    "subparts": 36,
+    "interactions": 188,
+    "discovery": 42
+  },
+  "changedLessonSources": [
+    "lax-oleinik-integral",
+    "problems-conservation"
+  ],
+  "generatedSharedBundle": [
+    "problems-characteristics",
+    "problems-geometry",
+    "problems-variational"
+  ],
+  "q20ProofUnchanged": true,
+  "waveStateByteIdentical": true,
+  "laxMainProofAndStationaryLabUnchanged": true
+}

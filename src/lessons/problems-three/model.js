@@ -22,12 +22,33 @@ export function waveState(t){
   return {fronts,state,edges,stage:joined?4:t<1?1:t<2?2:3};
 }
 
+// Retain the decimal literal's evidence before treating its double as an event
+// time. For mantissa d·10^k and f fractional digits, the exact value is
+// d·10^(k+exponent−f). Only d = 1 or 2 and a zero power can be those events.
+export function waveTimeFromDecimal(raw){
+  const parts=/^\+?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(raw);
+  if(!parts)return null;
+  const time=Number(raw);
+  if(!Number.isFinite(time)||time<1e-8||time>1e9)return null;
+  const event=interactionTimes.indexOf(time);
+  const fraction=parts[2]??parts[3]??'';
+  const simple=/^0*([12])(0*)$/.exec((parts[1]??'')+fraction);
+  const exact=event>=0&&event<2&&simple?.[1]===String(event+1)&&
+    Number(parts[4]??'0')===fraction.length-simple[2].length;
+  return {time,exactEvent:exact?event:-1,roundedEvent:exact?-1:event};
+}
+
 const pieces=[
   {lo:-Infinity,hi:-1,slope:1,offset:1},
   {lo:-1,hi:0,slope:0,offset:0},
   {lo:0,hi:1,slope:2,offset:0},
   {lo:1,hi:Infinity,slope:0,offset:2},
 ];
+const distinctStarts=candidates=>candidates.filter(({y},i)=>
+  !candidates.slice(0,i).some(other=>other.y===y));
+
+// Coordinate-only cost enumeration is independent of waveState. Its tolerance
+// collects numerically nearby candidates; it cannot establish equality.
 export function waveCandidates(x,t){
   const candidates=pieces.map(({lo,hi,slope,offset})=>{
     const y=clamp(x-t*slope,lo,hi);
@@ -36,9 +57,25 @@ export function waveCandidates(x,t){
   });
   const value=Math.min(...candidates.map(({cost})=>cost));
   const tolerance=128*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(x),t);
-  const active=candidates.filter((candidate,i)=>Math.abs(candidate.cost-value)<=tolerance&&
-    !candidates.slice(0,i).some(other=>other.y===candidate.y));
-  return {candidates,active,value};
+  const near=distinctStarts(candidates.filter(({cost})=>Math.abs(cost-value)<=tolerance));
+  return {candidates,near,value};
+}
+
+// On a named shock, Route B of Q20 identifies the minimizing segments without
+// a tolerance. Segment indices 1 and 2 share the same starting point whenever
+// the middle branch is at 0. A manual decimal that only rounds to an event
+// supplies no certificate at that coordinate; an irrational merger requires
+// the exact event control, never a literal decimal of its double.
+export function waveShockMinima(t,id,{exactMerger=false,roundedEvent=false}={}){
+  const front=waveState(t).fronts.find(({id:frontId})=>id===frontId);
+  if(!front)return null;
+  const {candidates,near,value}=waveCandidates(front.x,t);
+  if(roundedEvent||(t===collision&&!exactMerger))return {front,candidates,minimizers:null,nearOnly:near,value};
+  const indices=id==='left'?[0,1]:id==='right'?[t<1?2:1,3]:
+    t===collision?[0,1,3]:[0,3];
+  const minimizers=distinctStarts(indices.map(i=>candidates[i]));
+  const nearOnly=near.filter(({y})=>!minimizers.some(p=>p.y===y));
+  return {front,candidates,minimizers,nearOnly,value};
 }
 
 export const unboundedShock=t=>-t*t/4;

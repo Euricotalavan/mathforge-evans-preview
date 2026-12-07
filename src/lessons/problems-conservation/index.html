@@ -125,7 +125,7 @@
 <figure class="experiment" id="q20-lab" data-lab="20">
 <div class="ex-diagram" data-drawing></div>
 <div class="controls ex-controls"><label><span>時間 <output data-t></output></span><input type="range" min="0.02" max="18" step="0.01" value="0.9" data-knob="t"></label><label>鎖定震波<select data-knob="focus"><option value="left">左震波</option><option value="right">右震波</option><option value="joined">合併後震波</option></select></label><button type="button" class="ex-button" data-jump="1">右波入扇</button><button type="button" class="ex-button" data-jump="2">左波入扇</button><button type="button" class="ex-button" data-jump="11.65685424949238">兩道震波合併</button><label>前往任意正時間 <input aria-label="任意正時間" type="number" min="0" step="any" value="1" data-exact-time></label><button type="button" class="ex-button" aria-pressed="false" data-play>播放時間演化</button></div>
-<figcaption><span data-formula></span>三個事件按鈕停在精確相遇時刻。選擇一條震波可讀取兩側狀態、RH 速度和同價候選出發點。也可在 \(10^{-8}\) 到 \(10^{9}\) 之間自訂正時間，比較事件前後的剖面。</figcaption>
+<figcaption><span data-formula></span>三個事件按鈕停在精確相遇時刻。鎖定震波後，「解析同價」只列依公式確定的最小點，起點以數值顯示。落在浮點容差內的其他候選不算同價。若手輸時間和事件只是在浮點表示中重合，畫面不判定同價。也可在 \(10^{-8}\) 到 \(10^{9}\) 之間自訂正時間，比較事件前後的剖面。</figcaption>
 </figure></details>
 <div class="ex-steps"><div class="ex-row"><button class="ex-button" data-next type="button">先自己想想</button><button class="ex-button" data-reveal type="button">顯示完整詳解</button></div>
 <details class="ex-stage" data-stage="1" hidden><summary>先自己想想</summary><div>

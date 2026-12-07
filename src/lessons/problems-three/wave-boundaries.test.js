@@ -51,11 +51,11 @@ test('Q20 event profiles and all coincident optimizer costs agree before, at, an
       assert.equal(wave.stage,stages[i][j]);
       assert.ok(front);
       for(const x of wave.edges.slice(1).map((end,k)=>(wave.edges[k]+end)/2)){
-        for(const {u} of waveCandidates(x,t).active)close(u,wave.state(x));
+        for(const {u} of waveCandidates(x,t).near)close(u,wave.state(x));
       }
       for(const {x,l,r} of wave.fronts){
         assert.ok(l>r);
-        const {active,value}=waveCandidates(x,t);
+        const {near:active,value}=waveCandidates(x,t);
         assert.equal(active.length,(i===2&&j===1)?3:2);
         assert.ok(active.some(({u})=>Math.abs(u-l)<1e-9));
         assert.ok(active.some(({u})=>Math.abs(u-r)<1e-9));
@@ -73,7 +73,7 @@ test('Q20 event profiles and all coincident optimizer costs agree before, at, an
   const merger=waveState(collision).fronts[0];
   close(merger.x,4+2*Math.sqrt(2));
   close((merger.l+merger.r)/2,.5);
-  const {active}=waveCandidates(merger.x,collision);
+  const {near:active}=waveCandidates(merger.x,collision);
   for(const [i,y] of [merger.x-collision,0,merger.x].entries())close(active[i].y,y);
   assert.equal(waveState(collision+h).fronts.length,1);
   close(waveState(collision+h).fronts[0].x,merger.x+h/2);

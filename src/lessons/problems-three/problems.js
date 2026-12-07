@@ -1,7 +1,7 @@
 import {renderDocumentMath,renderSegments,texNumber} from '../math.js';
 import {teal,warm,blue,gray,ink,lin,seq,show,stroke,line,dot,text,title,path,svg,dashed,graph} from '../figures.js';
 import {installStudy} from './study.js';
-import {characteristic,characteristicProbe,linearDensity,distanceProbe,cosineMinimum,waveState,waveCandidates,unboundedShock,unboundedState,collision,interactionTimes} from './model.js';
+import {characteristic,characteristicProbe,linearDensity,distanceProbe,cosineMinimum,waveState,waveShockMinima,waveTimeFromDecimal,unboundedShock,unboundedState,collision,interactionTimes} from './model.js';
 
 renderDocumentMath();
 const parts={3:'ab',4:'ab',5:'abc',6:'ab',9:'abc',10:'ab'};
@@ -36,6 +36,7 @@ const segments=(domain,{edges,state,fronts})=>{
 const drawSegments=(pieces,X,Y,color=teal)=>pieces.map(p=>path(p.map(([x,u])=>[X(x),Y(u)]),stroke(color,2.5))).join('');
 const waveLabels=['震波尚未入扇','右震波在扇內','兩道震波都在扇內','合併後只剩一道震波'];
 const waveEventLabels=['扇頂碰到右震波','扇底碰到左震波','兩道震波合併'];
+const waveEventButtons=['右波入扇','左波入扇','兩道震波合併'];
 const waveFormula=[
   ['A=-1+t/2,\\quad B=1+t'],
   ['A=-1+t/2,\\quad B=2\\sqrt t'],
@@ -216,10 +217,13 @@ const labs={
       }));
     math(m('x_s',s),' · ',m('u_-',0),' · ',m('u_+',-t),' · ',m('s^\\prime',-t/2));
   },
-  20({n,pick,draw,math,exact}){
-    const t=exact??n('t'),model=waveState(t),chosen=pick('focus');
-    const eventIndex=interactionTimes.indexOf(t);
-    const front=model.fronts.find(f=>f.id===chosen);
+  20({n,pick,draw,math,timeInput}){
+    const t=timeInput?.time??n('t'),model=waveState(t),chosen=pick('focus');
+    const eventIndex=timeInput?.exactEvent??(t===collision?-1:interactionTimes.indexOf(t));
+    const roundedEvent=timeInput?.roundedEvent??(t===collision?2:-1);
+    const approximate=roundedEvent>=0;
+    const minima=waveShockMinima(t,chosen,{exactMerger:eventIndex===2,roundedEvent:approximate});
+    const front=minima?.front;
     const end=Math.max(15,t*1.08),xDomain=[-3,Math.max(8,1+end/2+2)];
     const history=plot('時空圖 · 三次交互作用',xDomain,[0,end],[],{extras:(X,Y)=>{
       const trace=(lo,hi,state,color)=>path(seq(lo,hi,100).map(t=>[X(state(t)),Y(t)]),stroke(color,2.3));
@@ -243,11 +247,21 @@ const labs={
       extras:(X,Y)=>drawSegments(slices,X,Y),
       marks:front?[[front.x,front.l,warm],[front.x,front.r,blue]]:[],
     }));
-    const candidates=front?waveCandidates(front.x,t).active:[];
-    const phase=eventIndex<0?waveLabels[model.stage-1]:'事件當刻 · '+waveEventLabels[eventIndex];
-    math(phase+' · ',m('t',t),' ｜ ',waveFormula[model.stage-1],
-      ...(front?[' ｜ ',m('u_-',front.l),' · ',m('u_+',front.r),' · ',m('\\dot s',(front.l+front.r)/2),
-        eventIndex===2?' ｜ 三個同價出發點 ':' ｜ 同價出發點 ',[candidates.map(o=>texNumber(o.y,7)).join(',\\;')]]:['。所選震波在此時間不存在。']));
+    const phase=approximate?(roundedEvent===2?'合併':'入扇')+'時刻的浮點近似':
+      eventIndex<0?waveLabels[model.stage-1]:'事件當刻 · '+waveEventLabels[eventIndex];
+    const starts=(rows,digits=12)=>[rows.map(({y})=>texNumber(y,digits)).join(',\\;')];
+    math(phase+' · ',approximate?['t\\approx '+texNumber(t,12)]:m('t',t),' ｜ ',waveFormula[model.stage-1],
+      ...(front?[' ｜ ',m('u_-',front.l),' · ',m('u_+',front.r),' · ',m('\\dot s',(front.l+front.r)/2)]:
+        ['。所選震波在此剖面不存在。']),
+      ...(minima?.minimizers?[
+        minima.minimizers.length===3?' ｜ 解析：三個同價出發點 ':' ｜ 解析同價出發點（2 個） ',
+        starts(minima.minimizers,minima.minimizers.length===3?7:12),
+      ]:[]),
+      ...(minima?.nearOnly.length?[
+        minima.minimizers?' ｜ 另有近同價候選（浮點容差內，不是最小點） ':' ｜ 浮點容差內的候選（不判定同價） ',
+        starts(minima.nearOnly),
+      ]:[]),
+      ...(approximate?['。'+(front?'':'不判定同價。')+'輸入與事件落在同一浮點刻度，請按「'+waveEventButtons[roundedEvent]+'」核對精確事件。']:[]));
   },
 };
 
@@ -256,11 +270,11 @@ for(const panel of document.querySelectorAll('[data-lab]')){
   const figure=panel.querySelector('[data-drawing]'), readout=panel.querySelector('[data-formula]');
   const wrapper=panel.closest('details');
   const play=panel.querySelector('[data-play]'), inputTime=knobs.get('t'), exactField=panel.querySelector('[data-exact-time]');
-  let animation=0, last=0, elapsed=0, exact;
+  let animation=0, last=0, elapsed=0, timeInput;
   const update=()=>{
-    for(const [key,input] of knobs)if(input.type==='range')panel.querySelector('[data-'+key+']').value=show(key==='t'&&exact!==undefined?exact:input.valueAsNumber,5);
+    for(const [key,input] of knobs)if(input.type==='range')panel.querySelector('[data-'+key+']').value=show(key==='t'&&timeInput?timeInput.time:input.valueAsNumber,5);
     labs[panel.dataset.lab]({
-      n:k=>knobs.get(k).valueAsNumber,pick:k=>knobs.get(k).value,exact,
+      n:k=>knobs.get(k).valueAsNumber,pick:k=>knobs.get(k).value,timeInput,
       draw:(...pieces)=>{figure.innerHTML=pieces.join('');},
       math:(...s)=>renderSegments(readout,...s),
     });
@@ -280,12 +294,12 @@ for(const panel of document.querySelectorAll('[data-lab]')){
     animation=requestAnimationFrame(tick);
   };
   for(const input of knobs.values())input.addEventListener('input',()=>{
-    if(input===inputTime){exact=undefined;stop();}
+    if(input===inputTime){timeInput=undefined;stop();}
     update();
   });
   play?.addEventListener('click',()=>{
     if(animation){stop();return;}
-    exact=undefined;
+    timeInput=undefined;
     elapsed=inputTime.valueAsNumber;
     if(elapsed>=Number(inputTime.max))elapsed=Number(inputTime.min);
     play.setAttribute('aria-pressed','true');
@@ -296,20 +310,21 @@ for(const panel of document.querySelectorAll('[data-lab]')){
   for(const button of panel.querySelectorAll('[data-jump]')){
     button.addEventListener('click',()=>{
       stop();
-      exact=Number(button.dataset.jump);
-      inputTime.value=String(exact);
-      exactField.value=String(exact);
-      knobs.get('focus').value=exact===collision?'joined':exact===1?'right':'left';
+      const t=Number(button.dataset.jump),event=interactionTimes.indexOf(t);
+      timeInput={time:t,exactEvent:event,roundedEvent:-1};
+      inputTime.value=String(t);
+      exactField.value=String(t);
+      knobs.get('focus').value=event===2?'joined':event===0?'right':'left';
       update();
     });
   }
   exactField?.addEventListener('input',()=>{
-    const value=exactField.valueAsNumber;
-    if(!Number.isFinite(value)||value<1e-8||value>1e9){exactField.setCustomValidity('可視化時間請輸入 10⁻⁸ 到 10⁹');return;}
+    const selection=waveTimeFromDecimal(exactField.value);
+    if(!selection){exactField.setCustomValidity('可視化時間請輸入 10⁻⁸ 到 10⁹');return;}
     exactField.setCustomValidity('');
     stop();
-    exact=value;
-    inputTime.value=String(exact);
+    timeInput=selection;
+    inputTime.value=String(selection.time);
     update();
   });
   wrapper.addEventListener('toggle',()=>{

@@ -11,12 +11,12 @@ test('all four characteristic phases agree with independent constrained Lax–Ol
     for(let i=0;i<=100;i++){
       const x=-3+(8+t)*i/100;
       if(model.fronts.some(f=>Math.abs(x-f.x)<1e-8))continue;
-      const optimum=waveCandidates(x,t).active;
+      const optimum=waveCandidates(x,t).near;
       assert.ok(optimum.length);
       for(const {u} of optimum)close(u,model.state(x));
     }
     for(const {x,l,r} of model.fronts){
-      const traces=waveCandidates(x,t).active.map(p=>p.u);
+      const traces=waveCandidates(x,t).near.map(p=>p.u);
       assert.ok(traces.some(u=>Math.abs(u-l)<1e-8));
       assert.ok(traces.some(u=>Math.abs(u-r)<1e-8));
       assert.ok(l>r,'admissible downward jump');
@@ -29,7 +29,7 @@ test('the three interaction times match the boundary rays and retain all distinc
   close(waveState(second).fronts[0].x,0);
   const m=waveState(collision).fronts[0];
   close(m.x,2*Math.sqrt(collision));
-  const {active}=waveCandidates(m.x,collision);
+  const {near:active}=waveCandidates(m.x,collision);
   assert.equal(active.length,3);
   for(const [i,y] of [m.x-collision,0,m.x].entries())close(active[i].y,y);
   for(const t of [.5,1.4,2.4,8,13,35]){

@@ -1,0 +1,7 @@
+id,severity,v31_status,verification_or_next_step
+V30-001,P2,repaired,Exact locked-shock minima and source-aware decimal events; three buttons and six nearby times plus exact and rounded decimal cases
+V30-002,P2,open-out-of-scope,Entropy TV answer is still available before the prediction
+V30-003,P3,open-out-of-scope,N-wave wording and the two comparison examples are not aligned
+V30-004,P2,repaired,Nonnegative shock trace with a strictly positive interval ensures I>0; opposite equal-area bumps show why the old condition fails
+V30-005,P3,open-out-of-scope,Two catalog aliases for Chapter 2 Problem 17(c) remain unsupported
+V30-006,P3,open-out-of-scope,Q20 free-text remains self-check rather than proof diagnosis

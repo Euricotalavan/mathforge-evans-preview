@@ -72,7 +72,16 @@ u(x,t)&=\begin{cases}0&x\lt0,\\x/t&0\lt x\lt\sqrt{2t},\\0&x>\sqrt{2t}.\end{cases
 <p>代回 (35)，再由定理 1 的 \(u=w_x\) 幾乎處處成立，推出</p>
 \[\int_0^\infty\!\!\int_{\mathbb R}
  [u\varphi_t+F(u)\varphi_x]\,dx\,dt+\int_{\mathbb R} g(x)\varphi(x,0)\,dx=0.\]
-<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 \(w\) 的一階導數。兩次分部積分途中出現的混合導數 \(\varphi_{tx}\) 屬於光滑測試函數。</p></section><div class="prose discovery" data-discovery="lax-moving-test"><p>換成左 1、右 0 的移動震波 \(s(t)=t/2\)。令 \(\varphi\) 是正時間內緊支撐的光滑測試，且在一段震波上為正。想從位勢 \(w=\min(x-t/2,0)\) 取到 \(u=w_x\)，測試的哪個導數能幫忙？兩個時空積分還會各自為零嗎？</p><details data-check><summary>略過猜想，查看核對</summary><p>以 \(\varphi_x\) 測試。左側 \(w_t=-1/2\)、\(F(u)=1/2\)，右側皆零。逐時對 \(x<s(t)\) 積分，\(\int_{-\infty}^{s(t)}\varphi_x=\varphi(s(t),t)\)。故兩項分別為 \(-\frac12\int\varphi(s(t),t)dt\) 與它的相反數，各自非零、相加為零。接著看兩次分部積分如何在有初始項時操作。</p></details></div>
+<p>這正是 §3.4.1 的式 (4)，對任意符合條件的測試函數都成立。此證明只在絕對連續切片上使用 \(w\) 的一階導數。兩次分部積分途中出現的混合導數 \(\varphi_{tx}\) 屬於光滑測試函數。</p></section><div class="prose discovery" id="lax-moving-test" data-discovery="lax-moving-test">
+<p>換成左 1、右 0 的移動震波 \(s(t)=t/2\)。取 \(\varphi\in C_c^\infty(\mathbb R\times(0,\infty))\)，讓 \(\varphi(s(t),t)\) 在整條震波上非負，且在一段非空時間區間上為正。想從位勢 \(w=\min(x-t/2,0)\) 取到 \(u=w_x\)，測試的哪個導數能幫忙？兩個時空積分還會各自為零嗎？</p>
+<details data-check><summary>略過猜想，查看核對</summary>
+<p>以 \(\varphi_x\) 測試。震波左側 \(w_t=-1/2\)、\(F(u)=u^2/2=1/2\)，右側皆零。逐時對 \(x<s(t)\) 積分，\(\int_{-\infty}^{s(t)}\varphi_x(x,t)\,dx=\varphi(s(t),t)\)。設 \(I=\int_0^\infty\varphi(s(t),t)\,dt\)，則</p>
+\[\iint w_t\varphi_x\,dx\,dt=-I/2,\qquad \iint F(u)\varphi_x\,dx\,dt=I/2.\]
+<p>整條震波上的符號條件保證 \(I>0\)，所以兩項各自非零、相加為零。這組測試不碰初始截面；按上面兩次分部積分，第一項也等於 \(\iint u\varphi_t\,dx\,dt\)。</p>
+<p><strong>只在一段為正還不夠。</strong>取非負、非零的 \(\beta\in C_c^\infty((0,1))\) 和偶函數 \(\rho\in C_c^\infty((-1,1))\)，使 \(\rho(0)=1\)。令</p>
+\[\varphi(x,t)=[\beta(t-1)-\beta(t-3)]\,\rho(x-s(t)).\]
+<p>它是光滑函數，支撐落在 \(1\le t\le4,\ |x-s(t)|\le1\) 的緊集，且第一個隆起在震波上為正。沿震波的兩個隆起平移後面積相同、符號相反，所以 \(I=0\)，兩個時空積分反而各自為零。接著看測試碰到初始截面時，分部積分會多出什麼。</p>
+</details></div>
 <section class="prose" id="test-functions"><h2>把兩次積分分部拆開看</h2>
 <p>用上面的靜止震波與測試函數 \(\varphi(x,t)=\beta(x)\alpha(t)\) 示範。沿用 <a href="@lesson:conservation-integral@#probe">V21 的平滑函數</a> \(B(z)=e^{-1/(1-z^2)}\)（\(|z|\lt1\)，其餘為 \(0\)），令 \(\beta(x)=B((x-X)/a)\)、\(\alpha(t)=B((t-T)/b)\)。它在空間及時間皆具緊支撐，當 \(T\lt b\) 時可碰到初始截面。畫面以 \(t=\max(0,T-0.22)\) 的切片展示 \(\varphi,\varphi_x,\varphi_t\)。</p>
 <p>本例 \(w_t=-1/2,\ F(u)=1/2\) 幾乎處處，故 (35) 兩項各自為零。記 \(K=\alpha(0)\int g(x)\beta(x)\,dx\)，由 \(\int \beta'=0\)、\(\int h\beta'=-\int g\beta\)，得 \(\iint w\varphi_{tx}=K\)。時間分部積分後的兩項便為 \(-K\) 與 \(K\)，空間分部積分只是改寫這兩個值。畫面以複合中點法計算 \(K\)，利用 \(B\) 的 Lipschitz 界給出離散誤差上界。公式在這個測試族的計算與上面的任意測試函數證明相互對照。</p></section><div class="prose discovery" data-discovery="lax-initial"><p>先選來源的時間寬度 \(b\)，試時間中心 \(T=b/2\) 與 \(T=2b\)。哪組會碰到 \(t=0\)？預測後再點下圖兩個時間預設。</p><details data-check><summary>略過猜想，查看核對</summary><p>當 \(T=b/2\)，零時在支撐內，可能留下 \(\alpha(0)\int g\beta\)；當 \(T=2b\)，時間支撐完全在正時間，初始項為零。前一組是否真的非零還要看空間積分。</p></details></div>
