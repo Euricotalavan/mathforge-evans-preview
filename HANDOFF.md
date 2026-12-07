@@ -2,7 +2,7 @@
 
 ## V31 兩處精準修補
 
-教材以 [V29 78e1b47](https://github.com/Euricotalavan/mathforge-evans-preview/commit/78e1b47b766ff0cfba4fded54cdcc919fe29a2c8) 為基準，承接 [V30 獨立稽核 126dd49](https://github.com/Euricotalavan/mathforge-evans-preview/commit/126dd492ae47eff8ec4ed5663c8613d33c593d48)。僅修 V30-001（Q20 解析同價與浮點近同價，含手輸 1、2 前後的捨入辨識）與 V30-004（移動震波測試的非零條件）。詳見 [修補及九例](AUDIT/V31-REPAIR-REPORT.md)、[缺陷狀態](AUDIT/V31-ISSUE-STATUS.csv)、[回歸與驗收](AUDIT/V31-REGRESSION.md)。
+教材以 [V29 78e1b47](https://github.com/Euricotalavan/mathforge-evans-preview/commit/78e1b47b766ff0cfba4fded54cdcc919fe29a2c8) 為基準，承接 [V30 獨立稽核 126dd49](https://github.com/Euricotalavan/mathforge-evans-preview/commit/126dd492ae47eff8ec4ed5663c8613d33c593d48)。僅修 V30-001（Q20 解析同價與浮點近同價，含手輸 1、2 前後的捨入辨識）與 V30-004（移動震波測試的非零條件）。詳見 [修補及九例](AUDIT/V31-REPAIR-REPORT.md)、[缺陷狀態](AUDIT/V31-ISSUE-STATUS.csv)、[回歸與驗收](AUDIT/V31-REGRESSION.md)、[獨立複核回條](AUDIT/V31-INDEPENDENT-REVIEW.md)。
 
 獨立分支：targeted-repairs-v31。不合併 main。取得已確認的遠端分支完整 SHA 後，以本文「版本定位」的全書預覽模板開啟；兩處直達是同一 SHA 的 preview/problems-conservation.html#q20 與 preview/lax-oleinik-integral.html#lax-moving-test。不能用 V29/V30 SHA 冒充 V31 預覽。
 
