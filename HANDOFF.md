@@ -1,5 +1,12 @@
 # MathForge Evans 交接
 
+## V30 獨立審查交接
+
+受審固定版本是 V29 `78e1b47b766ff0cfba4fded54cdcc919fe29a2c8`；本地審查分支 `v30-independent-quality-audit`。手上 V30 提交的 SHA 請以 `git rev-parse HEAD` 查，不代替受審版固定 SHA，不將本地稽核分支當作正式預覽。從 [V30 最終報告](AUDIT/V30-FINAL-REPORT.md) 進入全部表、數學和可重做證據。
+
+七個前 P1 的修補可確認，原 65 缺陷不全銷帳。有條件保留工程／高風險數學結果；原書逐頁覆蓋、真人學習成效未驗證。建議不結案、不開始 Chapter 4，優先修少量已確認缺陷，另做 25 分鐘試讀。V30 不改教材版本、不推遠端、不合併 main。
+
+
 ## V29 互動與試讀交接
 
 分支 focused-interactions-v29 由 V28 99c6476cbb2ed72fa46bab87e8185283acbf96d3 建立。用 git rev-parse HEAD 取得當前完整提交，代入全書預覽網址。課程仍涵蓋 Chapter 2–3 的 53 篇教材、44 題、36 個明列小題及 42 個探索活動。

@@ -1,0 +1,209 @@
+{
+  "math": {
+    "v25_full_mean": "8.51",
+    "v25_matched": "7.36",
+    "v29_matched": "8.93",
+    "v29_full": "N/A",
+    "paired_delta": "1.57",
+    "n": 14,
+    "strong_gains": [
+      "green-function",
+      "envelopes",
+      "riemann-problem",
+      "problems-variational"
+    ],
+    "low_or_regress": [
+      "river",
+      "wave-dimensions",
+      "wave-energy",
+      "problems-transport"
+    ]
+  },
+  "completeness": {
+    "v25_full_mean": "8.60",
+    "v25_matched": "7.82",
+    "v29_matched": "8.64",
+    "v29_full": "N/A",
+    "paired_delta": "0.82",
+    "n": 11,
+    "strong_gains": [
+      "green-function",
+      "envelopes",
+      "riemann-problem",
+      "problems-variational"
+    ],
+    "low_or_regress": [
+      "problems-transport",
+      "problems-characteristics",
+      "river",
+      "wave-dimensions"
+    ]
+  },
+  "intuition": {
+    "v25_full_mean": "8.19",
+    "v25_matched": "8.19",
+    "v29_matched": "8.49",
+    "v29_full": "8.49",
+    "paired_delta": "0.30",
+    "n": 53,
+    "strong_gains": [
+      "wave-dimensions",
+      "entropy-duality",
+      "energy-methods",
+      "heat"
+    ],
+    "low_or_regress": [
+      "heat-ball",
+      "problems-wave",
+      "hj-weak-solutions",
+      "river"
+    ]
+  },
+  "narrative": {
+    "v25_full_mean": "7.45",
+    "v25_matched": "7.45",
+    "v29_matched": "8.28",
+    "v29_full": "8.28",
+    "paired_delta": "0.83",
+    "n": 53,
+    "strong_gains": [
+      "wave-dimensions",
+      "problems-transport",
+      "problems-heat",
+      "envelopes"
+    ],
+    "low_or_regress": [
+      "river",
+      "mean-value",
+      "green-function",
+      "energy-methods"
+    ]
+  },
+  "discovery": {
+    "v25_full_mean": "7.02",
+    "v25_matched": "7.02",
+    "v29_matched": "7.92",
+    "v29_full": "7.92",
+    "paired_delta": "0.91",
+    "n": 53,
+    "strong_gains": [
+      "wave-dimensions",
+      "envelopes",
+      "entropy-duality",
+      "energy-methods"
+    ],
+    "low_or_regress": [
+      "mean-value",
+      "laplace",
+      "green-function",
+      "heat-ball"
+    ]
+  },
+  "motivation": {
+    "v25_full_mean": "7.57",
+    "v25_matched": "7.57",
+    "v29_matched": "8.45",
+    "v29_full": "8.45",
+    "paired_delta": "0.89",
+    "n": 53,
+    "strong_gains": [
+      "wave-dimensions",
+      "heat-cauchy",
+      "wave-energy",
+      "envelopes"
+    ],
+    "low_or_regress": [
+      "laplace",
+      "characteristic-odes",
+      "river",
+      "mean-value"
+    ]
+  },
+  "interaction": {
+    "v25_full_mean": "7.10",
+    "v25_matched": "7.10",
+    "v29_matched": "7.76",
+    "v29_full": "7.76",
+    "paired_delta": "0.65",
+    "n": 53,
+    "strong_gains": [
+      "problems-characteristics",
+      "heat-maximum",
+      "envelopes",
+      "characteristic-local"
+    ],
+    "low_or_regress": [
+      "wave-descent",
+      "problems-wave",
+      "wave-spheres",
+      "legendre-transform"
+    ]
+  },
+  "chinese": {
+    "v25_full_mean": "8.00",
+    "v25_matched": "8.00",
+    "v29_matched": "8.21",
+    "v29_full": "8.21",
+    "paired_delta": "0.21",
+    "n": 53,
+    "strong_gains": [
+      "energy-methods",
+      "heat",
+      "heat-regularity",
+      "heat-energy"
+    ],
+    "low_or_regress": [
+      "characteristic-collision",
+      "river",
+      "laplace",
+      "mean-value"
+    ]
+  },
+  "load": {
+    "v25_full_mean": "6.94",
+    "v25_matched": "6.94",
+    "v29_matched": "7.85",
+    "v29_full": "7.85",
+    "paired_delta": "0.91",
+    "n": 53,
+    "strong_gains": [
+      "wave-dimensions",
+      "heat-cauchy",
+      "heat-regularity",
+      "problems-heat"
+    ],
+    "low_or_regress": [
+      "lax-oleinik-integral",
+      "river",
+      "heat-ball",
+      "wave-spheres"
+    ]
+  },
+  "reading": {
+    "v25_full_mean": "7.81",
+    "v25_matched": "7.81",
+    "v29_matched": "7.87",
+    "v29_full": "7.87",
+    "paired_delta": "0.06",
+    "n": 53,
+    "strong_gains": [
+      "problems-laplace",
+      "problems-heat",
+      "problems-wave",
+      "problems-characteristics"
+    ],
+    "low_or_regress": [
+      "entropy-duality",
+      "river",
+      "laplace",
+      "mean-value"
+    ]
+  },
+  "overall_unchanged_rubric": {
+    "v25": "7.72",
+    "v29": "N/A",
+    "v29_full_dimension_lessons": 11,
+    "denominator": 53,
+    "rule": "53 lessons × equal weight across the original ten dimensions; partial or changed denominator not called whole score"
+  }
+}

@@ -1,0 +1,115 @@
+key	decision	note
+river/observers-lab	保留	一個同步時鐘讓固定站與漂流探針讀不同濃度，同題需兩個視點。
+river/trace-lab	保留	出發圖與回查到終點互為倒讀，不須再讓學生控制流速。
+river/jump-lab	保留	一個時間拖點證明跳躍整體搬運，配正文接弱式恰好。
+river/source-lab	保留	同一軌跡上來源區段可辨；離流源時不再加量是可檢驗結論。
+river/collision-lab	微調	相撞顯示後標示其下一站是 Chapter 3；避免被誤當常流速度的反例。
+laplace/rod-lab	保留	獨立兩端溫度可改斜率不改曲率，端點固定是可見假設。
+laplace/curvature-lab	保留	兩方向曲率互抵是鞍形的數學用途，不能用「看起來平」取代。
+laplace/flux-lab	保留	單半徑和守恆通量即可重做 \(r^{1-n}\)，不以圖中讀數替代證明。
+laplace/surgery-lab	保留	可辨小洞側法向和全域外法向，和極限面板分工。
+laplace/limit-lab	保留	同 ε 可對照兩個邊界項，功能不同於畫挖洞，不能省。
+mean-value/balance-lab	保留	移半徑可看通量抵銷，不另設非必要證明控制。
+mean-value/spread-lab	保留	一步一步傳最大值，分支是證明必要條件而非圖上裝飾。
+mean-value/unique-lab	保留	一個差函數鼓包足以問「兩份資料同牆還能不同嗎」。
+mean-value/mollify-lab	保留	一個 ε 顯核支撐與內部安全範圍，對照原圖有獨立用途。
+mean-value/fixed-lab	保留	調和函數對徑向平均不動，非一般的近似；不與磨角範例合併。
+rigidity/modes-lab	保留	頻率與深度變化展示邊界高頻往內變小，兩量有因果用途。
+rigidity/universe-lab	保留	對數半徑橫跨有效尺度，能看 Liouville 的極限不是一次近似。
+rigidity/potential-lab	保留	只改調和常數驗 PDE 看不到它，不模擬不存在的任意唯一性。
+rigidity/series-lab	微調	先設一個觀察點內、外各一，然後才改項數；從圖不可證半徑最大。
+rigidity/ratio-lab	保留	區分場上的兩值比和球球 Harnack 界，斜率控制可造接近反例。
+rigidity/chain-lab	保留	小球包含及兩個主點的路線不可省；跟局部比例並非同一任務。
+green-function/wall-lab	保留	修正項的兩條牆線是否重合可否證，基本解獨有圖必要。
+green-function/assembly-lab	保留	兩端與體源共同決定一維解，先分兩筆再加，控件可直對資料。
+green-function/mirror-lab	保留	移主源、反射對稱與沿牆讀點直接驗距離，不須擴展到球。
+green-function/invert-lab	保留	三個量實證距離比例常數；中心需提示極限而非有限反演點。
+energy-methods/uniqueness-lab	保留	單差振幅足以展示平方和零條件，不能把這個例當一般論證。
+energy-methods/energy-lab	保留	兩族試函數和跡合法性有必要；先猜後比較，不必多一個圖。
+heat/rod-lab	保留	端點與變化時刻可讀通往平衡的流程，和熱核尾巴不同。
+heat/scale-lab	保留	兩邊時間可以並行比較同一峰變寬，固定一側公平。
+heat/kernel-lab	保留	點值、密度與球殼質量不同，改半徑可見不由峰高判總量。
+heat/far-lab	保留	對數時間找到尾值而非以顯示 0 當精確零，避免視覺誤導。
+heat/mix-lab	微調	先固定初值形狀只移取樣處，再討論捲積疊加，不能用密集採樣代替定理。
+heat/initial-lab	保留	兩個量可比近遠截斷，做主要不連續案例前不必開其他控制。
+heat-ball/snapshot-lab	保留	同一 PDE 下換平衡或演化模型正使普通快照平均失敗，為反例。
+heat-ball/scale-lab	保留	單倍率即可觀察拋物與普通縮放，這不是一個多參數動畫。
+heat-ball/proof-lab	保留	同區域四個證明階段共一熱球，畫頂面不等於數學捲積積分。
+heat-maximum/boundary-lab	保留	上蓋是否屬拋物邊界可視化，是後續最大值時間論證先備。
+heat-maximum/maximum-lab	保留	改側邊熱源可問最高記錄何處來，不把任意讀值當解。
+heat-cauchy/barrier-lab	微調	固定正偏量後推遠牆較清楚；可以逐步顯增長階而不是讓時間同時變。
+heat-cauchy/limits-lab	保留	用三階段閱讀與前面的猜想分工，給兩極限次序收據。
+heat-cauchy/unique-lab	保留	各看正反差值是必要，差換符號不意味新 PDE。
+heat-regularity/rough-lab	保留	一階梯、一頻率對照光滑效應不同角色，勿把無限速度解作高溫。
+heat-regularity/cutoff-lab	保留	示 \(u\) 截成全空間時的源/觀測環是必要，圖作術語落地。
+heat-regularity/separation-lab	保留	分開時間與空間距離，狹義局部可微條件有清楚畫面。
+heat-energy/energy-lab	保留	平方差、導數平方的不同圖支撐耗散，不能以符號口號跳過。
+heat-energy/decrease-lab	保留	一個時間可證單調不阻止歸零，反例可靜態保留但操作成本極低。
+heat-energy/inverse-lab	保留	改高頻和倒放時間清楚說「唯一」不等於「穩定」。
+wave/compare-lab	保留	同初形對照熱衰波移，單時間和兩曲線足夠。
+wave/launch-lab	保留	初速與初形是不同資料，控制能讓其中一項獨立清零。
+wave/mirror-lab	保留	實際繩與奇延拓兩視窗服務固定端邊界檢查，不重複脈衝。
+wave-spheres/cone-lab	保留	不同維度的追蹤支撐不只圖色；可直接切兩比較維度。
+wave-spheres/flux-lab	保留	球面幾何項的尺寸含 n−1，不用拿單一圓作所有維度類比。
+wave-descent/lift-lab	保留	同一波型 \(rM\) 的兩維比較補齊乘積微分一項。
+wave-descent/shell-lab	保留	反向殼無交無信號與熱不能混；觀測距離有意義。
+wave-descent/project-lab	保留	斜視才看懂上下圖重疊，分母根號靠壁變大可驗。
+wave-dimensions/steps-lab	保留	以五、七維更換一次遞迴；一旦能算可直接跳公式不增加主線步數。
+wave-dimensions/reach-lab	保留	二控件拆殼、球、尾巴，與跑公式係數視圖分工。
+wave-energy/flux-lab	保留	區間端點有入有出，左/右通量符號用實圖支持。
+wave-energy/shrink-lab	保留	縮球只在顯能量流入時看維度；圖示可給邊界直覺，原證明另在。
+wave-energy/ineq-lab	保留	時間和法向導數可獨立調，才能用反例否證縮慢一半。
+chapter-two/compare-lab	保留	同一局部資料在四模型不同，屬有用統整而非加新技術。
+problems-transport/q1	保留	沿流看倍數，不把瞬間圖形變化誤作反應率；可附負 c 預設。
+problems-laplace/q4	保留	橢圓和拋物擾動同屏可驗符號，題目要的是擾動嚴格化。
+problems-laplace/q7	保留	一個半徑比例直接出兩長度界，圖的線段長可驗。
+problems-laplace/q9	保留	時間/高度對數讓低值與大斜率可同時看到，不當僅數值噪音。
+problems-laplace/q11	保留	倒半徑與權冪次兩事被分開；一般證明不依賴圖。
+problems-heat/q13	保留	只動時間也可看階梯導數峰與總質量保持，能連到 delta。
+problems-wave/q21	保留	獨立的剪切及壓縮係數可查何時同速，平/垂分量有實數據。
+problems-wave/q22	微調	增加「單條示例不是解」的圖旁常駐句；固定翻向率的群體密度才是 PDE。
+problems-wave/q23	保留	空間/特徵換元與遮波形讓正負區可先推手算；控制只四個。
+problems-wave/q24	保留	兩個包權各自可調，分開後交叉項才真消失。
+complete-integrals/mix-lab	保留	同一次加法在兩方程差異是必要反例，不單獨展示曲面。
+complete-integrals/family-lab	保留	冗餘高度參數與獨立坡向/高較，是秩條件的可見證據。
+envelopes/lines-lab	保留	相鄰線的交點有路可追，先藏包絡才讓極限有問題。
+envelopes/cone-lab	保留	兩候選的正負支可比較，方向和半徑是不同角色。
+characteristic-collision/roads-lab	保留	同初態換速度可以直接觀察是否綁到高度，作反例必要。
+characteristic-odes/normal-lab	保留	曲線與正反法向展示符號非唯一，接到邊界的資料困難。
+characteristic-boundary/road-lab	保留	兩控件令切向坡明確，問橫向坡未知而非強塞非特徵定義。
+characteristic-boundary/roots-lab	保留	根存在和導數非零分開，這兩種失敗不應合一。
+characteristic-local/error-lab	保留	比較 \(Z\) 的路和 \(P\cdot dX\) 是確認真解的必要一步。
+characteristic-local/inflow-lab	保留	面板直接換擦邊與入域，幾何判據需要兩個明確例。
+path-action/variation-lab	保留	擾動方向可反轉，看到一階線性，不硬把候選當局部極小。
+path-action/critical-lab	保留	時間跨臨界時二階穩定性會變，與一階變分圖分工。
+hamilton-ode/momentum-lab	保留	曲率為零不一定失去整體嚴格單調，保留二次/四次和真正多值對照。
+legendre-transform/support-lab	保留	直線先試再顯支撐；截距是可測反例而不是裝飾斜杆。
+legendre-transform/well-lab	保留	凸包填井與雙重共軛，固定斜率的同價有可視例。
+hopf-lax/coercive-lab	保留	遠處起步的初值優勢只是線性、超線性最終壓回，滑桿證據對題。
+hopf-lax-dynamic/corners-lab	保留	向下尖角留存可否證處處正時可微，顯兩種初始必要。
+hopf-lax-dynamic/switch-lab	保留	穿 0 時最佳 y 換號，非固定試 y 的可微性。
+hj-weak-solutions/curvature-lab	保留	凸 H 和共軛 L 的曲率倒數比較，兩控件對一個概念。
+hj-uniqueness/linearize-lab	保留	兩個梯度與一條線段平均，沒把 secant 任意取平均。
+hj-uniqueness/divergence-lab	保留	大負壓縮不違反單側上界，跟前例的高上界兩回事。
+rankine-hugoniot/secant-lab	保留	用左右態調割線與界速，邊界盒變化可回算。
+rankine-hugoniot/formation-lab	保留	同一時間軌跨成古典及弱解，跳到撞擊前後提供測試。
+shock-entropy/alternatives-lab	保留	並列兩個弱解是必須，兩控件足以驗不是同一圖色。
+shock-entropy/entropy-lab	保留	交換狀態保持割線但改射線方向，功能不同於 RH 割線。
+shock-entropy/fan-lab	保留	移 t 可見連續剖面、斜率跳不是震波；不因同扇並到弱解反例。
+shock-entropy/interaction-lab	保留	流入扇的 shock 速度即時變，與 Q20 的多交互為先備而非重複。
+lax-oleinik/pipeline-lab	保留	從成本排序到狀態讀值三步，鎖位置可看候選不同。
+lax-oleinik/velocity-lab	保留	速度改後從共軛回狀態參數，比直接公布 L′ 對初學者可用。
+lax-oleinik-integral/minimizers-lab	保留	同價切換左右跡對弱解的意義，標相同位置不同代表。
+entropy-estimate/order-lab	保留	改終點差及讀最佳起點差，來自比較論證，不根據顏色。
+entropy-estimate/subtract-lab	保留	同一剖面扣掉限制上坡的直線，一鍵見反熵上跳反例。
+entropy-uniqueness/variation-lab	微調	讓初次只看小分割，不在相鄰頁先洩漏總變差不變。
+riemann-problem/fan-shape-lab	保留	非二次通量下軌跡線性但剖面彎曲，補基本 \(x/t\) 模型。
+decay-sup/square-root-lab	保留	對數時間讀出平方成本強制 \(\sqrt t\) 尺度，可用同一幅度比較。
+n-wave/converge-lab	保留	同 \(p,q\) 卻異形的 A/B 專為遠場同型，與前面同總量不同型不同，應標明。
+problems-geometry/q2-lab	保留	兩族物件共入口但切線/切面各有可驗比差，無須加第二組題號。
+problems-variational/q9-lab	保留	自由/固定起點差別寫成一次變分的尾端，控制可驗端點。
+problems-variational/q10-lab	保留	同一 A 特徵值轉共軛後倒數，軸對比是數學重點。
+problems-variational/q11-lab	保留	只調支撐斜率就能跨有限與無限，不需額外畫 3D。
+problems-variational/q13-lab	保留	仿射 g 讓最小正落在球壁，具體否定開球 min。
+problems-variational/q14-lab	保留	兩分支最近點可同距，對照閉集保證最小而非唯一。
+problems-variational/q16-lab	保留	最小點換了仍共界，不讓視覺相似被當作圖學證明。

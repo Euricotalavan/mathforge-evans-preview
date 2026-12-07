@@ -1,0 +1,7 @@
+id,severity,area,lesson,location,expectation,observation,reproduction,status
+V30-001,P2,numerical-display,problems-conservation,Q20 / 完整動畫 · 三次交互作用,只把真正成本相同的出發點標成同價,在 t=0.9999999 的右震波把嚴格較貴的 y=0 也列為同價,鎖定右震波 → 任意正時間輸入 0.9999999 → Enter；畫面列 0、1e−7、1.9999999,new-confirmed
+V30-002,P2,premature-answer,entropy-uniqueness,entropy-duality 尾段和 entropy-uniqueness 文件標題與 adjoint-squeeze,沿建議閱讀路線時應在答案出現前先提出能驗證的猜想,前篇例先給總變差 2 且連結標題說它不變；新篇開頭再請猜是否變,由 entropy-duality 頁尾讀原結語再點下一篇；觀察「總爬升量卻不變」,new-confirmed
+V30-003,P3,ambiguous-question,n-wave,n-wave-memory,「尺度」應明指伸縮指數或固定時間的實際寬度,預測選「相同／不同」但兩組同屬 sqrt(t) 尺度而係數不同；後續面板預設又是同 p/q 的另一組示例,用 (-1;2) 與 (-2;3) 計算 p=2 或 4；比較左寬／sqrt(t) 得 sqrt(2) 或 2,new-confirmed
+V30-004,P2,local-mathematics,lax-oleinik-integral,lax-moving-test（原缺陷 V26-046 的補例）,若聲稱兩項各非零應使沿線的測試積分非零,在一段震波上為正不排除在另一段為負且完全抵消,取偶形橫向 bump 乘兩個位於不同時間等面積而反號的 bump；沿 t/2 的積分為零,new-confirmed
+V30-005,P3,search-alias,catalog,搜尋小題,自然中文題號寫法應可找出同一個帶錨點的小題,17(c) 或 第17(c)題 可找但 第17題(c) 或 17c 顯示查無資料,開全書目錄依次鍵入兩組格式；見 V30-journeys catalog-targets-and-inputs,new-confirmed
+V30-006,P3,feedback-limit,problems-conservation,q20-speeds／merge／cost／transfer,文字欄應明說是自我核對而非檢查推導,任一非空字串都開同一答案；四個純文字關卡沒有基於推理的回饋,在第 3 關輸入錯誤任意文字再換正確推導；回覆均「用展開的核對比對你的推導」,new-confirmed

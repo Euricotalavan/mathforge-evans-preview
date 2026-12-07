@@ -1,0 +1,826 @@
+{
+  "runUTC": "2026-12-07T10:10:04.739Z",
+  "cases": {
+    "catalog-targets-and-inputs": {
+      "status": "PASS",
+      "found": {
+        "17(c)": [
+          "./problems-heat.html",
+          "./problems-heat.html#q17-c"
+        ],
+        "17c": [],
+        "第17題(c)": [],
+        "第17(c)題": [
+          "./problems-heat.html",
+          "./problems-heat.html#q17-c"
+        ],
+        "Chapter 2 Problem 17(c)": [
+          "./problems-heat.html",
+          "./problems-heat.html#q17-c"
+        ],
+        "Chapter 2 Problem 5": [
+          "./problems-laplace.html",
+          "./problems-laplace.html#q5",
+          "./problems-laplace.html#q5-a",
+          "./problems-laplace.html#q5-b",
+          "./problems-laplace.html#q5-c",
+          "./problems-laplace.html#q5-d"
+        ],
+        "Chapter 3 Problem 5(c)": [
+          "./problems-characteristics.html",
+          "./problems-characteristics.html#q5-c"
+        ],
+        "Harnack": [
+          "./rigidity.html",
+          "./rigidity.html#toc-84e522dbb5"
+        ]
+      }
+    },
+    "all-22-chapter-two-subparts": {
+      "status": "PASS",
+      "found": [
+        {
+          "slug": "problems-laplace",
+          "id": "q5-a",
+          "focused": "q5-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-laplace",
+          "id": "q5-b",
+          "focused": "q5-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-laplace",
+          "id": "q5-c",
+          "focused": "q5-c",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-laplace",
+          "id": "q5-d",
+          "focused": "q5-d",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-laplace",
+          "id": "q10-a",
+          "focused": "q10-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-laplace",
+          "id": "q10-b",
+          "focused": "q10-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q12-a",
+          "focused": "q12-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q12-b",
+          "focused": "q12-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q13-a",
+          "focused": "q13-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q13-b",
+          "focused": "q13-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q17-a",
+          "focused": "q17-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q17-b",
+          "focused": "q17-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q17-c",
+          "focused": "q17-c",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-heat",
+          "id": "q17-d",
+          "focused": "q17-d",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q19-a",
+          "focused": "q19-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q19-b",
+          "focused": "q19-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q19-c",
+          "focused": "q19-c",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q19-d",
+          "focused": "q19-d",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q21-a",
+          "focused": "q21-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q21-b",
+          "focused": "q21-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q24-a",
+          "focused": "q24-a",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        },
+        {
+          "slug": "problems-wave",
+          "id": "q24-b",
+          "focused": "q24-b",
+          "firstHint": true,
+          "independentReveal": true,
+          "status": "done"
+        }
+      ]
+    },
+    "both-chapters-and-old-state": {
+      "status": "PASS",
+      "found": {
+        "legacy": {
+          "status": "done",
+          "steps": 4
+        },
+        "chapterThreeNotOverwritten": true,
+        "resume": "./problems-heat.html#q17-c"
+      }
+    },
+    "keyboard-history-and-focus": {
+      "status": "PASS",
+      "found": {
+        "first": {
+          "tag": "SECTION",
+          "id": "q17-c",
+          "outline": "solid"
+        },
+        "restored": {
+          "tag": "SECTION",
+          "id": "q17-c",
+          "outline": "solid"
+        },
+        "top": 133,
+        "dist": {
+          "tag": "SECTION",
+          "id": "q5-c",
+          "outline": "solid"
+        }
+      }
+    },
+    "motion-and-formula-box": {
+      "status": "PASS",
+      "found": {
+        "paused": true,
+        "reduceDisablesAutomatic": true,
+        "keyboardStep": true,
+        "formulaLocalArrowScroll": true
+      }
+    },
+    "touch-and-theme-system": {
+      "status": "PASS",
+      "found": {
+        "emulatedTouch": true,
+        "systemReacts": true,
+        "disjoint": "不進入",
+        "intersect": "可能影響"
+      }
+    },
+    "unstated-local-formula-keyboard-probes": {
+      "status": "PASS",
+      "found": []
+    },
+    "q5-c-and-q6-math-readout": {
+      "status": "PASS",
+      "found": {
+        "q5": "(2,2): infinite; (3,2): zero",
+        "q6": "散度 \ndiv\n⁡\n𝑏\n=\n0.3\ndivb=0.3 ｜ 正向倍率 \n𝐾\n𝑡\n=\n1.3498588\nK\nt\n\t​\n\n=1.3498588 ｜ 反向倍率 \n𝐽\n(\n0\n,\n𝑋\n(\n𝑡\n,\n𝑎\n,\n0\n)\n,\n𝑡\n)\n=\n0.7408182\nJ(0,X(t,a,0),t)=0.7408182 ｜ 初始密度 \n𝑔\n(\n𝑎\n)\n=\n1\ng(a)=1 ｜ 當前密度 \n𝑢\n=\n0.7408182\nu=0.7408182 ｜ 守恆乘積 \n𝑢\n𝐾\n𝑡\n=\n1\nu"
+      }
+    },
+    "q20-three-events-and-near-tie": {
+      "status": "PASS",
+      "found": {
+        "samples": {
+          "1": [
+            "t=1",
+            "A=-1+t/2,\\quad B=2\\sqrt t",
+            "u_-=2",
+            "u_+=0",
+            "\\dot s=1",
+            "0,\\;2",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "2": [
+            "t=2",
+            "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-2,\\;0",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "12": [
+            "t=12",
+            "S=1+t/2",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-5,\\;7",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "0.9999999": [
+            "t=0.9999999",
+            "A=-1+t/2,\\quad B=1+t",
+            "u_-=2",
+            "u_+=0",
+            "\\dot s=1",
+            "0,\\;1e-7,\\;1.9999999",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "1.0000001": [
+            "t=1.0000001",
+            "A=-1+t/2,\\quad B=2\\sqrt t",
+            "u_-=1.9999999",
+            "u_+=0",
+            "\\dot s=1",
+            "0,\\;2.0000001",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "1.9999999": [
+            "t=1.9999999",
+            "A=-1+t/2,\\quad B=2\\sqrt t",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-1.9999999,\\;-1e-7,\\;0",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "2.0000001": [
+            "t=2.0000001",
+            "A=t-\\sqrt{2t},\\quad B=2\\sqrt t",
+            "u_-=1",
+            "u_+=2.50\\times 10^{-8}",
+            "\\dot s=0.5",
+            "-2,\\;0",
+            "10^{-8}",
+            "10^{9}"
+          ],
+          "11.65685424949238": [
+            "t=11.6568542",
+            "S=1+t/2",
+            "u_-=1",
+            "u_+=0",
+            "\\dot s=0.5",
+            "-4.8284271,\\;0,\\;6.8284271",
+            "10^{-8}",
+            "10^{9}"
+          ]
+        },
+        "knownDisplayFailure": "V30-001: near tie printed unqualified"
+      }
+    },
+    "q20-noncolor-and-aria": {
+      "status": "PASS",
+      "found": {
+        "dashes": 1,
+        "caption": "實線是兩道震波，虛線是稀疏扇的兩條邊界。圖停在第一次相遇。",
+        "aria": "- img \"由三個初始界面出發的波，畫到第一次會合\": −1 0 1 2 x t 1"
+      }
+    },
+    "reader-form-dry-run-only": {
+      "status": "PASS",
+      "found": {
+        "filename": "mathforge-v30-reader.csv",
+        "synthetic": true,
+        "noHumanData": true
+      }
+    }
+  },
+  "errors": [],
+  "snapshots": {
+    "A1": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "三維球的截面\n球面面積\n9.079\n每單位面積的通量\n0.110\n總通量\n1\n球面半徑\n𝑟\nr\n0.85\n𝑆\n=\n4\n𝜋\n𝑟\n2\nS=4πr\n2\n、\n𝑗\n=\n1\n/\n(\n4\n𝜋\n𝑟\n2\n)\nj=1/(4πr\n2\n)，所以 \n𝑆\n𝑗\n=\n1\nSj=1。",
+        "controls": 1,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "三維球的截面\n球面面積\n9.079\n每單位面積的通量\n0.110\n總通量\n1\n球面半徑\n𝑟\nr\n0.85\n𝑆\n=\n4\n𝜋\n𝑟\n2\nS=4πr\n2\n、\n𝑗\n=\n1\n/\n(\n4\n𝜋\n𝑟\n2\n)\nj=1/(4πr\n2\n)，所以 \n𝑆\n𝑗\n=\n1\nSj=1。",
+        "controls": 1,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "三維球的截面\n球面面積\n9.079\n每單位面積的通量\n0.110\n總通量\n1\n球面半徑\n𝑟\nr\n0.85\n𝑆\n=\n4\n𝜋\n𝑟\n2\nS=4πr\n2\n、\n𝑗\n=\n1\n/\n(\n4\n𝜋\n𝑟\n2\n)\nj=1/(4πr\n2\n)，所以 \n𝑆\n𝑗\n=\n1\nSj=1。",
+        "controls": 1,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "A2": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "時空讀數 u\n−0.47\n0\n0.47\n0\n0.15\n0.3\n偏移\nτ ↓\n冷色負值 · 暖色正值 · 由淡到深\n權重密度 w\n−0.47\n0\n0.47\n0\n0.15\n0.3\n偏移\nτ ↓\n冷色負值 · 暖色正值 · 由淡到深\n積分貢獻 u × w\n−0.47\n0\n0.47\n0\n0.15\n0.3\n偏移\nτ ↓\n冷色負值 · 暖色正值 · 由淡到深\n熱方程解\n二次溫度與線性時間\n常數\n空間一次函數\n衰減中的餘弦波\n頂點位置\n0.25\n熱球尺度（對數）\n1.95\n餘弦頻率\n2\n𝑢\n(\n𝑦\n,\n𝑠\n)\n=\n𝑦\n2\n+\n2\n𝑠\nu(y,s)=y\n2\n+2s；普通平均約 \n1.83752358\n1.83752358，加權約 \n2.0625\n2.0625。頂點精確值約 \n2.0625\n2.0625，權重積分約 \n1\n1。兩級求積差 \n4.88\n×\n10\n−\n15\n4.88×10\n−15\n。頂點時間固定為 1，橫軸是相對頂點的空間偏移，縱軸朝下是回到過",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "權重密度 w\n−0.47\n0\n0.47\n0\n0.15\n0.3\n偏移\nτ ↓\n冷色負值 · 暖色正值 · 由淡到深\n顯示\n只看權重\n權重、讀數與乘積\n熱方程解\n二次溫度與線性時間\n常數\n空間一次函數\n衰減中的餘弦波\n頂點位置\n0.25\n熱球尺度（對數）\n1.95\n餘弦頻率\n2\n𝑢\n(\n𝑦\n,\n𝑠\n)\n=\n𝑦\n2\n+\n2\n𝑠\nu(y,s)=y\n2\n+2s；普通平均約 \n1.83752358\n1.83752358，加權約 \n2.0625\n2.0625。頂點精確值約 \n2.0625\n2.0625，權重積分約 \n1\n1。兩級求積差 \n4.88\n×\n10\n−\n15\n4.88×10\n−15\n。頂點時間固定為 1，橫軸是相對頂點的空間偏移，縱軸朝下是回到過去的時間差。一維時空圖依序呈現函數值、權重密度與乘積。權重色階由實際權重作對數映射，零保持最淡。陰影採逐格取樣，只用於視覺化。",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "權重密度 w\n−0.47\n0\n0.47\n0\n0.15\n0.3\n偏移\nτ ↓\n冷色負值 · 暖色正值 · 由淡到深\n顯示\n只看權重\n權重、讀數與乘積\n熱方程解\n二次溫度與線性時間\n常數\n空間一次函數\n衰減中的餘弦波\n頂點位置\n0.25\n熱球尺度（對數）\n1.95\n餘弦頻率\n2\n𝑢\n(\n𝑦\n,\n𝑠\n)\n=\n𝑦\n2\n+\n2\n𝑠\nu(y,s)=y\n2\n+2s；普通平均約 \n1.83752358\n1.83752358，加權約 \n2.0625\n2.0625。頂點精確值約 \n2.0625\n2.0625，權重積分約 \n1\n1。兩級求積差 \n4.88\n×\n10\n−\n15\n4.88×10\n−15\n。頂點時間固定為 1，橫軸是相對頂點的空間偏移，縱軸朝下是回到過去的時間差。一維時空圖依序呈現函數值、權重密度與乘積。權重色階由實際權重作對數映射，零保持最淡。陰影採逐格取樣，只用於視覺化。",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "A3": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "通量 F · 切線與割線\n0\n0.5\n1\n−1\n0.25\n1.5\n時空 · 假設以單一跳躍連接\n0\n0.8\n1.6\n−2\n0\n2.3\n左狀態 uₗ\n1\n右狀態 uᵣ\n0\n通量\nBurgers · 凸通量\n交通流 · 凹通量\n讓兩側狀態相同\n𝐹\n(\n𝑢\n𝑙\n)\n=\n0.5\nF(u\nl\n\t​\n\n)=0.5 · \n𝐹\n(\n𝑢\n𝑟\n)\n=\n0\nF(u\nr\n\t​\n\n)=0 ｜ \n𝐹\n′\n(\n𝑢\n𝑙\n)\n=\n1\nF\n′\n(u\nl\n\t​\n\n)=1 · \n𝐹\n′\n(\n𝑢\n𝑟\n)\n=\n0\nF\n′\n(u\nr\n\t​\n\n)=0 ｜ \n𝜎\n=\n0.5\nσ=0.5\n兩側特徵線都進到界面。 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "通量 F · 切線與割線\n0\n0.5\n1\n−1\n0.25\n1.5\n時空 · 假設以單一跳躍連接\n0\n0.8\n1.6\n−2\n0\n2.3\n左狀態 uₗ\n1\n右狀態 uᵣ\n0\n通量\nBurgers · 凸通量\n交通流 · 凹通量\n讓兩側狀態相同\n𝐹\n(\n𝑢\n𝑙\n)\n=\n0.5\nF(u\nl\n\t​\n\n)=0.5 · \n𝐹\n(\n𝑢\n𝑟\n)\n=\n0\nF(u\nr\n\t​\n\n)=0 ｜ \n𝐹\n′\n(\n𝑢\n𝑙\n)\n=\n1\nF\n′\n(u\nl\n\t​\n\n)=1 · \n𝐹\n′\n(\n𝑢\n𝑟\n)\n=\n0\nF\n′\n(u\nr\n\t​\n\n)=0 ｜ \n𝜎\n=\n0.5\nσ=0.5\n兩側特徵線都進到界面。 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "通量 F · 切線與割線\n0\n0.5\n1\n−1\n0.25\n1.5\n時空 · 假設以單一跳躍連接\n0\n0.8\n1.6\n−2\n0\n2.3\n左狀態 uₗ\n1\n右狀態 uᵣ\n0\n通量\nBurgers · 凸通量\n交通流 · 凹通量\n讓兩側狀態相同\n𝐹\n(\n𝑢\n𝑙\n)\n=\n0.5\nF(u\nl\n\t​\n\n)=0.5 · \n𝐹\n(\n𝑢\n𝑟\n)\n=\n0\nF(u\nr\n\t​\n\n)=0 ｜ \n𝐹\n′\n(\n𝑢\n𝑙\n)\n=\n1\nF\n′\n(u\nl\n\t​\n\n)=1 · \n𝐹\n′\n(\n𝑢\n𝑟\n)\n=\n0\nF\n′\n(u\nr\n\t​\n\n)=0 ｜ \n𝜎\n=\n0.5\nσ=0.5\n兩側特徵線都進到界面。 暖色線是割線及其在時空圖中的跳躍界面。兩條虛切線給左右特徵速度，時空圖上的箭頭指向未來。",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "B1": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "23. 正負外力能不能在錐內抵消？",
+        "visibleExcerpt": "Evans 第 86 頁 · 23\n\n23. 正負外力能不能在錐內抵消？\n\n令 \n𝑆\nS 為頂點依序在 \n(\n0\n,\n1\n)\n,\n(\n1\n,\n2\n)\n,\n(\n0\n,\n3\n)\n,\n(\n−\n1\n,\n2\n)\n(0,1),(1,2),(0,3),(−1,2) 的正方形。定義\n\n𝑓\n(\n𝑥\n,\n𝑡\n)\n=\n{\n−\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n>\n𝑥\n+\n2\n,\n\n\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n<\n𝑥\n+\n2\n,\n\n\n0\n\t\notherwise\n.\nf(x,t)=\n⎩\n⎨\n⎧\n\t​\n\n−1\n1\n0\n\t​\n\n(x,t)∈S, t>x+2,\n(x,t)∈S, t<x+2,\notherwise.\n\t​\n\n\n考慮 \n𝑢\n𝑡\n𝑡\n−\n𝑢\n𝑥\n𝑥\n=\n𝑓\nu\ntt\n\t​\n\n−u\nxx\n\t​\n\n=f，初位移、初速度皆零。描述 \n𝑡\n>\n3\nt>3 時 \n𝑢\nu 的形狀。原題引 J. G. ",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "23. 正負外力能不能在錐內抵消？",
+        "visibleExcerpt": "Evans 第 86 頁 · 23\n\n23. 正負外力能不能在錐內抵消？\n\n令 \n𝑆\nS 為頂點依序在 \n(\n0\n,\n1\n)\n,\n(\n1\n,\n2\n)\n,\n(\n0\n,\n3\n)\n,\n(\n−\n1\n,\n2\n)\n(0,1),(1,2),(0,3),(−1,2) 的正方形。定義\n\n𝑓\n(\n𝑥\n,\n𝑡\n)\n=\n{\n−\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n>\n𝑥\n+\n2\n,\n\n\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n<\n𝑥\n+\n2\n,\n\n\n0\n\t\notherwise\n.\nf(x,t)=\n⎩\n⎨\n⎧\n\t​\n\n−1\n1\n0\n\t​\n\n(x,t)∈S, t>x+2,\n(x,t)∈S, t<x+2,\notherwise.\n\t​\n\n\n考慮 \n𝑢\n𝑡\n𝑡\n−\n𝑢\n𝑥\n𝑥\n=\n𝑓\nu\ntt\n\t​\n\n−u\nxx\n\t​\n\n=f，初位移、初速度皆零。描述 \n𝑡\n>\n3\nt>3 時 \n𝑢\nu 的形狀。原題引 J. G. ",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "23. 正負外力能不能在錐內抵消？",
+        "visibleExcerpt": "Evans 第 86 頁 · 23\n\n23. 正負外力能不能在錐內抵消？\n\n令 \n𝑆\nS 為頂點依序在 \n(\n0\n,\n1\n)\n,\n(\n1\n,\n2\n)\n,\n(\n0\n,\n3\n)\n,\n(\n−\n1\n,\n2\n)\n(0,1),(1,2),(0,3),(−1,2) 的正方形。定義\n\n𝑓\n(\n𝑥\n,\n𝑡\n)\n=\n{\n−\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n>\n𝑥\n+\n2\n,\n\n\n1\n\t\n(\n𝑥\n,\n𝑡\n)\n∈\n𝑆\n,\n \n𝑡\n<\n𝑥\n+\n2\n,\n\n\n0\n\t\notherwise\n.\nf(x,t)=\n⎩\n⎨\n⎧\n\t​\n\n−1\n1\n0\n\t​\n\n(x,t)∈S, t>x+2,\n(x,t)∈S, t<x+2,\notherwise.\n\t​\n\n\n考慮 \n𝑢\n𝑡\n𝑡\n−\n𝑢\n𝑥\n𝑥\n=\n𝑓\nu\ntt\n\t​\n\n−u\nxx\n\t​\n\n=f，初位移、初速度皆零。描述 \n𝑡\n>\n3\nt>3 時 \n𝑢\nu 的形狀。原題引 J. G. ",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "B2": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "20. 三個界面碰撞後，最後留下哪一道波？",
+        "visibleExcerpt": "Evans 第 158 頁 · 第 20 題\n\n20. 三個界面碰撞後，最後留下哪一道波？\n\n明確求出 Burgers 方程 \n𝑢\n𝑡\n+\n(\n𝑢\n2\n/\n2\n)\n𝑥\n=\n0\nu\nt\n\t​\n\n+(u\n2\n/2)\nx\n\t​\n\n=0 在 \n𝑅\n×\n(\n0\n,\n∞\n)\nR×(0,∞) 的唯一熵解。初值為\n\n𝑔\n(\n𝑥\n)\n=\n{\n1\n\t\n𝑥\n<\n−\n1\n,\n\n\n0\n\t\n−\n1\n<\n𝑥\n<\n0\n,\n\n\n2\n\t\n0\n<\n𝑥\n<\n1\n,\n\n\n0\n\t\n𝑥\n>\n1.\ng(x)=\n⎩\n⎨\n⎧\n\t​\n\n1\n0\n2\n0\n\t​\n\nx<−1,\n−1<x<0,\n0<x<1,\nx>1.\n\t​\n\n\n畫出每個 \n𝑡\n>\n0\nt>0 的波形及時空交互作用。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n互動 · 追蹤三次交互作用\n先自己想想\n顯示完整詳解",
+        "controls": 10,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "20. 三個界面碰撞後，最後留下哪一道波？",
+        "visibleExcerpt": "Evans 第 158 頁 · 第 20 題\n\n20. 三個界面碰撞後，最後留下哪一道波？\n\n明確求出 Burgers 方程 \n𝑢\n𝑡\n+\n(\n𝑢\n2\n/\n2\n)\n𝑥\n=\n0\nu\nt\n\t​\n\n+(u\n2\n/2)\nx\n\t​\n\n=0 在 \n𝑅\n×\n(\n0\n,\n∞\n)\nR×(0,∞) 的唯一熵解。初值為\n\n𝑔\n(\n𝑥\n)\n=\n{\n1\n\t\n𝑥\n<\n−\n1\n,\n\n\n0\n\t\n−\n1\n<\n𝑥\n<\n0\n,\n\n\n2\n\t\n0\n<\n𝑥\n<\n1\n,\n\n\n0\n\t\n𝑥\n>\n1.\ng(x)=\n⎩\n⎨\n⎧\n\t​\n\n1\n0\n2\n0\n\t​\n\nx<−1,\n−1<x<0,\n0<x<1,\nx>1.\n\t​\n\n\n畫出每個 \n𝑡\n>\n0\nt>0 的波形及時空交互作用。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n\n可以依序比較兩條解題路線，也可以直接跳到完整動畫，或使用下面的詳解按鈕。\n\n1. 誰先遇到誰？ 先從上面的初值判斷 −1、0、1 各生出什麼",
+        "controls": 21,
+        "activities": [
+          "q20-first",
+          "q20-speeds",
+          "q20-merge",
+          "q20-cost",
+          "q20-transfer"
+        ],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "20. 三個界面碰撞後，最後留下哪一道波？",
+        "visibleExcerpt": "Evans 第 158 頁 · 第 20 題\n\n20. 三個界面碰撞後，最後留下哪一道波？\n\n明確求出 Burgers 方程 \n𝑢\n𝑡\n+\n(\n𝑢\n2\n/\n2\n)\n𝑥\n=\n0\nu\nt\n\t​\n\n+(u\n2\n/2)\nx\n\t​\n\n=0 在 \n𝑅\n×\n(\n0\n,\n∞\n)\nR×(0,∞) 的唯一熵解。初值為\n\n𝑔\n(\n𝑥\n)\n=\n{\n1\n\t\n𝑥\n<\n−\n1\n,\n\n\n0\n\t\n−\n1\n<\n𝑥\n<\n0\n,\n\n\n2\n\t\n0\n<\n𝑥\n<\n1\n,\n\n\n0\n\t\n𝑥\n>\n1.\ng(x)=\n⎩\n⎨\n⎧\n\t​\n\n1\n0\n2\n0\n\t​\n\nx<−1,\n−1<x<0,\n0<x<1,\nx>1.\n\t​\n\n\n畫出每個 \n𝑡\n>\n0\nt>0 的波形及時空交互作用。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n\n可以依序比較兩條解題路線，也可以直接跳到完整動畫，或使用下面的詳解按鈕。\n\n1. 誰先遇到誰？ 先從上面的初值判斷 −1、0、1 各生出什麼",
+        "controls": 21,
+        "activities": [
+          "q20-first",
+          "q20-speeds",
+          "q20-merge",
+          "q20-cost",
+          "q20-transfer"
+        ],
+        "preVisibleHints": []
+      }
+    },
+    "B3": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "第一個答案 · 平面 u₁\n空間 x\n時間 t\n第二個答案 · 谷 u₂\n空間 x\n時間 t\n固定時間剖面與零初值\n−1\n−0.5\n0\n−2.65\n0\n2.65\n空間導數（綠）與時間導數（藍）\n−1\n0\n1\n−2.65\n0\n2.65\n觀察時間 t\n1.2\n觀察位置 x\n0.5\n凹谷延後出現的時間 a\n0\n檢查尖角 x = 0\n檢查右側接縫\n𝑢\n1\n=\n0\nu\n1\n\t​\n\n=0 · \n𝑢\n2\n=\n−\n0.7\nu\n2\n\t​\n\n=−0.7 ｜ \n(\n𝑢\n2\n)\n𝑥\n=\n1\n(u\n2\n\t​\n\n)\nx\n\t​\n\n=1 \n(\n𝑢\n2\n)\n𝑡\n=\n−\n1\n(u\n2\n\t​\n\n)\nt\n\t​\n\n=−1 \n(\n𝑢\n2\n)\n𝑡\n+\n∣\n(\n𝑢\n2\n)\n𝑥\n∣\n2\n=\n0\n(u\n2\n\t​\n\n)\nt\n\t​\n\n+∣(u\n2\n\t​\n\n)\nx\n\t​\n\n∣\n2\n=0\n上方兩圖是時空曲面的線框，藍線標出所選時刻。下方比較固定時間剖面與兩個導數。虛線標出接縫，空心點是未",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "第一個答案 · 平面 u₁\n空間 x\n時間 t\n第二個答案 · 谷 u₂\n空間 x\n時間 t\n固定時間剖面與零初值\n−1\n−0.5\n0\n−2.65\n0\n2.65\n空間導數（綠）與時間導數（藍）\n−1\n0\n1\n−2.65\n0\n2.65\n觀察時間 t\n1.2\n觀察位置 x\n0.5\n凹谷延後出現的時間 a\n0\n檢查尖角 x = 0\n檢查右側接縫\n𝑢\n1\n=\n0\nu\n1\n\t​\n\n=0 · \n𝑢\n2\n=\n−\n0.7\nu\n2\n\t​\n\n=−0.7 ｜ \n(\n𝑢\n2\n)\n𝑥\n=\n1\n(u\n2\n\t​\n\n)\nx\n\t​\n\n=1 \n(\n𝑢\n2\n)\n𝑡\n=\n−\n1\n(u\n2\n\t​\n\n)\nt\n\t​\n\n=−1 \n(\n𝑢\n2\n)\n𝑡\n+\n∣\n(\n𝑢\n2\n)\n𝑥\n∣\n2\n=\n0\n(u\n2\n\t​\n\n)\nt\n\t​\n\n+∣(u\n2\n\t​\n\n)\nx\n\t​\n\n∣\n2\n=0\n上方兩圖是時空曲面的線框，藍線標出所選時刻。下方比較固定時間剖面與兩個導數。虛線標出接縫，空心點是未",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "第一個答案 · 平面 u₁\n空間 x\n時間 t\n第二個答案 · 谷 u₂\n空間 x\n時間 t\n固定時間剖面與零初值\n−1\n−0.5\n0\n−2.65\n0\n2.65\n空間導數（綠）與時間導數（藍）\n−1\n0\n1\n−2.65\n0\n2.65\n觀察時間 t\n1.2\n觀察位置 x\n0.5\n凹谷延後出現的時間 a\n0\n檢查尖角 x = 0\n檢查右側接縫\n𝑢\n1\n=\n0\nu\n1\n\t​\n\n=0 · \n𝑢\n2\n=\n−\n0.7\nu\n2\n\t​\n\n=−0.7 ｜ \n(\n𝑢\n2\n)\n𝑥\n=\n1\n(u\n2\n\t​\n\n)\nx\n\t​\n\n=1 \n(\n𝑢\n2\n)\n𝑡\n=\n−\n1\n(u\n2\n\t​\n\n)\nt\n\t​\n\n=−1 \n(\n𝑢\n2\n)\n𝑡\n+\n∣\n(\n𝑢\n2\n)\n𝑥\n∣\n2\n=\n0\n(u\n2\n\t​\n\n)\nt\n\t​\n\n+∣(u\n2\n\t​\n\n)\nx\n\t​\n\n∣\n2\n=0\n上方兩圖是時空曲面的線框，藍線標出所選時刻。下方比較固定時間剖面與兩個導數。虛線標出接縫，空心點是未",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "C1": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "一個房間，兩份溫度帳單",
+        "visibleExcerpt": "一個房間，兩份溫度帳單\n\n現在把單點熱源換成遍布室內的 \n𝑓\nf，牆面也改成指定溫度 \n𝑔\ng。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 \nmin\n⁡\n(\n𝑥\n,\n𝑦\n)\n(\n1\n−\nmax\n⁡\n(\n𝑥\n,\n𝑦\n)\n)\nmin(x,y)(1−max(x,y))，在 \n𝑦\n=\n𝑥\ny=x 的斜率跳躍量為 \n−\n1\n−1。\n\n固定兩端的棒\n−4\n−2\n0\n2\n4\n0\n¼\n½\n¾\n1\n均勻熱源\n10\n左端溫度\n0\n右端溫度\n2\n讀取位置\n0.4\n橘色是熱源貢獻，藍色是邊界貢獻，綠色是總和。在 \n𝑥\n=\n0.4\nx=0.4，\n𝑢\ns\nr\nc\n=\n1.2\nu\nsrc\n\t​\n\n=1.2、\n𝑢\n∂\n=\n0.8\nu\n∂\n\t​\n\n=0.8，相加為 \n𝑢\n=\n2\nu=2。\n\n這個一維教學例子的橘線是 \n𝑞\n𝑥\n(\n1\n−\n𝑥\n)\n/\n2\nqx(1−x)/2，由 \n𝐺\nG 把各點的熱源加起來。藍線是 \n𝐿\n",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "一個房間，兩份溫度帳單",
+        "visibleExcerpt": "一個房間，兩份溫度帳單\n\n現在把單點熱源換成遍布室內的 \n𝑓\nf，牆面也改成指定溫度 \n𝑔\ng。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 \nmin\n⁡\n(\n𝑥\n,\n𝑦\n)\n(\n1\n−\nmax\n⁡\n(\n𝑥\n,\n𝑦\n)\n)\nmin(x,y)(1−max(x,y))，在 \n𝑦\n=\n𝑥\ny=x 的斜率跳躍量為 \n−\n1\n−1。\n\n固定兩端的棒\n−4\n−2\n0\n2\n4\n0\n¼\n½\n¾\n1\n均勻熱源\n10\n左端溫度\n0\n右端溫度\n2\n讀取位置\n0.4\n橘色是熱源貢獻，藍色是邊界貢獻，綠色是總和。在 \n𝑥\n=\n0.4\nx=0.4，\n𝑢\ns\nr\nc\n=\n1.2\nu\nsrc\n\t​\n\n=1.2、\n𝑢\n∂\n=\n0.8\nu\n∂\n\t​\n\n=0.8，相加為 \n𝑢\n=\n2\nu=2。\n\n這個一維教學例子的橘線是 \n𝑞\n𝑥\n(\n1\n−\n𝑥\n)\n/\n2\nqx(1−x)/2，由 \n𝐺\nG 把各點的熱源加起來。藍線是 \n𝐿\n",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "一個房間，兩份溫度帳單",
+        "visibleExcerpt": "一個房間，兩份溫度帳單\n\n現在把單點熱源換成遍布室內的 \n𝑓\nf，牆面也改成指定溫度 \n𝑔\ng。先用一條兩端固定的棒看清楚兩份貢獻怎麼相加。一維的 Green 函數是 \nmin\n⁡\n(\n𝑥\n,\n𝑦\n)\n(\n1\n−\nmax\n⁡\n(\n𝑥\n,\n𝑦\n)\n)\nmin(x,y)(1−max(x,y))，在 \n𝑦\n=\n𝑥\ny=x 的斜率跳躍量為 \n−\n1\n−1。\n\n固定兩端的棒\n−4\n−2\n0\n2\n4\n0\n¼\n½\n¾\n1\n均勻熱源\n10\n左端溫度\n0\n右端溫度\n2\n讀取位置\n0.4\n橘色是熱源貢獻，藍色是邊界貢獻，綠色是總和。在 \n𝑥\n=\n0.4\nx=0.4，\n𝑢\ns\nr\nc\n=\n1.2\nu\nsrc\n\t​\n\n=1.2、\n𝑢\n∂\n=\n0.8\nu\n∂\n\t​\n\n=0.8，相加為 \n𝑢\n=\n2\nu=2。\n\n這個一維教學例子的橘線是 \n𝑞\n𝑥\n(\n1\n−\n𝑥\n)\n/\n2\nqx(1−x)/2，由 \n𝐺\nG 把各點的熱源加起來。藍線是 \n𝐿\n",
+        "controls": 4,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "C2": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "13. 最佳的出發點最遠能在哪裡？",
+        "visibleExcerpt": "Evans 第 157 頁 · 第 13 題\n\n13. 最佳的出發點最遠能在哪裡？\n\n證明 Hopf–Lax 式 \n𝑢\n(\n𝑥\n,\n𝑡\n)\n=\nmin\n⁡\n𝑦\n∈\n𝑅\n𝑛\n{\n𝑡\n𝐿\n(\n(\n𝑥\n−\n𝑦\n)\n/\n𝑡\n)\n+\n𝑔\n(\n𝑦\n)\n}\nu(x,t)=min\ny∈R\nn\n\t​\n\n{tL((x−y)/t)+g(y)} 可將搜尋限制在 \n𝐵\n(\n𝑥\n,\n𝑅\n𝑡\n)\nB(x,Rt)，其中 \n𝐻\n=\n𝐿\n∗\nH=L\n∗\n、\n𝑅\n=\nsup\n⁡\n𝑅\n𝑛\n∣\n𝐷\n𝐻\n(\n𝐷\n𝑔\n)\n∣\nR=sup\nR\nn\n\t​\n\n∣DH(Dg)∣。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設、題首的光滑慣例，並檢查球的邊界。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n互動 · 框出最遠的出發點\n先自己想想\n顯示完整詳解",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "13. 最佳的出發點最遠能在哪裡？",
+        "visibleExcerpt": "Evans 第 157 頁 · 第 13 題\n\n13. 最佳的出發點最遠能在哪裡？\n\n證明 Hopf–Lax 式 \n𝑢\n(\n𝑥\n,\n𝑡\n)\n=\nmin\n⁡\n𝑦\n∈\n𝑅\n𝑛\n{\n𝑡\n𝐿\n(\n(\n𝑥\n−\n𝑦\n)\n/\n𝑡\n)\n+\n𝑔\n(\n𝑦\n)\n}\nu(x,t)=min\ny∈R\nn\n\t​\n\n{tL((x−y)/t)+g(y)} 可將搜尋限制在原書所寫的 \n𝐵\n(\n𝑥\n,\n𝑅\n𝑡\n)\nB(x,Rt)，其中 \n𝐻\n=\n𝐿\n∗\nH=L\n∗\n、\n𝑅\n=\nsup\n⁡\n𝑅\n𝑛\n∣\n𝐷\n𝐻\n(\n𝐷\n𝑔\n)\n∣\nR=sup\nR\nn\n\t​\n\n∣DH(Dg)∣。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設，並依 §3.5 題首的慣例取 \n𝑔\ng 光滑。請檢查球的邊界，以及題末提到 Lipschitz 初值所涉及的可微性。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n互動 · 框出最遠的出發點",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "13. 最佳的出發點最遠能在哪裡？",
+        "visibleExcerpt": "Evans 第 157 頁 · 第 13 題\n\n13. 最佳的出發點最遠能在哪裡？\n\n證明 Hopf–Lax 式 \n𝑢\n(\n𝑥\n,\n𝑡\n)\n=\nmin\n⁡\n𝑦\n∈\n𝑅\n𝑛\n{\n𝑡\n𝐿\n(\n(\n𝑥\n−\n𝑦\n)\n/\n𝑡\n)\n+\n𝑔\n(\n𝑦\n)\n}\nu(x,t)=min\ny∈R\nn\n\t​\n\n{tL((x−y)/t)+g(y)} 可將搜尋限制在原書所寫的 \n𝐵\n(\n𝑥\n,\n𝑅\n𝑡\n)\nB(x,Rt)，其中 \n𝐻\n=\n𝐿\n∗\nH=L\n∗\n、\n𝑅\n=\nsup\n⁡\n𝑅\n𝑛\n∣\n𝐷\n𝐻\n(\n𝐷\n𝑔\n)\n∣\nR=sup\nR\nn\n\t​\n\n∣DH(Dg)∣。沿用 §3.3.2 的凸共軛及 Hopf–Lax 假設，並依 §3.5 題首的慣例取 \n𝑔\ng 光滑。請檢查球的邊界，以及題末提到 Lipschitz 初值所涉及的可微性。\n\n回到相關正文\n學習狀態\n尚未開始\n正在思考\n已完成\n需要複習\n互動 · 框出最遠的出發點",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "C3": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數",
+        "visibleExcerpt": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數\n\n選 \n𝑇\n>\n0\nT>0 和任意 \n𝜓\n∈\n𝐶\n𝑐\n∞\n(\n𝑅\n×\n(\n0\n,\n𝑇\n)\n)\nψ∈C\nc\n∞\n\t​\n\n(R×(0,T))。要證明 \n∬\n𝑤\n𝜓\n=\n0\n∬wψ=0，就讓第一項的括號等於指定的 \n𝜓\nψ。因此解終值問題\n\n\t\n{\n𝑣\n𝑡\n𝜀\n+\n𝑏\n𝜀\n𝑣\n𝑥\n𝜀\n=\n𝜓\n\t\n於 \n𝑅\n×\n(\n0\n,\n𝑇\n)\n,\n\n\n𝑣\n𝜀\n(\n𝑥\n,\n𝑇\n)\n=\n0.\n\t\t\n(43)\n{\nv\nt\nε\n\t​\n\n+b\nε\n\t​\n\nv\nx\nε\n\t​\n\n=ψ\nv\nε\n(x,T)=0.\n\t​\n\n於 R×(0,T),\n(43)\n\n固定 \n(\n𝑥\n,\n𝑡\n)\n(x,t)，以 \n𝑠\ns 表示沿線時間：\n\n\t\n{\n𝑋\n˙\n𝜀\n(\n𝑠\n)\n=\n𝑏\n𝜀\n(\n𝑋\n𝜀\n(\n𝑠\n)\n,\n𝑠\n)\n,\n\n\n𝑋\n𝜀\n(\n𝑡\n)\n=\n𝑥\n.\n\t\t\n(44",
+        "controls": 0,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數",
+        "visibleExcerpt": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數\n\n選 \n𝑇\n>\n0\nT>0 和任意 \n𝜓\n∈\n𝐶\n𝑐\n∞\n(\n𝑅\n×\n(\n0\n,\n𝑇\n)\n)\nψ∈C\nc\n∞\n\t​\n\n(R×(0,T))。要證明 \n∬\n𝑤\n𝜓\n=\n0\n∬wψ=0，就讓第一項的括號等於指定的 \n𝜓\nψ。因此解終值問題\n\n\t\n{\n𝑣\n𝑡\n𝜀\n+\n𝑏\n𝜀\n𝑣\n𝑥\n𝜀\n=\n𝜓\n\t\n於 \n𝑅\n×\n(\n0\n,\n𝑇\n)\n,\n\n\n𝑣\n𝜀\n(\n𝑥\n,\n𝑇\n)\n=\n0.\n\t\t\n(43)\n{\nv\nt\nε\n\t​\n\n+b\nε\n\t​\n\nv\nx\nε\n\t​\n\n=ψ\nv\nε\n(x,T)=0.\n\t​\n\n於 R×(0,T),\n(43)\n\n固定 \n(\n𝑥\n,\n𝑡\n)\n(x,t)，以 \n𝑠\ns 表示沿線時間：\n\n\t\n{\n𝑋\n˙\n𝜀\n(\n𝑠\n)\n=\n𝑏\n𝜀\n(\n𝑋\n𝜀\n(\n𝑠\n)\n,\n𝑠\n)\n,\n\n\n𝑋\n𝜀\n(\n𝑡\n)\n=\n𝑥\n.\n\t\t\n(44",
+        "controls": 0,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數",
+        "visibleExcerpt": "第 4 步 · 指定想抽取的 ψ，從末端做測試函數\n\n選 \n𝑇\n>\n0\nT>0 和任意 \n𝜓\n∈\n𝐶\n𝑐\n∞\n(\n𝑅\n×\n(\n0\n,\n𝑇\n)\n)\nψ∈C\nc\n∞\n\t​\n\n(R×(0,T))。要證明 \n∬\n𝑤\n𝜓\n=\n0\n∬wψ=0，就讓第一項的括號等於指定的 \n𝜓\nψ。因此解終值問題\n\n\t\n{\n𝑣\n𝑡\n𝜀\n+\n𝑏\n𝜀\n𝑣\n𝑥\n𝜀\n=\n𝜓\n\t\n於 \n𝑅\n×\n(\n0\n,\n𝑇\n)\n,\n\n\n𝑣\n𝜀\n(\n𝑥\n,\n𝑇\n)\n=\n0.\n\t\t\n(43)\n{\nv\nt\nε\n\t​\n\n+b\nε\n\t​\n\nv\nx\nε\n\t​\n\n=ψ\nv\nε\n(x,T)=0.\n\t​\n\n於 R×(0,T),\n(43)\n\n固定 \n(\n𝑥\n,\n𝑡\n)\n(x,t)，以 \n𝑠\ns 表示沿線時間：\n\n\t\n{\n𝑋\n˙\n𝜀\n(\n𝑠\n)\n=\n𝑏\n𝜀\n(\n𝑋\n𝜀\n(\n𝑠\n)\n,\n𝑠\n)\n,\n\n\n𝑋\n𝜀\n(\n𝑡\n)\n=\n𝑥\n.\n\t\t\n(44",
+        "controls": 0,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "A4": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "為什麼奇數與偶數維度的宇宙如此不同？",
+        "visibleExcerpt": "Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理\n\n為什麼奇數與偶數維度的宇宙如此不同？\n\n三維的球面把訊號帶走，二維的圓盤把一部分訊號留下來。要知道五維或六維是哪一種，得先找出三維為什麼能乘上一個半徑，就變回一維。\n\n接下來每做一次 \n𝑟\n−\n1\n∂\n𝑟\nr\n−1\n∂\nr\n\t​\n\n，主要的半徑冪次就降兩階。這個規律一路走到底時，會再遇到 d’Alembert 的兩條特徵線。\n\n把多出來的半徑冪次逐步削掉\n\n切到五維、七維或九維，數一數從起始多項式走到最後的奇函數需要幾次微分。把半徑拉到零，程式會直接讀多項式。每次換維度會從第零步開始。\n\n每做一次 D，主要冪次減二\n初式\n冪次 5\n第 1 步\n冪次 3\n第 2 步\n冪次 1\n繼續降低半徑冪次。\n該步的奇多項式（正規化）\n−1\n0\n1\n−1.4\n0\n1.4\n奇數維度\n三維\n五維\n七維\n九維\n已作用次數\n0\n取樣半徑\n0.65\n觀察時間\n0.45\n𝑈\n𝑡\n𝑡\n",
+        "controls": 6,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "為什麼奇數與偶數維度的宇宙如此不同？",
+        "visibleExcerpt": "Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理\n\n為什麼奇數與偶數維度的宇宙如此不同？\n\n如果你會解一維的繩，能不能直接解高維的球面平均？先找出哪一項讓這個做法卡住，再決定要動哪個量。直接看引理與證明，或跳到奇數維與偶數維公式。\n\n沿著一維的兩條特徵線，d’Alembert 公式解的是 \n𝑀\n𝑡\n𝑡\n−\n𝑀\n𝑟\n𝑟\n=\n0\nM\ntt\n\t​\n\n−M\nrr\n\t​\n\n=0。球面平均卻滿足\n\n𝑀\n𝑡\n𝑡\n=\n𝑀\n𝑟\n𝑟\n+\n𝑛\n−\n1\n𝑟\n𝑀\n𝑟\n,\n𝑟\n>\n0.\nM\ntt\n\t​\n\n=M\nrr\n\t​\n\n+\nr\nn−1\n\t​\n\nM\nr\n\t​\n\n,r>0.\n\n拿 \n𝑀\n=\n1\n+\n𝑟\n2\n+\n𝑛\n𝑡\n2\nM=1+r\n2\n+nt\n2\n 試試。直接套一維公式時，左邊會留下多少？\n\n略過猜想，查看核對\n\n試乘 \n𝑟\n𝛼\nr\nα\n，令 \n𝑉\n=\n𝑟\n𝛼\n𝑀\nV=r\nα\nM。用乘積法",
+        "controls": 10,
+        "activities": [
+          "wave-obstacle",
+          "wave-weight",
+          "wave-lower",
+          "wave-descent",
+          "wave-transfer"
+        ],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "為什麼奇數與偶數維度的宇宙如此不同？",
+        "visibleExcerpt": "Evans §2.4.1(d)–(e) · 高維波動方程與 Huygens 原理\n\n為什麼奇數與偶數維度的宇宙如此不同？\n\n如果你會解一維的繩，能不能直接解高維的球面平均？先找出哪一項讓這個做法卡住，再決定要動哪個量。直接看引理與證明，或跳到奇數維與偶數維公式。\n\n沿著一維的兩條特徵線，d’Alembert 公式解的是 \n𝑀\n𝑡\n𝑡\n−\n𝑀\n𝑟\n𝑟\n=\n0\nM\ntt\n\t​\n\n−M\nrr\n\t​\n\n=0。球面平均卻滿足\n\n𝑀\n𝑡\n𝑡\n=\n𝑀\n𝑟\n𝑟\n+\n𝑛\n−\n1\n𝑟\n𝑀\n𝑟\n,\n𝑟\n>\n0.\nM\ntt\n\t​\n\n=M\nrr\n\t​\n\n+\nr\nn−1\n\t​\n\nM\nr\n\t​\n\n,r>0.\n\n拿 \n𝑀\n=\n1\n+\n𝑟\n2\n+\n𝑛\n𝑡\n2\nM=1+r\n2\n+nt\n2\n 試試。直接套一維公式時，左邊會留下多少？\n\n略過猜想，查看核對\n\n試乘 \n𝑟\n𝛼\nr\nα\n，令 \n𝑉\n=\n𝑟\n𝛼\n𝑀\nV=r\nα\nM。用乘積法",
+        "controls": 10,
+        "activities": [
+          "wave-obstacle",
+          "wave-weight",
+          "wave-lower",
+          "wave-descent",
+          "wave-transfer"
+        ],
+        "preVisibleHints": []
+      }
+    },
+    "B4": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "反向特徵錐｜高度是時間\n初始球的截面\n頂點\n初始球與擾動的平面截面\n綠色是依賴球，橘色是初始擾動。\n維度\n一維\n二維\n三維\n五維（截面）\n未來觀察位置\n0.25\n終止時間\n1.5\n初始擾動中心\n2.1\n初始擾動半徑\n0.45\n兩中心距離 \n1.85\n1.85，半徑和 \n1.95\n1.95。擾動與開球相交，可能影響觀察點。\n初始擾動盒只表示位置與支撐。綠色是依賴球截面。高維按通過兩中心的平面示意，圖中不求解或假設振幅。",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "反向特徵錐｜高度是時間\n初始球的截面\n頂點\n初始球與擾動的平面截面\n綠色是依賴球，橘色是初始擾動。\n維度\n一維\n二維\n三維\n五維（截面）\n未來觀察位置\n0.25\n終止時間\n1.5\n初始擾動中心\n2.1\n初始擾動半徑\n0.45\n兩中心距離 \n1.85\n1.85，半徑和 \n1.95\n1.95。擾動與開球相交，可能影響觀察點。\n初始擾動盒只表示位置與支撐。綠色是依賴球截面。高維按通過兩中心的平面示意，圖中不求解或假設振幅。",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "",
+        "visibleExcerpt": "反向特徵錐｜高度是時間\n初始球的截面\n頂點\n初始球與擾動的平面截面\n綠色是依賴球，橘色是初始擾動。\n未來觀察位置\n0.25\n終止時間\n1.5\n初始擾動中心\n2.1\n進階 · 維度與擾動寬度\n兩中心距離 \n1.85\n1.85，半徑和 \n1.95\n1.95。擾動與開球相交，可能影響觀察點。\n先移動觀察位置、時間或初始擾動。綠色實線是依賴球截面，橘色虛線是擾動支撐。高維採通過兩中心的截面。相交只代表可能影響。即使相交，解也可能因初值抵消，或在具 Huygens 性質時因波前未碰到擾動而為零。",
+        "controls": 5,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "C4": {
+      "v25": {
+        "code": 200,
+        "hit": false,
+        "firstHeading": "你真的掌握了這個世界的規則嗎？",
+        "visibleExcerpt": "Evans §2.5 · 第二章習題\n\n你真的掌握了這個世界的規則嗎？\n\n用縮放、比較與熱核組裝正時間的解。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。\n\n傳輸與微分\n調和與邊界\n熱方程\n波動與能量\n12\n13\n14\n15\n16\n17\n回到第二章覆蓋表\n回到上次閱讀 · 第 23 題\n隱藏全部解答\n\nEvans 第 83 頁 · 12（a、b）\n\n12. 把時間放大成空間尺度的平方\n\n設 \n𝑢\nu 光滑，在 \n𝑅\n𝑛\n×\n(\n0\n,\n∞\n)\nR\nn\n×(0,∞) 解 \n𝑢\n𝑡\n−\nΔ\n𝑢\n=\n0\nu\nt\n\t​\n\n−Δu=0。\n\n證明 \n𝑢\n𝜆\n(\n𝑥\n,\n𝑡\n)\n=\n𝑢\n(\n𝜆\n𝑥\n,\n𝜆\n2\n𝑡\n)\nu\nλ\n\t​\n\n(x,t)=u(λx,λ\n2\nt) 也解熱方程，並處理原題寫的 \n𝜆\n∈\n𝑅\nλ∈R 在零的情形。\n用 (a) 證明 \n𝑣\n=\n𝑥\n⋅\n𝐷\n𝑢\n+\n2\n𝑡\n𝑢\n𝑡\nv=x",
+        "controls": 20,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": false,
+        "firstHeading": "你真的掌握了這個世界的規則嗎？",
+        "visibleExcerpt": "Evans §2.5 · 第二章習題\n\n你真的掌握了這個世界的規則嗎？\n\n用縮放、比較與熱核組裝正時間的解。 除非題目另作說明，給定函數皆依 Evans 慣例視為光滑。\n\n傳輸與微分\n調和與邊界\n熱方程\n波動與能量\n12\n13\n14\n15\n16\n17\n回到第二章覆蓋表\n回到上次閱讀 · 第 23 題\n隱藏全部解答\n\nEvans 第 83 頁 · 12（a、b）\n\n12. 把時間放大成空間尺度的平方\n\n設 \n𝑢\nu 光滑，在 \n𝑅\n𝑛\n×\n(\n0\n,\n∞\n)\nR\nn\n×(0,∞) 解 \n𝑢\n𝑡\n−\nΔ\n𝑢\n=\n0\nu\nt\n\t​\n\n−Δu=0。\n\n證明 \n𝑢\n𝜆\n(\n𝑥\n,\n𝑡\n)\n=\n𝑢\n(\n𝜆\n𝑥\n,\n𝜆\n2\n𝑡\n)\nu\nλ\n\t​\n\n(x,t)=u(λx,λ\n2\nt) 也解熱方程，並處理原題寫的 \n𝜆\n∈\n𝑅\nλ∈R 在零的情形。\n用 (a) 證明 \n𝑣\n=\n𝑥\n⋅\n𝐷\n𝑢\n+\n2\n𝑡\n𝑢\n𝑡\nv=x",
+        "controls": 20,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "第 17 題（c）",
+        "visibleExcerpt": "第 17 題（c）\n\n若 \n𝑢\nu 解熱方程且 \n𝜙\nϕ 光滑凸，證明 \n𝜙\n(\n𝑢\n)\nϕ(u) 是次解。\n\n小題狀態 \n尚未開始\n正在思考\n已完成\n需要複習\n先自己想想\n本小題完整解答",
+        "controls": 3,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "F1": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "如果沿路有人倒染料呢？",
+        "visibleExcerpt": "如果沿路有人倒染料呢？\n\n讓小船順水經過兩個染料源。把時間停在兩處源之間，看看新增的濃度還會不會上升。再把源項強度調到零，看看哪筆數字還留著。\n\n染料源 1\n染料源 2\n河面\n0\n1\n2\n新增速率\n0\n1\n2\n3\n4\n5\ns\n出發時已有\n0.368\n沿途新增\n0.408\n當前濃度\n0.776\n航行時間\n𝑡\nt\n1.65\n源項強度\n𝐴\nA\n1\n船在 \n𝑥\n=\n0.65\nx=0.65。第一處已加 \n0.408\n0.408，第二處已加 \n0\n0。此刻新增速率 \n0.828\n0.828。\n\n圖的下半部以航行時間為橫軸，上半部以位置為橫軸。船在 \n𝑠\ns 時的位置是 \n−\n1\n+\n𝑠\n−1+s，所以它在 \n𝑠\n=\n1\ns=1 進入第一段染料源，再於 \n𝑠\n=\n3\ns=3 進入第二段。曲線高度是當時的新增速率，已染色的面積是已加進的濃度。\n\n實驗取 \n𝑏\n=\n1\nb=1，\n𝑔\n(\n𝑥\n)\n=\nexp\n⁡\n(\n−\n𝑥\n2\n)\ng(x)=ex",
+        "controls": 2,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "如果沿路有人倒染料呢？",
+        "visibleExcerpt": "如果沿路有人倒染料呢？\n\n讓小船順水經過兩個染料源。把時間停在兩處源之間，看看新增的濃度還會不會上升。再把源項強度調到零，看看哪筆數字還留著。\n\n染料源 1\n染料源 2\n河面\n0\n1\n2\n新增速率\n0\n1\n2\n3\n4\n5\ns\n出發時已有\n0.368\n沿途新增\n0.408\n當前濃度\n0.776\n航行時間\n𝑡\nt\n1.65\n源項強度\n𝐴\nA\n1\n船在 \n𝑥\n=\n0.65\nx=0.65。第一處已加 \n0.408\n0.408，第二處已加 \n0\n0。此刻新增速率 \n0.828\n0.828。\n\n圖的下半部以航行時間為橫軸，上半部以位置為橫軸。船在 \n𝑠\ns 時的位置是 \n−\n1\n+\n𝑠\n−1+s，所以它在 \n𝑠\n=\n1\ns=1 進入第一段染料源，再於 \n𝑠\n=\n3\ns=3 進入第二段。曲線高度是當時的新增速率，已染色的面積是已加進的濃度。\n\n實驗取 \n𝑏\n=\n1\nb=1，\n𝑔\n(\n𝑥\n)\n=\nexp\n⁡\n(\n−\n𝑥\n2\n)\ng(x)=ex",
+        "controls": 2,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "如果沿路有人倒染料呢？",
+        "visibleExcerpt": "如果沿路有人倒染料呢？\n\n讓小船順水經過兩個染料源。把時間停在兩處源之間，看看新增的濃度還會不會上升。再把源項強度調到零，看看哪筆數字還留著。\n\n染料源 1\n染料源 2\n河面\n0\n1\n2\n新增速率\n0\n1\n2\n3\n4\n5\ns\n出發時已有\n0.368\n沿途新增\n0.408\n當前濃度\n0.776\n航行時間\n𝑡\nt\n1.65\n源項強度\n𝐴\nA\n1\n船在 \n𝑥\n=\n0.65\nx=0.65。第一處已加 \n0.408\n0.408，第二處已加 \n0\n0。此刻新增速率 \n0.828\n0.828。\n\n圖的下半部以航行時間為橫軸，上半部以位置為橫軸。船在 \n𝑠\ns 時的位置是 \n−\n1\n+\n𝑠\n−1+s，所以它在 \n𝑠\n=\n1\ns=1 進入第一段染料源，再於 \n𝑠\n=\n3\ns=3 進入第二段。曲線高度是當時的新增速率，已染色的面積是已加進的濃度。\n\n實驗取 \n𝑏\n=\n1\nb=1，\n𝑔\n(\n𝑥\n)\n=\nexp\n⁡\n(\n−\n𝑥\n2\n)\ng(x)=ex",
+        "controls": 2,
+        "activities": [],
+        "preVisibleHints": []
+      }
+    },
+    "F4": {
+      "v25": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "時間最後會留下什麼形狀？",
+        "visibleExcerpt": "Evans §3.4.5(b) · 定理 6 與 Chapter 2–3 審計\n\n時間最後會留下什麼形狀？\n\n兩組波形起初看起來完全不同。把時間拉得夠長，再換一把跟著波一起伸縮的尺，可能看見同樣的輪廓。累積量的最低點和最後的總量，決定哪些資訊會留下來。\n\nN-wave · 兩側面積留下哪些記憶？\n\n雖然定理 5 給 \n∥\n𝑢\n∥\n∞\n→\n0\n∥u∥\n∞\n\t​\n\n→0，方形脈衝的 \n∥\n𝑢\n∥\n1\n∥u∥\n1\n\t​\n\n 一直是 \n1\n1。原書把一般總量守恆指向習題 19。在定理 5 的假設下，再假設 \n𝑔\ng 具有緊支撐，研究 \n𝑢\nu 逐漸接近的形狀。對 \n𝑝\n,\n𝑞\n≥\n0\n,\n \n𝑑\n>\n0\np,q≥0, d>0，令 \n𝑋\n=\n𝑥\n−\n𝜎\n𝑡\nX=x−σt，定義\n\n\t\n𝑁\n(\n𝑥\n,\n𝑡\n)\n=\n{\n𝑋\n/\n(\n𝑑\n𝑡\n)\n\t\n−\n𝑝\n𝑑\n𝑡\n<\n𝑋\n<\n𝑞\n𝑑\n𝑡\n,\n\n\n0\n\t\n其他位置\n.\n",
+        "controls": 26,
+        "activities": [],
+        "preVisibleHints": []
+      },
+      "v28": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "時間最後會留下什麼形狀？",
+        "visibleExcerpt": "Evans §3.4.5(b) · 定理 6 與 Chapter 2–3 審計\n\n時間最後會留下什麼形狀？\n\n兩組初值的總量都是 1。靠總量能不能預測時間很久後的波形？直接看定理 6。\n\n兩組初值都在 \n(\n−\n1\n,\n0\n)\n(−1,0) 放負常數、在 \n(\n0\n,\n1\n)\n(0,1) 放正常數。第一組高度 \n(\n−\n1\n,\n2\n)\n(−1,2)，第二組 \n(\n−\n2\n,\n3\n)\n(−2,3)。先各算總量，再猜長時形狀。對每個 \n𝑥\nx，出發成本除了移動費，還加上出發點左邊的累積量。哪件事會壓低最好的成本？\n\n我猜兩組的長時尺度 \n先想想\n相同\n不同\n提交預測並核對\n\n略過猜想，查看核對\nN-wave · 兩側面積留下哪些記憶？\n\n雖然定理 5 給 \n∥\n𝑢\n∥\n∞\n→\n0\n∥u∥\n∞\n\t​\n\n→0，方形脈衝的 \n∥\n𝑢\n∥\n1\n∥u∥\n1\n\t​\n\n 一直是 \n1\n1。原書把一般總量守恆指向習題 19。在定理 5 的假設下，再假設 \n𝑔\n",
+        "controls": 28,
+        "activities": [
+          "n-wave-memory",
+          "n-wave-error"
+        ],
+        "preVisibleHints": []
+      },
+      "v29": {
+        "code": 200,
+        "hit": true,
+        "firstHeading": "時間最後會留下什麼形狀？",
+        "visibleExcerpt": "Evans §3.4.5(b) · 定理 6 與 Chapter 2–3 審計\n\n時間最後會留下什麼形狀？\n\n兩組初值的總量都是 1。靠總量能不能預測時間很久後的波形？直接看定理 6。\n\n兩組初值都在 \n(\n−\n1\n,\n0\n)\n(−1,0) 放負常數、在 \n(\n0\n,\n1\n)\n(0,1) 放正常數。第一組高度 \n(\n−\n1\n,\n2\n)\n(−1,2)，第二組 \n(\n−\n2\n,\n3\n)\n(−2,3)。先各算總量，再猜長時形狀。對每個 \n𝑥\nx，出發成本除了移動費，還加上出發點左邊的累積量。哪件事會壓低最好的成本？\n\n我猜兩組的長時尺度 \n先想想\n相同\n不同\n提交預測並核對\n\n略過猜想，查看核對\nN-wave · 兩側面積留下哪些記憶？\n\n雖然定理 5 給 \n∥\n𝑢\n∥\n∞\n→\n0\n∥u∥\n∞\n\t​\n\n→0，方形脈衝的 \n∥\n𝑢\n∥\n1\n∥u∥\n1\n\t​\n\n 一直是 \n1\n1。原書把一般總量守恆指向習題 19。在定理 5 的假設下，再假設 \n𝑔\n",
+        "controls": 28,
+        "activities": [
+          "n-wave-memory",
+          "n-wave-error"
+        ],
+        "preVisibleHints": []
+      }
+    }
+  },
+  "browser": "158.0.8127.0"
+}

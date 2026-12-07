@@ -1,0 +1,68 @@
+id	stage	status	reproduction	evidence	residual
+V26-001	數學＋來源	通過	反例重建，弱跡與經典分開	數學報告 R01.1；green-function/index.html:55–114	不把一般 C¹ 的弱積分升格為逐點核
+V26-002	數學＋來源	通過	上下半球中心及偏心求導	數學報告 R01.2；envelopes/index.html:65–77	無重現反號
+V26-003	數學＋來源	通過	選 C² 非 C³ 通量並重推伴隨	數學報告 R01.3；entropy-duality/index.html:8–57、entropy-uniqueness/index.html:9–27	均是指定熵類別
+V26-004	數學＋來源	通過	取 t=4、右端点計最低價	數學報告 R01.4；n-wave/index.html:84–87	仍非逐點同代表
+V26-005	數學＋瀏覽器	通過	固定 y=2；比較 x=2 和 x=3	V30-journeys q5-c-and-q6-math-readout；R01.5	退化點與無前像已區分
+V26-006	數學＋瀏覽器	通過	(α,β,t)=(.5,-.2,1)，互逆乘積	同前；R01.6	方向有起終點，僅用所選流域
+V26-007	數學＋來源	通過	平坦 H、閉球取等、R=0 重推	R01.7；problems-variational/index.html:161–200	光滑初值範圍內
+V26-008	定性來源	通過（來源）	在 transport-weak 追平移後初始測試項	42 表 transport-weak：Fubini、Jacobian 1、初始項俱列	未量真人是否能先找到 Γ
+V26-009	來源與一控制	通過（來源）	三處查同一 ε，洞口法向及原點不直接代入	laplace src；V30-browser panel 三入口	本輪只取樣一控件，不據此說所有小半徑手動驗過
+V26-010	來源與一控制	通過（來源）	比較 x²−y² 和 x²+y² 球面平均	mean-value#shape-lab：前者半徑 r 平均 0；後者 r²	曲率例功能由 Laplace 接手、不等於平均效果
+V26-011	來源與一控制	有條件	分固定 L¹、固定函數與縮放函數的三種問題	rigidity#estimate-lab；V30 高負擔表：6 默認欄	正確比較已清楚，取樣方向與證明位置仍可收折
+V26-012	來源與一控制	通過（來源）	核 Taylor 的真誤差和上界分開	rigidity#remainder-lab；預設 2 控制	不是所有尾際截斷值重算
+V26-013	來源與一控制	有條件	預設只看核；比較模式共用 x 維度	green-function#half-lab；抽核上、下軸問題已解	仍有六初始欄，牆溫參數不宜全預設
+V26-014	來源	通過（來源）	實分析主線與留數 details 分支	green-function#half-poisson，正文歸一、集中、邊界恢復	留數只做可選，不作主線先備
+V26-015	數學＋來源	通過（來源）	用固定兩端的試函數算最小係數 a=q/2	42 表 dirichlet-minimize；不直接公布解再拖	能量泛函 \(∫|w'|²/2-qw\) 重算
+V26-016	來源	通過（來源）	檢定有限時間帶的空間支撐量詞	heat#duhamel，共同 K_T 而非每個 s 任取 K_s	假設寫清，暫不聲稱更弱版本成立
+V26-017	數學＋來源	通過（來源）	側壁零、空間梯度反積找 log 核	42 表 heat-ball-find-weight	首步能驗但用到幾何熱球，非零先備
+V26-018	數學＋來源	有條件	同時間看半徑；同偏移換時間	42 表 heat-ball-which-weight；瀏覽器 weight-lab	預設五欄，仍不能由圖獨立猜精確權重
+V26-019	來源與一控制	通過（來源）	比較分離和相接；熱球不得看未來	42 表 heat-maximum-next；past-lab	非任意連接線，需能用原區域構造球
+V26-020	數學＋來源	通過（來源）	小 μ 先放掉無保證遠牆符號	42 表 heat-limit-order；heat-cauchy#limits	不用數值近似當一般定理
+V26-021	瀏覽器＋來源	通過（來源）	頭兩控制之後才能展開一般階數	heat-regularity#scale-lab，2/5 暫顯	量測顯示 $r,r²$ 階段
+V26-022	數學＋來源	通過（來源）	小斜率代入端點力的相反水平符號	42 表 string-tension，圖只演線性近似	不冒稱大斜率的力
+V26-023	數學＋瀏覽器	通過	測真失敗的 EPD 例和兩係數	42 表 wave-obstacle、weight、lower、transfer；比較 A4	參數選答不是自動核推導
+V26-024	瀏覽器＋來源	通過	動擾動中心由 4 至 0 檢不進入→可能影響	V30-journeys touch-and-theme-system，depend-lab	不應把相交誤讀為必然
+V26-025	數學＋來源	通過（來源）	λ=1/2 實算損失不夠，因果錐速度 1	wave-energy#shrinking；42 表 wave-cone-speed	限歸一波速；有量綱要用 c
+V26-026	數學＋來源	通過（來源）	代 \(x_1 r^m\)，裸反演除 n=2 留餘項	42 表 kelvin-power；正式任意 u 證明另有定位	單一反例不當成一般證明
+V26-027	瀏覽器	通過	逐項錨點、第一層、獨立詳解與完成狀態	V30-journeys all-22、both-chapters；q5(a)–(d)	搜尋別名見新 V30-005
+V26-028	來源	通過（來源）	Q15 奇反射與 Q16 εt 操作留在提示	problems-heat#q15,#q16，題文非先指定工具	先備還是需要熱核、最大值
+V26-029	瀏覽器	通過	逐一進 q17(a)–(d)，提示不改其他小題	V30-journeys all-22、both-chapters、鍵盤歷史	新別名限制不等於同號狀態混用
+V26-030	來源	通過（來源）	Q17(b) 題面讀封閉柱連續與必要緊性	problems-heat#q17-b，區分初時、側壁與不在拋物邊界的末時	原書精確措辭另待合法頁面
+V26-031	來源與一控制	通過（來源）	用同 x,y 先看幾何再打開駐點	envelopes#branches-lab；漸次開 5/7	可再收一個振幅欄
+V26-032	數學＋來源	通過（來源）	預設 lines-show=hide，圖層設定不印切點，推交點	42 表 envelope-contact；envelopes/index.html+js	推導理由沒有機判
+V26-033	來源	通過（來源）	各例先列獨立問題，不以同一按鈕作鑒別	42 表 characteristic-three	保持三題分工
+V26-034	來源與一控制	通過（來源）	τ 軸配同一滑桿、實時間另有輸出	characteristic-local#fold-lab	必須按初值幅度定臨界尺度
+V26-035	數學＋來源	有條件	等速、變速平方代價可核；軌跡沒有真正位置費	42 表 action-speeds；path-action#route-lab	已改教學意圖；若要驗「便宜地區值得繞路」仍缺該模式
+V26-036	來源與一控制	有條件	等能量相圖預設；時序視圖另開	hamilton-ode#phase-lab；V30 高負擔表	相圖值得保留但與 osc 仍可共享控件
+V26-037	來源與一控制	通過（來源）	支撐線之前只看斜率、移截距	legendre-transform#support-lab	隨手失誤的自由文字不分數
+V26-038	數學＋來源	通過（來源）	任意路由 Fenchel 給上界，所以取 inf	hopf-lax#variational；42 表 hopf-why-inf	最優達等需另證，原正文另做
+V26-039	來源與一控制	有條件	先任意速度、後最優路，共用 x,t,h	hopf-lax-solution#short-lab；42 表	仍是 8 欄的密集版，分支選項可收
+V26-040	來源與一控制	通過（來源）	切換兩種候選搬移，成本層另開	hj-weak-solutions#routes-lab；42 表 hj-two-cancellations	同屏成本混淆已拆
+V26-041	數學＋來源	通過（來源）	e=t 不能從 t=0 得唯一性；正時間截斷後才可用	hj-uniqueness#cutoff-lab，進階顯示	不把模型係數當 PDE 常數
+V26-042	數學＋來源	通過（來源）	定理前有 t⁻¹ 反例和下一步需要	hj-uniqueness#hj-singular；42 表	圖示不能代替擴散或本定理證明
+V26-043	數學＋來源	通過（來源）	猜界面方向前鍵入 .2/.9；實算 -.1	42 表 traffic-direction，砍去開場即答	方向選完才印完整數
+V26-044	數學＋來源	通過（來源）	0|1 上跳的 RH 速度 .5、連續扇亦守恆	42 表 weak-solutions-two	不拿弱解唯一代熵解
+V26-045	數學＋來源	通過（來源）	定別的 x 後保持原 y，候選是切觸上界	42 表 lax-fixed；lax-oleinik#differentiate	可微性仍要正文另證
+V26-046	數學＋來源	重開	舊全零不示必要性；新文也容許抵消，構造兩塊異號 bump	新 V30-004，數學報告；lax-oleinik-integral:75	移動例可用，補非負或非零沿線積分條件
+V26-047	數學＋來源	通過（來源）	T=b/2 和 T=2b 核初始截面	42 表 lax-initial；test-proof-lab 一控件有反應	「可能非零」保留空間積分
+V26-048	來源	有條件	正文區分斜率和總變差，但順讀先洩露同一題答案	entropy-duality:67–68、entropy-uniqueness:2–5，V30-002	直接進下一篇可猜，從上一頁不行
+V26-049	數學＋來源	通過（來源）	非負源、終點零，較早讀值負	42 表 adjoint-endpoint；entropy-duality#terminal	自由理由仍自核
+V26-050	來源與一控制	通過（來源）	正時 τ 預設可控，ε 另展開	42 表 adjoint-order；split-lab	正式界與示意讀數已分開
+V26-051	數學＋來源	有條件	比較中央／過渡帶誤差階；限定二次通量示意	42 表 n-wave-error；bands-lab	仍多初始量，半寬／係數可收
+V26-052	數學＋來源	通過（來源）	外區成本只給大 t；任意有界時間用有限速度	n-wave#outer,#inner,#error-proof	未將估計說成每時刻的強外界
+V26-053	來源與一控制	通過（來源）	原座標固定寬窗跟重心，可見物理寬度漸長	n-wave#rescale-lab；高負擔表	與自相似變數固定剖面的任務不同
+V26-054	數學＋來源	通過（來源）	背景 0、向右分支負值且 \(x\to\infty\) 趨 −∞	problems-conservation#q17：沒有下界，不稱無上界	局部解不是整個時空有界熵類
+V26-055	來源與一控制	通過（來源）	試 q17 時間控件極值，圖讀值改變；源模型給隨時更新畫框	problems-conservation#q17-lab，V30-browser	此機械測試不等同實體裝置人工檢視軸字
+V26-056	數學＋瀏覽器	有條件	五關與圖分開；重現近事件同價錯標	42 表 Q20；V30-001、V30-006；V30-journeys	原學習路線改善，未清除誤導
+V26-057	來源	通過（來源）	由含源式直接連到 Ch3 Q4	河流 #sources 指向 problems-characteristics#q4	另有 Duhamel 主線
+V26-058	來源	通過（來源）	核 p.24 弱正則性外部來源有明列	laplace#limit，Gilbarg–Trudinger 引用	引文不是已實讀其書
+V26-059	來源	通過（來源）	平均核指向前篇 mollify 錨點	green-function#half-poisson / mean-value#mollify	未再把熱球核和此混為一節
+V26-060	來源	通過（來源）	指向本章較早的 d’Alembert 推導	wave-descent#transform，連回 wave	同章引用，不是另開 Chapter 4
+V26-061	來源	通過（來源）	下篇名與可達頁都是有源波	wave-dimensions#next→wave-duhamel	能量篇其後
+V26-062	來源	通過（來源）	Q18 初跡與交換三階微分的條件分列	problems-wave#q18	條件較強但不循環
+V26-063	來源	通過（來源）	降低參數的秩仍用聯合 C²，而不只 ψ 可微	complete-integrals#rank	舊教材自己補的條件；原書比較未做逐頁
+V26-064	瀏覽器	通過	從桌面預覽和 rebuilt dist 實測可聚焦	V30-journeys keyboard-history-and-focus, q5-c 的 SECTION 可達	非實體讀屏
+V26-065	來源	通過（來源）	共軛差是最大得分減候選得分	problems-variational#q11，非點距離	狹義澄清已足
+V27-001	數學＋來源	通過	At=10 保證折回區外有兩根，但 (0,π) 內唯一	hopf-lax-solution#collision；數學報告補記	原區間資格不能省略
+V29-001	瀏覽器	通過	除 q5/q17，另外 6 道不同題亦包含在 all-22	V30-journeys all-22，所有第一層與獨立詳解	遷移沒另假定小題完成

@@ -1,0 +1,75 @@
+key	decision	note
+laplace/radial-lab	保留	四維度是互斥選鈕，對數／冪次與一個共同 r 構成一件事；按鈕多但不是五個同時新量。
+laplace/points-lab	微調	先鎖兩源位置只改強度核疊加；各兩個位置座標改為「自由拖放」進階。
+laplace/singular-lab	保留	選同一 ε 可追奇核、洞口內外法向及餘項；保留三個視角，不讓三個不同探針各計一個解。
+mean-value/room-lab	微調	先猜有源／無源，再只變半徑決定平均；常數與諧波振幅可預設，取樣誤差才顯點數。
+mean-value/shape-lab	保留	與曲率示意不同，只需一個半徑及峰／鞍切換，可直接用同尺度核平均的差。
+rigidity/estimate-lab	微調	三種尺度的假設要並讀但不必同時操階數／維度；取樣方向與證明位置放進階。
+rigidity/remainder-lab	保留	誤差與幾何尾界是不同於導數 L¹ 縮放的任務；可附界值固定讀法的圖，不必合併入口。
+green-function/swap-lab	保留	互換兩點後保留兩邊座標，四個角／距是兩點的同類量；用一鍵交換就是可否證對稱性。
+green-function/half-lab	微調	先只動高度讀權重總和；中心、溫差、牆型屬第二階段才顯，不要奈何讀者先懂三條線。
+green-function/ball-lab	微調	角度半徑保留作核心；牆溫的三階係數對核局部化可用預設，進階才自由調。
+heat/source-lab	微調	首次只選兩個簡單源預設、時間和滑桿；脈衝各時刻與亮度同時超出疊加的初答需求。
+heat-ball/geometry-lab	微調	新手只用門檻及取樣截面；維度／觀察時初始鎖定，固定座標選擇留比較形狀時。
+heat-ball/weight-lab	微調	保留權重單畫面，函數選擇與頻率只在讀值乘積模式顯；它們不改權重。
+heat-maximum/past-lab	保留	連通性、目標與沿路參數都服務「能否從過去鏈到最高點」的同一任務；先用兩個預設重比。
+heat-cauchy/walls-lab	微調	先只動半徑和快／慢成長；若誤讀為單時刻，取樣起止時間進第二步。
+heat-regularity/scale-lab	保留	實際預設只有尺度模式及半徑、一般階數另檔；合併比較功能而非移除原數學。
+heat-energy/histories-lab	保留	儀器精度與實際模式振幅不是同一件事，取初始／目前切片必要以防「測不到＝等於零」。
+heat-energy/spectrum-lab	微調	先用一鍵單模態／雙模態比較 log 曲率；頻率、雙振幅可留進階以免調參取代判斷。
+heat-energy/chord-lab	保留	兩時間與弦比例是幾何本體；假設右端趨零的讀數只用於該模式。
+wave/string-lab	保留	四控件分曲率曲面、觀察點與物理參數；猜兩端張力在拖前，與證明非同一按鈕。
+wave/past-lab	保留	端點與區間資料兩個開關必須可各自查；可固定觀察點先檢驗支撐例，避免誤把關閉成零解。
+wave/packets-lab	微調	「瞬間抵消」加手動時間是主路；六個包形初值在進階才能看反向速度和起點。
+wave/front-lab	保留	位置、遲到、波速與探針精度正比對最小非零尾巴；播放／重設同屬時間操作。
+wave-spheres/mean-lab	微調	先固定球心與時間，比維度／半徑；再換各向分布辨認截面不代表整球平均。
+wave-descent/clap-lab	微調	同一距離固定波速已足以比較尾巴；播放／暫停／重播可用單切換，log 刻度保留。
+wave-duhamel/pulses-lab	微調	預設先加第二個事件，只改該事件再驗疊加；位置、力道、波速折為進階。
+wave-duhamel/source-lab	保留	動源時空位置與錐頂重畫交集，修正力強不等於有因果影響；取樣保留切開剖面。
+wave-energy/stand-lab	微調	一鍵到零位移是教學入口；波數、振幅只在密度／熱方程對比第二步顯，不同目標勿同列。
+wave-energy/depend-lab	保留	同一空間圖合看擾動與依賴域，交集不保證受影響；維度與半徑為可選取樣必要但可延後。
+problems-heat/q15	微調	先對照有／無時間邊界脈衝，不必先設六個量；深度和觀察時刻是初答核心。
+envelopes/branches-lab	保留	從幾何到駐點和分支的階段共用取樣，保留作教學；幾何階段可把形狀幅度延後。
+characteristic-collision/crash-lab	微調	保留兩種「跳到退化」與 Jacobian 察看，投影、全狀態、播放是第二步，不必先懂所有軸。
+characteristic-odes/state-lab	微調	先固定初始餘量，對照什麼沿線保持；再開三種方程及微分推導，不混成一項。
+characteristic-odes/rotate-lab	微調	先只用時間沿同一軌跡核 \(F\)，初點兩座標留在進階，新分布另預設。
+characteristic-odes/book-lab	保留	分三例各設一個判準再展開，不因同面板就加三組無關控制。
+characteristic-boundary/cross-lab	保留	兩角和「平行」按鈕直接造零行列式；延伸高度屬看幾何後再用。
+characteristic-local/grid-lab	保留	參數空間與物理空間並讀才能理解摺疊；維持同一出發位置的比較而非合併兩張圖。
+characteristic-local/fold-lab	保留	同一控制／軸用 τ，另列物理 t；跳退化快捷鍵代替在兩張圖再各設時間。
+path-action/route-lab	保留	預設等速、先快後慢為必要對照；兩個控制點只在自選才對主線有意義，應折疊其餘狀態。
+hamilton-ode/osc-lab	微調	固定質量和彈簧後玩位置速度與時間；常數在變模型才要改，減少初始符號掃讀。
+hamilton-ode/phase-lab	微調	獨有等能量相圖應保留；跟 osc 共用預設與同一控制面，不另展示三張重複時序。
+legendre-transform/dual-lab	微調	先固定模型只改斜率與候選，再打開函數家族及冪次；支撐差是讀數非距離。
+hopf-lax/departure-lab	保留	同時位置、時間及試起點能分辨觀察與候選，最佳按鈕適合在猜後才用。
+hopf-lax/straight-lab	微調	兩端固定只移一個中途點足以發現 Jensen；凸性平坦案例再顯另一軌跡及全部座標。
+hopf-lax-dynamic/stages-lab	微調	預設起點固定、只動分割比和 z；「固定起點的等速」與「放開起點的全程最優」兩階段分開。
+hopf-lax-solution/short-lab	微調	任意速度和已選最優路清楚分開；初值類型與移到角點可在第二步解鎖。
+hopf-lax-solution/collision-lab	保留	同一 \(x\) 的多候選不是可微性保證；可用「折回區間」案例先核區間，不把全正半軸當唯一根。
+semiconcavity/counter-lab	保留	尖角／接縫兩種預設服務判別同初值 a.e. 解；時間與延遲用於反例可動。
+semiconcavity/difference-lab	保留	選擇函數和縮半 h 正是辨認 \(h\) 與 \(h^2\) 所需，不用把參數拆離公式。
+semiconcavity/correct-lab	保留	修正系數、差分與取樣相依；設 C=1 預設可先讀一個反例再手調。
+hj-weak-solutions/routes-lab	保留	兩套取消各一視圖，同一取樣能公平比較；付錢的那一項另開，不必減掉數學。
+hj-weak-solutions/regularize-lab	微調	初次固定 t 只做尖角的前後比較，放大尺度和取樣可用中心鍵代替自由改數。
+hj-uniqueness/cone-lab	微調	先固定＋側、試 b/R 和使通量零；切另一側、追動點和動畫放在同一第二步。
+hj-uniqueness/cutoff-lab	保留	前置 \(e=t\) 只一視圖，正時間截斷參數在讀到證明再顯，符合一入口兩層。
+conservation-integral/traffic-lab	微調	第一次只需要左右密度和割線；時間、站位、播放另折成即時情境。
+conservation-integral/weak-probe-lab	保留	正確／錯速，左右與跨界預設提供真正反證；初始接觸是另一個可選案例。
+lax-oleinik/primitive-lab	微調	三區值用方波預設先猜累積斜率，改區塊邊界與高度留在檢視更複雜例。
+lax-oleinik/pairing-lab	保留	兩出發點兩終點及時間構成凸性交叉比較，不是互不相干的六個參數。
+lax-oleinik-integral/pulse-cost-lab	保留	同價示意可鎖波並拖時；保持剖面和成本兩個表示，不能以單一播放替代比價。
+lax-oleinik-integral/test-proof-lab	微調	一步只揭一個分部積分；改正移動測例的正性 (V30-004) 先於加控制。
+entropy-estimate/ruler-lab	保留	縮小距離跨下跳及角點的對照正能把一側 Lipschitz 與雙側區分。
+entropy-duality/source-test-lab	微調	先固定常速度及正源只動時間／初點，明列是中點法教學圖，精確終值式另看。
+entropy-duality/deform-lab	微調	兩個控制已足；刪去相鄰頁標題的總變差結論先行，保留讀值於讀者作答後。
+entropy-uniqueness/split-lab	保留	τ 是首控；ε 另折疊，圖與證明都能看到先固定正切點。
+riemann-problem/riemann-lab	微調	直接模式先只看左右態與畫面；二次漂移 a,b 只在選相應通量才顯，另外三個快速例。
+riemann-problem/riemann-cost-lab	保留	直接／成本是同一題兩路，保留相同左右態和時間。鎖震波可做同價的個案核對。
+decay-sup/drift-lab	保留	左右座標切換、時間與 b 原就是同一任務；播放並非強制。
+n-wave/memory-lab	重大改造	兩套 A/B 都是同 p,q，與先前不同 p,q 的猜想不接；先提供精確兩組初值預設，九個自由框收到進階。
+n-wave/rescale-lab	保留	原座標視窗已把變寬露出；固定 \(p,q,d\) 播放和改 σ 是同一對照可選第二步。
+n-wave/bands-lab	微調	中央／過渡帶先用簡化二次圖，常數留進階。讀數絕不可當一般 \(F\) 的 Taylor 證明。
+problems-characteristics/q5-lab	保留	形式域、無前像虛線與唯一退化像分開，兩探針只在 (c) 才出現。可用鍵盤逐步到 (3,2)。
+problems-characteristics/q6-lab	保留	三個控件直接核兩個互逆倍率；正、反向文字和虛實線使數字不靠色彩。
+problems-conservation/q17-lab	保留	同一時間觀察向下無界，欄位與播放足夠。尺度應適配到 t 的最大值。
+problems-conservation/q20-lab	微調	完整動畫後置使推理可獨立完成；先用三真事件，精確輸入留進階；明分同價與近同價是優先條件。

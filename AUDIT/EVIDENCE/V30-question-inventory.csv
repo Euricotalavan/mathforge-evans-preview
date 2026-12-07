@@ -1,0 +1,45 @@
+chapter,question,slug,anchor,v25_line,v29_line,title,v25_number_parts,v29_number_parts,v25_explicit_part_ids,v29_explicit_part_ids,v29_independent_status_count,v25_solution_blocks,v29_solution_blocks,v29_proof_lines,v25_v29_solution_text_same,v29_part_ladders,evidence_level
+2,1,problems-transport,q1,14,14,1. 跟著水走，顏色還會變嗎？,0,0,,,1,1,1,31,True,,onsite task/source existence; mathematical checkpoints separately
+2,2,problems-transport,q2,40,40,2. 轉一下座標，Laplacian 會變嗎？,0,0,,,1,1,1,55,True,,onsite task/source existence; mathematical checkpoints separately
+2,3,problems-laplace,q3,14,14,3. 球心除了聽牆壁，也聽球內的源,0,0,,,1,1,1,32,True,,onsite task/source existence; mathematical checkpoints separately
+2,4,problems-laplace,q4,43,43,4. 一點點上彎，就能趕走內部最大值,0,0,,,1,1,1,59,True,,onsite task/source existence; mathematical checkpoints separately
+2,5,problems-laplace,q5,66,66,5. 哪些函數總是低於自己的平均？,4,4,no HTML ids,q5-a | q5-b | q5-c | q5-d,5,1,4,73 | 75 | 77 | 79,False,"a:73, tips=5, proof=73 | b:75, tips=5, proof=75 | c:77, tips=5, proof=77 | d:79, tips=5, proof=79",onsite task/source existence; mathematical checkpoints separately
+2,6,problems-laplace,q6,92,83,6. 給定牆壁與源，解最多能有多大？,0,0,,,1,1,1,98,True,,onsite task/source existence; mathematical checkpoints separately
+2,7,problems-laplace,q7,114,105,7. 牆壁離你最近、最遠，各差多少？,0,0,,,1,1,1,125,True,,onsite task/source existence; mathematical checkpoints separately
+2,8,problems-laplace,q8,146,137,8. Poisson 核能把牆上的資料送回去嗎？,0,0,,,1,1,1,153,True,,onsite task/source existence; mathematical checkpoints separately
+2,9,problems-laplace,q9,175,166,9. 溫度連續，斜率還是可能爆掉,0,0,,,1,1,1,182,True,,onsite task/source existence; mathematical checkpoints separately
+2,10,problems-laplace,q10,201,192,10. 零值的牆，可以把它翻過去嗎？,2,2,no HTML ids,q10-a | q10-b,3,1,2,199 | 201,False,"a:199, tips=5, proof=199 | b:201, tips=5, proof=201",onsite task/source existence; mathematical checkpoints separately
+2,11,problems-laplace,q11,225,205,11. 把無窮遠翻回原點,0,0,,,1,1,1,222,True,,onsite task/source existence; mathematical checkpoints separately
+2,12,problems-heat,q12,14,14,12. 把時間放大成空間尺度的平方,2,2,no HTML ids,q12-a | q12-b,3,1,2,21 | 23,False,"a:21, tips=5, proof=21 | b:23, tips=5, proof=23",onsite task/source existence; mathematical checkpoints separately
+2,13,problems-heat,q13,42,31,13. 階梯的斜率，為什麼變成鐘形？,2,2,no HTML ids,q13-a | q13-b,3,1,2,39 | 41,False,"a:39, tips=5, proof=39 | b:41, tips=5, proof=41",onsite task/source existence; mathematical checkpoints separately
+2,14,problems-heat,q14,73,51,14. 熱會擴散，也可能一路被拿走,0,0,,,1,1,1,66,True,,onsite task/source existence; mathematical checkpoints separately
+2,15,problems-heat,q15,102,80,15. 牆壁的哪個時刻，熱傳到這裡？,0,0,,,1,1,1,98,True,,onsite task/source existence; mathematical checkpoints separately
+2,16,problems-heat,q16,134,113,16. 把時間方向稍微往下壓,0,0,,,1,1,1,128,True,,onsite task/source existence; mathematical checkpoints separately
+2,17,problems-heat,q17,156,135,17. 熱的次解：平均只能往哪一邊偏？,4,4,no HTML ids,q17-a | q17-b | q17-c | q17-d,5,1,4,142 | 149 | 151 | 153,False,"a:142, tips=5, proof=142 | b:149, tips=5, proof=149 | c:151, tips=5, proof=151 | d:153, tips=5, proof=153",onsite task/source existence; mathematical checkpoints separately
+2,18,problems-wave,q18,14,14,18. 微分一次，就把初速度變成初位移,0,0,,,1,1,1,29,True,,onsite task/source existence; mathematical checkpoints separately
+2,19,problems-wave,q19,36,36,19. 兩個方向，可以各自走,4,4,no HTML ids,q19-a | q19-b | q19-c | q19-d,5,1,4,43 | 45 | 47 | 54,False,"a:43, tips=5, proof=43 | b:45, tips=5, proof=45 | c:47, tips=5, proof=47 | d:54, tips=5, proof=54",onsite task/source existence; mathematical checkpoints separately
+2,20,problems-wave,q20,67,58,20. 可以原封不動搬走任意波形的維度,0,0,,,1,1,1,73,True,,onsite task/source existence; mathematical checkpoints separately
+2,21,problems-wave,q21,96,87,21. 同一種物質，兩種傳播速度,2,2,no HTML ids,q21-a | q21-b,3,1,2,94 | 96,False,"a:94, tips=5, proof=94 | b:96, tips=5, proof=96",onsite task/source existence; mathematical checkpoints separately
+2,22,problems-wave,q22,126,105,22. 方向會隨機翻轉，密度遵守什麼方程？,0,0,,,1,1,1,121,True,,onsite task/source existence; mathematical checkpoints separately
+2,23,problems-wave,q23,149,128,23. 正負外力能不能在錐內抵消？,0,0,,,1,1,1,146,True,,onsite task/source existence; mathematical checkpoints separately
+2,24,problems-wave,q24,184,163,24. 兩個波包分開之後，能量如何均分？,2,2,no HTML ids,q24-a | q24-b,3,1,2,171 | 174,False,"a:171, tips=5, proof=171 | b:174, tips=5, proof=174",onsite task/source existence; mathematical checkpoints separately
+3,1,problems-geometry,q1,13,13,1. 一族解何時算完整？,0,0,,,1,1,1,33,True,,onsite task/source existence; mathematical checkpoints separately
+3,2,problems-geometry,q2,42,42,2. 一族直線和平面會摸到哪裡？,0,0,,,1,1,1,67,True,,onsite task/source existence; mathematical checkpoints separately
+3,3,problems-geometry,q3,75,75,3. 消去看不見的幾何參數,2,2,q3-a | q3-b,q3-a | q3-b,3,1,1,102,True,"a:79, tips=0, proof=in whole-question ladder | b:83, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,4,problems-characteristics,q4,13,13,4. 沿著河流回到初值,2,2,q4-a | q4-b,q4-a | q4-b,3,1,1,40,True,"a:17, tips=0, proof=in whole-question ladder | b:21, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,5,problems-characteristics,q5,50,50,5. 畫出初值真正能到達的地方,3,3,q5-a | q5-b | q5-c,q5-a | q5-b | q5-c,4,1,1,94,False,"a:54, tips=0, proof=in whole-question ladder | b:58, tips=0, proof=in whole-question ladder | c:62, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,6,problems-characteristics,q6,97,107,6. 面積變大時，密度去了哪裡？,2,2,q6-a | q6-b,q6-a | q6-b,3,1,1,139,False,"a:111, tips=0, proof=in whole-question ladder | b:115, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,7,problems-characteristics,q7,137,150,7. 彎曲的邊界也看同一個角度,0,0,,,1,1,1,170,True,,onsite task/source existence; mathematical checkpoints separately
+3,8,problems-characteristics,q8,164,177,8. 隱式公式在哪裡真的定義出解？,0,0,,,1,1,1,197,True,,onsite task/source existence; mathematical checkpoints separately
+3,9,problems-variational,q9,13,13,9. 起點能移動時，邊界項說了什麼？,3,3,q9-a | q9-b | q9-c,q9-a | q9-b | q9-c,4,1,1,49,True,"a:17, tips=0, proof=in whole-question ladder | b:21, tips=0, proof=in whole-question ladder | c:25, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,10,problems-variational,q10,58,58,10. 曲線和平面各有什麼共軛？,2,2,q10-a | q10-b,q10-a | q10-b,3,1,1,90,True,"a:62, tips=0, proof=in whole-question ladder | b:66, tips=0, proof=in whole-question ladder",onsite task/source existence; mathematical checkpoints separately
+3,11,problems-variational,q11,98,98,11. 折角處，哪一些斜率可以支撐它？,0,0,,,1,1,1,123,True,,onsite task/source existence; mathematical checkpoints separately
+3,12,problems-variational,q12,131,131,12. 兩個看來相反的最佳化為什麼相等？,0,0,,,1,1,1,151,True,,onsite task/source existence; mathematical checkpoints separately
+3,13,problems-variational,q13,159,159,13. 最佳的出發點最遠能在哪裡？,0,0,,,1,1,1,184,False,,onsite task/source existence; mathematical checkpoints separately
+3,14,problems-variational,q14,192,207,14. 離集合越遠，最小代價如何變化？,0,0,,,1,1,1,232,True,,onsite task/source existence; mathematical checkpoints separately
+3,15,problems-variational,q15,224,239,15. 為什麼證半凹性只需要一個出發點？,0,0,,,1,1,1,259,True,,onsite task/source existence; mathematical checkpoints separately
+3,16,problems-variational,q16,255,270,16. 初值差一點，解會越差越多嗎？,0,0,,,1,1,1,295,True,,onsite task/source existence; mathematical checkpoints separately
+3,17,problems-conservation,q17,13,13,17. 一道沒有全域下界的震波,0,0,,,1,1,1,39,True,,onsite task/source existence; mathematical checkpoints separately
+3,18,problems-conservation,q18,48,48,18. 平均之後，斜率上界為什麼還在？,0,0,,,1,1,1,68,True,,onsite task/source existence; mathematical checkpoints separately
+3,19,problems-conservation,q19,77,77,19. 如何用合法的測試函數秤總量？,0,0,,,1,1,1,97,True,,onsite task/source existence; mathematical checkpoints separately
+3,20,problems-conservation,q20,106,106,20. 三個界面碰撞後，最後留下哪一道波？,0,0,,,1,1,1,143,True,,onsite task/source existence; mathematical checkpoints separately

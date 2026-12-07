@@ -1,0 +1,61 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mathforge-evans-preview@0.1.0 build
+> node scripts/build.mjs
+
+(node:30) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Built dist/riemann-problem/index.html · 94 TeX expressions checked
+Built dist/decay-sup/index.html · 66 TeX expressions checked
+Built dist/n-wave/index.html · 215 TeX expressions checked
+Built dist/entropy-estimate/index.html · 60 TeX expressions checked
+Built dist/entropy-uniqueness/index.html · 78 TeX expressions checked
+Built dist/lax-oleinik/index.html · 170 TeX expressions checked
+Built dist/conservation-integral/index.html · 79 TeX expressions checked
+Built dist/rankine-hugoniot/index.html · 96 TeX expressions checked
+Built dist/entropy-duality/index.html · 171 TeX expressions checked
+Built dist/lax-oleinik-integral/index.html · 157 TeX expressions checked
+Built dist/semiconcavity/index.html · 82 TeX expressions checked
+Built dist/hj-uniqueness/index.html · 193 TeX expressions checked
+Built dist/hamilton-ode/index.html · 94 TeX expressions checked
+Built dist/hopf-lax/index.html · 97 TeX expressions checked
+Built dist/hopf-lax-dynamic/index.html · 115 TeX expressions checked
+Built dist/path-action/index.html · 93 TeX expressions checked
+Built dist/shock-entropy/index.html · 81 TeX expressions checked
+Built dist/legendre-transform/index.html · 133 TeX expressions checked
+Built dist/mean-value/index.html · 171 TeX expressions checked
+Built dist/green-function/index.html · 327 TeX expressions checked
+Built dist/laplace/index.html · 239 TeX expressions checked
+Built dist/heat-ball/index.html · 151 TeX expressions checked
+Built dist/heat-maximum/index.html · 99 TeX expressions checked
+Built dist/heat-cauchy/index.html · 139 TeX expressions checked
+Built dist/river/index.html · 115 TeX expressions checked
+Built dist/heat-regularity/index.html · 132 TeX expressions checked
+Built dist/hj-weak-solutions/index.html · 68 TeX expressions checked
+Built dist/wave-spheres/index.html · 61 TeX expressions checked
+Built dist/wave-dimensions/index.html · 231 TeX expressions checked
+Built dist/energy-methods/index.html · 71 TeX expressions checked
+Built dist/wave-duhamel/index.html · 78 TeX expressions checked
+Built dist/rigidity/index.html · 249 TeX expressions checked
+Built dist/wave/index.html · 215 TeX expressions checked
+Built dist/problems-transport/index.html · 33 TeX expressions checked
+Built dist/problems-heat/index.html · 188 TeX expressions checked
+Built dist/chapter-two/index.html · 8 TeX expressions checked
+Built dist/problems-wave/index.html · 215 TeX expressions checked
+Built dist/problems-geometry/index.html · 80 TeX expressions checked
+Built dist/problems-characteristics/index.html · 176 TeX expressions checked
+Built dist/problems-variational/index.html · 244 TeX expressions checked
+Built dist/problems-conservation/index.html · 255 TeX expressions checked
+Built dist/complete-integrals/index.html · 108 TeX expressions checked
+Built dist/problems-laplace/index.html · 250 TeX expressions checked
+Built dist/envelopes/index.html · 181 TeX expressions checked
+Built dist/characteristic-collision/index.html · 63 TeX expressions checked
+Built dist/characteristic-boundary/index.html · 97 TeX expressions checked
+Built dist/characteristic-odes/index.html · 201 TeX expressions checked
+Built dist/wave-descent/index.html · 126 TeX expressions checked
+Built dist/heat-energy/index.html · 162 TeX expressions checked
+Built dist/wave-energy/index.html · 125 TeX expressions checked
+Built dist/heat/index.html · 220 TeX expressions checked
+Built dist/hopf-lax-solution/index.html · 109 TeX expressions checked
+Built dist/characteristic-local/index.html · 193 TeX expressions checked
+Built dist/index.html (React with shared catalog)
